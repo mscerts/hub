@@ -61,11 +61,13 @@ async function scaffold(args, { today = "2026-10-16", env = {} } = {}) {
 
 const BETA = ["--code", "AZ-998", "--name", "Agentic Things", "--beta"];
 
-// The standard beta tip ("Beta Exam Pages" in AGENTS.md), the text of every beta
+// The standard beta tip (docs/pages/beta-exams.md), the text of every beta
 // page, for example src/content/docs/azure/AZ-401.mdx.
 const TIP = [
   ":::tip",
   "This is a beta exam. The content is still being developed and there are not many resources available yet. We will update this page as we find more resources and as the exam content is finalized.",
+  "",
+  "If you are in China, India, Pakistan or Türkiye, you [can't take beta exams](https://learn.microsoft.com/credentials/support/about-beta-exams?WT.mc_id=studentamb_165290). You can take this exam as soon as it is generally available.",
   "",
   "If you have any resources that you would like to recommend, please let us know and we will add them.",
   ":::",

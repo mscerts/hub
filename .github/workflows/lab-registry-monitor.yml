@@ -2,10 +2,10 @@ name: Lab Registry Monitor
 
 on:
   schedule:
-    # Tuesday 10:10 UTC, after Monday's learnsync runs (the catalog and the module links) so that the data it
-    # reads is fresh. Every pusher starts at a different minute (a test keeps it that way); that is only a
+    # Tuesday and Friday 10:10 UTC, the day after learnsync's runs (the catalog and the module links) so that the
+    # data it reads is fresh. Every pusher starts at a different minute (a test keeps it that way); that is only a
     # convenience as runs often start hours late. The push retry below is the protection.
-    - cron: "10 10 * * 2"
+    - cron: "10 10 * * 2,5"
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
       max_page_reads:
-        description: "How many unit pages one run may read to look for demo links (default 1000; a module is never split). Leave empty for the default"
+        description: "How many unit pages one run may read to look for demo links (default 3000; a module is never split, and after 40 minutes no further one is read). Leave empty for the default"
         type: string
         default: ""
 
@@ -26,7 +26,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 3,000 unit pages take about 37 minutes. The script stops reading after 40
+    # (PAGE_READ_MINUTES), because a job that is stopped here saves nothing.
+    timeout-minutes: 60
     permissions:
       contents: write
       issues: write
@@ -36,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false

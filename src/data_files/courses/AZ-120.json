@@ -189,7 +189,7 @@
       ],
       [
         "/training/modules/cloud-hybrid-connectivity",
-        "1ffca3b2e517ce1c1f724362594342b76ead9953"
+        "4cc6160fc38650942a16d6ca4559b6ceafb16d87"
       ],
       [
         "/training/modules/configure-azure-files-file-sync",
@@ -201,7 +201,7 @@
       ],
       [
         "/training/modules/configure-integrate-analytics-agent-defender-cloud",
-        "3536bca6d72f9b90db6582ee2daee43f5db68d9f"
+        "b5960983b0584323efce8c1ee13006580e0494c4"
       ],
       [
         "/training/modules/configure-monitoring-virtual-machines",
@@ -241,7 +241,7 @@
       ],
       [
         "/training/modules/create-log-analytics-workspace-microsoft-defender-cloud",
-        "3fb4eec12f4b6435d4e5034ed3dcb62ff399e0dc"
+        "4d1ffa68cecef6629421ac81398d58ef3ed236c8"
       ],
       [
         "/training/modules/customize-windows-server-iaas-virtual-machine-images",
@@ -273,7 +273,7 @@
       ],
       [
         "/training/modules/enforce-governance-azure-policy-resource-locks",
-        "c05d0ae7d6cc4f3192009d85ea0bb2101ed26b87"
+        "94881ab8d7e3774dfe0856306b7106bfcc3c213b"
       ],
       [
         "/training/modules/filter-network-traffic-network-security-group-using-azure-portal",
@@ -306,6 +306,10 @@
       [
         "/training/modules/intro-to-azure-backup",
         "8c71e5b719ef6afe8ec4ec87f288c2b44bd96e5a"
+      ],
+      [
+        "/training/modules/intro-to-azure-network-watcher",
+        "bb8dae999bc98328e88ff53057784f281f2651eb"
       ],
       [
         "/training/modules/introduction-to-azure-netapp-files",
@@ -411,6 +415,7 @@
       {
         "lead": "As a candidate for this exam, you're an architect or engineer who designs and manages the SAP landscape on Azure. Your responsibilities include",
         "kind": "role",
+        "after": 0,
         "items": [
           {
             "text": "Implementing industry-specific standards for migrations and integrations."
@@ -423,6 +428,7 @@
       {
         "lead": "You recommend services and adjust resources as appropriate for optimal",
         "kind": "role",
+        "after": 0,
         "items": [
           {
             "text": "Resiliency"
@@ -447,6 +453,7 @@
       {
         "lead": "You partner with cloud administrators, cloud database administrators, and clients to implement solutions, including RISE with SAP. You manage SAP infrastructure by using",
         "kind": "role",
+        "after": 0,
         "items": [
           {
             "text": "The Azure portal"
@@ -462,6 +469,7 @@
       {
         "lead": "You should have extensive experience and knowledge of the SAP applications and databases including",
         "kind": "prerequisite",
+        "after": 0,
         "items": [
           {
             "key": "audience/you-should-have-extensive-experience-and/sap-high-performance-analytic-appliance-hana",
@@ -489,23 +497,6 @@
       "groups": [
         {
           "title": "Identify requirements for target infrastructure",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sap/workloads/disaster-recovery-overview-guide"
-              },
-              "title": "Disaster Recovery overview and infrastructure guidelines for SAP workload",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what disaster recovery planning means for an SAP workload, the concept the group assumes.",
-              "evidence": "Disaster Recovery planning and consideration for SAP workload",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/estimate-target-sizing-for-sap-workloads",
@@ -980,12 +971,34 @@
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/identify-cost-implications-for-target-workloads",
               "text": "Identify cost implications for target workloads",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/workloads/planning-guide"
+                  },
+                  "title": "Plan and implement an SAP deployment on Azure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can incur substantial cost if the SAP application layer and the DBMS layer are segregated between two peered Azure virtual networks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/specify-an-azure-support-plan-for-the-target-infrastructure",
               "text": "Specify an Azure support plan for the target infrastructure",
-              "picks": []
+              "picks": [],
+              "overlaps": [
+                {
+                  "path": "/training/modules/explore-licensing-pricing-support",
+                  "title": "Explore licensing, pricing, and support for SAP on Azure virtual machines",
+                  "shownUnder": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/identify-software-licensing-requirements-for-target-workload"
+                }
+              ]
             },
             {
               "key": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/choose-between-lift-and-shift-lift-shift-migrate-and-lift-sh",
@@ -1122,7 +1135,7 @@
                     "kind": "docs",
                     "path": "/azure/sap/center-sap-solutions/manage-with-azure-rbac"
                   },
-                  "title": "Azure RBAC for Azure Center for SAP solutions resources",
+                  "title": "Azure RBAC for Azure Workload Center for SAP resources",
                   "class": "core",
                   "source": "P4",
                   "evidence": "manages access to SAP workloads in Azure Center for SAP solutions",
@@ -2120,24 +2133,6 @@
         },
         {
           "title": "Design and implement integration with SAP RISE",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/storage/files/storage-files-planning"
-              },
-              "title": "Plan an Azure Files deployment",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/explore-azure-storage",
-              "why": "Teaches the choices behind an Azure Files deployment: management model, protocol, identity and networking.",
-              "evidence": "Plan your Azure Files deployment by choosing a management model",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-networking-for-sap-rise",
@@ -2258,7 +2253,36 @@
             {
               "key": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-data-management-services",
               "text": "Design and implement integration of data management services such as data archiving",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/workloads/dbms-guide-sapiq"
+                  },
+                  "title": "Implement SAP BW NLS with SAP IQ on Azure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the SAP BW near-line storage (NLS) solution with SAP IQ on Azure, including architecture, sizing, storage, and high availability.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/workloads/sap-information-lifecycle-management"
+                  },
+                  "title": "SAP Information Lifecycle Management with Microsoft Azure Blob Storage",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about SAP Information Lifecycle Management (ILM) with Microsoft Azure Blob Storage.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-identity-and-security-se",
@@ -2310,17 +2334,18 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-monitoring-requirements-of-azure-for-sap-workloads"
+                "kind": "docs",
+                "path": "/azure/virtual-machines/sizes/overview"
               },
-              "title": "Explore monitoring requirements of Azure for SAP workloads",
+              "title": "Virtual machine sizes overview - Azure Virtual Machines",
               "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the monitoring concepts for SAP on Azure VMs, which the VM extension for SAP task relies on; the fit is uncertain.",
-              "evidence": "Explore the monitoring requirements of Azure for SAP workloads",
+              "source": "P2",
+              "via": "/training/modules/explore-azure-compute",
+              "why": "Overview of the sizes of virtual machines, from which this group chooses.",
+              "evidence": "Lists the different instance sizes available for virtual machines in Azure.",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             },
             {
@@ -2580,20 +2605,6 @@
               "key": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-compute-solution-for-sap-workloads/create-a-custom-image-and-deploy-it-to-an-azure-virtual-mach",
               "text": "Create a custom image and deploy it to an Azure virtual machine",
               "picks": [
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/capture-image-resource"
-                  },
-                  "title": "Create a legacy managed image in Azure - Azure Virtual Machines",
-                  "class": "core",
-                  "source": "P2",
-                  "via": "/training/modules/use-sap-workload-planning-deployment-checklist",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
                 {
                   "target": {
                     "kind": "module",
@@ -3707,7 +3718,7 @@
                     "kind": "docs",
                     "path": "/azure/sap/center-sap-solutions/overview"
                   },
-                  "title": "Azure Center for SAP solutions",
+                  "title": "Azure Workload Center for SAP",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -3740,7 +3751,7 @@
                     "kind": "docs",
                     "path": "/azure/sap/center-sap-solutions/view-cost-analysis"
                   },
-                  "title": "View cost analysis for SAP systems in Azure Center for SAP solutions",
+                  "title": "View cost analysis for SAP systems in Azure Workload Center for SAP",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -3925,23 +3936,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-network/virtual-networks-faq"
-                  },
-                  "title": "Azure Virtual Network FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P2",
-                  "via": "/training/modules/explore-azure-networking",
-                  "why": "FAQ adds answers on VNet configuration and peering beyond what the exam asks for.",
-                  "evidence": "frequently asked questions about Azure Virtual Network",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-network/virtual-networks-udr-overview"
                   },
                   "title": "Azure virtual network traffic routing",
@@ -4077,23 +4071,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to manage the accelerated networking feature of Azure Virtual Machines",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-network/virtual-network-optimize-network-bandwidth"
-                  },
-                  "title": "Optimize Azure VM network throughput",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P2",
-                  "via": "/training/modules/explore-azure-networking",
-                  "why": "Guest OS tuning for VM network throughput, a performance step after accelerated networking is set up.",
-                  "evidence": "Optimize network throughput for Windows and Linux virtual machines",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -4965,17 +4942,17 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/virtual-machines/sizes/overview"
+                "path": "/azure/storage/files/storage-files-planning"
               },
-              "title": "Virtual machine sizes overview - Azure Virtual Machines",
+              "title": "Plan an Azure Files deployment",
               "class": "foundation",
               "source": "P2",
-              "via": "/training/modules/explore-azure-compute",
-              "why": "Explains the VM sizes that set the disk count and Write Accelerator support the storage tasks depend on.",
-              "evidence": "Lists the different instance sizes available for virtual machines in Azure.",
+              "via": "/training/modules/explore-azure-storage",
+              "why": "Explains what to plan for an Azure Files deployment, one of the storage options of this group.",
+              "evidence": "Plan your Azure Files deployment by choosing a management model",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -5137,22 +5114,6 @@
                   "source": "P4",
                   "why": "Changing disk types is a neighbouring step to choosing the disk storage type.",
                   "evidence": "Convert managed disks storage between different disk types",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/faq-for-disks"
-                  },
-                  "title": "Frequently asked questions about Azure managed disks",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Detail on disk types and limits that refines the managed disk choice.",
-                  "evidence": "Frequently asked questions about Azure managed disks",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -5427,22 +5388,6 @@
                   "source": "P4",
                   "why": "Restoring data on ANF volumes is the operate side of the protection set up for SAP volumes.",
                   "evidence": "Azure NetApp Files provides built-in data protection capabilities",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/azure-netapp-files/faq-data-migration-protection"
-                  },
-                  "title": "Data migration and protection FAQs for Azure NetApp Files",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on migration and protection for Azure NetApp Files adds depth on the protection options.",
-                  "evidence": "Data migration and protection FAQs for Azure NetApp Files",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -6014,22 +5959,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-machines/linux/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Linux VMs - Azure Virtual Machines",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "The FAQ answers operational questions a professional meets while running Azure Disk Encryption on Linux.",
-                  "evidence": "answers to frequently asked questions about Microsoft Azure Disk Encryption for Linux IaaS VMs",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-machines/linux/disk-encryption-linux"
                   },
                   "title": "Azure Disk Encryption scenarios on Linux VMs",
@@ -6102,22 +6031,6 @@
                   "source": "P4",
                   "why": "Verifying encryption status is the check a professional runs after configuring disk encryption.",
                   "evidence": "verifying the encryption status from the platform and OS levels",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/windows/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Windows VMs - Azure Virtual Machines",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "The FAQ answers operational questions a professional meets while running Azure Disk Encryption on Windows.",
-                  "evidence": "answers to frequently asked questions about Microsoft Azure Disk Encryption for Windows IaaS VMs",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -7180,22 +7093,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/azure-netapp-files/faq-application-volume-group"
-                  },
-                  "title": "FAQs About Azure NetApp Files application volume groups",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A FAQ on application volume groups gives more depth on the feature than the exam asks.",
-                  "evidence": "Learn answers to frequently asked questions (FAQs) about Azure NetApp Files application volume groups",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/azure-netapp-files/generate-user-group-quota-reports"
                   },
                   "title": "Generate user and group quota reports for Azure NetApp Files volumes",
@@ -7932,54 +7829,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/azure-netapp-files/faq-application-resilience"
-                  },
-                  "title": "Application resilience FAQs for Azure NetApp Files",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Application resilience FAQs cover the availability questions a professional meets for the same volumes.",
-                  "evidence": "Answers frequently asked questions (FAQs) about Azure NetApp Files application resilience",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/azure-netapp-files/faq-backup"
-                  },
-                  "title": "Azure NetApp Files backup FAQs",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Backup FAQs cover the data protection questions a professional meets on the same volumes.",
-                  "evidence": "Answers frequently asked questions (FAQs) about using the Azure NetApp Files backup feature",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/azure-netapp-files/faq-capacity-management"
-                  },
-                  "title": "FAQs About Azure NetApp Files",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Capacity management FAQs answer the questions a professional meets when running pools and volumes.",
-                  "evidence": "Answers frequently asked questions (FAQs) about Azure NetApp Files capacity management",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/azure-netapp-files/lightweight-directory-access-protocol-name-mapping"
                   },
                   "title": "Understand name mapping using LDAP in Azure NetApp Files",
@@ -8599,6 +8448,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/load-balancer/components"
+              },
+              "title": "Azure Load Balancer Components Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the parts of a load balancer, which every highly available SAP system on Azure needs.",
+              "evidence": "Understand Azure Load Balancer's key components and configurations",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -9474,6 +9338,21 @@
                 "by": "maintainer",
                 "at": "2026-11-04"
               }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/sap/workloads/disaster-recovery-overview-guide"
+              },
+              "title": "Disaster Recovery overview and infrastructure guidelines for SAP workload",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what disaster recovery means for an SAP workload, the subject of this group.",
+              "evidence": "Disaster Recovery planning and consideration for SAP workload",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
             }
           ],
           "tasks": [
@@ -9678,7 +9557,7 @@
                     "kind": "docs",
                     "path": "/azure/backup/manage-monitor-sql-database-backup"
                   },
-                  "title": "Manage and monitor SQL Server database and instance snapshot (preview) on an Azure VM",
+                  "title": "Manage and monitor SQL Server database and instance snapshot backups on an Azure VM - Azure Backup",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -9826,7 +9705,7 @@
                     "kind": "docs",
                     "path": "/azure/backup/back-up-sql-server-instance-snapshot-restore"
                   },
-                  "title": "Restore SQL Instance or Database in Azure Virtual Machine (VM) from Snapshot Backup using Azure portal (Preview)",
+                  "title": "Restore SQL Instance or Database in Azure Virtual Machine (VM) from Snapshot Backup using Azure portal - Azure Backup",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Restore SQL Instance or Database in Azure Virtual Machine (VM) from Snapshot Backup using Azure portal (Preview)",
@@ -11261,12 +11140,55 @@
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-performance-and-costs-for-an-sap-workload-by-using",
               "text": "Optimize performance and costs for an SAP workload by using Azure Advisor recommendations",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sap/center-sap-solutions/view-advisor-recommendation"
+                  },
+                  "title": "View Advisor recommendations - Azure Workload Center for SAP",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to view Advisor recommendations in Azure Workload Center to spot risks and optimize workload configurations fast.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/analyze-and-optimize-network-performance",
               "text": "Analyze and optimize network performance",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-network/virtual-network-optimize-network-bandwidth"
+                  },
+                  "title": "Optimize Azure VM network throughput",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/explore-azure-networking",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/troubleshoot/azure/virtual-network/virtual-network-test-latency"
+                  },
+                  "title": "Test network latency between Azure VMs",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to test network latency between Azure virtual machines on a virtual network.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -11288,7 +11210,22 @@
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-costs-by-using-azure-savings-plans-or-reserved-inst",
               "text": "Optimize costs by using Azure Savings Plans or Reserved Instances for SAP virtual machines",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation"
+                  },
+                  "title": "Decide between a savings plan and a reservation - Microsoft Cost Management",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to decide between a savings plan and a reservation.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-performance-and-costs-by-resizing-azure-virtual-mac",
@@ -11454,32 +11391,17 @@
           "foundations": [
             {
               "target": {
-                "kind": "docs",
-                "path": "/azure/load-balancer/components"
+                "kind": "module",
+                "path": "/training/modules/explore-monitoring-requirements-of-azure-for-sap-workloads"
               },
-              "title": "Azure Load Balancer Components Overview",
+              "title": "Explore monitoring requirements of Azure for SAP workloads",
               "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the key components of Azure Load Balancer, networking concepts behind the networking and availability tasks.",
-              "evidence": "Understand Azure Load Balancer's key components and configurations",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/storage/blobs/versioning-overview"
-              },
-              "title": "Blob Versioning in Azure Storage - Azure Storage",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains blob versioning as a storage data-protection concept, background for storage monitoring.",
-              "evidence": "Blob storage versioning automatically maintains previous versions of an object",
+              "source": "P1",
+              "why": "Explains what has to be monitored in an SAP landscape, the subject of this group.",
+              "evidence": "Explore the monitoring requirements of Azure for SAP workloads",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             },
             {
@@ -12378,22 +12300,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/azure-monitor/vm/vminsights-migrate-deprecated-policies"
-                  },
-                  "title": "Migrate from deprecated VM insights policies",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "A professional running VM insights must move off deprecated policies to their replacements.",
-                  "evidence": "This article explains how to migrate from deprecated VM insights policies",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/azure-monitor/vm/vminsights-workbooks"
                   },
                   "title": "Create interactive reports with VM insights workbooks",
@@ -12863,20 +12769,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/storage/blobs/monitor-blob-storage-faq"
-                  },
-                  "title": "Metrics and logs FAQ",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Frequently asked questions about metrics and logs for Azure Blob Storage",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/storage/blobs/monitor-blob-storage-reference"
                   },
                   "title": "Azure Blob Storage Monitoring Metrics and Logs Reference",
@@ -12897,20 +12789,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "This article describes the Storage insights feature of Azure Monitor",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/storage/common/storage-metrics-migration"
-                  },
-                  "title": "Move from Storage Analytics metrics to Azure Monitor metrics",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to transition from Storage Analytics metrics (classic metrics) to metrics in Azure Monitor.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -13283,7 +13161,7 @@
                     "kind": "docs",
                     "path": "/azure/storage/blobs/blob-storage-advanced-platform-metrics"
                   },
-                  "title": "Advanced platform metrics for Azure Blob Storage (preview)",
+                  "title": "Advanced platform metrics for Azure Blob Storage",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -13349,6 +13227,48 @@
               "key": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-networking-by-using-azure-monitor-and-azure-network",
               "text": "Monitor networking by using Azure Monitor and Azure Network Watcher",
               "picks": [
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/intro-to-azure-network-watcher"
+                  },
+                  "title": "Introduction to Azure Network Watcher",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "This module explains what Azure Network Watcher does, how it works, and when you should choose to use Network Watcher as a solution to meet your organization's needs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/network-watcher/connection-monitor-overview"
+                  },
+                  "title": "Connection Monitor Overview - Azure Network Watcher",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Azure Network Watcher connection monitor and how to use it to monitor network communication in a distributed environment.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/network-watcher/network-watcher-overview"
+                  },
+                  "title": "Azure Network Watcher Overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Azure Network Watcher's monitoring, diagnostics, logging, and metrics capabilities in a virtual network.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -13516,22 +13436,6 @@
                   "evidence": "enabling private endpoints for your AMS resources",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/sap/monitor/faq"
-                  },
-                  "title": "Frequently asked questions about Azure Monitor for SAP solutions",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The service FAQ answers questions a person configuring the service meets, though the guide does not name it.",
-                  "evidence": "answers to frequently asked questions (FAQ) about Azure Monitor for SAP solutions",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-04"
                   }
                 },
@@ -13804,7 +13708,7 @@
                     "kind": "docs",
                     "path": "/azure/backup/back-up-sql-server-instance-snapshot"
                   },
-                  "title": "Back up SQL Server instance snapshot in Azure Virtual Machine (VM) using Azure portal (preview)",
+                  "title": "Back up SQL Server instance snapshot in Azure Virtual Machine (VM) using Azure portal - Azure Backup",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Back up SQL Server instance snapshot in Azure Virtual Machine (VM) using Azure portal (preview)",
@@ -14390,20 +14294,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/backup/sap-hana-faq-backup-azure-vm"
-                  },
-                  "title": "FAQ — Back up SAP HANA databases on Azure VMs - Azure Backup",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "answers to common questions about backing up SAP HANA databases using the Azure Backup service",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/backup/scripts/backup-powershell-sample-backup-encrypted-vm"
                   },
                   "title": "PowerShell Script Sample - Back up an Azure VM",
@@ -14580,22 +14470,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/backup/backup-azure-backup-faq"
-                  },
-                  "title": "Answers to common questions - Azure Backup",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "A general FAQ that answers day-to-day questions about running Azure Backup.",
-                  "evidence": "Answers to common questions about",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/backup/backup-azure-enhanced-soft-delete-configure-manage"
                   },
                   "title": "Configure and manage soft delete for Azure Backup",
@@ -14756,22 +14630,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/backup/backup-azure-vm-backup-faq"
-                  },
-                  "title": "FAQ - Backing up Azure VMs - Azure Backup",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "The FAQ on backing up Azure VMs answers the day-to-day questions of running VM backups for SAP.",
-                  "evidence": "discover answers to common questions about backing up Azure VMs with the Azure Backup service.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/backup/backup-azure-vm-migrate-enhanced-policy"
                   },
                   "title": "Move VM backup - standard to enhanced policy in Azure Backup",
@@ -14782,86 +14640,6 @@
                   "evidence": "Learn how to trigger Azure VM backups migration from standard policy to enhanced policy",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/backup/backup-center-actions"
-                  },
-                  "title": "Perform actions using Backup center in Azure Backup",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Acting on backups from Backup center is a step in managing backups for SAP.",
-                  "evidence": "This article explains how to perform actions using Backup center",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/backup/backup-center-faq"
-                  },
-                  "title": "Backup center - FAQ - Azure Backup",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Backup center is the single place a professional manages backups, and its FAQ answers common questions about it.",
-                  "evidence": "This article answers frequently asked questions about Backup center.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/backup/backup-center-govern-environment"
-                  },
-                  "title": "Govern your backup estate using Backup Center",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Governing the backup estate in Backup center is a monitoring step a professional takes for SAP backups.",
-                  "evidence": "Learn how to govern your Azure environment to ensure that all your resources are compliant from a backup perspective with Backup Center.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/backup/backup-center-monitor-operate"
-                  },
-                  "title": "Monitor and operate backups and disaster recovery using Backup center",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Monitoring and operating backups from Backup center is how a professional runs SAP backups at scale.",
-                  "evidence": "This article explains how to monitor and operate backups and disaster recovery at-scale using Backup center.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/backup/backup-center-obtain-insights"
-                  },
-                  "title": "Obtain insights using Backup center",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Analyzing backup trends in Backup center is a monitoring step a professional takes for SAP backups.",
-                  "evidence": "Learn how to analyze historical trends and gain deeper insights on your backups with Backup center.",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-04"
                   }
                 },
@@ -15318,7 +15096,7 @@
                     "kind": "docs",
                     "path": "/azure/backup/security-overview"
                   },
-                  "title": "Overview of security features - Azure Backup",
+                  "title": "Overview of security and cyber recovery in Azure Backup - Azure Backup",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -15504,6 +15282,22 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/resiliency/resiliency-overview"
+                  },
+                  "title": "What is Resiliency?",
+                  "class": "supporting",
+                  "relation": "operate",
+                  "source": "P4",
+                  "why": "Resiliency is where the portal shows the backups of all vaults, the place Backup center had.",
+                  "evidence": "Resiliency in Azure is a unified cloud-native experience for resiliency posture management",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
+                  }
                 }
               ]
             },
@@ -15655,22 +15449,6 @@
                   "source": "P4",
                   "why": "Customer-enabled disaster recovery for virtual instances, a neighbouring step of managing them.",
                   "evidence": "configure customer-enabled disaster recovery for Virtual Instance for SAP solutions resources",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/sap/center-sap-solutions/faq"
-                  },
-                  "title": "Azure Center for SAP solutions FAQ",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "FAQ on the service and its virtual instances, answering questions met while managing them.",
-                  "evidence": "Get answers to common questions about Azure Center for SAP solutions",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -15985,6 +15763,12 @@
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-compute-solution-for-sap-workloads/create-a-custom-image-and-deploy-it-to-an-azure-virtual-mach",
+      "path": "/azure/virtual-machines/capture-image-resource",
+      "reason": "Describes the older managed images; Azure Compute Gallery is the current technology, which the course has.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-compute-solution-for-sap-workloads/create-a-custom-image-and-deploy-it-to-an-azure-virtual-mach",
       "path": "/azure/virtual-machines/custom-data",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "at": "2026-11-04"
@@ -16099,6 +15883,12 @@
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/choose-a-storage-type",
+      "path": "/azure/virtual-machines/faq-for-disks",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/choose-a-storage-type",
       "path": "/training/modules/azure-well-architected-performance-efficiency",
       "reason": "Generic performance guidance across workloads, not storage type choice for SAP.",
       "at": "2026-11-04"
@@ -16165,9 +15955,21 @@
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
+      "path": "/azure/virtual-machines/linux/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
       "path": "/azure/virtual-machines/linux/disk-encryption-isolated-network",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
+      "path": "/azure/virtual-machines/windows/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
@@ -16222,6 +16024,12 @@
       "path": "/training/modules/implement-manage-fslogix",
       "reason": "FSLogix profile containers for Azure Virtual Desktop are a different product area and job than SAP disk caching.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-data-protection",
+      "path": "/azure/azure-netapp-files/faq-data-migration-protection",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-data-protection",
@@ -18223,6 +18031,30 @@
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "path": "/azure/azure-netapp-files/faq-application-resilience",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "path": "/azure/azure-netapp-files/faq-application-volume-group",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "path": "/azure/azure-netapp-files/faq-backup",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "path": "/azure/azure-netapp-files/faq-capacity-management",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
       "path": "/azure/azure-netapp-files/faq-clone",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "at": "2026-11-04"
@@ -18673,6 +18505,12 @@
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/design-and-implement-network-security",
+      "path": "/azure/firewall",
+      "reason": "A landing page of the Azure Firewall documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/design-and-implement-network-security",
       "path": "/azure/firewall/firewall-faq",
       "reason": "Not part of this task; the page fits a neighbouring task, a storage- or product-specific variant, or is a generic overview.",
       "at": "2026-11-04"
@@ -18919,6 +18757,12 @@
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/design-and-implement-virtual-networks-and-subnets",
+      "path": "/azure/virtual-network/virtual-networks-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/design-and-implement-virtual-networks-and-subnets",
       "path": "/sql/relational-databases/system-dynamic-management-objects/sys-dm-hadr-cluster-networks-transact-sql",
       "reason": "A SQL Server dynamic management view for cluster networks; a T-SQL reference, not VNet and subnet design.",
       "at": "2026-11-04"
@@ -18958,6 +18802,12 @@
       "path": "/azure/virtual-network/how-to-virtual-machine-mtu",
       "reason": "Not part of this task; the page fits a neighbouring task, a storage- or product-specific variant, or is a generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/implement-accelerated-networking-for-azure-virtual-machines",
+      "path": "/azure/virtual-network/virtual-network-optimize-network-bandwidth",
+      "reason": "It is about tuning the network throughput of a virtual machine, so it stands under \"Analyze and optimize network performance\".",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/implement-accelerated-networking-for-azure-virtual-machines",
@@ -21499,6 +21349,12 @@
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
+      "path": "/azure/storage/blobs/versioning-overview",
+      "reason": "About versions of blobs in a storage account. The skills of the group are the monitoring and the backup of SAP systems.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
       "path": "/entra/identity/monitoring-health/concept-activity-log-schemas",
       "reason": "Entra identity sign-in and audit log schemas, a different product area from Azure SAP monitoring.",
       "at": "2026-11-04"
@@ -21778,6 +21634,12 @@
       "path": "/azure/sap/monitor/enable-dedicated-hosting-plan",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
+      "path": "/azure/sap/monitor/faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
@@ -22291,6 +22153,12 @@
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/backup-azure-backup-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
       "path": "/azure/backup/backup-azure-backup-import-export",
       "reason": "Offline MARS seeding with Import/Export is a files-and-folders scenario, not SAP VM backup.",
       "at": "2026-11-04"
@@ -22711,6 +22579,12 @@
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/backup-azure-vm-backup-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
       "path": "/azure/backup/backup-azure-vm-file-recovery-troubleshoot",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "at": "2026-11-04"
@@ -22732,6 +22606,36 @@
       "path": "/azure/backup/backup-blobs-storage-account-cli",
       "reason": "Backing up Azure Blobs with the CLI is a different workload.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/backup-center-actions",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/backup-center-faq",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/backup-center-govern-environment",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/backup-center-monitor-operate",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/backup-center-obtain-insights",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
@@ -23140,6 +23044,12 @@
       "path": "/azure/backup/restore-managed-disks",
       "reason": "Restoring Azure Managed Disks is a different workload from SAP VM restore.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "path": "/azure/backup/sap-hana-faq-backup-azure-vm",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
@@ -24391,6 +24301,12 @@
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-virtual-instances-by-using-azure-center-for-sap-solut",
+      "path": "/azure/sap/center-sap-solutions/faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-virtual-instances-by-using-azure-center-for-sap-solut",
       "path": "/azure/sap/monitor/set-up-network",
       "reason": "Network for Azure Monitor for SAP solutions, a different service from this task.",
       "at": "2026-11-04"
@@ -24490,6 +24406,12 @@
       "path": "/azure/azure-monitor/vm/vminsights-maps",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-azure-virtual-machines-by-using-azure-monitor",
+      "path": "/azure/azure-monitor/vm/vminsights-migrate-deprecated-policies",
+      "reason": "Only about policies that Microsoft has replaced.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-azure-virtual-machines-by-using-azure-monitor",
@@ -26755,6 +26677,12 @@
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-storage-by-using-azure-monitor",
+      "path": "/azure/storage/blobs/monitor-blob-storage-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-storage-by-using-azure-monitor",
       "path": "/azure/storage/common/nfs-comparison",
       "reason": "Not part of this task; the page fits a neighbouring task, a storage- or product-specific variant, or is a generic overview.",
       "at": "2026-11-04"
@@ -26782,6 +26710,12 @@
       "path": "/azure/storage/common/storage-introduction",
       "reason": "Not part of this task; the page fits a neighbouring task, a storage- or product-specific variant, or is a generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-storage-by-using-azure-monitor",
+      "path": "/azure/storage/common/storage-metrics-migration",
+      "reason": "Storage Analytics metrics retired on January 9, 2024.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-storage-by-using-azure-monitor",
@@ -28360,12 +28294,6 @@
       "path": "/training/modules/explore-azure-networking",
       "reason": "Not part of this task; the page fits a neighbouring task, a storage- or product-specific variant, or is a generic overview.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/design-and-implement-network-security",
-      "path": "/azure/firewall",
-      "reason": "A landing page of the Azure Firewall documentation.",
-      "at": "2026-11-14"
     }
   ]
 }

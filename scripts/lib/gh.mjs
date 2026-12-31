@@ -91,6 +91,17 @@ export function readIssueBody(gh, number) {
 }
 
 /**
+ * Whether something happened on an issue on this day (YYYY-MM-DD, UTC): a check that runs several times a day
+ * comments on its issue once a day.
+ */
+export function touchedOn(gh, number, day) {
+  const out = gh(["issue", "view", String(number), "--json", "updatedAt"]);
+  return String(
+    parseJson(out, {}, "gh issue view")?.updatedAt ?? "",
+  ).startsWith(day);
+}
+
+/**
  * The open issues with exactly this title (compared trimmed) and label, oldest
  * first, as { number, title }. The listing asks for number and title only: the
  * text of up to `limit` issues can run to megabytes, and only the oldest match is
@@ -127,6 +138,40 @@ export function listOpenIssues(
     found[0] = { ...found[0], body: readIssueBody(gh, found[0].number) };
   }
   return found;
+}
+
+/**
+ * The issue with exactly this title and label that was closed last, as
+ * { number, title, closedAt, body }, or null. A lookup that fails is "none found":
+ * the answer only decides how long a check stays quiet after somebody closed its
+ * issue, so it costs an early issue at most, never a lost one.
+ */
+export function lastClosedIssue(gh, { title, label }) {
+  try {
+    const out = gh([
+      "issue",
+      "list",
+      "--state",
+      "closed",
+      "--label",
+      label,
+      "--limit",
+      "100",
+      "--json",
+      "number,title,closedAt",
+    ]);
+    const latest = parseJson(out, [], "gh issue list")
+      .filter((issue) => String(issue?.title ?? "").trim() === title)
+      .sort(
+        (a, b) =>
+          String(b.closedAt ?? "").localeCompare(String(a.closedAt ?? "")) ||
+          b.number - a.number,
+      )[0];
+    if (!latest) return null;
+    return { ...latest, body: readIssueBody(gh, latest.number) };
+  } catch {
+    return null;
+  }
 }
 
 // Label names are case insensitive on GitHub. A lookup that fails answers "no".

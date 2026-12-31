@@ -24,7 +24,8 @@
  *   review      set by the sync when the learning paths of a course with a confirmed page changed; the maintainer
  *               deletes it after looking
  *   ack         a removed course that hub pages deliberately still link (its recording still works)
- *   firstSeen, lastSeen, goneSince, missingRuns, note
+ *   firstSeen, lastSeen, goneSince, note   lastSeen is refreshed only when the file is written for another reason
+ *   missingSince  the catalog does not list the course, but its page is not gone either
  */
 
 export const SCHEMA_VERSION = 1;
@@ -43,8 +44,6 @@ export const ORIGINS = [
 
 /** The share of a skill's modules a course must contain for the skill to count as built on it. */
 export const SKILL_SHARE = 0.5;
-/** Runs in a row a course must be missing from the catalog before it counts as removed. */
-export const REMOVED_AFTER_RUNS = 2;
 /** How many pages a proposal names at most. */
 export const MAX_PROPOSALS = 4;
 /** Roles that only education courses have (Minecraft Education, Teams for Education, the 21st century learning design). */
@@ -223,7 +222,7 @@ const FIELD_ORDER = [
   "firstSeen",
   "lastSeen",
   "goneSince",
-  "missingRuns",
+  "missingSince",
   "note",
 ];
 
@@ -250,9 +249,13 @@ export function serializeFile(file) {
   );
 }
 
-/** The same file without `lastSynced`: what "did anything change" compares. */
+/** The same file without `lastSynced` and `lastSeen`, the days of the runs: what "did anything change" compares. */
 export const comparable = (file) =>
-  serializeFile({ ...file, lastSynced: null });
+  serializeFile({
+    ...file,
+    lastSynced: null,
+    courses: file.courses.map(({ lastSeen, ...course }) => course),
+  });
 
 export const hasConfirmed = (course) =>
   (course.pages ?? []).some((p) => p.state === "confirmed");
@@ -302,10 +305,14 @@ function mergePage(pages, incoming) {
  * The pages an exam course is assigned to by the rule:
  *   its exam's page, when the hub has one (origin exam, confirmed);
  *   the page of the exam that replaces its exam while that exam retires (origin replacement, temporary, proposed
- *   until the maintainer confirms it).
- * `hubPages` is a Map exam code -> { file, archived }; `retiring` the entries of retiring-exams.json.
+ *   until the maintainer confirms it): not once the exam has retired or the new one has a course of its own.
+ * `hubPages` is a Map exam code -> { file, archived }; `retiring` the entries of retiring-exams.json; `ownCourse` the
+ * exams that have a course; `today` YYYY-MM-DD.
  */
-export function examPages(entry, { hubPages, retiring }) {
+export function examPages(
+  entry,
+  { hubPages, retiring, ownCourse = new Set(), today },
+) {
   const exam = entry.examPage || entry.exam;
   const pages = [];
   if (exam && hubPages.has(exam))
@@ -313,6 +320,7 @@ export function examPages(entry, { hubPages, retiring }) {
   for (const r of retiring ?? []) {
     if (r.code !== exam || !r.replacementCode) continue;
     if (!hubPages.has(r.replacementCode)) continue;
+    if (r.retirementDate < today || ownCourse.has(r.replacementCode)) continue;
     pages.push({
       page: r.replacementCode,
       state: "proposed",
@@ -373,6 +381,8 @@ export function proposalsFrom(
  *   cards        the hub's course cards (scanCourseCards): { file, page, archived, kind: learn|youtube, key, code }
  *   videos       Map code -> { playlist }  the Course Videos Monitor's baseline
  *   propose      (record, entry) -> placement suggestions for a course that needs a decision (may be async-free)
+ *   coursePages  Map key -> "gone" | "there" | "unknown": what the own page of a course says that the catalog does not
+ *                list (pageState); without "gone" the course stays, marked `missingSince`
  *   today        YYYY-MM-DD
  * Returns { file, changes }:
  *   added[] changed[] removed[] back[] ghosts[]   keys
@@ -389,6 +399,7 @@ export function syncCourses({
   videos = new Map(),
   propose = () => [],
   describe,
+  coursePages = new Map(),
   today,
 }) {
   const prev = new Map(previous.courses.map((c) => [c.key, c]));
@@ -419,6 +430,14 @@ export function syncCourses({
     ),
   ];
 
+  // the exams that have a course of their own in the catalog
+  const ownCourse = new Set();
+  for (const course of courses) {
+    const { kind, exam } = catalogFields(course, { examCodes });
+    if (kind === "exam")
+      ownCourse.add(prev.get(keyOfCourse(course))?.examPage || exam);
+  }
+
   for (const course of courses) {
     const key = keyOfCourse(course);
     if (!key || seen.has(key)) continue;
@@ -434,7 +453,7 @@ export function syncCourses({
       lastSeen: today,
     };
     delete entry.goneSince;
-    delete entry.missingRuns;
+    delete entry.missingSince;
     if (old?.exam && fields.kind !== "exam") delete entry.exam;
 
     // what changed in the catalog
@@ -460,23 +479,18 @@ export function syncCourses({
       : (old?.skills ?? []);
 
     if (entry.kind === "exam") {
-      // the rule: its exam's page, a replacement temporarily; the maintainer's decision on a replacement is kept
-      entry.pages = entry.pages.filter(
-        (p) => p.origin !== "exam" && p.origin !== "replacement",
+      // the rule: its exam's page, a replacement temporarily; what the maintainer decided about a replacement stays as
+      // it is written, also without `temporary` (for good), and an entry they removed once it was due is not proposed again
+      const ruled = examPages(entry, { hubPages, retiring, ownCourse, today });
+      const own = ruled.find((p) => p.origin === "exam")?.page;
+      entry.pages = entry.pages.filter((p) =>
+        p.origin === "replacement"
+          ? p.state !== "proposed" && p.page !== own && hubPages.has(p.page)
+          : p.origin !== "exam",
       );
-      const decided = new Map(
-        (old?.pages ?? [])
-          .filter((p) => p.origin === "replacement")
-          .map((p) => [p.page, p]),
-      );
-      for (const page of examPages(entry, { hubPages, retiring })) {
-        const before = decided.get(page.page);
-        entry.pages.push(
-          before && before.state !== "proposed"
-            ? { ...page, state: before.state }
-            : page,
-        );
-      }
+      for (const page of ruled)
+        if (!entry.pages.some((p) => p.page === page.page))
+          entry.pages.push(page);
       entry.state = hasConfirmed(entry) ? "active" : "no-page";
       delete entry.review;
     } else {
@@ -513,14 +527,13 @@ export function syncCourses({
       out.push(entry);
       continue;
     }
-    const runs = (old.missingRuns ?? 0) + 1;
-    if (runs >= REMOVED_AFTER_RUNS) {
+    if (coursePages.get(old.key) === "gone") {
       entry.state = "removed";
       entry.goneSince = today;
-      delete entry.missingRuns;
+      delete entry.missingSince;
       changes.removed.push(old.key);
     } else {
-      entry.missingRuns = runs;
+      entry.missingSince ??= today;
     }
     out.push(entry);
   }
@@ -620,7 +633,9 @@ export function checkHub({
     );
 
   for (const course of file.courses) {
-    if (course.state === "new" && course.kind === "other")
+    // nobody is asked to place a course, or to add its card, while the catalog does not list it
+    const listed = !course.missingSince;
+    if (listed && course.state === "new" && course.kind === "other")
       result.fresh.push(course);
     if (course.review) result.reviews.push(course);
 
@@ -634,7 +649,7 @@ export function checkHub({
 
     for (const p of course.pages ?? []) {
       const hub = hubPages.get(p.page);
-      if (p.state === "confirmed" && hub && !hub.archived) {
+      if (listed && p.state === "confirmed" && hub && !hub.archived) {
         // a confirmed page needs the Learn page of the course; the recording's card does not stand in for it
         const have = linked(course).filter((c) => c.page === p.page);
         if (!have.some((c) => c.kind === "learn"))
@@ -648,7 +663,7 @@ export function checkHub({
             ),
           });
       }
-      if (p.temporary && p.state === "proposed")
+      if (listed && p.temporary && p.state === "proposed")
         result.replacements.push({
           course,
           page: p.page,
@@ -700,7 +715,9 @@ export function suggestedCards(course, videos = new Map()) {
       ? `<LinkCard title="Microsoft Learn" href="${href}" target="_blank"/>`
       : `<LinkCard title="Microsoft Learn ${label} Course" href="${href}" target="_blank"${topic}/>`,
   );
-  if (course.code && videos.get(course.code)?.playlist)
+  const video = videos.get(course.code);
+  // not while the short link leads to a playlist that does not exist or is another course's
+  if (course.code && video?.playlist && !video.missing && !video.other)
     cards.push(
       `<LinkCard title="Microsoft Learn ${course.code} Course on YouTube" href="https://aka.ms/${course.code}onYouTube" target="_blank"/>`,
     );
@@ -855,7 +872,7 @@ export function buildReport({
     lines.push(
       `### Temporary assignments to review (${view.temporary.length})`,
       "",
-      "A course of a retiring exam sits on the page of its replacement, and it is time to look at that. Remove the card and the page entry when it is no longer wanted, or make it permanent by deleting `temporary`.",
+      "A course of a retiring exam sits on the page of its replacement, and it is time to look at that. Remove the card and the page entry when it is no longer wanted: it is not proposed again. To keep it for good, delete `temporary` from the entry.",
       "",
       ...table(
         ["Course", "Page", "Why now"],

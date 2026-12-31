@@ -8,6 +8,7 @@ import {
   fetchRetry,
   loadConfig,
   pickModulesToRead,
+  readUnitPages,
   run,
   signatureOf,
 } from "../../scripts/lab-registry-sync.mjs";
@@ -25,6 +26,7 @@ import {
   docsFamily,
   emptyRegistry,
   examOfLabPage,
+  examsByHubCourse,
   examsByModule,
   familiesFromContent,
   familiesFromModuleLinks,
@@ -39,6 +41,7 @@ import {
   syncRegistry,
   worklist,
 } from "../../scripts/lib/lab-registry.mjs";
+import { fakeIssues } from "./helpers/issues.mjs";
 
 const tempDirs = [];
 after(async () => {
@@ -672,6 +675,105 @@ test("a first sync maps the pages of an official course and of a lab page, and l
   assert.equal(again.changes.added.length, 0);
 });
 
+/** A course file of the hub with one skill; `picks` are [kind, path, class]. */
+const hubCourse = (code, picks) => ({
+  code,
+  domains: [
+    {
+      groups: [
+        {
+          tasks: [
+            {
+              picks: picks.map(([kind, path, rank = "core"]) => ({
+                target: { kind, path },
+                class: rank,
+              })),
+            },
+          ],
+        },
+      ],
+    },
+  ],
+});
+
+test("the exercises of a module that our own course puts forward belong to its exam", () => {
+  const hubCourseExams = examsByHubCourse([
+    hubCourse("SC-300", [
+      ["module", "/training/modules/admin-basics"],
+      ["module", "/training/modules/guests-demo"],
+      ["module", "/training/modules/guided-project-build-api", "supporting"],
+      ["docs", "/azure/virtual-network/tutorial-filter"],
+    ]),
+    hubCourse("AZ-104", [["module", "/training/modules/admin-basics"]]),
+  ]);
+  assert.deepEqual(
+    [...hubCourseExams].map(([path, exams]) => [path, [...exams]]),
+    [
+      ["/training/modules/admin-basics", ["SC-300", "AZ-104"]],
+      ["/training/modules/guests-demo", ["SC-300"]],
+    ],
+    "an extra module and a docs page tie nothing",
+  );
+  const key = "/training/modules/admin-basics/exercise-create-vm";
+  const { registry } = syncRegistry({
+    previous: {
+      ...emptyRegistry(),
+      entries: [
+        entry("/training/modules/admin-basics/exercise-monitor-vm", {
+          skip: ["SC-300"],
+        }),
+      ],
+    },
+    universe: universeOf(),
+    courseExams: examsByModule(
+      ["AZ-104"],
+      scopeFor({ "AZ-104": ["/training/modules/admin-basics"] }),
+    ),
+    hubCourseExams,
+    // a unit that is only here because its page links a demo: the course uses the module for its text
+    demoUnits: new Map([
+      [
+        "/training/modules/guests-demo/introduction",
+        {
+          hosts: ["cloudguides"],
+          path: "/training/modules/guests-demo/1-introduction",
+          title: "Introduction",
+          module: "/training/modules/guests-demo",
+        },
+      ],
+    ]),
+    today: "2026-12-29",
+  });
+  const examsOf = (k) => registry.entries.find((e) => e.key === k).exams;
+  assert.deepEqual(
+    examsOf(key),
+    { "AZ-104": "course", "SC-300": "hub-course" },
+    "Microsoft's own course is named first",
+  );
+  assert.deepEqual(
+    examsOf("/training/modules/admin-basics/exercise-monitor-vm"),
+    { "AZ-104": "course" },
+    "skip keeps SC-300 out",
+  );
+  assert.deepEqual(examsOf("/training/modules/guests-demo/demo-guest-users"), {
+    "SC-300": "hub-course",
+  });
+  assert.deepEqual(examsOf("/training/modules/guests-demo/introduction"), {});
+  parseRegistry(serializeRegistry(registry));
+  const { missing } = checkLabPages({
+    registry,
+    pageExams: new Map([
+      ["SC-300", cardIndex(["/training/modules/guests-demo"])],
+    ]),
+    hasLabPage: (exam) => exam === "SC-300",
+  });
+  assert.deepEqual(
+    missing.map((m) => [m.exam, m.key]),
+    [["SC-300", key]],
+    "the lab page is told what it lacks",
+  );
+});
+
 test("decisions stay: skip, no-exam, excluded and the exams a person set are never undone", () => {
   const universe = universeOf();
   const courseExams = examsByModule(
@@ -812,6 +914,78 @@ test("a page Learn stops listing is retiring while a lab page links it, dropped 
   assert.equal(again.state, "active");
   assert.equal(again.goneSince, undefined);
   assert.equal(back.changes.back.length, 1);
+});
+
+test("a tutorial stays with its decision while the docs data could not be read; a unit that is gone still counts", () => {
+  const docs = (key, extra) =>
+    entry(key, { kind: "docs", why: "tutorial", ...extra });
+  const decided = [
+    docs("/azure/storage/tutorial-active", {
+      exams: { "AZ-104": "judged" },
+      state: "active",
+    }),
+    docs("/azure/storage/tutorial-gone", {
+      exams: { "AZ-104": "judged" },
+      state: "retiring",
+      goneSince: "2026-10-14",
+    }),
+    docs("/azure/storage/tutorial-no-exam", { state: "no-exam", note: "kept" }),
+    docs("/azure/storage/tutorial-not-hands-on", { state: "excluded" }),
+    docs("/azure/storage/tutorial-waiting", { state: "new" }),
+  ];
+  const previous = {
+    ...emptyRegistry(),
+    entries: [
+      ...decided,
+      entry("/training/modules/gone/exercise-old", {
+        exams: { "AZ-104": "course" },
+        state: "active",
+      }),
+    ],
+  };
+  const pageExams = new Map([
+    [
+      "AZ-104",
+      cardIndex([
+        "/azure/storage/tutorial-active",
+        "/azure/storage/tutorial-gone",
+        "/training/modules/gone/2-exercise-old",
+      ]),
+    ],
+  ]);
+  const sync = (docsKnown) =>
+    syncRegistry({
+      previous,
+      universe: universeOf(),
+      pageExams,
+      docsKnown,
+      today: "2026-10-21",
+    });
+  const kept = sync(false);
+  assert.deepEqual(
+    kept.registry.entries.filter((e) => e.kind === "docs"),
+    decided,
+    "every tutorial as it was",
+  );
+  assert.deepEqual(
+    kept.changes.retiring.map((e) => e.key),
+    ["/training/modules/gone/exercise-old"],
+    "the catalog was read, so a unit it no longer lists is gone",
+  );
+  assert.deepEqual(kept.changes.dropped, []);
+
+  // The same list with the docs data at hand: now their absence means something.
+  const known = sync(true);
+  assert.deepEqual(
+    known.registry.entries
+      .filter((e) => e.kind === "docs")
+      .map((e) => [e.key, e.state]),
+    [
+      ["/azure/storage/tutorial-active", "retiring"],
+      ["/azure/storage/tutorial-gone", "retiring"],
+    ],
+  );
+  assert.equal(known.changes.dropped.length, 3);
 });
 
 test("a unit found by its page is an entry; it stays while the unit is listed and goes when a re-read no longer finds the link", () => {
@@ -1057,6 +1231,7 @@ async function world({
   labCards = [],
   catalog = CATALOG,
   coursesCount = 1,
+  hubCourses = {},
 } = {}) {
   const base = await mkdtemp(join(tmpdir(), "lab-registry-test-"));
   tempDirs.push(base);
@@ -1132,12 +1307,15 @@ async function world({
     `---\ntitle: AZ-104 Labs\n---\n${labCards.map((href) => `<LinkCard title="x" href="${href}" />`).join("\n")}\n`,
   );
   put("skills.json", JSON.stringify(SKILLS));
+  for (const [file, text] of Object.entries(hubCourses))
+    put(`hub-courses/${file}`, text);
   const registryFile = join(base, "lab-registry.json");
   if (registry) writeFileSync(registryFile, registry);
   const env = {
     LEARNSYNC_DIR: learnsync,
     COURSES_FILE: join(base, "courses.json"),
     DOCS_DIR: join(base, "docs"),
+    HUB_COURSES_DIR: join(base, "hub-courses"),
     APPLIED_SKILLS_FILE: join(base, "skills.json"),
     REGISTRY_FILE: registryFile,
     REPORT_FILE: join(base, "report.md"),
@@ -1177,44 +1355,6 @@ function fakeLearn({ pages = {}, fail = {} } = {}) {
   return { impl, requests };
 }
 
-/** A gh with open issues in memory: list, label, create, comment, close. */
-function memoryGh() {
-  const issues = [];
-  const calls = [];
-  const flag = (args, name) => args[args.indexOf(name) + 1];
-  const gh = (args, input) => {
-    const command = args.slice(0, 2).join(" ");
-    calls.push(command);
-    if (command === "issue list") {
-      return JSON.stringify(
-        issues
-          .filter(
-            (i) => i.state === "open" && i.label === flag(args, "--label"),
-          )
-          .map((i) => ({ number: i.number, title: i.title })),
-      );
-    }
-    if (command === "label create") return "";
-    if (command === "issue create") {
-      issues.push({
-        number: issues.length + 1,
-        title: flag(args, "--title"),
-        label: flag(args, "--label"),
-        body: input,
-        state: "open",
-        comments: [],
-      });
-      return `https://github.com/mscerts/hub/issues/${issues.length}`;
-    }
-    if (command === "issue comment")
-      issues.find((i) => i.number === Number(args[2])).comments.push(input);
-    if (command === "issue close")
-      issues.find((i) => i.number === Number(args[2])).state = "closed";
-    return "";
-  };
-  return { gh, issues, calls };
-}
-
 test("the first run builds the registry, reads the pages, opens ONE issue and writes the registry after it", async () => {
   const w = await world({
     labCards: [
@@ -1227,7 +1367,7 @@ test("the first run builds the registry, reads the pages, opens ONE issue and wr
         '<a href="https://app.highlights.guide/start/x?token=t">demo</a>',
     },
   });
-  const github = memoryGh();
+  const github = fakeIssues();
   const cfg = loadConfig(w.env);
   const result = await run(cfg, { fetchImpl: learn.impl, gh: github.gh });
   assert.equal(result.extractionFailed, false);
@@ -1276,17 +1416,20 @@ test("the first run builds the registry, reads the pages, opens ONE issue and wr
   assert.match(w.read("output"), /baseline_updated=true/);
 });
 
-test("a second run with nothing new changes nothing and calls gh not at all", async () => {
+test("a second run with nothing new changes nothing; an issue that a person closed comes back after a week", async () => {
   const w = await world();
-  const first = fakeLearn();
-  await run(loadConfig(w.env), { fetchImpl: first.impl, gh: memoryGh().gh });
+  const github = fakeIssues();
+  let learn = fakeLearn();
+  const on = (TODAY) =>
+    run(loadConfig({ ...w.env, TODAY }), {
+      fetchImpl: learn.impl,
+      gh: github.gh,
+    });
+  await on("2026-10-21");
   const before = w.read("lab-registry.json");
-  const learn = fakeLearn();
-  const github = memoryGh();
-  const second = await run(loadConfig({ ...w.env, TODAY: "2026-10-28" }), {
-    fetchImpl: learn.impl,
-    gh: github.gh,
-  });
+  github.calls.length = 0;
+  learn = fakeLearn();
+  const second = await on("2026-10-28");
   assert.equal(second.baselineUpdated, false);
   assert.equal(second.changesFound, false);
   assert.equal(
@@ -1294,23 +1437,25 @@ test("a second run with nothing new changes nothing and calls gh not at all", as
     before,
     "lastSynced alone is no change",
   );
-  assert.deepEqual(
-    github.calls,
-    [],
-    "the same list as the last report: no gh call",
-  );
+  assert.deepEqual(github.calls, ["issue list"], "it only looks");
   assert.deepEqual(
     learn.requests,
     [],
     "no module changed, no page is read again",
   );
+  github.closeByHand("2026-10-29");
+  assert.equal((await on("2026-11-04")).changesFound, false);
+  assert.equal(github.issues.length, 1);
+  assert.equal((await on("2026-11-11")).changesFound, true);
+  assert.equal(github.issues.length, 2);
+  assert.equal(w.read("lab-registry.json"), before);
 });
 
 test("a local run without CREATE_ISSUES does not mark the list as reported, so the first run with issues still opens the issue", async () => {
   const w = await world();
   const local = await run(loadConfig({ ...w.env, CREATE_ISSUES: "" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(local.extractionFailed, false);
   assert.equal(local.changesFound, false);
@@ -1318,7 +1463,7 @@ test("a local run without CREATE_ISSUES does not mark the list as reported, so t
     parseRegistry(w.read("lab-registry.json")).reported.signature,
     null,
   );
-  const github = memoryGh();
+  const github = fakeIssues();
   const ci = await run(loadConfig(w.env), {
     fetchImpl: fakeLearn().impl,
     gh: github.gh,
@@ -1330,7 +1475,7 @@ test("a local run without CREATE_ISSUES does not mark the list as reported, so t
 
 test("when nothing needs a person any more the running issue is closed", async () => {
   const w = await world();
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { fetchImpl: fakeLearn().impl, gh: github.gh });
   assert.equal(github.issues[0].state, "open");
   // The maintainer decides every open page: none belongs to an exam.
@@ -1364,7 +1509,7 @@ test("when nothing needs a person any more the running issue is closed", async (
 
 test("a changed list adds a comment, never a second issue", async () => {
   const w = await world();
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { fetchImpl: fakeLearn().impl, gh: github.gh });
   const extra = {
     ...CATALOG,
@@ -1390,7 +1535,7 @@ test("a changed list adds a comment, never a second issue", async () => {
 
 test("--check writes nothing and touches no issue", async () => {
   const w = await world();
-  const github = memoryGh();
+  const github = fakeIssues();
   const result = await run(loadConfig(w.env), {
     fetchImpl: fakeLearn().impl,
     gh: github.gh,
@@ -1406,7 +1551,7 @@ test("failsafes: a catalog or course list that is too small, a mass vanishing, a
   const small = await world();
   let result = await run(loadConfig({ ...small.env, MIN_MODULES: "50" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, true);
   assert.match(small.read("error.md"), /fewer than MIN_MODULES \(50\)/);
@@ -1417,7 +1562,7 @@ test("failsafes: a catalog or course list that is too small, a mass vanishing, a
   const noCourses = await world();
   result = await run(loadConfig({ ...noCourses.env, MIN_COURSES: "5" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.match(noCourses.read("error.md"), /fewer than MIN_COURSES \(5\)/);
 
@@ -1431,24 +1576,162 @@ test("failsafes: a catalog or course list that is too small, a mass vanishing, a
   const vanish = await world({ registry: registryText });
   result = await run(loadConfig(vanish.env), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, true);
   assert.match(vanish.read("error.md"), /60 of 60 hands-on pages vanished/);
   assert.equal(vanish.read("lab-registry.json"), registryText, "untouched");
   result = await run(loadConfig({ ...vanish.env, FORCE_BASELINE: "1" }), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, false);
 
   const corrupt = await world({ registry: "{ nope" });
   result = await run(loadConfig(corrupt.env), {
     fetchImpl: fakeLearn().impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, true);
   assert.match(corrupt.read("error.md"), /not valid JSON/);
+});
+
+test("a docs catalog or a link list that cannot be read costs no decision: the registry stays as it is and no issue is touched", async () => {
+  for (const [file, broken] of [
+    ["docs-catalog.json", null],
+    ["docs-catalog.json", '[{"title":"Tutorial: Filt'],
+    ["module-links.json", null],
+    ["module-links.json", '{"modules":[]}'],
+  ]) {
+    const w = await world();
+    await run(loadConfig(w.env), {
+      fetchImpl: fakeLearn().impl,
+      gh: fakeIssues().gh,
+    });
+    // The maintainer decided about the tutorial, which only a link of the exam course brings in.
+    const registry = parseRegistry(w.read("lab-registry.json"));
+    const tutorial = registry.entries.find(
+      (e) => e.key === "/azure/virtual-network/tutorial-filter",
+    );
+    tutorial.state = "no-exam";
+    tutorial.note = "checked by hand";
+    writeFileSync(w.registryFile, serializeRegistry(registry));
+    const github = fakeIssues();
+    await run(loadConfig(w.env), {
+      fetchImpl: fakeLearn().impl,
+      gh: github.gh,
+    });
+    const before = w.read("lab-registry.json");
+    assert.match(before, /checked by hand/);
+    github.calls.length = 0;
+
+    const path = join(w.base, "learnsync", file);
+    if (broken === null) await rm(path);
+    else writeFileSync(path, broken);
+    const result = await run(loadConfig({ ...w.env, TODAY: "2026-10-28" }), {
+      fetchImpl: fakeLearn().impl,
+      gh: github.gh,
+    });
+    const label = `${file} ${broken ?? "missing"}`;
+    assert.equal(result.extractionFailed, false, label);
+    assert.equal(result.baselineUpdated, false, label);
+    assert.equal(w.read("lab-registry.json"), before, label);
+    assert.deepEqual(github.calls, ["issue list"], label);
+    // The report says what this run could not see.
+    const check = await run(loadConfig(w.env), {
+      fetchImpl: fakeLearn().impl,
+      gh: fakeIssues().gh,
+      checkOnly: true,
+    });
+    assert.match(check.report, /stay as they were/, label);
+  }
+});
+
+test("failsafe: tutorials that vanish at once from docs data that was read stop the run, however many units are fine", async () => {
+  const docs = Array.from({ length: 60 }, (_, i) =>
+    entry(`/azure/virtual-network/tutorial-${i}`, {
+      kind: "docs",
+      why: "tutorial",
+      state: "no-exam",
+    }),
+  );
+  const units = Array.from({ length: 400 }, (_, i) => [
+    `Exercise - Step ${i}`,
+    `${i + 1}-exercise-step-${i}`,
+  ]);
+  const catalog = {
+    ...CATALOG,
+    modules: [...CATALOG.modules, mod("many", "Many", units)],
+  };
+  const known = units.map((_, i) =>
+    entry(`/training/modules/many/exercise-step-${i}`, { state: "no-exam" }),
+  );
+  const registryText = serializeRegistry({
+    ...emptyRegistry(),
+    entries: [...docs, ...known],
+  });
+  const w = await world({ registry: registryText, catalog });
+  const settings = { ...w.env, MAX_PAGE_READS: "0" };
+  let result = await run(loadConfig(settings), {
+    fetchImpl: fakeLearn().impl,
+    gh: fakeIssues().gh,
+  });
+  assert.equal(result.extractionFailed, true);
+  assert.match(
+    w.read("error.md"),
+    /60 of 60 tutorials and quickstarts vanished/,
+  );
+  assert.equal(w.read("lab-registry.json"), registryText, "untouched");
+  result = await run(loadConfig({ ...settings, FORCE_BASELINE: "1" }), {
+    fetchImpl: fakeLearn().impl,
+    gh: fakeIssues().gh,
+  });
+  assert.equal(result.extractionFailed, false);
+  assert.ok(!/tutorial-59/.test(w.read("lab-registry.json")));
+});
+
+test("a run reads our course files of the exams with a lab page, never a version that is not in force", async () => {
+  const course = (code, path) =>
+    JSON.stringify(hubCourse(code, [["module", path]]));
+  const project = "/training/modules/guided-project-build-api";
+  const guests = "/training/modules/guests-demo";
+  const w = await world({
+    hubCourses: {
+      "AZ-104.json": course("AZ-104", guests),
+      "AZ-104.next.json": course("AZ-104", project),
+      "AZ-900.json": course("AZ-900", project),
+    },
+  });
+  const github = fakeIssues();
+  const result = await run(loadConfig({ ...w.env, MAX_PAGE_READS: "0" }), {
+    fetchImpl: fakeLearn().impl,
+    gh: github.gh,
+  });
+  assert.equal(result.extractionFailed, false);
+  const byKey = new Map(
+    parseRegistry(w.read("lab-registry.json")).entries.map((e) => [e.key, e]),
+  );
+  assert.deepEqual(byKey.get(`${guests}/demo-guest-users`).exams, {
+    "AZ-104": "hub-course",
+  });
+  assert.deepEqual(
+    byKey.get(project).exams,
+    {},
+    "AZ-900 has no lab page, and the upcoming AZ-104 course does not count yet",
+  );
+  assert.match(w.read("report.md"), /\| AZ-104 \| Demo - manage guest users /);
+
+  const broken = await world({ hubCourses: { "AZ-104.json": "{" } });
+  const failed = await run(loadConfig(broken.env), {
+    fetchImpl: fakeLearn().impl,
+    gh: fakeIssues().gh,
+  });
+  assert.equal(failed.extractionFailed, true);
+  assert.match(
+    broken.read("error.md"),
+    /course file AZ-104\.json cannot be read/,
+  );
+  assert.equal(existsSync(broken.registryFile), false);
 });
 
 test("a unit page that cannot be read is no evidence: the module stays unscanned and nothing is invented", async () => {
@@ -1458,7 +1741,7 @@ test("a unit page that cannot be read is no evidence: the module stays unscanned
   });
   const result = await run(loadConfig(w.env), {
     fetchImpl: learn.impl,
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
   });
   assert.equal(result.extractionFailed, false);
   const registry = parseRegistry(w.read("lab-registry.json"));
@@ -1514,6 +1797,63 @@ test("a run reads at most MAX_PAGE_READS units, official-course modules first, a
       maxUnits: 0,
     }).picked.length,
     0,
+  );
+});
+
+test("the reading ends after its time: a module is read completely or waits for the next run, and the report counts what waits", async () => {
+  // A clock that every page moves on by ten minutes.
+  let minutes = 0;
+  const asked = [];
+  const module = (name, units) => ({
+    path: `/training/modules/${name}`,
+    unitSig: `sig-${name}`,
+    units: Array.from({ length: units }, (_, i) => ({
+      key: `/training/modules/${name}/u${i + 1}`,
+      path: `/training/modules/${name}/${i + 1}-u${i + 1}`,
+      title: `Unit ${i + 1}`,
+    })),
+  });
+  const reads = await readUnitPages(
+    [module("first", 3), module("second", 1), module("third", 1)],
+    {
+      ...loadConfig({
+        PAGE_READ_MINUTES: "25",
+        PAGE_DELAY_MS: "0",
+        FETCH_ATTEMPTS: "1",
+      }),
+      learnOrigin: "https://learn.example",
+    },
+    async (url) => {
+      asked.push(new URL(url).pathname);
+      minutes += 10;
+      return new Response("<p>A page</p>");
+    },
+    () => minutes * 60000,
+  );
+  assert.deepEqual(asked, [
+    "/training/modules/first/1-u1",
+    "/training/modules/first/2-u2",
+    "/training/modules/first/3-u3",
+  ]);
+  assert.deepEqual(
+    [...reads.scanned],
+    [["/training/modules/first", "sig-first"]],
+  );
+  assert.equal(reads.stopped, false);
+
+  // In a whole run every module that was picked and not read waits.
+  const w = await world();
+  const learn = fakeLearn();
+  const result = await run(loadConfig({ ...w.env, PAGE_READ_MINUTES: "0" }), {
+    fetchImpl: learn.impl,
+    gh: fakeIssues().gh,
+  });
+  assert.equal(result.extractionFailed, false);
+  assert.deepEqual(learn.requests, []);
+  assert.deepEqual(parseRegistry(w.read("lab-registry.json")).scanned, {});
+  assert.match(
+    w.read("report.md"),
+    /[1-9]\d* modules still wait for their pages to be read \(up to 3000 pages a run, MAX_PAGE_READS\)/,
   );
 });
 

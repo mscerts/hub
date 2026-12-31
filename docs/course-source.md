@@ -24,6 +24,7 @@ Exit codes: 0 done, 1 the guide did not parse completely (or the course differs 
 | What | Where | Notes |
 |------|-------|-------|
 | The guide text | `src/data_files/learn-exams.json` (`LEARN_EXAMS_FILE`) | The text the New Exam Monitor stores of the guides of the exams the hub covers, so nothing is fetched and the tree is exactly what the monitor hashed. An exam without stored text (a beta exam with no guide yet) cannot be parsed. |
+| The outline of a blueprint survey | `src/data_files/blueprint-surveys/<CODE>.json`, next to the tracker | Only for an exam Microsoft is just considering, which has no study guide: the skills of Microsoft's survey, written by hand as the lines of a guide ([courses.md](courses.md#a-course-that-follows-a-blueprint-survey)). `readGuides` adds it to the stored guides, with `survey` (`{ source, posted }`) to tell it from one and a hash of its lines. A study guide of the same code wins. A file that is not such an outline stops the run. |
 | learnsync data | a checkout in `LEARNSYNC_DIR` (default `../learnsync` next to this repo), else `mscerts/learnsync` `main` on raw.githubusercontent.com | `learn-catalog.json` and `learn-content.json` are required; `module-links.json` is optional (modules then have no resources, with a warning). |
 | The course list | `https://learn.microsoft.com/api/catalog/?type=courses` | One request. The cached `learn-content.json` has no course > learning path edges. |
 
@@ -39,7 +40,7 @@ The parser anchors on the "Skills at a glance" list, which names every domain an
 - **Bullets directly under a domain**: collected in an implicit group named after the domain.
 - **No glance list**: the headings that carry a weight are the domains.
 
-Each task has a `key` (`domain/group/task` in slug form, unique in the guide) for later comparison. `asOf` is `{ text, iso }` (`iso` is `YYYY-MM-DD`, `YYYY-MM` for a month-only date such as GH-900's, or null). Thirteen guides state no date (beta or very new exams).
+Each task has a `key` (`domain/group/task` in slug form, unique in the guide) for later comparison. `asOf` is `{ text, iso }` (`iso` is `YYYY-MM-DD`, `YYYY-MM` for a month-only date such as GH-900's, or null), read by `scripts/lib/guide-date.mjs` like the date of a recorded version. Thirteen guides state no date (beta or very new exams).
 
 `diffTrees(guideTree, courseTree)` compares two trees by title, level by level (whitespace, quote and dash variants are ignored, case is not), so one inserted task is one difference, not a cascade: `missing-*`, `extra-*` and `reordered-*`. `treeFromCourseMdx` reads a course page written with `##` domain (weight in the title), `###` group and `####` task headings, which is what `--check` uses.
 

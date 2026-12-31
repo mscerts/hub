@@ -17,7 +17,7 @@ If you're interested in supporting the Hub's development and are familiar with [
 Contributions are very welcome and appreciated. Be sure to review [CONTRIBUTING.md](https://github.com/mscerts/hub/blob/main/.github/CONTRIBUTING.md) before getting started with your contribution!
 
 :::caution
-Supply chain safety. npm packages can be compromised in supply chain attacks. The Hub uses [Socket.dev](https://socket.dev) to detect malicious packages and recommends all contributors do the same. See the [Socket Firewall setup](#socketdev-firewall-optional) section below.
+Supply chain safety. npm packages can be compromised in supply chain attacks. We recommend that all contributors scan what they install, for example with [Socket.dev](https://socket.dev). See the [Socket Firewall setup](#socketdev-firewall-optional) section below.
 :::
 
 ### Project Structure
@@ -43,13 +43,14 @@ This is not the entire project structure, but it's the most important part of th
       - guide/ (certification guides)
       - labs/ (hands-on lab guides)
       - microsoft365/ (Microsoft 365 exams)
+      - office/ (Microsoft Office exams)
       - power/ (Power Platform exams)
       - prepare/ (exam preparation guides)
       - security/ (Security exams)
+      - studyguides/ (our own study guides for exams Microsoft is only considering)
       - vouchers/ (voucher offers)
       - **contributing.mdx**
       - labs.mdx
-      - office.mdx
       - supportus.mdx
       - vouchers.mdx
       - welcome.mdx
@@ -168,7 +169,7 @@ This also allows you to preview your changes locally before submitting a pull re
 
 ### Socket.dev Firewall (Optional)
 
-The Hub uses [Socket.dev](https://socket.dev) to detect supply chain attacks in npm packages. Setting up aliases lets you use `pnpm` as normal while scanning every install automatically.
+[Socket.dev](https://socket.dev) detects supply chain attacks in npm packages. Setting up aliases lets you use `pnpm` as normal while scanning every install automatically.
 
 First, install the Socket CLI globally:
 
@@ -261,7 +262,7 @@ Recommended extensions:
 
 ## Content rules
 
-The conventions for exam, lab and voucher pages (page structure, URL formats, where each kind of resource goes) are written down in [AGENTS.md](https://github.com/mscerts/hub/blob/main/AGENTS.md). It is the reference for people and for AI coding tools alike, so read it before you write content. The rules that matter most:
+The conventions for exam pages (page structure, URL formats, where each kind of resource goes) are written down in [AGENTS.md](https://github.com/mscerts/hub/blob/main/AGENTS.md), and the ones for beta exam, lab and voucher pages in [docs/pages](https://github.com/mscerts/hub/tree/main/docs/pages). They are the reference for people and for AI coding tools alike, so read the one you need before you write content. The rules that matter most:
 
 - **No exam dumps. Ever.** Do not add or link sites that sell or share real exam questions.
 - **Verify, do not guess.** Check exam names, links, dates, voucher details and course titles against Microsoft Learn or the vendor's own page. Never infer a URL or an ID from a pattern.

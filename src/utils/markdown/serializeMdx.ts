@@ -4,13 +4,26 @@ import remarkMdx from "remark-mdx";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
 import { visit } from "unist-util-visit";
+import { examStatuses } from "../../data_files/exam-status.mjs";
+import {
+  certificationRequirements,
+  externalPrerequisites,
+} from "../../data_files/related-certs.ts";
+import {
+  labEntries,
+  NO_LABS,
+  NO_VOUCHERS,
+  voucherEntries,
+} from "../content-lists.mjs";
 import { daysUntil } from "../guide-change-date.mjs";
 import {
   bundlesForExam,
   examCodeOfEntryId,
   productsForExam,
 } from "../measureup-bundles.mjs";
+import { relatedCertifications } from "../related-certs.mjs";
 import remarkCallouts from "./remark-callouts.mjs";
+import { retirementNotice } from "../retirement-notice.mjs";
 
 type MdxAttribute = {
   type: string;
@@ -23,7 +36,14 @@ type MdxNode = {
   name?: string;
   value?: string;
   url?: string;
+  alt?: string;
   depth?: number;
+  /** A list whose items stand apart, with an empty line between them. */
+  spread?: boolean;
+  /** A list that is made of link cards: the cards that stand next to each other become one list. */
+  cards?: boolean;
+  /** How deep the title of a card, a tab or a drop-down goes (setLevels). */
+  level?: number;
   attributes?: MdxAttribute[];
   children?: MdxNode[];
 };
@@ -63,30 +83,6 @@ function attributeBoolean(node: MdxNode, name: string): boolean {
   return false;
 }
 
-const MONTHS = [
-  "january",
-  "february",
-  "march",
-  "april",
-  "may",
-  "june",
-  "july",
-  "august",
-  "september",
-  "october",
-  "november",
-  "december",
-];
-
-function parseRetireDateUtc(value: string | undefined): number | null {
-  if (!value) return null;
-  const match = value.match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
-  if (!match) return null;
-  const month = MONTHS.indexOf((match[1] ?? "").toLowerCase());
-  if (month === -1) return null;
-  return Date.UTC(Number(match[3]), month, Number(match[2]));
-}
-
 function paragraphNode(...children: MdxNode[]): MdxNode {
   return { type: "paragraph", children };
 }
@@ -105,29 +101,121 @@ function textNode(value: string): MdxNode {
   return { type: "text", value };
 }
 
-function headingNode(title: string, href?: string): MdxNode {
+function headingNode(title: string, depth = 3): MdxNode {
+  return { type: "heading", depth, children: [textNode(title)] };
+}
+
+function linkNode(title: string, href: string): MdxNode {
+  return { type: "link", url: href, children: [textNode(title)] };
+}
+
+function listNode(items: MdxNode[]): MdxNode {
   return {
-    type: "heading",
-    depth: 3,
-    children: href
-      ? [{ type: "link", url: href, children: [textNode(title)] }]
-      : [textNode(title)],
+    type: "list",
+    spread: false,
+    children: items.map((item) => ({ type: "listItem", children: [item] })),
   };
+}
+
+/** A line of a list: the link and, behind it, what the page says about it. */
+function linkLine(title: string, href?: string, about = ""): MdxNode {
+  return paragraphNode(
+    href ? linkNode(title, href) : textNode(title),
+    ...(about ? [textNode(about)] : []),
+  );
+}
+
+/** A link card: a line of the list that it and the cards next to it make (joinCards). */
+function cardNode(title: string, href?: string, description?: string): MdxNode {
+  const line = linkLine(title, href, description && `: ${description}`);
+  return { ...listNode([line]), cards: true };
 }
 
 function childrenOf(node: MdxNode): MdxNode[] {
   return node.children ?? [];
 }
 
-/** The text of a node and its children, leaving out the badges of a course page with two versions. */
+/** The element itself, or the one that is all there is in a paragraph: `<h2>Title</h2>` on a line of its own. */
+function elementOf(node: MdxNode): MdxNode {
+  const [only, ...more] = node.type === "paragraph" ? childrenOf(node) : [];
+  return only && more.length === 0 ? only : node;
+}
+
+function headingDepth(node: MdxNode): number | undefined {
+  if (node.type === "heading") return node.depth;
+  const depth = elementOf(node).name?.match(/^h([1-6])$/)?.[1];
+  return depth ? Number(depth) : undefined;
+}
+
+/** The components that show a title above their content. */
+const TITLED = new Set([
+  "Card",
+  "Dropdown",
+  "MeasureUpCard",
+  "RelatedCerts",
+  "Step",
+  "TabItem",
+]);
+
+/**
+ * Says how deep the titles of these components go: one level below what they stand under, and at least the third. So
+ * the tabs of a skill on a course page are below the skill, and the tabs in a tab below that tab.
+ */
+function setLevels(nodes: MdxNode[], above = 0): void {
+  for (const node of nodes) {
+    above = headingDepth(node) ?? above;
+    if (node.name && TITLED.has(node.name))
+      node.level = Math.min(6, Math.max(3, above + 1));
+    setLevels(childrenOf(node), node.level ?? above);
+  }
+}
+
+/** Makes one list of the link cards that stand next to each other. */
+function joinCards(node: MdxNode): void {
+  const joined: MdxNode[] = [];
+  for (const child of childrenOf(node)) {
+    const before = joined.at(-1);
+    if (child.cards && before?.cards)
+      before.children = [...childrenOf(before), ...childrenOf(child)];
+    else joined.push(child);
+  }
+  if (node.children) node.children = joined;
+  joined.forEach(joinCards);
+}
+
+/**
+ * The text of a node and its children, a picture by the words for it, leaving out the marks of a course page: the
+ * badges ("Reworded from ...") and the other version's wording under a reworded task ("Was: ...", "Now: ...").
+ */
 function plainText(node: MdxNode): string {
   if (node.type === "text") return node.value ?? "";
-  if (attributeValue(node, "class")?.split(/\s+/).includes("course-mark"))
+  if (node.name === "img") return attributeValue(node, "alt") ?? "";
+  const classes = attributeValue(node, "class")?.split(/\s+/) ?? [];
+  if (classes.includes("course-mark") || classes.includes("course-was"))
     return "";
   return childrenOf(node).map(plainText).join("");
 }
 
+/** The components and HTML elements that show nothing but what stands between their tags. */
+const WRAPPERS = new Set([
+  "Badge",
+  "Button",
+  "FileTree",
+  "TabsContent",
+  "TabsList",
+  "TabsTrigger",
+  "div",
+  "p",
+  "span",
+]);
+
 type SerializeOptions = {
+  /** The page, for the message of an error: "vouchers". */
+  page?: string;
+  /** The `docs` collection: a list that builds itself (VoucherList, LabList, RelatedCerts) is written from it. */
+  docs?: Parameters<typeof voucherEntries>[0];
+  /** The `archive` collection: a related certification can be that of a retired exam. */
+  archive?: Parameters<typeof voucherEntries>[0];
   /** The hub's code of the exam the page is about: the MeasureUp card lists the bundles that include it. */
   examCode?: string;
   /** The bundles to choose from (default: those of the MeasureUp baseline). */
@@ -136,7 +224,18 @@ type SerializeOptions = {
   products?: Parameters<typeof productsForExam>[1];
   /** The exam codes that are retired (default: what Microsoft has retired today). */
   retired?: Set<string>;
+  /** The day the copy is for (default: today): which version of a course is in force, whether an exam has retired. */
+  now?: Date;
+  /** Put in front of the addresses on the site ("https://msfthub.com"), for a reader that is not on the site. */
+  site?: string;
 };
+
+/** An address as it is: remark writes "\&" in it, which Markdown reads as "&", but not whoever copies the address. */
+function plainAddresses(markdown: string): string {
+  return markdown.replace(/\]\((?:[^()\s\\]|\\.)+\)/g, (address) =>
+    address.replaceAll("\\&", "&"),
+  );
+}
 
 export async function serializeMdx(
   body: string,
@@ -149,6 +248,7 @@ export async function serializeMdx(
     .use(remarkCallouts)
     .use(() => (tree: MdxNode) => {
       tree.children = tree.children?.filter((node) => node.type !== "mdxjsEsm");
+      setLevels(childrenOf(tree));
       visit(
         tree,
         (
@@ -177,11 +277,15 @@ export async function serializeMdx(
           const children = childrenOf(node);
 
           // A course page with two versions (docs/course-next.md): the copy is the course in force on the day the
-          // site is built, the upcoming one from its effective day on, without the notes about the marks.
+          // site is built, the upcoming one from its effective day on, without the notes about the marks. A page with
+          // a previous course has no effective day: its copy is the first tab, the course in force. A page whose
+          // versions differ only in wording is one course (`single`, no slots): its copy is that course.
           if (name === "CourseVersions") {
             const effective = attributeValue(node, "effective");
             const wanted =
-              effective && daysUntil(effective) <= 0 ? "upcoming" : "current";
+              effective && daysUntil(effective, options.now) <= 0
+                ? "upcoming"
+                : "current";
             const slot = children.find(
               (child) =>
                 child.name === "div" &&
@@ -190,7 +294,7 @@ export async function serializeMdx(
             parent.children?.splice(
               index,
               1,
-              ...(slot ? childrenOf(slot) : []),
+              ...(slot ? childrenOf(slot) : children),
             );
             return index;
           }
@@ -227,7 +331,9 @@ export async function serializeMdx(
             parent.children?.splice(
               index,
               1,
-              ...(label ? [headingNode(label), ...children] : children),
+              ...(label
+                ? [headingNode(label, node.level), ...children]
+                : children),
             );
             return index;
           }
@@ -259,71 +365,47 @@ export async function serializeMdx(
           }
 
           if (name === "RetirementBanner") {
-            const retireDate =
-              attributeValue(node, "retireDate") ?? "an upcoming date";
-            const certRetires = attributeBoolean(node, "certRetires");
-            const certificationName = attributeValue(node, "certificationName");
-            const replacementCode = attributeValue(node, "replacementCode");
-            const replacementName = attributeValue(node, "replacementName");
-            const replacementArea = attributeValue(node, "replacementArea");
-            const replacementHref =
-              attributeValue(node, "replacementHref") ??
-              (replacementArea && replacementCode
-                ? `/certs/${replacementArea}/${replacementCode.toLowerCase()}/`
-                : undefined);
-            const betaNote = attributeValue(node, "betaNote");
-            const customNote = attributeValue(node, "note");
-
-            const retireTime = parseRetireDateUtc(retireDate);
-            const now = new Date();
-            const todayUtc = Date.UTC(
-              now.getUTCFullYear(),
-              now.getUTCMonth(),
-              now.getUTCDate(),
-            );
-            const retired = retireTime !== null && retireTime < todayUtc;
-            const leadText = retired
-              ? certRetires
-                ? `Exam and its certification${certificationName ? `, ${certificationName},` : ""} were retired on ${retireDate}.`
-                : `The exam was retired on ${retireDate}. The certification remains, meaning you can renew it if you already have it.`
-              : certRetires
-                ? `Exam and its certification${certificationName ? `, ${certificationName},` : ""} are being retired on ${retireDate}.`
-                : `The exam is being retired on ${retireDate}. The certification will remain, meaning you can renew it if you already have it.`;
-
-            const bannerChildren: MdxNode[] = [
-              paragraphNode(textNode(leadText)),
-            ];
-            if (replacementHref && replacementCode) {
-              const label = `${replacementCode}${replacementName ? `: ${replacementName}` : ""}`;
-              bannerChildren.push(
-                paragraphNode(
-                  textNode(
-                    retired ? "It was replaced by " : "It will be replaced by ",
-                  ),
-                  {
-                    type: "link",
-                    url: replacementHref,
-                    children: [textNode(label)],
-                  },
-                  textNode("."),
+            const notice = retirementNotice(
+              {
+                retireDate: attributeValue(node, "retireDate"),
+                certRetires: attributeBoolean(node, "certRetires"),
+                certificationName: attributeValue(node, "certificationName"),
+                replacementCode: attributeValue(node, "replacementCode"),
+                replacementName: attributeValue(node, "replacementName"),
+                replacementArea: attributeValue(node, "replacementArea"),
+                replacementHref: attributeValue(node, "replacementHref"),
+                replacementCertification: attributeValue(
+                  node,
+                  "replacementCertification",
                 ),
-              );
-            }
-            if (betaNote)
-              bannerChildren.push(paragraphNode(textNode(betaNote)));
-            bannerChildren.push(...children);
-            const closingNote =
-              customNote ??
-              (retired
-                ? undefined
-                : "Microsoft Learn always takes a while to update with certification retirements so don't panic if you can't see it there yet.");
-            if (closingNote) {
-              bannerChildren.push(paragraphNode(textNode(closingNote)));
-            }
+                note: attributeValue(node, "note"),
+              },
+              { now: options.now },
+            );
+            const sentence = (text: string | null) =>
+              text ? [paragraphNode(textNode(text))] : [];
             parent.children?.splice(
               index,
               1,
-              asideBlockquoteNode("CAUTION", bannerChildren),
+              asideBlockquoteNode("CAUTION", [
+                ...sentence(notice.lead),
+                ...(notice.replacement
+                  ? [
+                      paragraphNode(
+                        textNode(notice.replacement.before),
+                        linkNode(
+                          notice.replacement.label,
+                          notice.replacement.href,
+                        ),
+                        textNode("."),
+                      ),
+                    ]
+                  : []),
+                ...sentence(notice.status),
+                ...sentence(notice.renewal),
+                ...children,
+                ...sentence(notice.closing),
+              ]),
             );
             return index;
           }
@@ -333,26 +415,26 @@ export async function serializeMdx(
               url.includes("#u44") ? url : `${url}#u44`;
             const assessmentUrl = attributeValue(node, "assessmentUrl");
             const practiceTestUrl = attributeValue(node, "practiceTestUrl");
+            const slotOf = (child: MdxNode) =>
+              attributeValue(elementOf(child), "slot");
             const productsSlot = children.filter(
-              (child) => attributeValue(child, "slot") === "products",
+              (child) => slotOf(child) === "products",
             );
             const beforeDiscountSlot = children.filter(
-              (child) => attributeValue(child, "slot") === "before-discount",
+              (child) => slotOf(child) === "before-discount",
             );
-            const defaultSlot = children.filter(
-              (child) => !attributeValue(child, "slot"),
-            );
+            const defaultSlot = children.filter((child) => !slotOf(child));
             const productNodes: MdxNode[] =
               productsSlot.length > 0
                 ? productsSlot
                 : !assessmentUrl && !practiceTestUrl
                   ? productsForExam(options.examCode, options.products).map(
-                      (product) => headingNode(product.title, product.href),
+                      (product) => cardNode(product.title, product.href),
                     )
                   : [
                       ...(assessmentUrl
                         ? [
-                            headingNode(
+                            cardNode(
                               "MeasureUp Assessment",
                               ensureU44(assessmentUrl),
                             ),
@@ -360,7 +442,7 @@ export async function serializeMdx(
                         : []),
                       ...(practiceTestUrl
                         ? [
-                            headingNode(
+                            cardNode(
                               "MeasureUp Practice Test",
                               ensureU44(practiceTestUrl),
                             ),
@@ -376,9 +458,9 @@ export async function serializeMdx(
             parent.children?.splice(
               index,
               1,
-              headingNode("MeasureUp Practice Tests"),
+              headingNode("MeasureUp Practice Tests", node.level),
               ...productNodes,
-              headingNode(
+              cardNode(
                 "MeasureUp Subscriptions",
                 "https://www.measureup.com/subscription-plans-for-individuals#u44",
               ),
@@ -408,7 +490,7 @@ export async function serializeMdx(
                       textNode("Discounted bundles with other exams:"),
                     ),
                     ...bundleCards.map((bundle) =>
-                      headingNode(bundle.title, bundle.href),
+                      cardNode(bundle.title, bundle.href),
                     ),
                   ]
                 : []),
@@ -418,22 +500,71 @@ export async function serializeMdx(
           }
 
           if (name === "RelatedCerts") {
-            parent.children?.splice(index, 1);
-            return index;
-          }
-
-          if (name === "Card" || name === "LinkCard") {
-            const title = attributeValue(node, "title") ?? "Card";
-            const href = attributeValue(node, "href");
-            const description = attributeValue(node, "description");
-            const extra = description
-              ? [{ type: "paragraph", children: [textNode(description)] }]
-              : [];
+            if (!options.docs || !options.archive)
+              throw new Error(
+                `The Markdown copy of ${options.page ?? "a page"} needs the docs and the archive collection for <RelatedCerts> (serializeMdx, options docs and archive)`,
+              );
+            const { intro, items } = relatedCertifications(
+              (attributeValue(node, "examCode") ?? "").toUpperCase(),
+              {
+                requirements: certificationRequirements,
+                external: externalPrerequisites,
+                entries: [
+                  ...options.docs.map((entry) => ({
+                    ...entry,
+                    collection: "docs",
+                  })),
+                  ...options.archive.map((entry) => ({
+                    ...entry,
+                    collection: "archive",
+                  })),
+                ],
+                statuses: examStatuses,
+              },
+            );
             parent.children?.splice(
               index,
               1,
-              headingNode(title, name === "LinkCard" ? href : undefined),
-              ...extra,
+              ...(items.length > 0
+                ? [
+                    headingNode("Related certifications", node.level),
+                    paragraphNode(textNode(intro)),
+                    listNode(
+                      items.map((item) =>
+                        paragraphNode(
+                          textNode(`${item.relation}: `),
+                          linkNode(`${item.code}: ${item.name}`, item.href),
+                          textNode(item.status),
+                        ),
+                      ),
+                    ),
+                  ]
+                : []),
+            );
+            return index;
+          }
+
+          if (name === "LinkCard") {
+            parent.children?.splice(
+              index,
+              1,
+              cardNode(
+                attributeValue(node, "title") ?? "Link",
+                attributeValue(node, "href"),
+                attributeValue(node, "description"),
+              ),
+              ...children,
+            );
+            return index;
+          }
+
+          if (name === "Card" || name === "Dropdown") {
+            const description = attributeValue(node, "description");
+            parent.children?.splice(
+              index,
+              1,
+              headingNode(attributeValue(node, "title") ?? "Card", node.level),
+              ...(description ? [paragraphNode(textNode(description))] : []),
               ...children,
             );
             return index;
@@ -456,17 +587,95 @@ export async function serializeMdx(
             return index;
           }
 
-          if (name && /^[A-Z]/.test(name)) {
+          if (name === "VoucherList" || name === "LabList") {
+            if (!options.docs)
+              throw new Error(
+                `The Markdown copy of ${options.page ?? "a page"} needs the docs collection for <${name}> (serializeMdx, option docs)`,
+              );
+            const category = attributeValue(node, "category") ?? "";
+            const items =
+              name === "LabList"
+                ? labEntries(options.docs, category).map((lab) =>
+                    linkLine(lab.title, lab.href),
+                  )
+                : voucherEntries(
+                    options.docs,
+                    category,
+                    options.now,
+                  ).map((voucher) => {
+                    const facts = [
+                      ...(voucher.upcoming ? ["Upcoming"] : []),
+                      ...voucher.chips,
+                    ].join("; ");
+                    return linkLine(
+                      voucher.title,
+                      voucher.href,
+                      `${voucher.summary ? `: ${voucher.summary}` : ""}${facts ? ` (${facts})` : ""}`,
+                    );
+                  });
+            const empty = name === "LabList" ? NO_LABS : NO_VOUCHERS;
+            parent.children?.splice(
+              index,
+              1,
+              items.length > 0
+                ? listNode(items)
+                : paragraphNode(textNode(empty)),
+            );
+            return index;
+          }
+
+          if (name && WRAPPERS.has(name)) {
             parent.children?.splice(index, 1, ...children);
             return index;
           }
+
+          // plain HTML in a page: a picture and a link have their own form in Markdown, and paragraphs stand apart
+          // without a line break between them
+          if (name === "br" && node.type === "mdxJsxFlowElement") {
+            parent.children?.splice(index, 1);
+            return index;
+          }
+
+          if (name === "img" || name === "a") {
+            const address = attributeValue(node, name === "a" ? "href" : "src");
+            if (!address) return;
+            const plain: MdxNode =
+              name === "a"
+                ? linkNode(
+                    plainText(node).replace(/\s+/g, " ").trim() || address,
+                    address,
+                  )
+                : {
+                    type: "image",
+                    url: address,
+                    alt: attributeValue(node, "alt") ?? "",
+                  };
+            parent.children?.splice(
+              index,
+              1,
+              node.type === "mdxJsxFlowElement" ? paragraphNode(plain) : plain,
+            );
+            return index + 1;
+          }
+
+          // what a component shows is lost without a word unless it is written here: the build stops instead
+          if (name && /^[A-Z]/.test(name))
+            throw new Error(
+              `The Markdown copy of ${options.page ?? "a page"} would leave out <${name}>: say in src/utils/markdown/serializeMdx.ts what the copy shows for it`,
+            );
         },
       );
+      joinCards(tree);
+      const { site } = options;
+      if (site)
+        visit(tree, (node: MdxNode) => {
+          if (node.url?.startsWith("/")) node.url = `${site}${node.url}`;
+        });
     })
     .use(remarkStringify);
 
   const result = await processor.process(body);
-  return result.toString();
+  return plainAddresses(result.toString());
 }
 
 export function serializeFrontmatter(data: MarkdownEntry["data"]): string {
@@ -478,7 +687,31 @@ export function serializeFrontmatter(data: MarkdownEntry["data"]): string {
   return lines.join("\n");
 }
 
-export async function serializeEntry(entry: MarkdownEntry): Promise<string> {
-  const examCode = examCodeOfEntryId(entry.id);
-  return `${serializeFrontmatter(entry.data)}${(await serializeMdx(entry.body ?? "", { examCode })).trim()}\n`;
+/**
+ * The Markdown copy of a page. `docs` and `archive` are the two collections, which the pages with a list that builds
+ * itself need. `notice`, `facts` and `note` are what the page shows above its content without having it in its source:
+ * the banner of a study guide change (guideChangeMarkdown in ../guide-change.mjs), the certification of an exam
+ * (examFactsMarkdown in ../exam-facts.mjs) and when beta takers get their result (../beta-results.mjs).
+ */
+export async function serializeEntry(
+  entry: MarkdownEntry,
+  {
+    docs,
+    archive,
+    notice = "",
+    facts = "",
+    note = "",
+  }: Pick<SerializeOptions, "docs" | "archive"> & {
+    notice?: string;
+    facts?: string;
+    note?: string;
+  } = {},
+): Promise<string> {
+  const copy = await serializeMdx(entry.body ?? "", {
+    page: entry.id,
+    examCode: examCodeOfEntryId(entry.id),
+    docs,
+    archive,
+  });
+  return `${serializeFrontmatter(entry.data)}${notice && `${notice}\n`}${facts && `${facts}\n\n`}${note && `${note}\n\n`}${copy.trim()}\n`;
 }

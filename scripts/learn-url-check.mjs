@@ -19,21 +19,17 @@
  * its DATA_CONTRACT.md) and is imported from the checkout, never reimplemented.
  * It runs in one of two modes (CHECK_SOURCE):
  *
- *   changes (default)  FAST PATH, weekly. Reads only learnsync's two small change
+ *   changes (default)  FAST PATH, twice a week. Reads only learnsync's two small change
  *                      files (data/changes/removed.json and moved.json) through its
  *                      lookupChange(): a URL with a recorded change becomes a
  *                      finding, a URL with none is NOT probed ("no change recorded"
  *                      is not "valid"). Uses a sparse, partial checkout
  *                      (scripts/, data/changes/, data/status.json), so the multi-MB
  *                      caches are never downloaded.
- *   cache              FULL AUDIT, monthly (first Tuesday) or on demand. Also done by a
- *                      scheduled run later in the month when no full audit is on record
- *                      (the tracker's lastFullAudit is empty: the first scheduled run) or
- *                      the last one is more than 35 days old: a first-Tuesday run that was
- *                      dropped or failed is made up at the next scheduled run, not a month
- *                      later. A full audit that fails (the systemic guard, a crash) records
- *                      nothing, so the next scheduled run does it again: one that keeps
- *                      failing fails every Tuesday until it passes. Clones all of learnsync
+ *   cache              FULL AUDIT, once a month (the first scheduled run of a month that
+ *                      has none on record in the tracker's lastFullAudit) or on demand. One
+ *                      that was dropped or fails (the systemic guard, a crash) records
+ *                      nothing, so the next scheduled run does it. Clones all of learnsync
  *                      and asks its validator (scripts/lib/validate.mjs) for a verdict per
  *                      URL against the complete caches, and probes the page kinds no cache
  *                      can answer (practice assessments, shows, collections, legacy
@@ -73,9 +69,11 @@
  *
  * "Stale data" alert: the check can only be as good as learnsync's data, and a
  * frozen learnsync (a failed sync, an unwatched repo, no dispatch token) used to
- * be invisible unless some link problem happened to exist. After the wait, a run
- * judges the data it is about to use: the Learn or docs heartbeat older than
- * LEARNSYNC_STALE_DAYS (6), a sync whose latest run failed after the last good
+ * be invisible unless some link problem happened to exist. Other checks work with
+ * the same data and cannot tell either (DATA_READERS), so this one looks at its age
+ * for all of them and the issue names the ones that are affected. After the wait, a
+ * run judges the data: the heartbeat of the Learn, docs, module links or docs sidebar
+ * sync older than LEARNSYNC_STALE_DAYS (6), a sync whose latest run failed after the last good
  * heartbeat while that heartbeat is already older than MAX_DATA_AGE_HOURS (the
  * Actions API read is never evidence: if it fails this cause is skipped),
  * `docs.complete` false, no heartbeat at all, or (changes
@@ -158,13 +156,10 @@ const resolveFromRoot = (path) => (isAbsolute(path) ? path : join(root, path));
 
 /**
  * A learnsync heartbeat older than this many days raises the stale-data issue
- * (LEARNSYNC_STALE_DAYS). Six, not eight: the Tuesday 06:00 check of a healthy
- * week sees a heartbeat that is at most about a day and a half old, while the
- * heartbeat that one missed weekly sync leaves behind is 6.3 to 7.9 days old at
- * the next Tuesday check (checked 2026-10-13: Learn heartbeat 2026-10-06 22:06 UTC
- * was 6.3 days old). A limit of 8 only noticed that a week later. A manual run on
- * a Sunday can see a healthy 6.x-day-old heartbeat; the issue closes itself at the
- * next fresh check.
+ * (LEARNSYNC_STALE_DAYS). learnsync syncs on Mondays and Thursdays and this check
+ * runs the day after, so it sees a heartbeat of at most about a day and a half in a
+ * healthy week, one of 3 to 5 days after one missed sync and one of more than 6
+ * days after two: a single run that GitHub drops is not worth an issue.
  */
 export const DEFAULT_STALE_ALERT_DAYS = 6;
 /** The most that a run waits for a sync that nothing is running for (IDLE_WAIT_MINUTES). */
@@ -221,29 +216,24 @@ export const SPARSE_PATHS = [
 ];
 const CHANGE_FILE_NAMES = ["removed.json", "moved.json"];
 
-/** A scheduled run does the full audit whenever none is on record or the last one is older than this many days. */
-export const FULL_AUDIT_MAX_AGE_DAYS = 35;
-
-/**
- * The monthly full audit: the first Tuesday of the month, i.e. a scheduled run on day 1-7.
- * A scheduled run later in the month does it too when none is on record (the tracker never
- * recorded one) or the last one is more than FULL_AUDIT_MAX_AGE_DAYS old (a dropped or
- * failed first-Tuesday run is made up at the next scheduled run, not a month later).
- */
-export const FULL_AUDIT_RULE = `the first Tuesday of each month (the scheduled run on day 1 to 7 of the month; a scheduled run later in the month does it too when no full audit is on record or the last one is more than ${FULL_AUDIT_MAX_AGE_DAYS} days old), or on demand with the \`full_audit\` input of the workflow`;
+/** The weekdays of the scheduled runs (UTC, Sunday is 0): Tuesday and Friday. The cron line of the workflow has the same. */
+export const SCHEDULED_WEEKDAYS = [2, 5];
+/** When the monthly full audit is done (isAuditedThisMonth). */
+export const FULL_AUDIT_RULE =
+  "the first scheduled run of each month (the next one when that fails), or a manual run with the `full_audit` input of the workflow";
 const USER_AGENT =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 
 // Scan only content that this repo owns. Generated trackers/caches and the
 // scripts that themselves contain Learn API URLs are excluded: a tracker a
 // script rewrites holds Learn addresses (pages it watches, text it stored) that
-// a person cannot fix by hand. The hand-edited watch list (watched-sources.json)
-// and the lab repository ignore list stay in, a dead address there is worth
+// a person cannot fix by hand. The hand-edited watch lists (watched-sources.json,
+// watched-channels.json) and the lab repository ignore list stay in, a dead address there is worth
 // flagging; a test keeps this list in step with the trackers the scripts write.
 const SCAN_ROOTS = ["src"];
 const SCAN_EXT = /\.(mdx?|astro|ts|tsx|js|mjs|json)$/;
 const SCAN_SKIP =
-  /(node_modules|[\\/]dist[\\/]|[\\/]\.astro[\\/]|[\\/]data_files[\\/](applied-skills-cache|course-videos|measureup-products|missing-resources|public-routes|resource-favicons|voucher-challenges|beta-exams|retiring-exams|retirement-schedule|partner-designations|learn-exams|learn-content-watch|learn-url-check|source-watch|skills-hub-posts|lab-registry|learn-courses|lab-repos|link-failures|voucher-review)\.json)/;
+  /(node_modules|[\\/]dist[\\/]|[\\/]\.astro[\\/]|[\\/]data_files[\\/](applied-skills-cache|channel-videos|course-videos|measureup-products|missing-resources|public-routes|resource-favicons|voucher-challenges|beta-exams|retiring-exams|retirement-schedule|partner-designations|learn-exams|learn-content-watch|learn-url-check|source-watch|skills-hub-posts|skills-hub-surveys|lab-registry|learn-courses|course-changes|lab-repos|link-failures|voucher-review|data-days-watch|rss-publications)\.json)/;
 
 // ---------------------------------------------------------------------------
 // Pure helpers (exported for tests)
@@ -401,7 +391,7 @@ export function diffTracker(trackerOpen, flaggedUrls, presentUrls) {
 }
 
 // ---------------------------------------------------------------------------
-// Which source a run uses: change files (weekly fast path) or the full caches
+// Which source a run uses: change files (the fast path) or the full caches
 // ---------------------------------------------------------------------------
 
 /** CHECK_SOURCE: unset or blank = "changes"; anything but changes|cache is a typo and throws. */
@@ -416,47 +406,17 @@ export function selectCheckSource(value) {
   );
 }
 
-/** Scheduled runs happen on Tuesdays, so day 1-7 of the month (UTC) is the first Tuesday. */
-export function isFullAuditDay(now = new Date()) {
-  return now.getUTCDate() <= 7;
-}
-
-/**
- * Is the last full audit (`lastFullAudit`, YYYY-MM-DD, from the tracker) overdue on the UTC
- * day of `now`? Yes when none is on record (null, undefined or empty: a tracker that never
- * recorded one, so the first scheduled run does it) and when it is more than
- * FULL_AUDIT_MAX_AGE_DAYS old. The first Tuesdays of two months are 28 or 35 days apart, so a
- * month that was audited is never overdue; one whose scheduled run was dropped or failed is.
- * A malformed or a future date is not overdue: something is recorded, just nothing that says
- * an audit is missing.
- */
-export function isFullAuditOverdue(
-  lastFullAudit,
-  now = new Date(),
-  maxAgeDays = FULL_AUDIT_MAX_AGE_DAYS,
-) {
-  // none on record: the first scheduled run does the audit
-  if (lastFullAudit === null || lastFullAudit === undefined) return true;
-  if (lastFullAudit === "") return true;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastFullAudit)) return false;
-  const last = Date.parse(`${lastFullAudit}T00:00:00Z`);
-  const today = Date.UTC(
-    now.getUTCFullYear(),
-    now.getUTCMonth(),
-    now.getUTCDate(),
-  );
-  return (today - last) / DAY_MS > maxAgeDays;
-}
+/** Is the full audit on record (`lastFullAudit`, YYYY-MM-DD, from the tracker) from the month (UTC) of `now`? */
+export const isAuditedThisMonth = (lastFullAudit, now = new Date()) =>
+  String(lastFullAudit ?? "").slice(0, 7) === now.toISOString().slice(0, 7);
 
 const truthy = (v) => /^(1|true|yes|on)$/i.test(String(v ?? "").trim());
 
 /**
- * The source the workflow gives a run: a full audit on a scheduled run on the
- * first Tuesday of the month or later when the last full audit (`lastFullAudit`,
- * the tracker's) is overdue (none on record, or more than 35 days old), a manual
- * run with `full_audit`, the change files for every other scheduled, manual or
- * repository_dispatch run. A manual run keeps its explicit choice whatever the
- * tracker says.
+ * The source the workflow gives a run: a full audit on a scheduled run while the
+ * month has none on record (`lastFullAudit`, the tracker's) and on a manual run with
+ * `full_audit`, the change files for every other run. A manual run keeps its explicit
+ * choice whatever the tracker says.
  */
 export function chooseCheckSource({
   eventName,
@@ -468,19 +428,15 @@ export function chooseCheckSource({
     return truthy(fullAudit) ? "cache" : "changes";
   }
   if (eventName === "schedule") {
-    return isFullAuditDay(now) || isFullAuditOverdue(lastFullAudit, now)
-      ? "cache"
-      : "changes";
+    return isAuditedThisMonth(lastFullAudit, now) ? "changes" : "cache";
   }
   return "changes";
 }
 
 /**
  * The date of the last full audit in the tracker file; null when there is none to be read: no
- * file, no audit on record, or a file that cannot be read (all three mean that no audit is
- * on record, which is overdue). Anything else that is there is returned as text, so that
- * a malformed value stays "malformed" for isFullAuditOverdue. Never throws: choosing a
- * source must not be what fails, and the check step itself fails on a corrupt tracker, loudly.
+ * file, no audit on record, or a file that cannot be read. Never throws: choosing a source
+ * must not be what fails, and the check step itself fails on a corrupt tracker, loudly.
  */
 export function readLastFullAudit(file) {
   try {
@@ -506,25 +462,17 @@ export function chooseSourceFromEnv(
   return { source, lastFullAudit };
 }
 
-/**
- * The first scheduled full audit after `now` as YYYY-MM-DD: the next first Tuesday
- * (UTC), or an earlier Tuesday when the last full audit will be overdue by then; with no
- * audit on record (`lastFullAudit` null) that is the next Tuesday.
- */
+/** The day (YYYY-MM-DD, UTC) of the first scheduled full audit after `now`: a scheduled day of a month without one. */
 export function nextFullAuditDate(now = new Date(), lastFullAudit = null) {
   const d = new Date(
     Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
   );
-  for (let i = 0; i < 45; i++) {
-    d.setUTCDate(d.getUTCDate() + 1);
-    if (
-      d.getUTCDay() === 2 &&
-      (d.getUTCDate() <= 7 || isFullAuditOverdue(lastFullAudit, d))
-    ) {
-      return d.toISOString().slice(0, 10);
-    }
-  }
-  return null;
+  do d.setUTCDate(d.getUTCDate() + 1);
+  while (
+    !SCHEDULED_WEEKDAYS.includes(d.getUTCDay()) ||
+    isAuditedThisMonth(lastFullAudit, d)
+  );
+  return d.toISOString().slice(0, 10);
 }
 
 /** git commands that fetch learnsync for a source; cwd "dir" means run inside the clone. */
@@ -663,10 +611,87 @@ const utcStamp = (iso) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 const roundDays = (ms) => Math.round((ms / DAY_MS) * 10) / 10;
 
 /**
+ * The sections of learnsync's heartbeat (data/status.json), the start of the ids
+ * of their problems, their name in the issue and the workflow there that writes
+ * them. This check itself uses the first two only; the other two are judged for
+ * the checks and tools in DATA_READERS.
+ */
+const HEARTBEAT_SECTIONS = [
+  { section: "learn", id: "learn", title: "Learn data", label: "Learn" },
+  { section: "docs", id: "docs", title: "docs data", label: "docs" },
+  {
+    section: "moduleLinks",
+    id: "module-links",
+    title: "Links of the modules",
+    label: "module links",
+    workflow: "module-links-monitor.yml",
+  },
+  {
+    section: "docsToc",
+    id: "docs-toc",
+    title: "Sidebars of the documentation",
+    label: "docs sidebar",
+    workflow: "docs-toc-monitor.yml",
+  },
+];
+
+/**
+ * What in this repository works with learnsync's data: the sections it reads
+ * ("changes" are the change files) and what old data means for it. None of them
+ * can see by itself that nothing new was found because the data is old, so the
+ * stale-data issue names the ones that are affected. A test fails when a workflow
+ * reads learnsync and is not listed here.
+ */
+export const DATA_READERS = [
+  {
+    name: "Learn URL Check",
+    workflow: "learn-url-check.yml",
+    sections: ["learn", "docs", "changes"],
+    effect:
+      '"no broken link found" means little, because the check can only report links that learnsync has already recorded as removed or moved.',
+  },
+  {
+    name: "Lab Registry Monitor",
+    workflow: "lab-registry-monitor.yml",
+    sections: ["learn", "docs", "moduleLinks"],
+    effect:
+      "new exercises, tutorials and demos on Learn are not found, and removed ones stay on the lab pages.",
+  },
+  {
+    name: "Course Ended Pages",
+    workflow: "course-ended-pages.yml",
+    sections: ["learn", "docs"],
+    effect:
+      "a page of a course that Microsoft renamed or marked as legacy or retired is not noticed.",
+  },
+  {
+    name: "Learn Course Tracker and Course Videos Monitor",
+    workflow: ["learn-courses-monitor.yml", "course-videos-monitor.yml"],
+    sections: ["learn"],
+    effect:
+      "the exam pages they suggest for a new course come from old learning paths and modules.",
+  },
+  {
+    name: "The course tools",
+    workflow: null,
+    sections: ["learn", "docs", "moduleLinks", "docsToc"],
+    effect:
+      "a course built now lacks the newest pages, so build it after the next good sync.",
+  },
+];
+
+/** The entries of DATA_READERS that a list of problems concerns. A problem without a section concerns them all. */
+export function affectedReaders(problems) {
+  return DATA_READERS.filter((reader) =>
+    problems.some((p) => !p.section || reader.sections.includes(p.section)),
+  );
+}
+
+/**
  * Is the data this run uses stale? `status` is learnsync's data/status.json (or
  * the same shape built from the validator's freshness in a full audit); `ledger`
  * is ledgerFreshness() of the change files (changes mode only, else null).
- * Stale means any of: no heartbeat, a Learn or docs heartbeat older than
+ * Stale means any of: no heartbeat, a heartbeat of one of the four sections older than
  * maxAgeDays (exactly maxAgeDays is still fresh), a sync whose latest run failed
  * after the last good heartbeat while that heartbeat is already older than
  * maxDataAgeHours (`syncRuns` is summarizeSyncRuns() output, null when the
@@ -683,11 +708,14 @@ export function learnsyncStaleness({
   maxAgeDays = DEFAULT_STALE_ALERT_DAYS,
   maxDataAgeHours = 48,
   ledgerMaxAgeDays = 10,
+  repo = "mscerts/learnsync",
 } = {}) {
   const problems = [];
   const facts = {
     learnAt: null,
     docsAt: null,
+    moduleLinksAt: null,
+    docsTocAt: null,
     docsComplete: null,
     ledgerLearnAt: ledger?.learn?.stamp ?? null,
     ledgerDocsAt: ledger?.docs?.stamp ?? null,
@@ -699,15 +727,17 @@ export function learnsyncStaleness({
       since: null,
     });
   } else {
-    for (const [section, label] of [
-      ["learn", "Learn"],
-      ["docs", "docs"],
-    ]) {
+    for (const { section, id, title, label, workflow } of HEARTBEAT_SECTIONS) {
+      // the runs of the other two syncs are listed further down in the issue
+      const runs = workflow
+        ? ` See [its runs](https://github.com/${repo}/actions/workflows/${workflow}).`
+        : "";
       const at = Date.parse(status[section]?.generatedAt ?? "");
       if (Number.isNaN(at)) {
         problems.push({
-          id: `${section}-heartbeat-missing`,
-          text: `**${label} data:** learnsync has no ${label} heartbeat (\`${section}.generatedAt\` in \`data/status.json\`), so no ${label} sync can be shown to have finished.`,
+          id: `${id}-heartbeat-missing`,
+          section,
+          text: `**${title}:** learnsync has no ${label} heartbeat (\`${section}.generatedAt\` in \`data/status.json\`), so no ${label} sync can be shown to have finished.${runs}`,
           since: null,
         });
         continue;
@@ -716,8 +746,9 @@ export function learnsyncStaleness({
       facts[`${section}At`] = iso;
       if (now - at > maxAgeDays * DAY_MS) {
         problems.push({
-          id: `${section}-old`,
-          text: `**${label} data:** the last good ${label} sync finished ${utcStamp(iso)} (${roundDays(now - at)} days ago; the limit is ${maxAgeDays}).`,
+          id: `${id}-old`,
+          section,
+          text: `**${title}:** the last good ${label} sync finished ${utcStamp(iso)} (${roundDays(now - at)} days ago; the limit is ${maxAgeDays}).${runs}`,
           since: iso,
         });
       }
@@ -731,6 +762,7 @@ export function learnsyncStaleness({
       const label = failed.section === "learn" ? "Learn" : "docs";
       problems.push({
         id: `${failed.section}-sync-failed`,
+        section: failed.section,
         text: `**${label} sync failed:** the latest ${failed.label} ${describeRun(failed.run)}, after the last good ${label} sync${failed.heartbeat ? ` (${utcStamp(failed.heartbeat)})` : ""}, so nothing has refreshed the ${label} data since.`,
         since: failed.run.at ?? null,
       });
@@ -748,6 +780,7 @@ export function learnsyncStaleness({
         .map(([n, what]) => `${n} ${what}`);
       problems.push({
         id: "docs-incomplete",
+        section: "docs",
         text: `**Docs index incomplete:** the latest docs sync${facts.docsAt ? ` (${utcStamp(facts.docsAt)})` : ""} reports \`docs.complete: false\`${counts.length ? ` (${counts.join(", ")})` : ""}. Its removal detection was off, so recent docs removals and moves may be missing from the change files.`,
         since: facts.docsAt,
       });
@@ -761,6 +794,7 @@ export function learnsyncStaleness({
     if (!f?.stale) continue;
     problems.push({
       id: `${family}-changes-stale`,
+      section: "changes",
       text:
         f.stamp === null
           ? `**Change files (${label}):** no refresh stamp (\`sources.${family}\` is null), so "no change recorded" says nothing about ${label} links.`
@@ -874,7 +908,7 @@ export function buildStaleReport({
   const lines = [];
   if (kind === "issue") {
     lines.push(
-      `The weekly Learn URL Check takes its data from ${repoLink}, and that data is stale. While it is, "no broken link found" means little: the check can only report links that learnsync has already recorded as removed or moved.`,
+      `Several checks of this repository take their data about Microsoft Learn from ${repoLink}, and that data is stale. The Learn URL Check looks at its age for all of them.`,
       "",
     );
   } else {
@@ -882,6 +916,12 @@ export function buildStaleReport({
   }
   lines.push(`### What is stale (${today})`, "");
   lines.push(...staleness.problems.map((p) => `- ${p.text}`));
+  lines.push("", "### What works with this data", "");
+  lines.push(
+    ...affectedReaders(staleness.problems).map(
+      (r) => `- **${r.name}:** ${r.effect}`,
+    ),
+  );
   lines.push("", "### What learnsync reports", "");
   if (runs) {
     for (const r of runs) {
@@ -923,7 +963,7 @@ export function buildStaleReport({
       "",
       `1. Open the failed run or issue above in ${repoLink} and fix its cause (a failsafe that needs a data or allowlist change, say). An incomplete docs index with no failed run is a backlog that the next syncs work off. Either way the first check that finds the data fresh closes this issue.`,
       `2. Watch ${repoLink} (Watch, Custom, Issues): its failure alerts are issues in that repository, so nobody sees them otherwise.`,
-      "3. Optional: the repository secret `HUB_DISPATCH_TOKEN` in learnsync (a token that may create repository dispatch events on this repository) only makes a successful sync trigger this check immediately. This alert does not need it: without the secret the check runs on its own Tuesday schedule and raises this issue the same way.",
+      "3. Optional: the repository secret `HUB_DISPATCH_TOKEN` in learnsync (a token that may create repository dispatch events on this repository) only makes a successful sync trigger this check immediately. This alert does not need it: without the secret the check runs on its own schedule (Tuesdays and Fridays) and raises this issue the same way.",
       "",
       "### What this check still did",
       "",
@@ -941,6 +981,8 @@ export function buildFreshComment({ staleness, today, runUrl = null }) {
   const parts = [
     `Learn heartbeat ${at(f.learnAt)}`,
     `docs heartbeat ${at(f.docsAt)}${f.docsComplete === true ? " (index complete)" : ""}`,
+    `module links ${at(f.moduleLinksAt)}`,
+    `docs sidebar ${at(f.docsTocAt)}`,
   ];
   if (f.ledgerLearnAt || f.ledgerDocsAt) {
     parts.push(
@@ -1264,8 +1306,8 @@ export function buildReport({
     const lines = [];
     lines.push(
       findings.length === 1
-        ? "The weekly Microsoft Learn URL check found **1** link that no longer works, points at removed content or has moved."
-        : `The weekly Microsoft Learn URL check found **${findings.length}** links that no longer work, point at removed content or have moved.`,
+        ? "The Microsoft Learn URL check found **1** link that no longer works, points at removed content or has moved."
+        : `The Microsoft Learn URL check found **${findings.length}** links that no longer work, point at removed content or have moved.`,
       "",
       changes
         ? `Checked against the [learnsync](https://github.com/${CONFIG.repo}) change files at commit \`${data.sha.slice(0, 7)}\` (Learn changes refreshed ${coverage.ledger.learnStamp ?? "never"}, docs changes refreshed ${coverage.ledger.docsStamp ?? "never"}). Entries learnsync verified within the last ${coverage.trustDays} days are reported as recorded (evidence \`changes-ledger\`); older, never verified and low-confidence entries were re-confirmed against the live site on ${today} (evidence \`live-probe\`).`
@@ -1305,7 +1347,7 @@ export function buildReport({
       "- **Removed modules** (the link redirects to *Browse all training*, a docs page or a learning path): remove the card, or find the module that replaced it. Do not leave the dead link in place.",
       "- **Moved pages** (the link answers HTTP 200 but redirects to a different page): if the suggested destination is the same content, update the URL to it; if it is a generic landing page or unrelated, find the right page or remove the link.",
       "- **Documentation pages**: search Learn for the page title; if the page moved, update the URL, otherwise remove the link.",
-      "- Lab pages must keep only verified hands-on exercises (see AGENTS.md, Lab Pages). Run `pnpm build` after editing.",
+      "- Lab pages must keep only verified hands-on exercises (see `docs/pages/labs.md`). Run `pnpm build` after editing.",
       "",
       "### Coverage of this run",
       "",
@@ -1544,6 +1586,7 @@ async function assessStaleData({ heartbeat, staleDays, today, runUrl }) {
     maxAgeDays: staleDays,
     maxDataAgeHours: CONFIG.maxDataAgeHours,
     ledgerMaxAgeDays: CONFIG.changesStaleDays,
+    repo: CONFIG.repo,
   });
   let issueBody = "";
   let commentBody = "";
@@ -1561,6 +1604,10 @@ async function assessStaleData({ heartbeat, staleDays, today, runUrl }) {
   }
   return {
     stale: staleness.stale,
+    // old module links or sidebars say nothing about a broken link
+    linksAffected: affectedReaders(staleness.problems).some(
+      (r) => r.workflow === "learn-url-check.yml",
+    ),
     problemIds: staleness.problems.map((p) => p.id),
     issueBody,
     commentBody,
@@ -1622,6 +1669,15 @@ function tryGit(args, opts) {
   }
 }
 
+/** learnsync's heartbeat in a checkout, or null when there is none to read (reported as a note and as a problem). */
+function readStatus(dir) {
+  try {
+    return JSON.parse(readFileSync(join(dir, "data", "status.json"), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Get learnsync for a source and import the parts of it that run needs.
  * cache: a full shallow clone and its validator and data. changes: a sparse,
@@ -1668,6 +1724,7 @@ async function loadLearnsync(source) {
         probe,
         canonicalPath: canonicalLib.canonicalPath,
         data: validate.loadData(join(dir, "data")),
+        status: readStatus(dir),
       };
     }
     if (!existsSync(join(dir, "scripts", "lib", "changes.mjs"))) {
@@ -1688,14 +1745,6 @@ async function loadLearnsync(source) {
       lib("live-probe.mjs"),
       lib("canonical.mjs"),
     ]);
-    let status = null;
-    try {
-      status = JSON.parse(
-        readFileSync(join(dir, "data", "status.json"), "utf8"),
-      );
-    } catch {
-      /* no heartbeat: reported as a note */
-    }
     return {
       source,
       dir,
@@ -1707,7 +1756,7 @@ async function loadLearnsync(source) {
       // throws ChangesFileError for a corrupt file: fail, never judge from it
       changes: changesLib.loadChanges(join(dir, "data")),
       missingChangeFiles,
-      status,
+      status: readStatus(dir),
     };
   } catch (err) {
     cleanup();
@@ -1817,6 +1866,8 @@ async function checkFromCache(ls, repoUrls, notes) {
           generatedAt: freshness.docsGeneratedAt,
           complete: freshness.docsComplete,
         },
+        moduleLinks: ls.status?.moduleLinks,
+        docsToc: ls.status?.docsToc,
       },
       ledger: null,
     },
@@ -1934,7 +1985,7 @@ async function runCheck() {
       ? `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`
       : null;
   console.log(
-    `Check source: ${source}${source === "changes" ? ` (change files only; the full audit runs ${FULL_AUDIT_RULE})` : " (full audit against the complete caches)"}`,
+    `Check source: ${source}${source === "changes" ? ` (change files only; the full audit is ${FULL_AUDIT_RULE})` : " (full audit against the complete caches)"}`,
   );
 
   await waitForSync(notes);
@@ -2067,7 +2118,7 @@ async function applyPlan(plan) {
 
   // the caveat is always there; the pointer only when an issue exists to point at
   const notes = [...plan.notes];
-  if (plan.stale.stale) {
+  if (plan.stale.linksAffected) {
     notes.push(
       `learnsync's data is stale, so this report may be incomplete${stale.number ? `: see #${stale.number}` : ""}.`,
     );
@@ -2224,7 +2275,7 @@ if (
   // used by the workflow: which source does this run use? (stdout: source=<x>, ready for $GITHUB_OUTPUT)
   const { source, lastFullAudit } = chooseSourceFromEnv(env);
   console.error(
-    `Event ${env.EVENT_NAME || "(none)"}, full_audit ${env.FULL_AUDIT || "(unset)"}, day of month ${new Date().getUTCDate()} (UTC), ${lastFullAudit ? `last full audit ${lastFullAudit}` : "no full audit on record"}: ${source === "cache" ? "full audit" : "change files"}`,
+    `Event ${env.EVENT_NAME || "(none)"}, full_audit ${env.FULL_AUDIT || "(unset)"}, ${new Date().toISOString().slice(0, 10)}, ${lastFullAudit ? `last full audit ${lastFullAudit}` : "no full audit on record"}: ${source === "cache" ? "full audit" : "change files"}`,
   );
   console.log(`source=${source}`);
 } else if (

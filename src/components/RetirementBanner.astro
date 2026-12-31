@@ -1,5 +1,6 @@
 ---
 import { Aside } from "@components/docs";
+import { retirementNotice } from "@utils/retirement-notice.mjs";
 
 interface Props {
   retireDate: string;
@@ -9,98 +10,31 @@ interface Props {
   replacementName?: string;
   replacementArea?: string;
   replacementHref?: string;
-  betaNote?: string;
+  /** The certification the replacement leads to; whether that exam is still in beta comes from its badge. */
+  replacementCertification?: string;
   note?: string;
 }
 
-const {
-  retireDate,
-  certRetires,
-  certificationName,
-  replacementCode,
-  replacementName,
-  replacementArea,
-  replacementHref,
-  betaNote,
-  note,
-} = Astro.props;
-
-const href =
-  replacementHref ??
-  (replacementArea && replacementCode
-    ? `/certs/${replacementArea}/${replacementCode.toLowerCase()}/`
-    : undefined);
-
-// The wording is chosen when the site is built, not in the visitor's browser: a page
-// only flips from "is being retired" to "was retired" on the first deploy after
-// retireDate. The cut-off is the same one scripts/retiring-exam-check.mjs uses: the
-// exam counts as retired once retireDate is yesterday (UTC) or earlier. A retireDate
-// that cannot be parsed keeps the "is being retired" wording.
-const MONTHS = [
-  "january",
-  "february",
-  "march",
-  "april",
-  "may",
-  "june",
-  "july",
-  "august",
-  "september",
-  "october",
-  "november",
-  "december",
-];
-
-function parseRetireDate(value: string): number | null {
-  const match = value.match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);
-  if (!match) return null;
-  const month = MONTHS.indexOf(match[1].toLowerCase());
-  if (month === -1) return null;
-  return Date.UTC(Number(match[3]), month, Number(match[2]));
-}
-
-const retireTime = parseRetireDate(retireDate);
-const now = new Date();
-const todayUtc = Date.UTC(
-  now.getUTCFullYear(),
-  now.getUTCMonth(),
-  now.getUTCDate(),
+const { lead, replacement, status, renewal, closing } = retirementNotice(
+  Astro.props,
 );
-const retired = retireTime !== null && retireTime < todayUtc;
-
-// The closing sentence is dropped once the exam is retired, unless a custom note is passed.
-const closingNote =
-  note ??
-  (retired
-    ? null
-    : "Microsoft Learn always takes a while to update with certification retirements so don't panic if you can't see it there yet.");
 ---
 
 <Aside type="caution">
-  <p>
-    {retired
-      ? certRetires
-        ? `Exam and its certification${certificationName ? `, ${certificationName},` : ""} were retired on ${retireDate}.`
-        : `The exam was retired on ${retireDate}. The certification remains, meaning you can renew it if you already have it.`
-      : certRetires
-        ? `Exam and its certification${certificationName ? `, ${certificationName},` : ""} are being retired on ${retireDate}.`
-        : `The exam is being retired on ${retireDate}. The certification will remain, meaning you can renew it if you already have it.`}
-  </p>
+  <p>{lead}</p>
 
-  {href && replacementCode ? (
+  {replacement ? (
     <p>
-      {retired ? "It was replaced by " : "It will be replaced by "}
-      <a href={href}>
-        {replacementCode}
-        {replacementName ? `: ${replacementName}` : ""}
-      </a>
-      .
+      {replacement.before}
+      <a href={replacement.href}>{replacement.label}</a>.
     </p>
   ) : null}
 
-  {betaNote ? <p>{betaNote}</p> : null}
+  {status ? <p>{status}</p> : null}
+
+  {renewal ? <p>{renewal}</p> : null}
 
   <slot />
 
-  {closingNote ? <p>{closingNote}</p> : null}
+  {closing ? <p>{closing}</p> : null}
 </Aside>

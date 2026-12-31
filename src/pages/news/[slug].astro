@@ -7,7 +7,8 @@ import SocialShare from "@components/ui/buttons/SocialShare.astro";
 import Giscus from "@components/ui/comments/Giscus.astro";
 import { Aside } from "@components/docs";
 import { Image, getImage } from "astro:assets";
-import { capitalize, formatDate } from "@utils/utils";
+import { tagName } from "@utils/news-tag.mjs";
+import { formatDate } from "@utils/utils";
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import { OG, SITE } from "@data/constants";
@@ -120,7 +121,7 @@ const fallbackSocialImage = await getImage({
                   {post.data.authors.map((a) => a.name).join(" & ")}
                 </span>
                 {/* Post metadata */}
-                <ul class="text-xs text-neutral-500">
+                <ul class="text-xs text-neutral-600">
                   <li
                     class="relative inline-block pe-6 before:absolute before:end-2 before:top-1/2 before:size-1 before:-translate-y-1/2 before:rounded-full before:bg-neutral-300 last:pe-0 last-of-type:before:hidden dark:text-neutral-400 dark:before:bg-neutral-600"
                   >
@@ -185,7 +186,7 @@ const fallbackSocialImage = await getImage({
                 href={`/news/tag/${tag.toLowerCase()}/`}
                 class="inline-flex items-center gap-x-1.5 rounded-lg bg-neutral-400/30 px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-neutral-400/50 dark:bg-neutral-700/60 dark:text-neutral-300 dark:hover:bg-neutral-700/80"
               >
-                {capitalize(tag)}
+                {tagName(tag)}
               </a>
             ))
           }

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Writes the beta exam note of an exam page: the `:::note` box with the beta
- * timeline that goes directly after the beta `:::tip` (AGENTS.md, "Beta Exam
- * Pages"). The dates are calculated from the day the beta period began and the
- * wording follows the state of the Skills Hub announcement. Nothing is fetched
+ * timeline that goes directly after the beta `:::tip`
+ * (docs/pages/beta-exams.md). The dates are calculated from the day the beta
+ * period began and the wording follows the state of the Skills Hub announcement. Nothing is fetched
  * and nothing is written: the note (or the dates) go to stdout, and nothing else
  * does, so the output can be piped or pasted into the page.
  *

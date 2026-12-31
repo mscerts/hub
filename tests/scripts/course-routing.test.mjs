@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildCourse, routePicks } from "../../scripts/lib/course-build.mjs";
+import {
+  auditBuiltCourse,
+  buildCourse,
+  routePicks,
+} from "../../scripts/lib/course-build.mjs";
 import { validateCourse } from "../../scripts/lib/course-format.mjs";
 import { gateJudged } from "../../scripts/lib/course-gates.mjs";
 import { guideOf, scopeOf } from "./helpers/example-candidates.mjs";
@@ -278,6 +282,7 @@ test("the builder shows a page once, under the task where it fits best, and the 
       kind: "docs",
       shownUnder: original.task.key,
       alsoFits: [copy.task.key],
+      coreFor: [],
     },
   );
 });
@@ -305,7 +310,7 @@ const unitRow = (path, over = {}, itemOver = {}) =>
     },
   );
 
-test("a module stays in the first skill group where it was accepted, even when it fits a later group better", () => {
+test("a module goes to the earliest skill group where it is core, so an earlier supporting pick cannot steal it", () => {
   const result = routeGroups({
     "d/g1/t2": [
       moduleRow("/training/modules/m", {
@@ -315,17 +320,26 @@ test("a module stays in the first skill group where it was accepted, even when i
     ],
     "d/g2/t1": [moduleRow("/training/modules/m")],
   });
-  assert.deepEqual(pathsAt(result, "d/g1/t2"), ["/training/modules/m"]);
-  assert.deepEqual(pathsAt(result, "d/g2/t1"), []);
+  assert.deepEqual(pathsAt(result, "d/g2/t1"), ["/training/modules/m"]);
+  assert.deepEqual(pathsAt(result, "d/g1/t2"), []);
   assert.deepEqual(result.repeats, [
     {
       path: "/training/modules/m",
       title: "Module /training/modules/m",
       kind: "module",
-      shownUnder: "d/g1/t2",
-      alsoFits: ["d/g2/t1"],
+      shownUnder: "d/g2/t1",
+      alsoFits: ["d/g1/t2"],
+      coreFor: [],
     },
   ]);
+
+  // when core in both groups (or non-core in both groups), the earliest skill group still wins
+  const bothCore = routeGroups({
+    "d/g1/t2": [moduleRow("/training/modules/m")],
+    "d/g2/t1": [moduleRow("/training/modules/m")],
+  });
+  assert.deepEqual(pathsAt(bothCore, "d/g1/t2"), ["/training/modules/m"]);
+  assert.deepEqual(pathsAt(bothCore, "d/g2/t1"), []);
 });
 
 test("inside that first group the page rules still choose the task: core before supporting", () => {
@@ -344,8 +358,8 @@ test("inside that first group the page rules still choose the task: core before 
   assert.deepEqual(result.repeats[0].alsoFits, ["d/g1/t1", "d/g2/t1"]);
 });
 
-test("the fundamentals of a group count as that group: a module in the fundamentals of group 1 is not repeated in group 2", () => {
-  const result = routePicks({
+test("a module in group 1 fundamentals does not steal a core pick from group 2, while non-core stays in group 1", () => {
+  const coreInLater = routePicks({
     accepted: accepted({
       "d/g1/@foundations": [
         moduleRow("/training/modules/m", {
@@ -357,10 +371,150 @@ test("the fundamentals of a group count as that group: a module in the fundament
     }),
     taskKeys: ["d/g1/@foundations", "d/g1/t1", "d/g2/t1"],
   });
-  assert.deepEqual(pathsAt(result, "d/g1/@foundations"), [
+  assert.deepEqual(pathsAt(coreInLater, "d/g2/t1"), ["/training/modules/m"]);
+  assert.deepEqual(pathsAt(coreInLater, "d/g1/@foundations"), []);
+
+  const nonCoreInLater = routePicks({
+    accepted: accepted({
+      "d/g1/@foundations": [
+        moduleRow("/training/modules/m", {
+          class: "foundation",
+          why: "Theory.",
+        }),
+      ],
+      "d/g2/t1": [
+        moduleRow("/training/modules/m", {
+          class: "supporting",
+          relation: "prerequisite",
+        }),
+      ],
+    }),
+    taskKeys: ["d/g1/@foundations", "d/g1/t1", "d/g2/t1"],
+  });
+  assert.deepEqual(pathsAt(nonCoreInLater, "d/g1/@foundations"), [
     "/training/modules/m",
   ]);
-  assert.deepEqual(pathsAt(result, "d/g2/t1"), []);
+  assert.deepEqual(pathsAt(nonCoreInLater, "d/g2/t1"), []);
+});
+
+test("a documentation page that only introduces several skill groups stands in the first of them, not in the thinnest", () => {
+  const introduction = () =>
+    row("/azure/what-is", { class: "foundation", why: "Concept." });
+  const result = routePicks({
+    accepted: accepted({
+      "d/g1/@foundations": [
+        introduction(),
+        row("/azure/one", { class: "foundation", why: "Concept." }),
+        row("/azure/two", { class: "foundation", why: "Concept." }),
+      ],
+      "d/g8/@foundations": [introduction()],
+    }),
+    taskKeys: ["d/g1/@foundations", "d/g1/t1", "d/g8/@foundations", "d/g8/t1"],
+  });
+  assert.ok(pathsAt(result, "d/g1/@foundations").includes("/azure/what-is"));
+  assert.deepEqual(pathsAt(result, "d/g8/@foundations"), []);
+});
+
+test("a non-core page accepted for both Fundamentals and a bare supporting task rescues the bare task instead of hiding it", () => {
+  const bare = routePicks({
+    accepted: accepted({
+      "d/g/@foundations": [
+        row("/azure/shared", { class: "foundation", why: "Concept." }),
+      ],
+      "d/g/t1": [
+        row("/azure/shared", { class: "supporting", relation: "prerequisite" }),
+      ],
+    }),
+    taskKeys: ["d/g/@foundations", "d/g/t1"],
+  });
+  assert.deepEqual(pathsAt(bare, "d/g/t1"), ["/azure/shared"]);
+  assert.deepEqual(pathsAt(bare, "d/g/@foundations"), []);
+
+  // once the task already has a pick of its own, Fundamentals keeps the shared page
+  const covered = routePicks({
+    accepted: accepted({
+      "d/g/@foundations": [
+        row("/azure/shared", { class: "foundation", why: "Concept." }),
+      ],
+      "d/g/t1": [
+        row("/azure/own"),
+        row("/azure/shared", { class: "supporting", relation: "prerequisite" }),
+      ],
+    }),
+    taskKeys: ["d/g/@foundations", "d/g/t1"],
+  });
+  assert.deepEqual(pathsAt(covered, "d/g/@foundations"), ["/azure/shared"]);
+  assert.deepEqual(pathsAt(covered, "d/g/t1"), ["/azure/own"]);
+});
+
+test("auditBuiltCourse flags bare tasks (0 picks and 0 overlaps), tasks that no page covers and heavy tasks (>threshold picks)", () => {
+  const manyPicks = Array.from({ length: 22 }, (_, i) => ({
+    target: { kind: "docs", path: `/azure/p${i}` },
+  }));
+  const course = {
+    domains: [
+      {
+        title: "Domain 1",
+        groups: [
+          {
+            title: "Group 1",
+            tasks: [
+              { key: "d/g/bare", text: "Bare task", picks: [] },
+              {
+                key: "d/g/loose",
+                text: "Related pages only",
+                picks: [
+                  {
+                    target: { kind: "docs", path: "/azure/step" },
+                    class: "supporting",
+                  },
+                ],
+              },
+              {
+                key: "d/g/pointed",
+                text: "Related pages and a pointer",
+                picks: [
+                  {
+                    target: { kind: "docs", path: "/azure/other-step" },
+                    class: "supporting",
+                  },
+                ],
+                docOverlaps: [
+                  { path: "/azure/p0", title: "P", shownUnder: "d/g/heavy" },
+                ],
+              },
+              {
+                key: "d/g/overlap",
+                text: "Covered by overlap",
+                picks: [],
+                overlaps: [
+                  {
+                    path: "/training/modules/m",
+                    title: "M",
+                    shownUnder: "d/g/heavy",
+                  },
+                ],
+              },
+              { key: "d/g/heavy", text: "Heavy task", picks: manyPicks },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const audit = auditBuiltCourse(course);
+  assert.deepEqual(
+    audit.bareTasks.map((t) => t.key),
+    ["d/g/bare"],
+  );
+  assert.deepEqual(
+    audit.looseTasks.map((t) => [t.key, t.group, t.domain]),
+    [["d/g/loose", "Group 1", "Domain 1"]],
+  );
+  assert.deepEqual(
+    audit.heavyTasks.map((t) => [t.key, t.count]),
+    [["d/g/heavy", 22]],
+  );
 });
 
 test("a documentation page is not subject to the first-group rule: it stays where it fits best", () => {
@@ -539,6 +693,49 @@ test("through the builder: a task with no module of its own points to the module
   );
 });
 
+test("through the builder: a task with nothing but supporting pages also points to the page that covers it", () => {
+  const course = (cls) => {
+    const result = build((items) => {
+      const holder = items.find(
+        (i) =>
+          i.target.kind === "module" &&
+          i.task.key === "networking/configure/t0" &&
+          i.gate.class === "core",
+      );
+      const own = items.find(
+        (i) =>
+          i.task.key === "networking/configure/t1" &&
+          i.target.kind === "module",
+      );
+      const loose = structuredClone(own);
+      loose.gate = { ...loose.gate, class: "supporting", relation: "deeper" };
+      const copy = structuredClone(holder);
+      copy.task = own.task;
+      copy.gate = {
+        ...copy.gate,
+        class: cls,
+        ...(cls === "supporting" ? { relation: "deeper" } : {}),
+      };
+      return [...items.filter((i) => i !== own), loose, copy];
+    });
+    assert.equal(result.ok, true, result.problems.join("\n"));
+    return result.course.domains
+      .flatMap((d) => d.groups.flatMap((g) => g.tasks))
+      .find((t) => t.key === "networking/configure/t1");
+  };
+  const covered = course("core");
+  assert.deepEqual(
+    covered.picks.filter((p) => p.target.kind === "module").map((p) => p.class),
+    ["supporting"],
+  );
+  assert.deepEqual(
+    covered.overlaps.map((o) => [o.path, o.shownUnder]),
+    [["/training/modules/manage-traffic-routes", "networking/configure/t0"]],
+  );
+  // one more page that is only related to the task is not worth a pointer
+  assert.equal(course("supporting").overlaps, undefined);
+});
+
 test("a page the maintainer pinned is shown under that task, whatever the rules would choose", () => {
   const pin = { gate: { pinned: true } };
   // a documentation page: core under t1 would win, the pinned supporting row under t3 does
@@ -555,6 +752,7 @@ test("a page the maintainer pinned is shown under that task, whatever the rules 
       kind: "docs",
       shownUnder: "d/g/t3",
       alsoFits: ["d/g/t1"],
+      coreFor: ["d/g/t1"],
     },
   ]);
   // a module: the first skill group where it was accepted would win, the pinned row in a later group does

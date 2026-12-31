@@ -22,13 +22,16 @@ import { EXAM_AREAS } from "./lib/areas.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const DESCRIPTION =
   "A collection of Microsoft Learn modules and documentation pages, based on the study guide.";
+/** The same card when the course follows a blueprint survey, because the exam has no study guide yet (docs/courses.md). */
+export const SURVEY_DESCRIPTION =
+  "A collection of Microsoft Learn modules and documentation pages, based on the skills in Microsoft's blueprint survey.";
 
 /** The address of an exam's course page. */
 export const coursePath = (code) => `/certs/courses/${code.toLowerCase()}/`;
 
-/** The card, as one MDX line (without indentation). */
-export const courseCard = (code) =>
-  `<LinkCard title="${code} Study Guide Course" href="${coursePath(code)}" description="${DESCRIPTION}"/>`;
+/** The card, as one MDX line (without indentation); `survey` for a course that follows a blueprint survey. */
+export const courseCard = (code, { survey = false } = {}) =>
+  `<LinkCard title="${code} Study Guide Course" href="${coursePath(code)}" description="${survey ? SURVEY_DESCRIPTION : DESCRIPTION}"/>`;
 
 const isCard = (line) => line.trimStart().startsWith("<LinkCard");
 const LEARN_COURSE = /^\s*<LinkCard\s+title="Microsoft Learn"(?=[\s/>]|$)/;
@@ -123,23 +126,23 @@ export function hasCard(text, code) {
 }
 
 /** The page text with the card added in its place (unchanged when the page has it or has no Text tab). */
-export function withCard(text, code) {
+export function withCard(text, code, options) {
   if (cardStatus(text, code) !== "missing") return text;
   const eol = text.includes("\r\n") ? "\r\n" : "\n";
   const lines = text.split(/\r?\n/);
   const place = cardPlace(lines, textTab(lines));
-  lines.splice(place.line, 0, `${place.indent}${courseCard(code)}`);
+  lines.splice(place.line, 0, `${place.indent}${courseCard(code, options)}`);
   return lines.join(eol);
 }
 
-/** `Map<code, file>` of the exam pages of src/content/docs. */
+/** `Map<code, file>` of the exam pages of src/content/docs (four digits: an exam that has only a blueprint survey). */
 export function examPages(base = root) {
   const pages = new Map();
   for (const area of EXAM_AREAS) {
     const dir = join(base, "src/content/docs", area);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir))
-      if (/^[A-Z]{2,3}-\d{3}\.mdx$/.test(name))
+      if (/^[A-Z]{2,3}-\d{3,4}\.mdx$/.test(name))
         pages.set(name.replace(/\.mdx$/, ""), join(dir, name));
   }
   return pages;
@@ -153,7 +156,7 @@ export function courseCodes(base = root) {
   const dir = join(base, "src/content/docs/courses");
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
-    .filter((name) => /^[a-z]{2,3}-\d{3}\.mdx$/.test(name))
+    .filter((name) => /^[a-z]{2,3}-\d{3,4}\.mdx$/.test(name))
     .filter(
       (name) =>
         !/^draft:\s*true\s*$/m.test(
@@ -162,6 +165,15 @@ export function courseCodes(base = root) {
     )
     .map((name) => name.replace(/\.mdx$/, "").toUpperCase())
     .sort();
+}
+
+/** Whether the course of an exam follows a blueprint survey (`inputs.survey` of its course file). */
+export function followsSurvey(code, base = root) {
+  const file = join(base, "src/data_files/courses", `${code}.json`);
+  return (
+    existsSync(file) &&
+    JSON.parse(readFileSync(file, "utf8")).inputs?.survey !== undefined
+  );
 }
 
 /**
@@ -207,7 +219,12 @@ function main(argv) {
       );
       continue;
     }
-    writeFileSync(p.file, withCard(readFileSync(p.file, "utf8"), p.code));
+    writeFileSync(
+      p.file,
+      withCard(readFileSync(p.file, "utf8"), p.code, {
+        survey: followsSurvey(p.code),
+      }),
+    );
     added++;
   }
   console.log(`Added ${added} card(s).`);

@@ -1,0 +1,2141 @@
+{
+  "schemaVersion": 1,
+  "code": "MB-500",
+  "decisions": [
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/@foundations",
+      "target": "/training/modules/build-edt-enums-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural EDT and enum module belongs under element designers rather than Visual Studio fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/create-and-manage-extension-models",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/extensibility-home-page",
+      "decision": "reject",
+      "reason": "Hub landing page of links with no standalone instructional content",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/create-and-manage-extension-models",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/extensibility-roadmap",
+      "decision": "reject",
+      "reason": "Outdated historical overlayering-to-extensions migration schedule",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/create-and-manage-extension-models",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/map-extensions",
+      "decision": "reject",
+      "reason": "Table map extension belongs under Create and extend views, queries, and maps",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/create-and-manage-extension-models",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/refactoring-over-layering",
+      "decision": "reject",
+      "reason": "Outdated overlayering refactoring procedure from legacy migration era",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/create-and-manage-extension-models",
+      "target": "/training/modules/build-tables-finance-operations",
+      "decision": "reject",
+      "reason": "Data model module belongs in Design and develop AOT elements rather than Visual Studio extension models",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/create-and-manage-extension-models",
+      "target": "/training/modules/develop-object-oriented-code-finance-operations",
+      "decision": "reject",
+      "reason": "Object-oriented X++ module belongs in Develop object-oriented code rather than Visual Studio extension models",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/create-elements-by-using-element-designers",
+      "target": "/training/modules/build-workspaces-finance-operations",
+      "decision": "reject",
+      "reason": "Workspaces and KPIs module belongs under Create and extend operational workspaces",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/customize-finance-and-operations-apps-by-using-visual-studio/manage-metadata-by-using-application-explorer",
+      "target": "/training/modules/customize-visual-studio-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/@foundations",
+      "target": "/azure/devops/artifacts/artifacts-key-concepts",
+      "decision": "reject",
+      "reason": "Azure Artifacts package feeds are a different product from F&O project artifacts in source control",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/@foundations",
+      "target": "/azure/devops/artifacts/concepts/feeds",
+      "decision": "reject",
+      "reason": "Azure Artifacts package feeds are not what MB-500 means by Visual Studio project artifacts",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/@foundations",
+      "target": "/azure/devops/artifacts/start-using-azure-artifacts",
+      "decision": "reject",
+      "reason": "Azure Artifacts package management getting-started page is out of scope for F&O source control",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/@foundations",
+      "target": "/training/modules/design-deployment-finance-operations",
+      "decision": "reject",
+      "reason": "Solution design and deployment module is too tangential for version control fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/create-check-out-review-and-check-in-code",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-tools/git-intro",
+      "decision": "accept",
+      "class": "core",
+      "title": "X++ in Git",
+      "reason": "Covers managing X++ source code in Git alongside Azure DevOps version control",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/maintain-project-artifacts",
+      "target": "/training/modules/build-forms-optimize-finance-operations",
+      "decision": "reject",
+      "reason": "Form building and optimization module belongs in Create and extend UI elements, not version control",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/maintain-project-artifacts",
+      "target": "/training/modules/create-classes-finance-operations",
+      "decision": "reject",
+      "reason": "X++ classes module belongs in Develop object-oriented code, not version control",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "apply-developer-tools/manage-source-code-and-artifacts-by-using-microsoft-azure-de/maintain-project-artifacts",
+      "target": "/training/modules/extend-elements-finance-operations",
+      "decision": "reject",
+      "reason": "Table and form extension module belongs in AOT development rather than version control",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/behavioral-properties-data-entities",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities-data-packages",
+      "decision": "reject",
+      "reason": "Data management overview belongs in Implement data management rather than AOT data model fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-integration-data-entity",
+      "decision": "reject",
+      "reason": "Integration mechanics overview belongs in Evaluate data integration patterns rather than AOT data model",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-data-home-page",
+      "decision": "reject",
+      "reason": "X++ data manipulation overview belongs in Develop X++ code rather than AOT data model fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/maps-as-interfaces",
+      "decision": "reject",
+      "reason": "Procedural table map extension guide belongs under Create and extend views, queries, and maps",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/@foundations",
+      "target": "/training/modules/explore-finance-operations-apps-integration-concepts",
+      "decision": "reject",
+      "reason": "Integration concepts module belongs in Integrate and manage data solutions rather than AOT data model",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/@foundations",
+      "target": "/training/modules/work-data-management-finance-operations",
+      "decision": "reject",
+      "reason": "Data management workspace module belongs in Implement data management rather than AOT data model",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities-data-packages",
+      "decision": "reject",
+      "reason": "Data management overview belongs in Domain 6 Implement data management",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-integration-data-entity",
+      "decision": "reject",
+      "reason": "Synchronous and asynchronous integration overview belongs in Domain 6 integration patterns",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/data-task-automation",
+      "decision": "reject",
+      "reason": "Data task automation is for automated data validation testing, not creating or extending entities",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-tools/design-best-practices",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "title": "Design principles and best practices for data entities",
+      "reason": "Design principles and naming guidelines for creating and extending data entities",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/archive-custom-add-fields",
+      "decision": "reject",
+      "reason": "Specialized archiving customization scenario beyond general data entity development",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/training/modules/data-integrations-finance-operations",
+      "decision": "reject",
+      "reason": "Asynchronous integration module belongs in Domain 6 rather than AOT data entity creation",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/training/modules/data-package-api-finance-operations",
+      "decision": "reject",
+      "reason": "Data management package API module belongs in Domain 6 rather than AOT data entity creation",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/training/modules/integrate-azure-finance-operations",
+      "decision": "reject",
+      "reason": "Azure and Power Platform integration module belongs in Domain 6 rather than AOT data entity creation",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-data-entities",
+      "target": "/training/modules/work-data-management-finance-operations",
+      "decision": "reject",
+      "reason": "Data management workspace module belongs in Domain 6 Implement data management",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-tables",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data-edt",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-tables",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/customize-model-elements-extensions",
+      "decision": "reject",
+      "reason": "General Fleet Management extension model sample already covered in Create and manage extension models",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-tables",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/decimal-point-precision",
+      "decision": "reject",
+      "reason": "Specialized decimal precision extension for physical measurement fields beyond core exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-tables",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/financial/dimension-fk-edt-usage",
+      "decision": "reject",
+      "reason": "Narrow financial dimension foreign key EDT reference beyond general table development",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-tables",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/archive-custom-add-fields",
+      "decision": "reject",
+      "reason": "Specialized Dataverse archiving table customization beyond general table creation and extension",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-views-queries-and-maps",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/map-extensions",
+      "decision": "accept",
+      "class": "core",
+      "title": "Table map extension",
+      "reason": "Explains extending table maps with additional fields and methods in a model",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/create-and-extend-views-queries-and-maps",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/maps-as-interfaces",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "title": "Extend table maps that are used as interfaces",
+      "reason": "Covers extending table maps used as interfaces across tables",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/differentiate-between-tables-maps-views-queries-and-data-ent",
+      "target": "/training/modules/external-data-sources-finance-operations",
+      "decision": "reject",
+      "reason": "Report data stores module does not contrast tables, maps, views, queries, and data entities",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-the-data-model/differentiate-between-tables-maps-views-queries-and-data-ent",
+      "target": "/training/modules/work-data-management-finance-operations",
+      "decision": "reject",
+      "reason": "Data management module covers data entities only and does not contrast AOT data model elements",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-ui-elements/create-and-extend-forms",
+      "target": "/training/modules/extend-elements-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-ui-elements/create-and-use-label-files",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/extensible-edts",
+      "decision": "reject",
+      "reason": "EDT extensibility doc belongs under tables and EDTs rather than creating label files",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-ui-elements/create-custom-controls-and-style-sheets",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/user-interface/form-styles-patterns",
+      "decision": "reject",
+      "reason": "Form layout patterns belong under Create and extend forms rather than custom controls and style sheets",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-ui-elements/create-custom-controls-and-style-sheets",
+      "target": "/dynamics365/supply-chain/supply-chain-dev/production-floor-execution-styles",
+      "decision": "reject",
+      "reason": "Narrow Supply Chain Management shop-floor UI styling page beyond general MB-500 scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "design-and-develop-aot-elements/create-and-extend-ui-elements/create-custom-controls-and-style-sheets",
+      "target": "/training/modules/extend-elements-finance-operations",
+      "decision": "reject",
+      "reason": "Module covers standard form extensions and controls, not custom controls or style sheets",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/@foundations",
+      "target": "/training/modules/create-classes-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural class creation module belongs on Create and extend classes rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/@foundations",
+      "target": "/training/modules/explore-ecosystem-main-components-finance-operations",
+      "decision": "reject",
+      "reason": "High-level ecosystem overview is too broad for object-oriented X++ fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/@foundations",
+      "target": "/training/modules/extend-elements-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural AOT table and form extension module belongs in Domain 3 rather than OOP fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/add-attributes-or-modifiers-to-a-class",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/extensibility-attributes",
+      "decision": "accept",
+      "class": "core",
+      "title": "Attributes that make methods extensible",
+      "reason": "Documents extensibility attributes such as Hookable, Wrappable, and Replaceable in X++",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/add-attributes-or-modifiers-to-a-class",
+      "target": "/training/modules/create-classes-finance-operations",
+      "decision": "reject",
+      "reason": "Module does not specifically teach class attributes or access modifiers",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/add-attributes-or-modifiers-to-a-class",
+      "target": "/training/modules/develop-object-oriented-code-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Units Use attributes and Implement X++ scoping and access identifiers cover class attributes and modifiers",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/create-and-extend-classes",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/pricing-app73",
+      "decision": "reject",
+      "reason": "Outdated App 7.3 pricing extensibility article for one narrow functional area",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/create-and-extend-classes",
+      "target": "/training/modules/class-extensions-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/create-and-extend-classes",
+      "target": "/training/modules/create-classes-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/create-and-extend-classes",
+      "target": "/training/modules/explore-technical-architecture-finance-operations",
+      "decision": "reject",
+      "reason": "General architecture overview does not teach creating or extending X++ classes",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-attribute-classes",
+      "target": "/training/modules/class-extensions-finance-operations",
+      "decision": "reject",
+      "reason": "Uses ExtensionOf attribute but does not teach implementing custom attribute classes",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-attribute-classes",
+      "target": "/training/modules/explore-extensions-framework-finance-operations",
+      "decision": "reject",
+      "reason": "Covers event handler bindings rather than implementing custom attribute classes",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-event-handler-classes-and-delegates",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-events",
+      "decision": "accept",
+      "class": "core",
+      "title": "Events and delegates",
+      "reason": "X++ reference on event terminology, keywords, delegates, and event handlers",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-inheritance-and-abstraction-concept",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-inheritance",
+      "decision": "accept",
+      "class": "core",
+      "title": "X++ inheritance",
+      "reason": "X++ reference on creating subclasses, extending classes, and overriding methods",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-inheritance-and-abstraction-concept",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-interfaces",
+      "decision": "accept",
+      "class": "core",
+      "title": "X++ interfaces",
+      "reason": "X++ reference on defining and implementing interfaces for abstraction",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-inheritance-and-abstraction-concept",
+      "target": "/training/modules/develop-object-oriented-code-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "Units Explore inheritance and abstract classes and Interfaces directly teach inheritance and abstraction in X++",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-variable-scoping",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-variables-data-types",
+      "decision": "accept",
+      "class": "core",
+      "title": "X++ variables",
+      "reason": "X++ reference on declaring variables and their scope in X++",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-variable-scoping",
+      "target": "/training/modules/apply-basic-performance-optimization-finance-operations",
+      "decision": "reject",
+      "reason": "Performance optimization module belongs in Domain 7; OOP scoping is covered by Develop object-oriented code",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-object-oriented-code-and-implement-code-extensions/implement-variable-scoping",
+      "target": "/training/modules/develop-object-oriented-code-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Unit Implement X++ scoping and access identifiers teaches variable and member scoping",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/assess-the-extensibility-of-code-and-apply-design-patterns",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/writing-extensible-code",
+      "decision": "accept",
+      "class": "core",
+      "title": "Write extensible code",
+      "reason": "Covers responsibilities, design principles, and patterns for writing extensible X++ code",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/assess-the-extensibility-of-code-and-apply-design-patterns",
+      "target": "/training/modules/explore-extensions-framework-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/create-read-update-and-delete-crud-data",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-delete",
+      "decision": "accept",
+      "class": "core",
+      "title": "Delete data",
+      "reason": "X++ reference for deleting table records with delete, doDelete, and delete_from",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/create-read-update-and-delete-crud-data",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-insert",
+      "decision": "accept",
+      "class": "core",
+      "title": "Insert data",
+      "reason": "X++ reference for inserting records into tables with insert, doInsert, and insert_recordset",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/create-read-update-and-delete-crud-data",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-select-statement",
+      "decision": "accept",
+      "class": "core",
+      "title": "Select statement",
+      "reason": "X++ reference for select statements and querying table records",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/create-read-update-and-delete-crud-data",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-update",
+      "decision": "accept",
+      "class": "core",
+      "title": "Update data",
+      "reason": "X++ reference for updating table records with update, doUpdate, and update_recordset",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/create-read-update-and-delete-crud-data",
+      "target": "/training/modules/create-classes-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Units on data manipulation and inserting records teach X++ CRUD operations",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/create-read-update-and-delete-crud-data",
+      "target": "/training/modules/get-started-xpp-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Unit Use X++ to write SQL statements teaches CRUD data manipulation in X++",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/implement-common-structured-programming-constructs-of-x",
+      "target": "/training/modules/get-started-xpp-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/implement-transaction-scope-including-by-using-exception-han",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-transaction",
+      "decision": "accept",
+      "class": "core",
+      "title": "X++ transactional integrity",
+      "reason": "Covers ttsBegin, ttsCommit, ttsAbort, and forUpdate transaction scope rules in X++",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/develop-x-code/resolve-best-practice-warnings",
+      "target": "/training/modules/class-extensions-finance-operations",
+      "decision": "reject",
+      "reason": "Class extensions best-practices unit does not teach resolving compiler best practice warnings",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/@foundations",
+      "target": "/training/modules/build-reports-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural reporting module belongs in Implement reporting rather than framework fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/@foundations",
+      "target": "/training/modules/build-tables-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural table modeling module belongs in AOT data model rather than framework fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/@foundations",
+      "target": "/training/modules/class-extensions-finance-operations",
+      "decision": "reject",
+      "reason": "Class extensions and CoC belong in the OOP extensions group rather than app frameworks",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/@foundations",
+      "target": "/training/modules/create-classes-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural class creation module belongs in OOP code rather than framework fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/@foundations",
+      "target": "/training/modules/explore-technical-architecture-finance-operations",
+      "decision": "reject",
+      "reason": "General architecture overview is too broad for app framework fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-batch-framework",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/perf-test/batch-para-multi-thread",
+      "decision": "accept",
+      "class": "core",
+      "title": "Batch parallelism and multi-threading in Dynamics 365 finance and operations apps",
+      "reason": "Developer guide to batch framework design patterns including batch bundling, top picking, and individual task modeling",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-batch-framework",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/sysadmin/batch-processing-overview",
+      "decision": "accept",
+      "class": "core",
+      "title": "Batch processing overview",
+      "reason": "Overview of batch processing concepts and architecture in finance and operations apps",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-batch-framework",
+      "target": "/training/modules/apply-basic-performance-optimization-finance-operations",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Unit Optimize and validate batch processing covers batch framework tuning",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-batch-framework",
+      "target": "/training/modules/describe-shared-features",
+      "decision": "reject",
+      "reason": "Fundamentals user-level batch overview belongs in @foundations, not developer batch framework implementation",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-batch-framework",
+      "target": "/training/modules/design-deployment-finance-operations",
+      "decision": "reject",
+      "reason": "High-level frameworks overview does not teach implementing the batch framework",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-batch-framework",
+      "target": "/training/modules/explore-extensions-framework-finance-operations",
+      "decision": "reject",
+      "reason": "Extension framework module does not cover implementing the batch framework",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-batch-framework",
+      "target": "/training/modules/integration-concepts-finance-operations",
+      "decision": "reject",
+      "reason": "Batch OData API is for external OData batch requests, not the X++ batch processing framework",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-sysextensionserializer-framework",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/register-subclass-factory-methods",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "title": "Register subclasses for factory methods",
+      "reason": "Shows registering extension subclasses via SysExtension factory attributes in X++",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-sysextensionserializer-framework",
+      "target": "/training/modules/design-deployment-finance-operations",
+      "decision": "reject",
+      "reason": "High-level frameworks overview does not cover SysExtensionSerializer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-sysextensionserializer-framework",
+      "target": "/training/modules/explore-extensions-framework-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-sysoperation-framework",
+      "target": "/training/modules/design-deployment-finance-operations",
+      "decision": "reject",
+      "reason": "High-level frameworks overview does not teach implementing the SysOperation framework",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-workflow-framework",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-checklist",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "title": "Workflow type checklist",
+      "reason": "Step-by-step developer checklist for building a new workflow type",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-workflow-framework",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/organization-administration/workflow-type-create",
+      "decision": "accept",
+      "class": "core",
+      "title": "Create a workflow type",
+      "reason": "Developer guide to creating custom workflow types and related AOT elements",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/implement-finance-and-operations-app-framework-functionality/implement-the-workflow-framework",
+      "target": "/training/modules/design-deployment-finance-operations",
+      "decision": "reject",
+      "reason": "High-level frameworks overview does not teach implementing the workflow framework",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/perform-testing/@foundations",
+      "target": "/training/modules/perform-uat-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural UAT and RSAT module belongs on Run unit tests in Test Explorer rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "develop-and-test-code/perform-testing/create-unit-tests-by-using-the-systest-framework-and-task-re",
+      "target": "/training/modules/explore-test-framework-tools-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/analytics/cfo-power-bi",
+      "decision": "reject",
+      "reason": "Prebuilt CFO Power BI content pack is functional end-user content rather than developer report design",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/dynamics365/finance/cash-bank-management/cash-overview-power-bi-content",
+      "decision": "reject",
+      "reason": "Prebuilt Cash overview Power BI content pack is functional Finance content rather than developer reporting",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/dynamics365/finance/general-ledger/financial-reporting-getting-started",
+      "decision": "reject",
+      "reason": "Duplicate of Financial reporting overview already included under Select reporting tools",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/training/modules/build-workspaces-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural workspace module belongs in Domain 3 UI elements rather than reporting fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/training/modules/configure-electronic-reporting-finance-operations",
+      "decision": "reject",
+      "reason": "Electronic reporting configuration belongs directly on Determine when to use a specific reporting tool",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/training/modules/configure-your-data-dynamics-365-finance-operations-apps",
+      "decision": "reject",
+      "reason": "Procedural data entities module belongs in Domain 3 rather than reporting fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/training/modules/configure-your-ui-dynamics-365-finance-operations-apps",
+      "decision": "reject",
+      "reason": "End-user UI personalization module (favorites, filters, dashboards) is not developer report design",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/training/modules/describe-general-ledger-cash-bank-management",
+      "decision": "reject",
+      "reason": "Functional accounting module for business users, wrong role for MB-500",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/@foundations",
+      "target": "/training/modules/setup-batch-jobs-finance-operations",
+      "decision": "reject",
+      "reason": "Admin batch job setup module is off-topic for report design fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/create-and-modify-finance-and-operations-apps-reports-by-usi",
+      "target": "/training/modules/work-analytics-reporting-finance-operations",
+      "decision": "reject",
+      "reason": "General inquiries and reports overview does not teach building Excel reports",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/create-modify-and-deploy-reports-in-finance-and-operations-a",
+      "target": "/training/modules/build-reports-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/create-modify-and-deploy-reports-in-finance-and-operations-a",
+      "target": "/training/modules/design-deployment-finance-operations",
+      "decision": "reject",
+      "reason": "Generic code deployment module does not cover SSRS report deployment",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/create-modify-and-deploy-reports-in-finance-and-operations-a",
+      "target": "/training/modules/role-security-finance-operations",
+      "decision": "reject",
+      "reason": "Role-based security module belongs in Domain 7; report security is covered in Explore reporting tools",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/determine-when-to-use-a-specific-reporting-tool-or-platform",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/analytics/electronic-reporting-embed-images-shapes",
+      "decision": "reject",
+      "reason": "Granular ER document formatting detail unrelated to selecting a reporting platform",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/determine-when-to-use-a-specific-reporting-tool-or-platform",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/analytics/er-troubleshoot-perf-issues-in-configurations",
+      "decision": "reject",
+      "reason": "ER runtime performance troubleshooting unrelated to selecting a reporting platform",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/design-create-and-revise-dynamics-365-reports/determine-when-to-use-a-specific-reporting-tool-or-platform",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/analytics/relative-path-data-bindings-er-models-format",
+      "decision": "reject",
+      "reason": "Granular ER formula binding detail unrelated to choosing a reporting tool",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/@foundations",
+      "target": "/dynamics365/finance/general-ledger/financial-reporting-getting-started",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/@foundations",
+      "target": "/training/modules/build-reports-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural report building module belongs in Design, create, and revise reports",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/@foundations",
+      "target": "/training/modules/build-workspaces-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural workspace building module belongs in Domain 3 UI elements",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/@foundations",
+      "target": "/training/modules/configure-electronic-reporting-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural Electronic Reporting configuration module belongs under choosing a reporting tool",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/@foundations",
+      "target": "/training/modules/describe-general-ledger-cash-bank-management",
+      "decision": "reject",
+      "reason": "Functional accounting and general ledger module for business users, wrong role for MB-500",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/@foundations",
+      "target": "/training/modules/prepare-data-migration-finance-operations",
+      "decision": "reject",
+      "reason": "Data migration module belongs in Domain 6 data integration rather than reporting fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/create-and-modify-report-data-sources-and-supporting-classes",
+      "target": "/training/modules/configure-electronic-reporting-finance-operations",
+      "decision": "reject",
+      "reason": "Functional ER barcode configuration is not X++ report data sources and supporting classes",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/differentiate-among-reporting-datastores",
+      "target": "/training/modules/external-data-sources-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-reporting/select-reporting-tools-in-finance-and-operations-apps/implement-reporting-security-requirements",
+      "target": "/dynamics365/fin-ops-core/fin-ops/analytics/financial-reporting-user-identity-requirements",
+      "decision": "reject",
+      "reason": "Financial Reporting admin user identity details rather than developer report security requirements",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/@foundations",
+      "target": "/training/modules/create-classes-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural class creation module is already directly on Implement global cache and singleton",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/apply-caching-mechanisms-for-tables-and-forms",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/user-interface/tile-list-caching-workspaces",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "title": "Tile and list caching for workspaces",
+      "reason": "Covers framework caching for workspace tiles and lists in finance and operations apps",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/apply-caching-mechanisms-for-tables-and-forms",
+      "target": "/training/modules/apply-basic-performance-optimization-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "Unit Identify and apply caching mechanisms directly teaches table and form caching optimization",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/assess-when-to-use-set-based-queries-or-row-based-queries",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/dev-ref/xpp-data/xpp-data-perf",
+      "decision": "accept",
+      "class": "core",
+      "title": "Conversion of operations from set-based to record-by-record",
+      "reason": "X++ reference on set-based vs record-by-record SQL operations and when set-based operations degrade",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/create-and-modify-temporary-tables-for-optimization-purposes",
+      "target": "/training/modules/explore-reporting-tools-finance-operations",
+      "decision": "reject",
+      "reason": "Reporting tools module does not teach optimizing with temporary tables",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/modify-queries-to-optimize-performance",
+      "target": "/training/modules/apply-basic-performance-optimization-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Unit Query optimization principles directly teaches optimizing X++ queries for performance",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/modify-queries-to-optimize-performance",
+      "target": "/training/modules/external-data-sources-finance-operations",
+      "decision": "reject",
+      "reason": "Report data stores module covers entity optimization in Group 7.3 rather than modifying X++ queries",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/apply-fundamental-performance-optimization-techniques/modify-queries-to-optimize-performance",
+      "target": "/training/modules/integrate-azure-finance-operations",
+      "decision": "reject",
+      "reason": "Azure integration module does not teach modifying X++ queries for performance",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/implement-security-policies-and-requirements/@foundations",
+      "target": "/dynamics365/guidance/business-processes/administer-to-operate-manage-system-access-security",
+      "decision": "reject",
+      "reason": "High-level business process stakeholder guidance, wrong role for developer security policies",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/implement-security-policies-and-requirements/@foundations",
+      "target": "/training/modules/explore-finance-operations-apps-integration-concepts",
+      "decision": "reject",
+      "reason": "Integration concepts module is too tangential for role-based security and XDS policies",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/implement-security-policies-and-requirements/create-and-extend-duties-and-roles",
+      "target": "/dynamics365/fin-ops-core/fin-ops/sysadmin/roles-violating-sod",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/implement-security-policies-and-requirements/implement-security-policies",
+      "target": "/training/modules/explore-reporting-tools-finance-operations",
+      "decision": "reject",
+      "reason": "Reporting tools module covers report security rather than XDS security policies",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/optimize-performance/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/perf-test/trace-parser",
+      "decision": "reject",
+      "reason": "Procedural Trace parser guide is directly on Capture traces and analyze traces by using Trace Parser",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/optimize-performance/@foundations",
+      "target": "/power-platform/developer/unified-experience/finance-operations-trace-parser",
+      "decision": "reject",
+      "reason": "Procedural UDE Trace parser guide is directly on Capture traces and analyze traces by using Trace Parser",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/optimize-performance/@foundations",
+      "target": "/training/modules/build-forms-optimize-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural form building module belongs in UI elements rather than performance optimization fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/optimize-performance/@foundations",
+      "target": "/training/modules/build-tables-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural data model module belongs in AOT tables rather than performance optimization fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/optimize-performance/@foundations",
+      "target": "/training/modules/external-data-sources-finance-operations",
+      "decision": "reject",
+      "reason": "Report data stores module is directly on Optimize performance for data entities rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/optimize-performance/@foundations",
+      "target": "/training/modules/performance-monitoring-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural performance tools module belongs directly on Capture traces and analyze traces by using Trace Parser",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "implement-security-and-optimize-performance/optimize-performance/create-and-modify-indexes-for-tables-and-views",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/extensibility/add-index",
+      "decision": "accept",
+      "class": "core",
+      "title": "Add indexes to tables through extension",
+      "reason": "Developer guide to adding indexes to tables through extension for query performance",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/@foundations",
+      "target": "/dynamics365/fin-ops-core/fin-ops/data-entities/company-data",
+      "decision": "reject",
+      "reason": "Dataverse company striping detail belongs to dual-write rather than general integration pattern fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/@foundations",
+      "target": "/training/modules/data-integrations-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural asynchronous integration module belongs on core integration tasks rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/@foundations",
+      "target": "/training/modules/explore-architecture-project-operations",
+      "decision": "reject",
+      "reason": "Dynamics 365 Project Operations architecture is a different Dynamics 365 sub-product",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/@foundations",
+      "target": "/training/modules/explore-finance-operations-apps-integration-concepts",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/@foundations",
+      "target": "/training/modules/explore-technical-architecture-finance-operations",
+      "decision": "reject",
+      "reason": "General technical architecture module is too broad for data integration pattern fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/@foundations",
+      "target": "/training/modules/harmonize-business-concepts-finance-operations-power-platform",
+      "decision": "reject",
+      "reason": "Business data harmonization belongs in Power Platform and Dataverse integration rather than general patterns",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/@foundations",
+      "target": "/training/modules/integration-concepts-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural synchronous integration module belongs on core integration tasks rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/contrast-data-integration-patterns",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-integration-data-entity",
+      "decision": "accept",
+      "class": "core",
+      "title": "Data management and integration by using data entities overview",
+      "reason": "Compares synchronous and asynchronous data entity integration mechanics",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/contrast-data-integration-patterns",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-overview",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "title": "Integration between finance and operations apps and third-party services",
+      "reason": "Contrasts the supported finance and operations data integration patterns and scenarios",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/contrast-data-integration-patterns",
+      "target": "/training/modules/integration-patterns-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Directly contrasts synchronous and asynchronous data integration patterns in finance and operations apps",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/select-an-appropriate-data-integration-api",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/service-protection-maximizing-api-throughput",
+      "decision": "reject",
+      "reason": "Runtime throttling throughput tuning subpage; Service protection API limits already covers limits",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/select-an-appropriate-data-integration-api",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/service-protection-monitoring",
+      "decision": "reject",
+      "reason": "Runtime throttling monitoring subpage beyond selecting an integration API",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/select-an-appropriate-data-integration-api",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/service-protection-retry-operations",
+      "decision": "reject",
+      "reason": "Runtime throttling retry handler subpage beyond selecting an integration API",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/select-an-appropriate-data-integration-api",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/office-integration/office-integration",
+      "decision": "reject",
+      "reason": "Office integration overview is already in @foundations and is not about API selection",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/evaluate-data-integration-patterns-and-scenarios/select-an-appropriate-data-integration-api",
+      "target": "/training/modules/describe-report-integration",
+      "decision": "reject",
+      "reason": "Fundamentals business-user overview does not guide developers in selecting integration APIs",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/dynamics365/fin-ops-core/fin-ops/data-entities/company-data",
+      "decision": "reject",
+      "reason": "Dataverse company striping is specific to dual-write rather than REST/SOAP/OData custom services",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/dynamics365/guidance/business-processes/administer-to-operate-manage-data-synchronization-overview",
+      "decision": "reject",
+      "reason": "Business process stakeholder planning guidance, wrong role for developer integration tasks",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/entra/identity-platform/permissions-consent-overview",
+      "decision": "reject",
+      "reason": "Generic Microsoft Entra ID permissions overview rather than F&O integration concepts",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/training/modules/data-package-api-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural package API module belongs on core integration tasks rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/training/modules/explore-architecture-project-operations",
+      "decision": "reject",
+      "reason": "Dynamics 365 Project Operations is a different Dynamics 365 sub-product",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/training/modules/explore-finance-operations-apps-integration-concepts",
+      "decision": "reject",
+      "reason": "Duplicate integration concepts module already included in Evaluate data integration patterns",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/training/modules/explore-technical-architecture-finance-operations",
+      "decision": "reject",
+      "reason": "General architecture module is too broad for service integration fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/training/modules/harmonize-business-concepts-finance-operations-power-platform",
+      "decision": "reject",
+      "reason": "Dual-write business concept mapping belongs in Power Platform integration rather than REST/SOAP/OData",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/training/modules/integrate-azure-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural Azure and Power Platform module belongs in Group 6.4 rather than service integration fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/@foundations",
+      "target": "/training/modules/integration-concepts-finance-operations",
+      "decision": "reject",
+      "reason": "Procedural synchronous integrations module belongs directly on the core tasks of this group",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/consume-external-web-services-by-using-restful-apis-and-simp",
+      "target": "/training/modules/integration-concepts-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-integration-concepts-and-solutions/implement-custom-services",
+      "target": "/training/modules/integrate-azure-finance-operations",
+      "decision": "reject",
+      "reason": "Azure Logic Apps integration module does not teach implementing X++ custom services",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/@foundations",
+      "target": "/training/modules/describe-shared-features",
+      "decision": "reject",
+      "reason": "General shared features overview belongs in framework fundamentals rather than data management",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/enable-change-tracking-for-entities",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/track-changes-fin-ops-virtual-table",
+      "decision": "reject",
+      "reason": "Dataverse virtual table Track changes belongs under virtual entities rather than DMF entity change tracking",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/enable-change-tracking-for-entities",
+      "target": "/training/modules/external-data-sources-finance-operations",
+      "decision": "reject",
+      "reason": "Report data stores module does not cover entity change tracking",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/enable-change-tracking-for-entities",
+      "target": "/training/modules/integration-concepts-finance-operations",
+      "decision": "reject",
+      "reason": "Synchronous integrations module does not teach enabling entity change tracking",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/import-and-export-data-using-composite-and-aggregate-data-en",
+      "target": "/training/modules/integration-concepts-finance-operations",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/import-and-export-data-using-composite-and-aggregate-data-en",
+      "target": "/training/modules/prepare-data-migration-finance-operations",
+      "decision": "reject",
+      "reason": "Migration strategy module does not cover composite or aggregate data entities",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/import-and-export-data-using-entities-between-finance-and-op",
+      "target": "/training/modules/external-data-sources-finance-operations",
+      "decision": "reject",
+      "reason": "Reporting data stores module is tangential to importing and exporting data across systems",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/implement-data-management/set-up-a-data-project-including-entity-sequencing-and-recurr",
+      "target": "/training/modules/data-integrations-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "pinned": true,
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/admin-reference",
+      "decision": "reject",
+      "reason": "Procedural virtual entity setup belongs on the virtual entities task rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/power-platform/admin/managed-identity-overview",
+      "decision": "reject",
+      "reason": "Generic Power Platform managed identity page with no documented F&O developer link",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/power-platform/admin/unified-experience/finance-operations-apps-overview",
+      "decision": "reject",
+      "reason": "Unified admin experience overview is already covered in Domain 1",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/power-platform/developer/unified-experience/finance-operations-dev-overview",
+      "decision": "reject",
+      "reason": "Unified developer experience overview belongs in Domain 1 Manage UDE developer environments",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/training/modules/configure-your-data-dynamics-365-finance-operations-apps",
+      "decision": "reject",
+      "reason": "Procedural entity configuration module belongs in Domain 3 rather than integration fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/training/modules/explore-architecture-project-operations",
+      "decision": "reject",
+      "reason": "Dynamics 365 Project Operations architecture is a different Dynamics 365 sub-product",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/training/modules/explore-ecosystem-main-components-finance-operations",
+      "decision": "reject",
+      "reason": "High-level ecosystem overview is too broad for Power Platform and Azure integration fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/training/modules/implement-common-integration-features-finance-ops",
+      "decision": "reject",
+      "reason": "Procedural Office integration module belongs on Excel/Power Platform tasks rather than fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/training/modules/manage-application-configuration-data",
+      "decision": "reject",
+      "reason": "Azure DevOps pipelines and App Configuration module for DevOps engineers, wrong role for MB-500",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/@foundations",
+      "target": "/training/modules/role-security-finance-operations",
+      "decision": "reject",
+      "reason": "Role-based security module belongs in Domain 7 rather than Power Platform integration fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/azure/devops/pipelines/library/link-variable-groups-to-key-vaults",
+      "decision": "reject",
+      "reason": "Azure Pipelines variable group integration is DevOps pipeline config rather than F&O Key Vault integration",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/azure/devops/pipelines/release/azure-key-vault",
+      "decision": "reject",
+      "reason": "Azure Pipelines release secrets integration is DevOps engineer work rather than F&O Key Vault",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/azure/devops/pipelines/release/key-vault-in-own-project",
+      "decision": "reject",
+      "reason": "Azure Pipelines Key Vault task guide is DevOps engineer work rather than F&O Key Vault",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/dynamics365/finance/localizations/global/setting-up-azure-key-vault-client",
+      "decision": "accept",
+      "class": "core",
+      "title": "Set up the Azure Key Vault client",
+      "reason": "Official guide to configuring the Azure Key Vault client and certificate storage in finance and operations apps",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/configure-azure-key-vault-networking-settings",
+      "decision": "reject",
+      "reason": "Azure network firewall and VNet security administration module, wrong role for MB-500",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/configure-secure-access-azure-repos-from-pipelines",
+      "decision": "reject",
+      "reason": "Securing Azure Pipelines access is DevOps engineer work rather than F&O Key Vault",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/configure-secure-key-vault",
+      "decision": "accept",
+      "class": "core",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/data-integrations-finance-operations",
+      "decision": "reject",
+      "reason": "Asynchronous integrations module has no Azure Key Vault content",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/describe-basic-security-capabilities-azure",
+      "decision": "reject",
+      "reason": "Azure network security fundamentals (DDoS, Firewall, WAF, NSGs) barely touches Key Vault",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/implement-access-management-for-azure-resources",
+      "decision": "reject",
+      "reason": "Generic Azure RBAC and managed identity administration module, wrong role for MB-500",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/implement-manage-enforcement-cloud-governance-policies",
+      "decision": "reject",
+      "reason": "Cloud Security Benchmark and Azure Policy governance module, wrong role for MB-500",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/integrate-azure-finance-operations",
+      "decision": "reject",
+      "reason": "Azure Logic Apps integration module has no Azure Key Vault content",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/manage-application-configuration-data",
+      "decision": "reject",
+      "reason": "Azure DevOps App Configuration and secure files module is DevOps role work",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/manage-certificates-monitor-key-vault",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/implement-azure-key-vault",
+      "target": "/training/modules/manage-keys-secrets-key-vault",
+      "decision": "reject",
+      "reason": "Overlaps developer-focused Manage application secrets with Azure Key Vault and Configure and secure Azure Key Vault",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/customer-mapping",
+      "decision": "reject",
+      "reason": "Individual functional dual-write mapping template reference table beyond developer integration scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async",
+      "decision": "reject",
+      "reason": "Preview dual-write async feature outside general-availability MB-500 exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async-error",
+      "decision": "reject",
+      "reason": "Preview dual-write async error handling outside general-availability MB-500 exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-async-faq",
+      "decision": "reject",
+      "reason": "Preview feature FAQ page outside MB-500 exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-dual-write-module",
+      "decision": "reject",
+      "reason": "Secondary dual-write troubleshooting subpage; General troubleshooting already covers runtime diagnosis",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-finops-upgrades",
+      "decision": "reject",
+      "reason": "Secondary dual-write upgrade troubleshooting subpage beyond core exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-troubleshooting-verify-config",
+      "decision": "reject",
+      "reason": "Secondary dual-write troubleshooting subpage; General troubleshooting already covers verification",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/integrated-hr",
+      "decision": "reject",
+      "reason": "Human Resources functional dual-write table mapping reference beyond developer exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/ledger-mapping",
+      "decision": "reject",
+      "reason": "Functional ledger dual-write table mapping reference beyond developer exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/organization-mapping",
+      "decision": "reject",
+      "reason": "Functional organization hierarchy dual-write mapping reference beyond developer exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/product-mapping",
+      "decision": "reject",
+      "reason": "Functional product dual-write mapping template reference beyond developer exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/sites-warehouses-mapping",
+      "decision": "reject",
+      "reason": "Functional site and warehouse dual-write mapping reference beyond developer exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/tax-mapping",
+      "decision": "reject",
+      "reason": "Functional tax dual-write mapping template reference beyond developer exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/vendor-mapping",
+      "decision": "reject",
+      "reason": "Functional vendor dual-write mapping template reference beyond developer exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap",
+      "target": "/power-platform/admin/app-migration-dual-write",
+      "decision": "reject",
+      "reason": "Power Platform admin maintenance procedure for migrating the dual-write app",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap-2",
+      "target": "/training/modules/integration-concepts-finance-operations",
+      "decision": "reject",
+      "reason": "Synchronous integrations module focuses on OData and custom services rather than Dataverse virtual entities",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-dataverse-with-finance-and-operations-ap-2",
+      "target": "/training/modules/work-analytics-reporting-finance-operations",
+      "decision": "reject",
+      "reason": "Reporting module does not teach Dataverse virtual entities",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/vendor-mapping",
+      "decision": "reject",
+      "reason": "Functional vendor dual-write mapping reference beyond general Power Platform integration",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/add-ins-overview",
+      "decision": "reject",
+      "reason": "Catalog overview of optional LCS add-ins rather than Power Platform developer integration",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-change-env-type-dv",
+      "decision": "reject",
+      "reason": "Admin environment lifecycle operation for changing Dataverse environment types",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-database-movements",
+      "decision": "reject",
+      "reason": "Admin environment lifecycle operation for database movements",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-delete-env",
+      "decision": "reject",
+      "reason": "Admin environment lifecycle operation for deleting connected environments",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-edit-properties-dv",
+      "decision": "reject",
+      "reason": "Admin environment lifecycle operation for editing connected Dataverse properties",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/faq",
+      "decision": "reject",
+      "reason": "Virtual entities FAQ page rather than structured developer integration documentation",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/power-portal-reference",
+      "decision": "reject",
+      "reason": "Outdated Power Apps portals reference (product renamed to Power Pages) outside core MB-500 scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/whats-new-ve",
+      "decision": "reject",
+      "reason": "Release notes changelog for the Virtual Entity solution provider",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/power-platform/admin/app-migration-dual-write",
+      "decision": "reject",
+      "reason": "Power Platform admin maintenance procedure for migrating the dual-write app",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/power-platform/admin/data-integrator",
+      "decision": "reject",
+      "reason": "Outdated Data Integrator documentation largely superseded by dual-write",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/power-platform/admin/unified-experience/elastic-compute",
+      "decision": "reject",
+      "reason": "Unified environment compute scaling admin page unrelated to Power Platform integration",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/power-platform/admin/unified-experience/finance-operations-apps-overview",
+      "decision": "reject",
+      "reason": "Unified admin overview is already covered in Domain 1",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/power-platform/admin/unified-experience/unified-environment-types-and-templates",
+      "decision": "reject",
+      "reason": "Unified environment types admin reference is already covered in Domain 1 Manage UDE environments",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/power-platform/developer/unified-experience/finance-operations-dev-overview",
+      "decision": "reject",
+      "reason": "Unified developer experience overview belongs in Domain 1 Manage UDE developer environments",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/training/modules/build-reports-finance-operations",
+      "decision": "reject",
+      "reason": "Reporting module belongs in Domain 5 rather than Power Platform integration",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/training/modules/create-manage-environments",
+      "decision": "reject",
+      "reason": "Generic Dataverse environment admin module, wrong role for MB-500 developer exam",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "integrate-and-manage-data-solutions/integrate-with-microsoft-power-platform-microsoft-365-and-az/integrate-microsoft-power-platform-with-finance-and-operatio",
+      "target": "/training/modules/multiple-data-sources",
+      "decision": "reject",
+      "reason": "Generic Power Automate with SQL and SharePoint module, not specific to finance and operations apps",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/get-started/subscription-overview",
+      "decision": "reject",
+      "reason": "Subscription, licensing, and tenant FAQ page rather than ALM developer concepts",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-environments-by-using-lifecycle-services-tools-and-co",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/bpm-overview",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-environments-by-using-lifecycle-services-tools-and-co",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/lifecycle-services/set-up-configuration-manager-lcs",
+      "decision": "reject",
+      "reason": "Legacy LCS Configuration Manager local setup tool not relevant to current cloud ALM",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-environments-by-using-the-implementation-portal",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/organization-administration/go-live-faq",
+      "decision": "reject",
+      "reason": "Go-live FAQ page rather than Implementation Portal environment management documentation",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-package-deployments-between-environments",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/deployment/cloud-deployment-overview",
+      "decision": "reject",
+      "reason": "High-level cloud subscription and ownership overview rather than package deployment",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-package-deployments-between-environments",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/deployment/maintenanceoperationsguide-newinfrastructure",
+      "decision": "reject",
+      "reason": "Admin maintenance operations guide rather than developer package deployments",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-package-deployments-between-environments",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/deployment/schema-changes",
+      "decision": "reject",
+      "reason": "Deep servicing schema-change downtime optimization beyond exam scope",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-package-deployments-between-environments",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/deployment/updateenvironment-newinfrastructure",
+      "decision": "reject",
+      "reason": "Self-service environment servicing guide duplicating Apply updates to cloud environments",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-package-deployments-between-environments",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/upgrade-data-to-latest-update",
+      "decision": "reject",
+      "reason": "Release data upgrade guide rather than promoting custom deployable packages",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-package-deployments-between-environments",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/upgrade-latest-platform-update",
+      "decision": "reject",
+      "reason": "Platform update servicing guide rather than custom package deployment between environments",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-ude-developer-environments-in-power-platform-admin-ce",
+      "target": "/power-platform/developer/unified-experience/finance-operations-dev-overview",
+      "decision": "accept",
+      "class": "core",
+      "title": "Unified developer experience for finance and operations apps",
+      "reason": "Explains developing finance and operations apps using Power Platform unified developer environments (UDE)",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/implement-application-lifecycle-management-alm/manage-ude-developer-environments-in-power-platform-admin-ce",
+      "target": "/training/modules/explore-technical-architecture-finance-operations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "accepted by the maintainer",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/plan-for-the-major-components-of-finance-and-operations-apps/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/deployment/onprem-compatibility",
+      "decision": "reject",
+      "reason": "Reference table of supported on-premises software versions rather than exam concepts",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/plan-for-the-major-components-of-finance-and-operations-apps/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/add-ins-overview",
+      "decision": "reject",
+      "reason": "Add-ins overview is too narrow and does not cover cloud vs on-premises or AI development tools",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/plan-for-the-major-components-of-finance-and-operations-apps/@foundations",
+      "target": "/dynamics365/fin-ops-core/dev-itpro/power-platform/environment-lifecycle-core-concepts",
+      "decision": "reject",
+      "reason": "Environment lifecycle operations belong in the ALM skill group rather than major components fundamentals",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    },
+    {
+      "task": "plan-the-architecture-and-solution-design/plan-for-the-major-components-of-finance-and-operations-apps/differentiate-ai-development-tools-used-to-extend-finance-an",
+      "target": "/training/modules/explore-technical-architecture-finance-operations",
+      "decision": "reject",
+      "reason": "Technical architecture module does not specifically cover AI development tools",
+      "by": "maintainer",
+      "at": "2026-12-10"
+    }
+  ],
+  "excludedFamilies": []
+}

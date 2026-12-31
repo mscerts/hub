@@ -230,11 +230,11 @@
       "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-agent-memory-stores/implement-semantic-memory",
       "target": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db",
       "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
+      "class": "core",
+      "reason": "Implement semantic memory systems using Azure Cosmos DB vector search for knowledge retention across sessions",
       "by": "maintainer",
-      "at": "2026-11-04"
+      "at": "2026-12-30",
+      "pinned": true
     },
     {
       "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-ai-retrieval/@foundations",
@@ -280,16 +280,6 @@
       "by": "maintainer",
       "at": "2026-11-04",
       "title": "Reverse extract, transform, & load (ETL) - Azure Cosmos DB"
-    },
-    {
-      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",
-      "target": "/azure/cosmos-db/synapse-link",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Analytics with Azure Synapse Link - Azure Cosmos DB"
     },
     {
       "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",
@@ -395,14 +385,6 @@
       "target": "/fabric/database/hub/monitor-cosmos-db",
       "decision": "reject",
       "reason": "Dropped in review: other-API or other-role page, generic introduction, command-variant duplicate or neighbouring-task page.",
-      "by": "maintainer",
-      "at": "2026-11-04"
-    },
-    {
-      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/choose-between-azure-cosmos-db-and-cosmos-db-in-microsoft-fa",
-      "target": "/fabric/mirroring/azure-cosmos-db-faq",
-      "decision": "reject",
-      "reason": "Mirroring or Fabric page that belongs to a neighbouring task.",
       "by": "maintainer",
       "at": "2026-11-04"
     },
@@ -561,6 +543,108 @@
       "reason": "Also covers this task; the module is shown once, under \"Optimize query performance\".",
       "by": "maintainer",
       "at": "2026-11-15"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/@foundations",
+      "target": "/azure/cosmos-db/synapse-link",
+      "decision": "reject",
+      "reason": "Azure Synapse Link for Cosmos DB is no longer supported for new projects, and Microsoft's own page says not to use it.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/optimize-and-remediate-database-performance/@foundations",
+      "target": "/azure/cosmos-db/index-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Azure Cosmos DB indexes data, the base of the tuning in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of Indexing - Azure Cosmos DB"
+    },
+    {
+      "task": "design-and-develop-database-solutions/evaluate-resource-models-and-sdk-solutions/@foundations",
+      "target": "/azure/cosmos-db/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Cosmos DB is, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Unified AI Database - Azure Cosmos DB"
+    },
+    {
+      "task": "design-and-develop-database-solutions/evaluate-resource-models-and-sdk-solutions/@foundations",
+      "target": "/azure/cosmos-db/serverless",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains serverless accounts, one of the resource models that this group evaluates.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Serverless Consumption-Based Account Type - Azure Cosmos DB"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",
+      "target": "/azure/cosmos-db/continuous-backup-restore-frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-ai-retrieval/design-and-implement-full-text-search",
+      "target": "/azure/cosmos-db/gen-ai/full-text-search-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "secure-optimize-and-deploy-database-solutions/implement-availability-and-recovery-solutions/configure-backup-and-restore-solutions",
+      "target": "/azure/cosmos-db/restore-in-account-continuous-backup-frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/configure-and-monitor-data-mirroring-into-microsoft-fabric",
+      "target": "/fabric/mirroring/azure-cosmos-db-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-operational-analytics-on-azure-cosmos-d/choose-between-azure-cosmos-db-and-cosmos-db-in-microsoft-fa",
+      "target": "/fabric/mirroring/azure-cosmos-db-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-agent-memory-stores/implement-semantic-memory",
+      "target": "/azure/cosmos-db/gen-ai/agentic-memories",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to implement agent memories in Azure Cosmos DB for NoSQL.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Agent Memory in Azure Cosmos DB for NoSQL - Azure Cosmos DB for NoSQL"
+    },
+    {
+      "task": "implement-ai-and-analytics-capabilities-in-database-solution/design-and-implement-agent-memory-stores/design-durable-memory-stores",
+      "target": "/azure/cosmos-db/gen-ai/agentic-memories",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Agent Memory in Azure Cosmos DB for NoSQL - Azure Cosmos DB for NoSQL"
     }
   ],
   "excludedFamilies": []

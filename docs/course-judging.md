@@ -17,7 +17,7 @@ No AI is part of the code. The scripts build prompts and check, verify and merge
 |---------|---------|
 | `core` | Covers the task **as the study guide words it**. |
 | `supporting` | Not in the guide, but part of the job the task belongs to. Needs a `relation` (`prerequisite`, `same-workflow`, `operate`, `deeper`; their meanings are those of `RELATIONS` in `course-format.mjs`, and the prompt is built from them). |
-| `reject` | Everything else, above all **out of scope**: another job role, product area, licensing tier or specialty, however close the keywords look (the model case is AZ-104's "Manage external users" and a page on entitlement management). Also a page that only mentions the keywords, a generic overview, a retired page. |
+| `reject` | Everything else, above all **out of scope**: another job role, product area, licensing tier or specialty, however close the keywords look (the model case is AZ-104's "Manage external users" and a page on entitlement management). Also single-member lookup stubs when a parent guide covers the topic (method overloads, 1-line property/trigger stubs, compiler/analyzer diagnostics, auto-generated object schemas, single report IDs, narrow per-signal telemetry traces outside telemetry analysis), FAQs, hub/landing pages, availability matrices, country-specific localizations, legacy product migrations, loose cross-domain `supporting` module picks, a page that only mentions the keywords, a generic overview, or a retired page. |
 
 These are the two classes of a course pick plus rejection; a rejection is what the rejected list of the course file remembers.
 
@@ -34,6 +34,10 @@ The fundamentals of a skill group ([courses.md](courses.md)) are judged in the b
 
 `node scripts/course-judge.mjs prepare <CODE> --foundations-only` writes batches of the fundamentals alone (the tasks are left out, their wordings stay as context), which is the cheap way to judge them on their own; `--group` picks one skill group.
 
+## The gap round
+
+`node scripts/course-judge.mjs prepare <CODE> --gaps` makes batches of `<CODE>.gaps.json` ([course-search.md](course-search.md)): only the tasks that no page of the course covers, and only those that the round found something for. Their files are named `<CODE>.gaps-01-<group>.*` (`gaps2-` for a second round, and so on), next to those of the first round, and the gates read all judged files of the exam together. There are no fundamentals in a gap round.
+
 ## The files
 
 All of a batch's files share a prefix, `<CODE>.<nn>-<group>` (for example `AZ-104.03-manage-microsoft-entra-users-and-groups`), in `<tmp>/course-judge` unless `--out` says otherwise. Nothing is written to the repository.
@@ -47,7 +51,7 @@ All of a batch's files share a prefix, `<CODE>.<nn>-<group>` (for example `AZ-10
 | `<prefix>.judgments.json` | the judge | The answer. |
 | `<prefix>.judged.json` | `merge` | The judge's answer per candidate. |
 
-The **evidence** of a candidate is the text a judge may quote: for a module its title, its unit titles and its products; for a unit its own title, its module's title and the other units of that module; for a documentation page its title, its description and the texts of the links modules use to point to it. It is exactly what the quote check compares with, so the check never depends on anything the judge did not see.
+The **evidence** of a candidate is the text a judge may quote: for a module its title, its unit titles and its products; for a unit its own title, its module's title and the other units of that module; for a documentation page its title, its description and the texts of the links modules use to point to it. A page that a step has read on its site ([the search](course-search.md), the proposals) also brings its opening and the headings and sentences closest to the task (`excerpts`), which is all there is for a page that learnsync has no text for and for a page of GitHub Docs. It is exactly what the quote check compares with, so the check never depends on anything the judge did not see.
 
 ## The judge's answer
 
@@ -106,7 +110,7 @@ What replaced it: the judge's own confidence and out-of-scope flags. A pick the 
 ## Running it
 
 ```bash
-node scripts/course-candidates.mjs AZ-104                  # the shortlist (course-candidates.md)
+node scripts/course-candidates.mjs AZ-104                  # the shortlist (course-candidates.md), then the proposals and the search
 node scripts/course-judge.mjs prepare AZ-104 [--group "external"] [--max-candidates 150]   # batches and prompts; prints their size
 # give <prefix>.judge.md to the judge, save its JSON as <prefix>.judgments.json
 node scripts/course-judge.mjs check <prefix>               # exit 1: the judge redoes the listed entries
@@ -125,7 +129,7 @@ How to run it:
 - **The quote check is on the cached text only** (titles, unit titles, descriptions, link texts). It proves the judge did not make a quote up, not that the page's body says what the judge infers; it cannot be stricter without fetching the live page. If quotes prove too loose, a live check at judge time is the next step.
 - **Rejections are not challenged.** A wrong rejection is only caught when the judge itself was unsure (`low` confidence), which sends it to the maintainer; a confident wrong rejection costs recall, not correctness.
 - **`judgedBy` is free text.** Nothing checks which model answered.
-- **One exam has been judged, once.** AZ-104, on 2026-10-17 with the shortlist capped, at the maintainer's request (30 subagent sessions). The rubric and the shortlist have changed since (see above); the formal pilot ([course-playbook.md](course-playbook.md)) has not been run.
+- **No measurement against a gold set.** The numbers above come from AZ-104, the first exam that was judged (2026-10-17); the rubric and the shortlist have changed since, and the formal pilot ([course-playbook.md](course-playbook.md)) has not been run.
 
 ## Tests
 

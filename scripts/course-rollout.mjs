@@ -106,9 +106,14 @@ export async function main(argv, deps = {}) {
   let courses;
   let learnsync;
   try {
-    guides = readGuides(
-      env.LEARN_EXAMS_FILE ||
-        join(root, "src", "data_files", "learn-exams.json"),
+    // an exam that has only a blueprint survey is not part of the plan: whether it gets a course is a decision of its own
+    guides = new Map(
+      [
+        ...readGuides(
+          env.LEARN_EXAMS_FILE ||
+            join(root, "src", "data_files", "learn-exams.json"),
+        ),
+      ].filter(([, guide]) => !guide.survey),
     );
     ({ courses, learnsync } = loadInputs
       ? await loadInputs({ root, env })

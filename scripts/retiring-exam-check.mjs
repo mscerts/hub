@@ -145,7 +145,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
-import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
+import { ensureLabel, listOpenIssues, makeGh, touchedOn } from "./lib/gh.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
 
@@ -396,44 +397,6 @@ export function formatLongDate(iso) {
 // ---------------------------------------------------------------------------
 // HTML helpers (Learn pages are server rendered, the tables are plain <table>s)
 // ---------------------------------------------------------------------------
-
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-  ndash: "–",
-  mdash: "—",
-  hellip: "…",
-  lsquo: "‘",
-  rsquo: "’",
-  ldquo: "“",
-  rdquo: "”",
-  shy: "",
-  zwnj: "",
-  zwj: "",
-};
-
-function safeCodePoint(n) {
-  return Number.isInteger(n) && n > 0 && n <= 0x10ffff
-    ? String.fromCodePoint(n)
-    : "";
-}
-
-export function decodeEntities(str) {
-  return String(str).replace(
-    /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi,
-    (whole, dec, hex, name) => {
-      if (dec !== undefined) return safeCodePoint(Number(dec));
-      if (hex !== undefined) return safeCodePoint(parseInt(hex, 16));
-      const key = name.toLowerCase();
-      // hasOwn: "&constructor;" must stay text
-      return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-    },
-  );
-}
 
 const INVISIBLE = /[­​-‍⁠﻿]/g;
 
@@ -2026,7 +1989,7 @@ export function buildRetiredReport(ctx, retired) {
   }
   lines.push(
     "",
-    'See the "Beta and Retiring Exam Tracking" runbook (`docs/monitors/beta-and-retiring-exams.md`) for how to process these. **What to do** for each exam above: switch it from `RETIRING` to `RETIRED` in `src/data_files/exam-status.mjs` (`{ text: "RETIRED", variant: "note" }`). Keep the `retiring-exams.json` entry as history: the monitor sets `notified` itself and never notifies again for it. The `RetirementBanner` on the page already words itself in the past tense once the date has passed; a hand-written `:::caution` banner has to be reworded.',
+    'See the "Beta and Retiring Exam Tracking" runbook (`docs/monitors/beta-and-retiring-exams.md`) for how to process these. **What to do** for each exam above: switch it from `RETIRING` to `RETIRED` in `src/data_files/exam-status.mjs` (`{ text: "RETIRED", variant: "note" }`). Keep the `retiring-exams.json` entry as history: the monitor sets `notified` itself and never notifies again for it. The `RetirementBanner` on the page already words itself in the past tense once the date has passed; a hand-written `:::caution` banner has to be reworded. Once the badge is `RETIRED` the Archive Retired Exams workflow moves the exam page and its lab page into the archive by itself (`docs/monitors/archive-retired-exams.md`).',
   );
   return lines.join("\n");
 }
@@ -2141,7 +2104,9 @@ function createIssue(gh, { title, label, body }) {
 /**
  * Brings one RUNNING issue in line with a state, through `gh(args, stdin)`:
  *   active, none open   create ONE issue with `body`;
- *   active, one open    add `commentBody` as a comment (several open copies: the oldest);
+ *   active, one open    add `commentBody` as a comment (several open copies: the oldest),
+ *                       but with `onceOn` (a day) not when something happened on
+ *                       the issue on that day already: the check runs every few hours;
  *   inactive, some open close each with `closeComment`.
  * Not `enabled`: touch nothing, not even to read. When the issue is needed a failed
  * lookup or write throws (nothing is committed yet); when it is only being closed
@@ -2156,6 +2121,7 @@ export function syncIssue({
   body,
   commentBody = body,
   closeComment,
+  onceOn = "",
 }) {
   const result = (action, extra = {}) => ({
     action,
@@ -2175,6 +2141,8 @@ export function syncIssue({
   if (active) {
     if (open.length > 0) {
       const number = open[0].number;
+      if (onceOn && touchedOn(gh, number, onceOn))
+        return result("quiet", { number });
       gh(["issue", "comment", String(number), "--body-file", "-"], commentBody);
       return result("commented", { number });
     }
@@ -2237,6 +2205,7 @@ export function syncPagesIssue(cfg, gh, { failing }) {
     label: BUG_LABEL,
     active,
     body,
+    onceOn: cfg.today,
     commentBody: active
       ? `Still unreadable on ${cfg.today}: ${failing.map((f) => `${f.page.id} (${safeText(f.reason || "problem")})`).join("; ")}.${runLink(cfg)}`
       : "",
@@ -2252,8 +2221,9 @@ export function syncFailureIssue(cfg, gh, message) {
     title: FAILED_ISSUE_TITLE,
     label: BUG_LABEL,
     active: failed,
+    onceOn: cfg.today,
     body: failed
-      ? `The Retiring Exam Monitor could not run on ${cfg.today}. No notification or finding was produced and the trackers were not written, so nothing was lost: the next healthy run continues where the last one stopped.\n\n**Why:** ${message}${runLink(cfg)}\n\nThis issue gets one comment per failed run and closes itself after the next healthy run.`
+      ? `The Retiring Exam Monitor could not run on ${cfg.today}. No notification or finding was produced and the trackers were not written, so nothing was lost: the next healthy run continues where the last one stopped.\n\n**Why:** ${message}${runLink(cfg)}\n\nThis issue gets at most one comment a day and closes itself after the next healthy run.`
       : "",
     commentBody: failed
       ? `The Retiring Exam Monitor failed again on ${cfg.today}:\n\n${message}${runLink(cfg)}`
@@ -2427,6 +2397,9 @@ function describeIssue(label, issue, cfg) {
     return `${label}: ${issue.action} (${issue.error}); the next run tries again.`;
   }
   if (issue.action === "none") return null;
+  if (issue.action === "quiet") {
+    return `${label} (#${issue.number}) has a comment of today already.`;
+  }
   return `${label} ${issue.action}${issue.number ? ` (#${issue.number})` : ""}.`;
 }
 

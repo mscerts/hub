@@ -5,14 +5,14 @@ description: "Follow a structured MS-721 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MS-721 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-721?WT.mc_id=studentamb_165290) (October 29, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MS-721 labs page](/certs/labs/microsoft365/ms-721/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MS-721 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-721?WT.mc_id=studentamb_165290) (October 29, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Some skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MS-721 labs page](/certs/labs/microsoft365/ms-721/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [MS-721 Study Materials](/certs/microsoft365/ms-721/) page.
 :::
 
 ## Audience profile
 
-### As a candidate for this exam, you're responsible for planning, deploying, configuring, maintaining, and troubleshooting collaboration communication systems that include
+As a candidate for this exam, you're responsible for planning, deploying, configuring, maintaining, and troubleshooting collaboration communication systems that include:
 
 - Microsoft Teams Phone
 - Microsoft Teams meetings, webinars, and town halls
@@ -22,7 +22,7 @@ The course follows the approach of [How to Prepare for Role-Based Exams](/certs/
 - Other certified and supported devices
 - Flexible workplaces
 
-### As a collaboration communications systems engineer, you have a fundamental understanding of networking, telecommunications, audio/visual and meeting room technologies, and identity and access management. You're proficient in managing collaboration and communications solutions by using
+As a collaboration communications systems engineer, you have a fundamental understanding of networking, telecommunications, audio/visual and meeting room technologies, and identity and access management. You're proficient in managing collaboration and communications solutions by using:
 
 - Microsoft Teams admin center
 - Microsoft Teams Rooms Pro Management portal
@@ -47,7 +47,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Plan for Microsoft Teams Phone" href="https://learn.microsoft.com/training/modules/plan-teams-phone-system?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore Microsoft Teams" href="https://learn.microsoft.com/training/modules/explore-teams?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to delivering virtual events using Microsoft Teams and Microsoft 365" href="https://learn.microsoft.com/training/modules/m365-introduction-deliver-virtual-events-using-microsoft-teams?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -72,6 +71,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Plan for Microsoft Teams Rooms and shared meeting spaces" href="https://learn.microsoft.com/training/modules/plan-microsoft-teams-rooms-surface-hub?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage meeting and events policies in Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/meeting-policies-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
 </Tabs>
 
 #### Plan for PSTN audio conferencing
@@ -84,7 +88,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Country/region availability - Audio Conferencing, Calling Plans - Microsoft Teams | Microsoft Docs" href="https://learn.microsoft.com/microsoftteams/calling-plan-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Country/region availability - Audio Conferencing, Calling Plans - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/calling-plan-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Teams meeting shows PSTN callers as having the same From number" href="https://learn.microsoft.com/troubleshoot/microsoftteams/teams-conferencing/pstn-callers-shown-with-same-call-in-number?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -113,9 +117,14 @@ The Microsoft Learn module "Manage meetings and events experiences" also covers 
 
 #### Recommend methods for assigning policies
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Assign policies to users and groups - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Assign policies in Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/policy-assignment-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Plan and design Teams policy packages
 
@@ -135,6 +144,18 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 </Tabs>
 
 ### Plan and design Teams Phone and PSTN connectivity
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Plan for Microsoft Teams Phone" href="https://learn.microsoft.com/training/modules/plan-teams-phone-system?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Identify licensing requirements to enable Teams Phone for users, shared devices, and Teams resource accounts
 
@@ -186,7 +207,7 @@ The Microsoft Learn module "Configure and deploy Teams Phone" also covers this t
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Configure Operator Connect" href="https://learn.microsoft.com/microsoftteams/operator-connect-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Operator Connect in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/operator-connect-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Plan for Operator Connect - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/operator-connect-plan?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -207,9 +228,14 @@ The Microsoft Learn module "Configure and deploy Teams Phone" also covers this t
 
 #### Recommend an appropriate billing method for communications consumption, including domestic, international, and pay-as-you-go (PAYG)
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Microsoft Teams Calling Plans - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/calling-plans-for-office-365?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What are Communication Credits? - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/what-are-communications-credits?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Plan for Shared Calling
 
@@ -251,7 +277,7 @@ The Microsoft Learn module "Configure and deploy Teams Phone" also covers this t
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Set up Auto attendant and Call queue authorized users" href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Setup - Authorized Users - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -277,7 +303,7 @@ The Microsoft Learn module "Configure and deploy Teams Phone" also covers this t
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Phones for Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/phones/phones-for-teams?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage your devices in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/devices/device-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Inventory management for resource accounts and devices in Teams Rooms Pro Management portal - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/inventory?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -301,7 +327,7 @@ The Microsoft Learn module "Configure and deploy Teams Phone with Direct Routing
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Survivable Branch Appliance (SBA) for Direct Routing" href="https://learn.microsoft.com/microsoftteams/direct-routing-survivable-branch-appliance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Direct Routing SBA - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/direct-routing-survivable-branch-appliance?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -321,8 +347,8 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
     <CardGrid>
       <LinkCard title="Connect your Session Border Controller (SBC) to Direct Routing" href="https://learn.microsoft.com/microsoftteams/direct-routing-connect-the-sbc?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Plan for media bypass with Direct Routing" href="https://learn.microsoft.com/microsoftteams/direct-routing-plan-media-bypass?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What are dial plans?" href="https://learn.microsoft.com/microsoftteams/dial-plans-routing-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enabling users for direct routing" href="https://learn.microsoft.com/microsoftteams/direct-routing-enable-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Teams Dial plans for phone call routing - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/dial-plans-routing-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Enable users for Direct Routing - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/direct-routing-enable-users?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Diagnose issues that affect Direct Routing" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/diagnose-direct-routing-issues?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Issues with call transfers" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/issues-with-call-transfers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Issues that affect inbound Direct Routing calls" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/issues-with-inbound-calls?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -347,7 +373,7 @@ The Microsoft Learn module "Configure and deploy Teams Phone" also covers this t
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="List of certified partners for Microsoft Teams policy-based compliance recording" href="https://learn.microsoft.com/microsoftteams/teams-recording-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Teams compliance recording (third-party) - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/teams-recording-compliance?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -361,7 +387,7 @@ The Microsoft Learn module "Extend Teams Phone with additional services" also co
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Certified Microsoft Teams Contact Center Solutions" href="https://learn.microsoft.com/microsoftteams/teams-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Teams Contact Center - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/teams-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -423,7 +449,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Teams Rooms on Windows and Android feature comparison" href="https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Teams Rooms and Devices feature comparison - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/teams-devices-feature-comparison?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -470,7 +496,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Create and configure resource accounts for rooms and shared Teams devices" href="https://learn.microsoft.com/microsoftteams/rooms/create-resource-account?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to create and configure resource accounts for Teams Rooms and panels - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/create-resource-account?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -512,9 +538,13 @@ The Microsoft Learn module "Plan and optimize network performance for Teams medi
 
 #### Specify the network configuration for certified devices
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Prepare your network for Team phones - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/phones/prepare-network-teams-phones?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Determine network requirements by using the Network planner for Teams
 
@@ -541,7 +571,7 @@ The Microsoft Learn module "Plan and optimize network performance for Teams medi
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Prepare your organization's network for Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/prepare-network?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Prepare your organization's network for Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/prepare-network?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -555,7 +585,7 @@ The Microsoft Learn module "Plan and optimize network performance for Teams medi
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Implement Quality of Service (QoS) in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/qos-in-teams?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement Quality of Service in Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/qos-in-teams?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -569,8 +599,8 @@ The Microsoft Learn module "Plan and optimize network performance for Teams medi
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Configure Quality of Service (QoS) settings in the Teams admin center" href="https://learn.microsoft.com/microsoftteams/meetings-real-time-media-traffic?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Implement Quality of Service (QoS) in Microsoft Teams clients" href="https://learn.microsoft.com/microsoftteams/qos-in-teams-clients?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure QoS settings in the Teams admin center - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/meetings-real-time-media-traffic?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Implement Quality of Service (QoS) in Microsoft Teams desktop clients on Windows - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/qos-in-teams-clients?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -586,7 +616,7 @@ The Microsoft Learn module "Plan and optimize network performance for Teams medi
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage video and media settings with the network roaming policy" href="https://learn.microsoft.com/microsoftteams/network-roaming-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Network roaming policy - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/network-roaming-policy?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -612,7 +642,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Upload tenant and building data in Call Quality Dashboard (CQD) - Microsoft Teams | Microsoft Docs" href="https://learn.microsoft.com/microsoftteams/cqd-upload-tenant-building-data?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Upload building and endpoint data - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/cqd-upload-tenant-building-data?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -668,9 +698,13 @@ The Microsoft Learn module "Manage meetings and events experiences" also covers 
 
 #### Configure Cloud Video Interop policies
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage and set up Cloud Video Interop for Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/cloud-video-interop?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure meeting recording and transcription to support Microsoft 365 Copilot and Microsoft Teams Premium
 
@@ -683,6 +717,7 @@ The Microsoft Learn module "Manage meetings and events experiences" also covers 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Manage the Virtual appointment meeting template in Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/virtual-appointment-meeting-template?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Teams Advanced Virtual Appointments activity report" href="https://learn.microsoft.com/microsoft-365/frontline/advanced-virtual-appointments-activity-report?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Appointments with Microsoft Teams" href="https://learn.microsoft.com/microsoft-365/frontline/virtual-appointments?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Teams Virtual Appointments Call Quality Dashboard" href="https://learn.microsoft.com/microsoft-365/frontline/virtual-appointments-call-quality?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -829,7 +864,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Create and manage dial plans in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/create-and-manage-dial-plans?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Create and manage dial plans - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/create-and-manage-dial-plans?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Errors when trying to manage dial plans" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/dial-plans/errors-managing-dial-plans?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -848,7 +883,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage voice and calling policies in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/settings-policies-reference?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Teams settings and policies reference - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/settings-policies-reference?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -921,7 +956,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Issues with outbound calls" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/issues-with-outbound-calls?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Resolve issues with outbound calls - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/issues-with-outbound-calls?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -937,9 +972,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Create and configure routing of unassigned numbers
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure routing options for unassigned phone numbers - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/routing-calls-to-unassigned-numbers?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Create and configure compliance recording policies
 
@@ -967,7 +1006,7 @@ The Microsoft Learn module "Configure auto attendants and call queues" also cove
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage resource accounts in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-resource-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage - Resource accounts for voice applications - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-resource-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -981,9 +1020,9 @@ The Microsoft Learn module "Configure auto attendants and call queues" also cove
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Add users and assign licenses in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/admin/add-users/add-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign Microsoft 365 licenses to user accounts" href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign Microsoft 365 licenses to user accounts with PowerShell" href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Add users and assign licenses in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/identity/add-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Assign Microsoft 365 licenses to user accounts" href="https://learn.microsoft.com/microsoft-365/identity/assign-licenses-to-user-accounts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Assign Microsoft 365 licenses to user accounts with PowerShell" href="https://learn.microsoft.com/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1051,7 +1090,7 @@ The Microsoft Learn module "Configure auto attendants and call queues" also cove
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage the Queues app for Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/manage-queues-app?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage Queues app for Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/manage-queues-app?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1095,9 +1134,15 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Configure networks and locations (Location Information Service (LIS))
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage emergency locations - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/add-change-remove-emergency-location-organization?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Network settings for cloud voice features - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/cloud-voice-network-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure dynamic emergency calling - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/configure-dynamic-emergency-calling?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Validate emergency address and emergency calling from Teams clients
 
@@ -1161,7 +1206,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage phone numbers for your organization in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/getting-phone-numbers-for-your-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get Microsoft Calling Plan telephone numbers for your organization - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/getting-phone-numbers-for-your-users?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1211,16 +1256,20 @@ The Microsoft Learn module "Configure auto attendants and call queues" also cove
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Set up Cloud Voicemail - Microsoft Docs" href="https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up Cloud Voicemail - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
 #### Configure group call pickup
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Call sharing and group call pickup - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure Call Forwarding
 
@@ -1286,7 +1335,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 #### Create and configure a PSTN gateway
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Connect your Session Border Controller (SBC) to Direct Routing" also covers this task. It is listed once, under [Plan and design Direct Routing](#plan-and-design-direct-routing) in the skill group Plan and design Teams Phone and PSTN connectivity.
 :::
 
 #### Create PSTN usage records
@@ -1304,7 +1353,7 @@ The Microsoft Learn module "Configure and deploy Teams Phone with Direct Routing
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Configure voice routing for Direct Routing" href="https://learn.microsoft.com/microsoftteams/direct-routing-voice-routing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure call routing for Direct Routing - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/direct-routing-voice-routing?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1330,7 +1379,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="SBC connectivity issues - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/sip-options-tls-certificate-issues?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Resolve SBC connectivity issues - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/sip-options-tls-certificate-issues?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1389,7 +1438,7 @@ The Microsoft Learn module "Configure and deploy Teams Phone with Direct Routing
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage emergency voice routing policies for Direct Routing" href="https://learn.microsoft.com/microsoftteams/manage-emergency-call-routing-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage emergency call routing policies for Direct Routing - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/manage-emergency-call-routing-policies?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1416,7 +1465,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Monitor and troubleshoot Direct Routing - Microsoft Teams | Microsoft Docs" href="https://learn.microsoft.com/microsoftteams/direct-routing-monitor-and-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor Direct Routing - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/direct-routing-monitor-and-troubleshoot?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="SIP 504 and Microsoft response codes - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/direct-routing/microsoft-sip-response-codes-504?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1436,8 +1485,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="What are Microsoft Entra registered devices?" href="https://learn.microsoft.com/entra/identity/devices/concept-device-registration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is a Microsoft Entra joined device?" href="https://learn.microsoft.com/entra/identity/devices/concept-directory-join?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is a Microsoft Entra hybrid joined device? - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/concept-hybrid-join?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understanding Primary Refresh Token (PRT) in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/concept-primary-refresh-token?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understanding Tokens in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/concept-tokens-microsoft-entra-id?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1514,16 +1561,20 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
     <CardGrid>
       <LinkCard title="Transitioning Teams Android device management from Teams admin center to the Teams Rooms Pro Management portal" href="https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Teams Rooms Pro Management" href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Microsoft Teams Rooms" href="https://learn.microsoft.com/microsoftteams/rooms/rooms-manage?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
 #### Specify Intune configuration requirements for Teams devices
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Intune Enrollment for Teams Android Devices - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/devices/teams-aosp-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Deploy Teams Phones using Conditional Access and Intune - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/phones/phones-deploy?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Deploy common area phones, user phones, and conference phones
 
@@ -1549,7 +1600,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Plan for SIP Gateway" href="https://learn.microsoft.com/microsoftteams/devices/sip-gateway-plan?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Plan SIP Gateway - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/devices/sip-gateway-plan?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Common Issues When Using SIP Devices With Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/phone-system/sip-gateway-issues?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1564,7 +1615,7 @@ The Microsoft Learn module "Monitor and troubleshoot Teams collaboration communi
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Microsoft Teams devices Monitoring and Alerting - Microsoft Teams | Microsoft Docs" href="https://learn.microsoft.com/microsoftteams/alerts/device-health-status?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Health signals - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/signals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="The Monitored or Offline status of a Teams Rooms device is Unhealthy - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/monitored-offline-status-unhealthy?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1636,6 +1687,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Configure Device Configuration Profiles in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/create-device-profile?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Tips for assigning device password settings to Android Enterprise fully managed devices in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/assign-password-setting-android-fully-managed?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Troubleshoot and review Wi-Fi device configuration profiles in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-wi-fi-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1680,7 +1732,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 #### Specify domain group policy exclusions for Teams Rooms on Windows
 
 :::note
-No Learn module or documentation page covers this task yet.
+We have not picked a page for this task yet.
 :::
 
 #### Configure custom displays for Teams Rooms on Windows
@@ -1696,7 +1748,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Set up Coordinated Meetings with Microsoft Teams Rooms on Windows and Surface Hub" href="https://learn.microsoft.com/microsoftteams/rooms/coordinated-meetings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up coordinated meetings between multiple Microsoft Teams Rooms - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/coordinated-meetings?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="The Teams Rooms device's displays show a black or blank screen - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/black-blank-screen?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="The Front of Room status of a Teams Rooms device is Unhealthy - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/display-status-unhealthy?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1705,9 +1757,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Customize Teams Rooms on Windows settings by using an XML configuration file
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Remotely manage Microsoft Teams Rooms device settings - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/xml-config-file?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure settings for peripherals for Teams Rooms on Windows
 
@@ -1812,6 +1868,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Third-party meetings on Teams Rooms - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Resolve Direct Guest Join issues in Teams Rooms - Microsoft Teams" href="https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/resolve-direct-guest-join-issues?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1819,9 +1876,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Configure hot desking on Teams shared devices
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Hot desking Teams displays - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/devices/hot-desking-teams-displays?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure AI-enabled voice and video capabilities for shared space devices
 
@@ -1880,7 +1941,7 @@ The Microsoft Learn module "Plan for Microsoft Teams Rooms and shared meeting sp
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Bring Your Own Device Rooms in Teams Pro Management portal" href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Bring Your Own Device Rooms in Pro Management Portal - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>

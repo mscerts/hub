@@ -5,7 +5,7 @@ description: "Follow a structured AZ-140 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AZ-140 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-140?WT.mc_id=studentamb_165290) (July 20, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AZ-140 labs page](/certs/labs/azure/az-140/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AZ-140 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-140?WT.mc_id=studentamb_165290) (July 20, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Some skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AZ-140 labs page](/certs/labs/azure/az-140/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AZ-140 Study Materials](/certs/azure/az-140/) page.
 :::
@@ -13,8 +13,6 @@ The course follows the approach of [How to Prepare for Role-Based Exams](/certs/
 ## Audience profile
 
 As a candidate for this exam, you should be a server or desktop administrator with subject matter expertise in designing, implementing, managing, and maintaining Azure Virtual Desktop experiences and remote apps for any device.
-
-You should be able to manage end-user desktop environments, including delivering applications and configuring user settings. You should use the Azure portal, templates, scripting, and command-line tools to manage an Azure Virtual Desktop deployment.
 
 ### To deliver these experiences, you should work closely with
 
@@ -32,6 +30,8 @@ You should be able to manage end-user desktop environments, including delivering
 - Storage
 - Resiliency
 
+You should be able to manage end-user desktop environments, including delivering applications and configuring user settings. You should use the Azure portal, templates, scripting, and command-line tools to manage an Azure Virtual Desktop deployment.
+
 ## Plan and implement an Azure Virtual Desktop infrastructure (40–45%)
 
 ### Plan, implement, and manage networking for Azure Virtual Desktop
@@ -45,10 +45,12 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Explore Azure Virtual Desktop" href="https://learn.microsoft.com/training/modules/explore-azure-virtual-desktop?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Azure Virtual Desktop" href="https://learn.microsoft.com/training/modules/m365-wvd-intro?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure Virtual Desktop Architecture" href="https://learn.microsoft.com/training/modules/azure-virtual-desktop-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="What is Azure Virtual Desktop? - Azure - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Virtual Desktop terminology - Azure - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/terminology?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -71,6 +73,12 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Create and configure host pools and session hosts for Azure Virtual Desktop" href="https://learn.microsoft.com/training/modules/create-configure-host-pools-session-hosts?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Understanding Azure Virtual Desktop network connectivity - Azure" href="https://learn.microsoft.com/azure/virtual-desktop/network-connectivity?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Required FQDNs and endpoints for Azure Virtual Desktop - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/required-fqdn-endpoint?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -106,7 +114,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Design for user identities and profiles" href="https://learn.microsoft.com/training/modules/design-user-identities-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Virtual Desktop Architecture" href="https://learn.microsoft.com/training/modules/azure-virtual-desktop-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -174,6 +181,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Recommend resource groups, subscriptions, and management groups for Azure Virtual Desktop resources
 
+:::note
+The Microsoft Learn module "Design the Azure Virtual Desktop architecture" also covers this task. It is listed once, under [Assess network capacity and speed requirements for Azure Virtual Desktop](#assess-network-capacity-and-speed-requirements-for-azure-virtual-desktop) in the skill group Plan, implement, and manage networking for Azure Virtual Desktop.
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
@@ -194,6 +205,10 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Recommend an appropriate licensing model for Azure Virtual Desktop based on requirements
 
+:::note
+The Microsoft Learn documentation page "Licensing Azure Virtual Desktop - Azure Virtual Desktop" also covers this task. It is listed once, under [Configure licensing for session hosts, including user eligibility for Windows client access and RDS Client Access License (CAL) requirements for Windows Server](#configure-licensing-for-session-hosts-including-user-eligibility-for-windows-client-access-and-rds-client-access-license-cal-requirements-for-windows-server) in the skill group Implement host pools and session hosts.
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
@@ -208,6 +223,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Monitor and manage performance and health" href="https://learn.microsoft.com/training/modules/monitor-manage-performance-health?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure host pool load balancing in Azure Virtual Desktop - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/configure-host-pool-load-balancing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Host pool management approaches - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/host-pool-management-approaches?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Regional Host Pools - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/regional-host-pools?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -238,10 +260,20 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Create host pools and session hosts by using the Azure portal
 
+:::note
+The Microsoft Learn module "Create and configure host pools and session hosts for Azure Virtual Desktop" also covers this task. It is listed once, under [Design network configuration for session hosts to meet requirements for Azure Virtual Desktop](#design-network-configuration-for-session-hosts-to-meet-requirements-for-azure-virtual-desktop) in the skill group Plan, implement, and manage networking for Azure Virtual Desktop.
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Install and configure apps on a session host" href="https://learn.microsoft.com/training/modules/install-configure-apps-session-host?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Add session hosts to a host pool - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/add-session-hosts-host-pool?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Deploy Azure Virtual Desktop - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/deploy-azure-virtual-desktop?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -264,9 +296,15 @@ The Microsoft Learn module "Create and manage session host image for Azure Virtu
 
 #### Configure licensing for session hosts, including user eligibility for Windows client access and RDS Client Access License (CAL) requirements for Windows Server
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Apply Windows license to session host virtual machines - Azure - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/apply-windows-license?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Licensing Azure Virtual Desktop - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/licensing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="License Remote Desktop Services with Client Access Licenses (CALs)" href="https://learn.microsoft.com/windows-server/remote/remote-desktop-services/rds-client-access-license?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Create and manage session host images
 
@@ -341,7 +379,7 @@ The Microsoft Learn module "Create and manage session host image for Azure Virtu
       <LinkCard title="Share Azure Compute Gallery Resources with a Community Gallery" href="https://learn.microsoft.com/azure/virtual-machines/share-gallery-community?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Share Gallery Images Across Tenants by Using an App Registration" href="https://learn.microsoft.com/azure/virtual-machines/share-using-app-registration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Share VM images in a compute gallery" href="https://learn.microsoft.com/azure/virtual-machines/shared-image-galleries?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Soft Delete in Azure Compute Gallery (Preview) - Azure Virtual Machines" href="https://learn.microsoft.com/azure/virtual-machines/soft-delete-gallery?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Soft Delete in Azure Compute Gallery - Azure Virtual Machines" href="https://learn.microsoft.com/azure/virtual-machines/soft-delete-gallery?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Troubleshoot problems with shared images in Azure" href="https://learn.microsoft.com/azure/virtual-machines/troubleshooting-shared-images?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="List, update, and delete resources" href="https://learn.microsoft.com/azure/virtual-machines/update-image-resources?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Share Resources in Azure Compute Gallery" href="https://learn.microsoft.com/azure/virtual-machines/share-gallery?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -359,6 +397,10 @@ The Microsoft Learn module "Create and manage session host image for Azure Virtu
 
 #### Select an identity scenario for Azure Virtual Desktop, including Active Directory Domain Services (AD DS), Microsoft Entra ID, and Microsoft Entra Domain Services
 
+:::note
+The Microsoft Learn module "Manage access for Azure Virtual Desktop" also covers this task. It is listed once, under [Recommend resource groups, subscriptions, and management groups for Azure Virtual Desktop resources](#recommend-resource-groups-subscriptions-and-management-groups-for-azure-virtual-desktop-resources) in the skill group Plan host pools and session hosts.
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
@@ -367,6 +409,7 @@ The Microsoft Learn module "Create and manage session host image for Azure Virtu
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Azure Virtual Desktop identities and authentication - Azure - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/authentication?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="On-Premises AD DS Authentication for Azure Files" href="https://learn.microsoft.com/azure/storage/files/storage-files-identity-ad-ds-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -533,9 +576,13 @@ The Microsoft Learn module "Configure user experience settings" also covers this
 
 #### Choose a deployment method for the client
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Connect to Windows devices and apps with Windows App - Windows App" href="https://learn.microsoft.com/windows-app/get-started-connect-devices-desktops-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Deploy and troubleshoot Azure Virtual Desktop clients
 
@@ -563,9 +610,14 @@ The Microsoft Learn module "Configure user experience settings" also covers this
 
 #### Configure user settings through Microsoft Intune policies or Group Policy
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Add the administrative template for Azure Virtual Desktop to Group Policy - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/administrative-template?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure Windows App settings with Intune or Group Policy - Windows App" href="https://learn.microsoft.com/windows-app/configure-windows-app-settings-intune-gpo?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure Remote Desktop Protocol (RDP) properties on a host pool
 
@@ -591,9 +643,13 @@ The Microsoft Learn module "Configure user experience settings" also covers this
 
 #### Assign and unassign personal desktops to users
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure personal desktop assignment in Azure Virtual Desktop - Azure - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Install and configure apps on a session host
 
@@ -663,18 +719,6 @@ The Microsoft Learn module "Install and configure apps on a session host" also c
 ## Monitor and maintain an Azure Virtual Desktop infrastructure (10–15%)
 
 ### Monitor and manage Azure Virtual Desktop services
-
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="What is Azure Virtual Desktop? - Azure - Azure Virtual Desktop" href="https://learn.microsoft.com/azure/virtual-desktop/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
 
 #### Configure log collection and analysis for Azure Virtual Desktop session hosts
 

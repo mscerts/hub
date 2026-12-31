@@ -188,6 +188,7 @@
       {
         "lead": "Your responsibilities for this role include",
         "kind": "role",
+        "after": 1,
         "items": [
           {
             "text": "Prepare and enrich data for analysis"
@@ -213,6 +214,36 @@
         {
           "title": "Implement security and governance",
           "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/fabric/security/security-fundamentals"
+              },
+              "title": "Microsoft Fabric security fundamentals",
+              "class": "foundation",
+              "source": "P4",
+              "why": "It teaches the Fabric security architecture, how authentication and the main flows of the platform work, which the group's access-control tasks build on.",
+              "evidence": "Microsoft Fabric security fundamentals and how the main flows in the system work",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-17"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/fabric/security/security-overview"
+              },
+              "title": "Security in Microsoft Fabric",
+              "class": "foundation",
+              "source": "P4",
+              "why": "It is the conceptual overview of how Fabric security works and which features exist, including authentication, workspace roles, item permissions and data protection.",
+              "evidence": "Learn how Microsoft Fabric security works, and what features are available",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-17"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -246,21 +277,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/fabric/security/security-fundamentals"
-              },
-              "title": "Microsoft Fabric security fundamentals",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It teaches the Fabric security architecture, how authentication and the main flows of the platform work, which the group's access-control tasks build on.",
-              "evidence": "Microsoft Fabric security fundamentals and how the main flows in the system work",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/fabric/governance/onelake-catalog-overview"
               },
               "title": "OneLake catalog overview - Microsoft Fabric",
@@ -285,21 +301,6 @@
               "via": "/training/modules/fabric-govern-analytics-data",
               "why": "It explains what endorsement is, promotion and certification and why they exist, the concept behind the Endorse items task.",
               "evidence": "make quality content easier to find through promotion or certification",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/security/security-overview"
-              },
-              "title": "Security in Microsoft Fabric",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It is the conceptual overview of how Fabric security works and which features exist, including authentication, workspace roles, item permissions and data protection.",
-              "evidence": "Learn how Microsoft Fabric security works, and what features are available",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-17"
@@ -641,7 +642,7 @@
                     "kind": "docs",
                     "path": "/power-bi/developer/projects/projects-overview"
                   },
-                  "title": "Power BI Desktop projects overview",
+                  "title": "Power BI Desktop projects (PBIP) - Power BI",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/manage-semantic-model-lifecycle",
@@ -976,7 +977,36 @@
             {
               "key": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/perform-impact-analysis-of-downstream-dependencies-from-lake",
               "text": "Perform impact analysis of downstream dependencies from lakehouses, warehouses, dataflows, and semantic models",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/governance/impact-analysis"
+                  },
+                  "title": "Impact analysis",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to visualize and analyze the downstream impact of making changes to Fabric items.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/governance/lineage"
+                  },
+                  "title": "Lineage in Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "To explore an item's downstream connections outside the workspace, open the item's impact analysis.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/deploy-and-manage-semantic-models-by-using-the-xmla-endpoint",
@@ -1064,6 +1094,21 @@
             },
             {
               "target": {
+                "kind": "docs",
+                "path": "/fabric/real-time-intelligence/overview"
+              },
+              "title": "What Is Real-Time Intelligence in Microsoft Fabric?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Real-Time Intelligence is, one of the ways to get data in this group.",
+              "evidence": "What Is Real-Time Intelligence in Microsoft Fabric?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/explore-fundamentals-stream-processing"
               },
@@ -1121,6 +1166,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-17"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/fabric/data-engineering/lakehouse-overview"
+              },
+              "title": "What is a lakehouse?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what a lakehouse is, one of the data stores that this group chooses from.",
+              "evidence": "A lakehouse in Microsoft Fabric combines data lake scalability with data warehouse querying.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2145,6 +2205,61 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/design-dimensional-models-fabric"
+                  },
+                  "title": "Design dimensional models for analytics in Microsoft Fabric",
+                  "class": "core",
+                  "source": "P1",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/dimensional-modeling-overview"
+                  },
+                  "title": "Dimensional Modeling",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-dimensional-models-fabric",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/dimensional-modeling-dimension-tables"
+                  },
+                  "title": "Modeling Dimension Tables in Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about dimension tables in Microsoft Fabric Warehouse.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/data-warehouse/dimensional-modeling-fact-tables"
+                  },
+                  "title": "Modeling Fact Tables in Warehouse",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about fact tables in Microsoft Fabric Warehouse.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/design-semantic-models-scale"
                   },
                   "title": "Design semantic models for scale in Microsoft Fabric",
@@ -2272,7 +2387,36 @@
             {
               "key": "prepare-data/transform-data/convert-column-data-types",
               "text": "Convert column data types",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-query/data-types"
+                  },
+                  "title": "Data Types in Power Query - Power Query",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "A comprehensive article on the concepts of data types in Power Query, how to define data types for values and the importance of the data types.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/t-sql/data-types/data-type-conversion-database-engine"
+                  },
+                  "title": "Data Type Conversion (Database Engine) - SQL Server",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about SQL Server data type compatibility and implicit and explicit conversion.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "prepare-data/transform-data/filter-data",
@@ -2304,21 +2448,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/fabric/data-engineering/lakehouse-overview"
-              },
-              "title": "What is a lakehouse?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A conceptual page on what a lakehouse is and that its data is analysed with Spark and SQL, one of the stores the group's queries run against.",
-              "evidence": "A lakehouse in Microsoft Fabric combines data lake scalability with data warehouse querying.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/fabric/data-engineering/lakehouse-sql-analytics-endpoint"
               },
               "title": "What is the SQL analytics endpoint for a lakehouse? - Microsoft Fabric",
@@ -2326,21 +2455,6 @@
               "source": "P4",
               "why": "A conceptual page on what the SQL analytics endpoint is, the place where SQL and visual queries run on lakehouse tables.",
               "evidence": "Learn about the SQL analytics endpoint and how to run SQL queries directly on Fabric lakehouse tables.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-17"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/fabric/real-time-intelligence/overview"
-              },
-              "title": "What Is Real-Time Intelligence in Microsoft Fabric?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A conceptual page on what Real-Time Intelligence is, the Fabric workload whose eventhouses and KQL databases are queried with KQL.",
-              "evidence": "What Is Real-Time Intelligence in Microsoft Fabric?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-17"
@@ -2486,26 +2600,76 @@
               "picks": [
                 {
                   "target": {
-                    "kind": "module",
-                    "path": "/training/modules/design-dimensional-models-fabric"
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/star-schema"
                   },
-                  "title": "Design dimensional models for analytics in Microsoft Fabric",
-                  "class": "supporting",
-                  "relation": "prerequisite",
-                  "source": "P1",
-                  "why": "It teaches schema types, fact tables and dimension tables for the Fabric data store, the dimensional design a star schema in the semantic model is built on, but not the semantic model itself.",
-                  "evidence": "Describe dimensional schema types",
+                  "title": "Understand star schema and the importance for Power BI - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand star schema design and its relevance to developing Power BI semantic models optimized for performance and usability.",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-17"
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/fabric-prepare-semantic-layer"
+                  },
+                  "title": "Prepare semantic models for AI in Power BI and Microsoft Fabric",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P1",
+                  "why": "Shows how to name and describe the tables of the star schema so that Copilot answers correctly.",
+                  "evidence": "Design a focused gold layer for AI consumption.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/design-semantic-models-scale",
+                  "title": "Design semantic models for scale in Microsoft Fabric",
+                  "shownUnder": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse"
                 }
               ]
             },
             {
               "key": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-relationships-such-as-bridge-tables-and-many-to-ma",
               "text": "Implement relationships, such as bridge tables and many-to-many relationships",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/guidance/relationships-many-to-many"
+                  },
+                  "title": "Many-to-many relationship guidance - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Guidance for developing many-to-many model relationships.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/power-bi/transform-model/desktop-many-to-many-relationships"
+                  },
+                  "title": "Many-to-many relationships in Power BI Desktop - Power BI",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use relationships with a many-to-many cardinality to more easily create data models that contain two or more data sources in Power BI Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-and-manage-semantic-models/design-and-build-semantic-models/write-calculations-that-use-dax-variables-and-functions-such",
@@ -2811,6 +2975,12 @@
       "path": "/training/modules/create-ontology-with-fabric-iq",
       "reason": "Building a Fabric IQ ontology is another product area than modelling a star schema in a Power BI semantic model.",
       "at": "2026-11-17"
+    },
+    {
+      "taskKey": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "path": "/training/modules/design-dimensional-models-fabric",
+      "reason": "It teaches fact and dimension tables of a lakehouse or warehouse, so it stands under that star schema skill.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-calculation-groups-dynamic-format-strings-and-fiel",

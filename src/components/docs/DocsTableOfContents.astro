@@ -16,7 +16,7 @@ const { headings, variant = "desktop" } = Astro.props;
 {headings.length > 0 && (
   <div data-docs-toc data-docs-toc-variant={variant} class="docs-toc">
     {variant === "desktop" && (
-      <h2 class="text-[0.68rem] font-bold tracking-[0.18em] text-neutral-500 uppercase dark:text-neutral-300">
+      <h2 class="text-[0.68rem] font-bold tracking-[0.18em] text-neutral-600 uppercase dark:text-neutral-300">
         On this page
       </h2>
     )}
@@ -118,6 +118,11 @@ const { headings, variant = "desktop" } = Astro.props;
     background: var(--nb-border);
   }
 
+  /* no section is marked while the ones of the list are all in closed tabs */
+  .docs-toc-nav:not(:has([aria-current])) .docs-toc-rail-active {
+    visibility: hidden;
+  }
+
   .docs-toc-rail-active {
     height: var(--toc-active-y, 0px);
     background: #3b82f6;
@@ -146,195 +151,7 @@ const { headings, variant = "desktop" } = Astro.props;
 </style>
 
 <script>
-  const prefersReducedMotion = () =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  import initializeToc from "./client/toc";
 
-  const initToc = (root: HTMLElement) => {
-    const nav = root.querySelector<HTMLElement>(".docs-toc-nav");
-    const activeRail = root.querySelector<HTMLElement>(
-      "[data-docs-toc-active]",
-    );
-    const links = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-docs-toc-link]"),
-    );
-
-    if (!nav || !activeRail || links.length === 0) return;
-
-    const headings = links
-      .map((link, index) => ({
-        index,
-        link,
-        element: document.getElementById(link.dataset.docsTocSlug ?? ""),
-      }))
-      .filter((heading): heading is typeof heading & { element: HTMLElement } =>
-        Boolean(heading.element),
-      );
-
-    if (headings.length === 0) return;
-
-    const mobileDetails = root.closest<HTMLDetailsElement>(".docs-mobile-toc");
-    const summary = mobileDetails?.querySelector<HTMLElement>("summary");
-    const currentLabel = mobileDetails?.querySelector<HTMLElement>(
-      "[data-docs-toc-current]",
-    );
-    const closeMobile = () => {
-      if (mobileDetails) mobileDetails.open = false;
-    };
-    if (mobileDetails) {
-      document.addEventListener("pointerdown", (event) => {
-        if (
-          event.target instanceof Node &&
-          !mobileDetails.contains(event.target)
-        )
-          closeMobile();
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || !mobileDetails.open) return;
-        closeMobile();
-        event.preventDefault();
-        summary?.focus({ preventScroll: true });
-      });
-    }
-    const inBand = new Set<number>();
-    let activeIndex = -1;
-    let pinnedIndex: number | null = null;
-    let releaseTimer: ReturnType<typeof setTimeout> | undefined;
-
-    const setActive = (index: number) => {
-      if (index < 0 || index >= links.length || index === activeIndex) return;
-      activeIndex = index;
-      links.forEach((link, linkIndex) => {
-        if (linkIndex === index) {
-          link.dataset.docsTocActive = "true";
-          link.setAttribute("aria-current", "location");
-        } else {
-          delete link.dataset.docsTocActive;
-          link.removeAttribute("aria-current");
-        }
-      });
-
-      const activeLink = links[index];
-      if (activeLink) {
-        if (currentLabel)
-          currentLabel.textContent =
-            activeLink.textContent?.trim() ?? "Table of contents";
-        const y = activeLink.offsetTop + activeLink.offsetHeight / 2;
-        root.style.setProperty("--toc-active-y", `${y}px`);
-      }
-    };
-
-    const resolveActive = () => {
-      if (pinnedIndex !== null) {
-        setActive(pinnedIndex);
-        return;
-      }
-
-      if (!mobileDetails && inBand.size > 0) {
-        setActive(Math.max(...inBand));
-        return;
-      }
-
-      const headingOffset = mobileDetails
-        ? (parseFloat(
-            getComputedStyle(document.documentElement).scrollPaddingTop,
-          ) || 0) +
-          (parseFloat(getComputedStyle(headings[0].element).scrollMarginTop) ||
-            0) +
-          2
-        : 0;
-      const bandTop = Math.max(window.innerHeight * 0.22, headingOffset);
-      let nextIndex = 0;
-      headings.forEach((heading) => {
-        if (heading.element.getBoundingClientRect().top <= bandTop)
-          nextIndex = heading.index;
-      });
-      setActive(nextIndex);
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const heading = headings.find(
-            (item) => item.element === entry.target,
-          );
-          if (!heading) return;
-          if (entry.isIntersecting) inBand.add(heading.index);
-          else inBand.delete(heading.index);
-        });
-        resolveActive();
-      },
-      { rootMargin: "0px 0px -78% 0px", threshold: 0 },
-    );
-
-    headings.forEach((heading) => observer.observe(heading.element));
-
-    const updateLayout = () => {
-      if (activeIndex >= 0) {
-        const activeLink = links[activeIndex];
-        root.style.setProperty(
-          "--toc-active-y",
-          `${activeLink.offsetTop + activeLink.offsetHeight / 2}px`,
-        );
-      }
-      resolveActive();
-    };
-
-    let frame = 0;
-    const onScroll = () => {
-      if (pinnedIndex !== null) {
-        pinnedIndex = null;
-        if (releaseTimer) clearTimeout(releaseTimer);
-      }
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        resolveActive();
-        frame = 0;
-      });
-    };
-
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element | null)?.closest<HTMLElement>(
-        "[data-docs-toc-link]",
-      );
-      if (!link) return;
-      if (
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        event.button !== 0
-      )
-        return;
-      const index = links.indexOf(link);
-      if (index < 0) return;
-      pinnedIndex = index;
-      setActive(index);
-      if (releaseTimer) clearTimeout(releaseTimer);
-      releaseTimer = setTimeout(() => {
-        pinnedIndex = null;
-        resolveActive();
-      }, 900);
-
-      const target = document.getElementById(link.dataset.docsTocSlug ?? "");
-      if (target) {
-        event.preventDefault();
-        const focusWasInside = mobileDetails?.contains(document.activeElement);
-        closeMobile();
-        if (focusWasInside) summary?.focus({ preventScroll: true });
-        target.scrollIntoView({
-          behavior: prefersReducedMotion() ? "auto" : "smooth",
-        });
-        history.pushState(null, "", `#${link.dataset.docsTocSlug}`);
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
-    window.addEventListener("resize", updateLayout);
-    nav.addEventListener("click", onClick);
-    updateLayout();
-  };
-
-  document.querySelectorAll<HTMLElement>("[data-docs-toc]").forEach(initToc);
+  initializeToc();
 </script>

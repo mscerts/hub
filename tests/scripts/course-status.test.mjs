@@ -138,6 +138,41 @@ test("similar wording is a rename hint: the maintainer decides whether the picks
   assert.deepEqual(unrelated.guide.renameHints, []);
 });
 
+test("a long task reworded after the characters its key holds is reworded, although its key is the same", () => {
+  const reword = (from, to) =>
+    plan({
+      change: (guide, course) => {
+        guide.domains[0].groups[0].tasks[0].text = to;
+        course.domains[0].groups[0].tasks[0].text = from;
+      },
+    });
+  const start =
+    "Describe the purpose and benefits of version control for teams that work on one product, including";
+  const p = reword(`${start} branches and tags`, `${start} branches and forks`);
+  assert.equal(p.status, "stale");
+  assert.equal(p.guide.treeChanged, true);
+  assert.equal(p.guide.reordered, false);
+  assert.deepEqual(
+    p.guide.renameHints.map((h) => [h.from.key === h.to.key, h.to.text]),
+    [[true, `${start} branches and forks`]],
+  );
+  assert.ok(p.guide.renameHints[0].similarity > 0.8);
+  // the same key stays one task when little of the wording is left
+  const far = reword(
+    `${start} a b c d e f g h i j k l m n o p q r s t`,
+    `${start} 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20`,
+  );
+  assert.equal(far.guide.renameHints.length, 1);
+  assert.ok(far.guide.renameHints[0].similarity < 0.6);
+  // punctuation and capitals are not wording
+  const comma = reword(
+    `${start} branches, and tags`,
+    `${start} Branches and tags`,
+  );
+  assert.equal(comma.status, "current");
+  assert.equal(comma.guide.treeChanged, false);
+});
+
 test("a reordered guide, and a changed domain weight", () => {
   const p = plan({
     change: (guide) => guide.domains[0].groups[0].tasks.reverse(),
@@ -459,6 +494,47 @@ test("the command: a current course exits 0, a stale one exits 1 and prints the 
   assert.equal(parsed.guide.added.length, 1);
 });
 
+test("a course that follows a blueprint survey is compared with the survey's outline", async () => {
+  const w = world({ course: null, guide: false });
+  const survey = {
+    source: "https://techcommunity.microsoft.com/discussions/x/y/1",
+    posted: "2026-12-22",
+  };
+  const { course } = exampleCourse();
+  const files = join(w.root, "src", "data_files");
+  mkdirSync(join(files, "blueprint-surveys"));
+  const outline = (lines) =>
+    writeFileSync(
+      join(files, "blueprint-surveys", "DP-9999.json"),
+      JSON.stringify({ code: "DP-9999", name: "An exam", ...survey, lines }),
+    );
+  writeFileSync(
+    join(files, "courses", "DP-9999.json"),
+    JSON.stringify({
+      ...course,
+      code: "DP-9999",
+      inputs: { ...course.inputs, survey },
+    }),
+  );
+  const status = async () => {
+    const c = capture();
+    await main(["dp-9999", "--json"], {
+      root: w.root,
+      env: { LEARNSYNC_DIR: w.dir },
+      fetchImpl: w.fetchImpl,
+      ...c,
+    });
+    assert.deepEqual(c.err, []);
+    return JSON.parse(c.out.join("\n")).guide;
+  };
+  const { lines } = readGuideFixture("GH-900");
+  outline(lines);
+  const same = await status();
+  assert.deepEqual([same.added, same.removed, same.moved], [[], [], []]);
+  outline([...lines, "- One more task of the last skill group"]);
+  assert.equal((await status()).added.length, 1);
+});
+
 test("--all with no course files says so; with one it summarises", async () => {
   const none = world({ course: null });
   const c = capture();
@@ -575,4 +651,41 @@ test("input problems exit 2: usage, no course file, no stored guide, no Learn da
     2,
   );
   assert.match(down.err.join("\n"), /Cannot load the inputs: .* HTTP 503/);
+});
+
+test("course-status prefers .course-runs/learnsync over ../learnsync when LEARNSYNC_DIR is unset", async () => {
+  const w = world();
+  // poison ../learnsync (w.dir) with an empty module list so reading it would mark the course stale
+  writeFileSync(
+    join(w.dir, "data", "learn-catalog.json"),
+    JSON.stringify({ modules: [] }),
+  );
+  // put the fresh catalog in .course-runs/learnsync inside the repo root
+  const localDir = join(w.root, ".course-runs", "learnsync", "data");
+  mkdirSync(localDir, { recursive: true });
+  writeFileSync(
+    join(localDir, "learn-catalog.json"),
+    JSON.stringify({ modules: w.inputs.modules }),
+  );
+  writeFileSync(
+    join(localDir, "learn-content.json"),
+    JSON.stringify({ learningPaths: w.inputs.learningPaths }),
+  );
+  writeFileSync(
+    join(localDir, "module-links.json"),
+    JSON.stringify(w.inputs.moduleLinks),
+  );
+  const c = capture();
+  assert.equal(
+    await main(["GH-900"], {
+      root: w.root,
+      env: {},
+      fetchImpl: w.fetchImpl,
+      log: c.log,
+      error: c.error,
+    }),
+    0,
+    c.err.join("\n"),
+  );
+  assert.deepEqual(c.out, ["GH-900: CURRENT"]);
 });

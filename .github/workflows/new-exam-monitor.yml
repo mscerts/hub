@@ -2,18 +2,19 @@ name: New Exam Monitor
 
 on:
   schedule:
-    # Daily 06:45 UTC (the Applied Skills monitor has 06:30 on Mondays). Distinct
-    # start times are only a convenience, GitHub often starts runs hours late: the
-    # push retry below, which every pusher has, is the protection.
-    - cron: "45 6 * * *"
+    # Three times a day, because a new exam is often a beta whose discount codes
+    # run out within days, and because GitHub often starts runs hours late. Distinct
+    # start times are only a convenience: the push retry below, which every pusher
+    # has, is the protection.
+    - cron: "27 1,9,17 * * *"
   workflow_dispatch:
     inputs:
       force_baseline:
-        description: "Record every new exam and certification silently (no issue), skip the too-many-new failsafes, and also re-read every covered study guide and record its text silently, for example after Microsoft Learn renamed many pages at once"
+        description: "Record every new exam and certification silently (no issue), skip the too-many-new failsafes, and also re-read every covered study guide and accept its text, for example after Microsoft Learn renamed many pages at once"
         type: boolean
         default: false
       force_guide_baseline:
-        description: "Re-read every covered study guide in full and record its text silently (a lost section included) after the study guide failsafe stopped the guide check, for example after Microsoft Learn changed many guides or their markup at once; new exams and certifications are still reported"
+        description: "Re-read every covered study guide in full and accept its text (a lost section included) after the study guide failsafe stopped the guide check, for example after Microsoft Learn changed many guides or their markup at once; the changed guides are reported in one issue, and new exams and certifications are still reported"
         type: boolean
         default: false
       force_drift:
@@ -37,10 +38,11 @@ jobs:
     env:
       REPORT_FILE: /tmp/new-exam-report.md
       ERROR_FILE: /tmp/new-exam-error.md
+      UNREAD_FILE: /tmp/new-exam-unread.md
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -53,7 +55,7 @@ jobs:
       # `gh` (CREATE_ISSUES and the job token): it creates the issue, edits its
       # text and comments when the list changes, and closes it when nothing is
       # left. A drift check that cannot run raises ONE issue "Learn drift: the
-      # check could not run" (a comment per further failed run, closed by the next
+      # check could not run" (at most one comment a day, closed by the next
       # healthy run). A `gh` failure while those issues are kept up to date does
       # NOT fail this step: the exam issue and the tracker commit below must not
       # wait for it. The step sets drift_issue_failed instead and the last step of
@@ -81,7 +83,7 @@ jobs:
       - name: Create issue if a new exam, certification or study guide update was found
         id: issue
         if: steps.check.outputs.changes_found == 'true'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+        uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d # v6
         with:
           title: "${{ steps.check.outputs.issue_title }}"
           content-filepath: /tmp/new-exam-report.md
@@ -105,8 +107,9 @@ jobs:
 
       # The study guide failsafe stops only the guide part of a run: the exam
       # check and its issue above ran as usual and the run succeeded. This issue
-      # tells the maintainers that no guide is being checked until they run the
-      # workflow with force_guide_baseline. It is ONE issue with a stable title: a
+      # lists the guides that look different, with their changed lines, and tells
+      # the maintainers that nothing is recorded until they run the workflow with
+      # force_guide_baseline. It is ONE issue with a stable title: a
       # comment for every further day the check stays stopped (no new issue per
       # run), closed by the first run whose guide check works again.
       # guide_check_failed has three values: 'true' (the failsafe stopped the guide
@@ -119,7 +122,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/failure-issue.mjs raise --title "New Exam Monitor: study guide check stopped" --label bug --file /tmp/new-exam-error.md
+          node scripts/failure-issue.mjs raise --title "New Exam Monitor: study guide check stopped" --label bug --file /tmp/new-exam-error.md --repeat-hours 24
 
       - name: Close the study guide issue once the guide check runs again
         if: steps.check.outputs.guide_check_failed == 'false'
@@ -128,7 +131,27 @@ jobs:
         run: |
           node scripts/failure-issue.mjs clear --title "New Exam Monitor: study guide check stopped" --label bug --comment "The study guide check ran normally again. Closing this issue."
 
-      # One issue for a failing check, a comment for every further failed run,
+      # A guide that cannot be read keeps its last text, and one missed day means
+      # nothing. From the third day on (UNREAD_GUIDE_DAYS) somebody has to look:
+      # ONE issue for all such guides, or for a sitemap that stays away, with a
+      # comment at most once a week and closed once every guide is read again.
+      # guides_unread has the same three values as guide_check_failed; 'skipped'
+      # means that this run says nothing about the guides.
+      - name: Create issue if study guides have not been read for days
+        if: steps.check.outputs.guides_unread == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs raise --title "New Exam Monitor: study guides not read" --label bug --file /tmp/new-exam-unread.md --repeat-hours 168
+
+      - name: Close the issue once every study guide is read again
+        if: steps.check.outputs.guides_unread == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "New Exam Monitor: study guides not read" --label bug --comment "Every study guide was read again. Closing this issue."
+
+      # One issue for a failing check, at most one comment a day,
       # closed by the next healthy run (the same pattern as the monitors that look
       # after their own issues).
       - name: Create issue if the check failed
@@ -136,7 +159,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/failure-issue.mjs raise --title "New Exam Monitor Failed" --label bug --file /tmp/new-exam-error.md
+          node scripts/failure-issue.mjs raise --title "New Exam Monitor Failed" --label bug --file /tmp/new-exam-error.md --repeat-hours 24
 
       - name: Close the failure issue once the check runs again
         if: steps.check.outputs.extraction_failed == 'false'

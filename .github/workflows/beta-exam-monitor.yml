@@ -2,7 +2,7 @@ name: Beta Exam Monitor
 
 on:
   schedule:
-    - cron: "0 7 * * *" # Daily 07:00 UTC
+    - cron: "22 */4 * * *" # Every 4 hours
   workflow_dispatch:
 
 # A run is never cancelled half way through (a newer run waits instead): the
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -44,7 +44,7 @@ jobs:
       - name: Create issue if a beta exam went GA
         id: issue
         if: steps.check.outputs.changes_found == 'true'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+        uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d # v6
         with:
           title: "Beta Exam Status Change Detected — ${{ github.run_id }}"
           content-filepath: /tmp/beta-exam-report.md
@@ -66,10 +66,18 @@ jobs:
           done
           exit 1
 
+      # ONE issue with a stable title: a further failed run adds a comment (at most
+      # one a day), the first healthy run closes it.
       - name: Create issue if check failed
         if: failure() && steps.check.outputs.extraction_failed == 'true'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
-        with:
-          title: "Beta Exam Monitor Failed — ${{ github.run_id }}"
-          content-filepath: /tmp/beta-exam-error.md
-          labels: bug
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs raise --title "Beta Exam Monitor Failed" --label bug --file /tmp/beta-exam-error.md --repeat-hours 24
+
+      - name: Close the failure issue once the check runs again
+        if: steps.check.outputs.extraction_failed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "Beta Exam Monitor Failed" --label bug --comment "The Beta Exam Monitor ran normally again. Closing this issue."

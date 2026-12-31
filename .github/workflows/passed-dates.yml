@@ -1,0 +1,62 @@
+name: Passed Dates
+
+on:
+  schedule:
+    # Daily, 07:10 UTC. This workflow makes no commit, so it needs no slot of its
+    # own among the monitors that push to main.
+    - cron: "10 7 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the sentences, but create, rewrite and close no issue"
+        type: boolean
+        default: false
+
+# A run waits for the one in progress instead of cancelling it.
+concurrency:
+  group: passed-dates
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      ERROR_FILE: /tmp/passed-dates-error.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      # Reads the sentences of the pages and keeps ONE issue with the ones that still
+      # announce something for a day that has passed. Nothing is fetched and nothing
+      # is written into the repository.
+      - name: Look for sentences whose date has passed
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CREATE_ISSUES: "1"
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node scripts/passed-dates.mjs
+
+      # ONE issue with a stable title for a check that stopped, closed by the next
+      # healthy run.
+      - name: Create issue if the check failed
+        if: failure() && steps.check.outputs.check_failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs raise --title "Passed Dates Failed" --label bug --file /tmp/passed-dates-error.md
+
+      - name: Close the failure issue once the check runs again
+        if: steps.check.outputs.check_failed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "Passed Dates Failed" --label bug --comment "The check for sentences whose date has passed ran normally again. Closing this issue."

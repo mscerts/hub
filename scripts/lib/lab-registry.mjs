@@ -23,7 +23,8 @@
  * An entry is { key, kind, why, title, path, exams, state, ... }:
  *   key    the canonical address; a unit's has no position number (Learn reshuffles "6-exercise-x" to "7-exercise-x")
  *   kind   "unit" | "module" | "docs" | "applied-skill"
- *   exams  { "AZ-104": "course" | "page" | "judged" | "maintainer" }: which exam, and how the link was made
+ *   exams  { "AZ-104": "course" | "hub-course" | "page" | "judged" | "maintainer" }: which exam, and how the link was
+ *          made ("course": Microsoft's own course of the exam, "hub-course": our Study Guide Course of the exam)
  *   skip   exams whose lab page is deliberately without it (the sync never adds them again)
  *   state  "active" (has an exam) | "new" (none yet) | "no-exam" (decided: belongs to none) |
  *          "excluded" (decided: not hands-on after all) | "retiring" (Learn no longer lists it)
@@ -43,6 +44,7 @@ export const STATES = Object.freeze([
 export const KINDS = Object.freeze(["unit", "module", "docs", "applied-skill"]);
 export const ORIGINS = Object.freeze([
   "course",
+  "hub-course",
   "page",
   "judged",
   "maintainer",
@@ -328,6 +330,25 @@ export function examsByModule(codes, scopeOf) {
   return out;
 }
 
+/**
+ * The exams of every module through our own Study Guide Courses: Map modulePath -> Set(exam code).
+ * `courses` are parsed course files (docs/courses.md). Only a module that a course puts forward for a skill counts
+ * (class "core"): the exercises in it are what a learner is told to do, so the lab page has them too.
+ */
+export function examsByHubCourse(courses) {
+  const out = new Map();
+  for (const course of courses)
+    for (const domain of course.domains ?? [])
+      for (const group of domain.groups ?? [])
+        for (const task of group.tasks ?? [])
+          for (const { target, class: rank } of task.picks ?? []) {
+            if (target?.kind !== "module" || rank !== "core") continue;
+            if (!out.has(target.path)) out.set(target.path, new Set());
+            out.get(target.path).add(course.code);
+          }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Lab page cards
 // ---------------------------------------------------------------------------
@@ -508,9 +529,12 @@ export const stateFromExams = (entry) =>
  *   previous       the parsed registry (emptyRegistry() on the first run)
  *   universe       buildUniverse(...)
  *   courseExams    Map modulePath -> Set(exam)  (examsByModule)
+ *   hubCourseExams Map modulePath -> Set(exam)  (examsByHubCourse)
  *   pageExams      Map exam -> cardIndex of its lab page
  *   demoUnits      Map unitKey -> { hosts, path, title, module } found by reading pages this run
  *   scanned        Map modulePath -> unitSig of the modules whose pages were read this run
+ *   docsKnown      false when the data behind the docs pages could not be read this run: a tutorial or quickstart that
+ *                  is not in the universe then keeps its entry, because its absence says nothing
  *   today          YYYY-MM-DD
  * Returns { registry, changes }; changes lists what happened this run:
  *   added[]     entries that did not exist     mapped[]  { key, exam, origin } links made
@@ -521,9 +545,11 @@ export function syncRegistry({
   previous,
   universe,
   courseExams = new Map(),
+  hubCourseExams = new Map(),
   pageExams = new Map(),
   demoUnits = new Map(),
   scanned = new Map(),
+  docsKnown = true,
   today,
 }) {
   const changes = {
@@ -534,6 +560,7 @@ export function syncRegistry({
     dropped: [],
     changed: [],
   };
+  const exams = { courseExams, hubCourseExams, pageExams };
   const prior = new Map(previous.entries.map((e) => [e.key, e]));
   const next = new Map();
 
@@ -585,7 +612,7 @@ export function syncRegistry({
       entry.why = found.why;
     const demo = found.demo ?? old?.demo;
     if (demo?.length) entry.demo = demo;
-    finish(entry, found.module ?? null, courseExams, pageExams, changes);
+    finish(entry, found.module ?? null, exams, changes);
     next.set(key, entry);
   }
 
@@ -600,7 +627,13 @@ export function syncRegistry({
       !scanned.has(mod ?? "")
     ) {
       const entry = { ...old, exams: { ...(old.exams ?? {}) } };
-      finish(entry, mod, courseExams, pageExams, changes);
+      finish(entry, mod, exams, changes);
+      next.set(key, entry);
+      continue;
+    }
+    if (old.kind === "docs" && !docsKnown) {
+      const entry = { ...old, exams: { ...(old.exams ?? {}) } };
+      if (old.state !== "retiring") finish(entry, null, exams, changes);
       next.set(key, entry);
       continue;
     }
@@ -644,8 +677,13 @@ export function syncRegistry({
   };
 }
 
-/** Add the exams an entry gets from its official courses and from the lab pages that cover it; set its state. */
-function finish(entry, modulePath, courseExams, pageExams, changes) {
+/**
+ * Add the exams an entry gets from the official courses, from our own courses and from the lab pages that cover it;
+ * set its state. A unit that is only here for its demo link is not tied by our own course: the course may well use
+ * the module for its text.
+ */
+function finish(entry, modulePath, exams, changes) {
+  const { courseExams, hubCourseExams, pageExams } = exams;
   if (entry.state === "excluded") return;
   const skip = new Set(entry.skip ?? []);
   const add = (exam, origin) => {
@@ -655,6 +693,8 @@ function finish(entry, modulePath, courseExams, pageExams, changes) {
   };
   const home = modulePath ?? (entry.kind === "module" ? entry.key : null);
   if (home) for (const exam of courseExams.get(home) ?? []) add(exam, "course");
+  if (home && entry.why !== "demo link")
+    for (const exam of hubCourseExams.get(home) ?? []) add(exam, "hub-course");
   for (const [exam, index] of pageExams)
     if (covers(entry, index)) add(exam, "page");
   if (Object.keys(entry.exams).length > 0) entry.state = "active";
@@ -812,7 +852,7 @@ export function buildReport({
     lines.push(
       `### Lab pages that lack a page the registry ties to their exam (${check.missing.length})`,
       "",
-      `Add the card to the lab page of the exam (\`AGENTS.md > Lab Page Workflow\`), or put the exam into the entry's \`skip\` list when the page should not have it. ${check.covered} of ${check.pairs} pairs are on their page.`,
+      `Add the card to the lab page of the exam (\`docs/pages/labs.md > Lab Page Workflow\`), or put the exam into the entry's \`skip\` list when the page should not have it. ${check.covered} of ${check.pairs} pairs are on their page.`,
       "",
       ...table(
         ["Exam", "Page", "Type"],

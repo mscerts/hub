@@ -2,7 +2,8 @@
 // the file named by FAKE_GH_STATE and logs every call to FAKE_GH_LOG, one JSON
 // object per line: { command, args, stdin }. FAKE_GH_FAIL is a comma separated
 // list of commands ("issue create", "issue list") that fail on purpose.
-// FAKE_GH_TODAY (YYYY-MM-DD) is the day an issue counts as closed (closedAt).
+// FAKE_GH_TODAY (YYYY-MM-DD) is the day on which something happens to an issue
+// (closedAt, updatedAt).
 // Like the real CLI, `issue list --json a,b` returns only the fields asked for,
 // `--state` picks open or closed issues, and `issue view N --json body` returns
 // the text of one issue.
@@ -38,6 +39,7 @@ const state = existsSync(stateFile)
   ? JSON.parse(readFileSync(stateFile, "utf8"))
   : { next: 1, issues: [] };
 const save = () => writeFileSync(stateFile, JSON.stringify(state));
+const now = `${process.env.FAKE_GH_TODAY ?? "2026-10-09"}T08:00:00Z`;
 const find = () =>
   state.issues.find((issue) => issue.number === Number(args[2]));
 const pick = (issue, fields) =>
@@ -67,20 +69,23 @@ if (command === "issue list") {
     body: stdin,
     state: "open",
     comments: [],
+    updatedAt: now,
   };
   state.issues.push(issue);
   save();
   console.log(`https://github.com/mscerts/hub/issues/${issue.number}`);
 } else if (command === "issue comment") {
   find().comments.push(stdin);
+  find().updatedAt = now;
   save();
 } else if (command === "issue edit") {
   find().body = stdin;
+  find().updatedAt = now;
   save();
 } else if (command === "issue close") {
   const issue = find();
   issue.state = "closed";
-  issue.closedAt = `${process.env.FAKE_GH_TODAY ?? "2026-10-09"}T08:00:00Z`;
+  issue.closedAt = now;
   issue.comments.push(arg("--comment"));
   save();
 }

@@ -5,7 +5,7 @@ description: "Follow a structured GH-700 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official GH-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-700?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [GH-700 labs page](/certs/labs/github/gh-700/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official GH-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-700?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Some skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [GH-700 labs page](/certs/labs/github/gh-700/), not here.
 
 The course follows the approach of [How to Prepare for Business Exams](/certs/prepare/business/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [GH-700 Study Materials](/certs/github/gh-700/) page.
 :::
@@ -16,16 +16,16 @@ As a candidate for this certification, you are in business professional roles in
 
 While candidates for this exam are not necessarily software developers, solutions architects, or software engineers, they are seeking to improve business processes, increase technical fluency, and optimize outcomes by using Agentic AI.
 
-You may work closely with other business stakeholders, including but not limited to technical professionals across your organization to design, develop, and implement business processes and workflows that effectively and reliably support the needs of your business.
-
-You should have some experience using generative AI and it may be helpful to have some familiarity with GitHub features and capabilities. You should have experience producing business output that meets business requirements. You should also have experience managing projects, products, or processes, in a business context and making or influencing business decisions about quality, speed, risk, and control.
-
 ### Your responsibilities for this role include
 
 - Using GitHub productivity platform features
 - Enhancing productivity by using GitHub Copilot
 - Designing and implementing agentic workflows and automations
 - Performing human-in-the-loop tasks for agentic workflows
+
+You may work closely with other business stakeholders, including but not limited to technical professionals across your organization to design, develop, and implement business processes and workflows that effectively and reliably support the needs of your business.
+
+You should have some experience using generative AI and it may be helpful to have some familiarity with GitHub features and capabilities. You should have experience producing business output that meets business requirements. You should also have experience managing projects, products, or processes, in a business context and making or influencing business decisions about quality, speed, risk, and control.
 
 ### You should also have experience with
 
@@ -74,15 +74,25 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Adhere to organizational standards
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Adding organization custom instructions for GitHub Copilot - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions" target="_blank"/>
+      <LinkCard title="Managing and standardizing pull requests - GitHub Docs" href="https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Understand considerations for secrets management
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Secret leakage risks - GitHub Docs" href="https://docs.github.com/en/code-security/concepts/secret-security/secret-leakage-risks" target="_blank"/>
+      <LinkCard title="Storing your secrets safely - GitHub Docs" href="https://docs.github.com/en/get-started/learning-to-code/storing-your-secrets-safely" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Evaluate governance, privacy, usage, and risk controls
 
@@ -127,20 +137,16 @@ No Learn module or documentation page covers this task yet.
 
 #### Identify how different models affect model output and explainability
 
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="AI model comparison (reference) - GitHub Docs" href="https://docs.github.com/en/copilot/reference/ai-models/model-comparison" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
+:::note
+The GitHub page "AI model comparison - GitHub Docs" also covers this task. It is listed once, under [Recognize considerations for choosing between models, including unique strengths of each mode](#recognize-considerations-for-choosing-between-models-including-unique-strengths-of-each-mode).
+:::
 
 #### Recognize considerations for choosing between models, including unique strengths of each mode
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="AI model comparison (tutorial) - GitHub Docs" href="https://docs.github.com/en/copilot/tutorials/compare-ai-models" target="_blank"/>
+      <LinkCard title="AI model comparison - GitHub Docs" href="https://docs.github.com/en/copilot/reference/ai-models/model-comparison" target="_blank"/>
       <LinkCard title="Choose the Right AI Model for Your Workload - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/choose-ai-model?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -151,6 +157,8 @@ No Learn module or documentation page covers this task yet.
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Custom instructions for GitHub Copilot - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions" target="_blank"/>
+      <LinkCard title="Copilot customization cheat sheet - GitHub Docs" href="https://docs.github.com/en/copilot/reference/customization-cheat-sheet" target="_blank"/>
       <LinkCard title="Configure Copilot code review instructions - Azure Repos" href="https://learn.microsoft.com/azure/devops/repos/git/configure-copilot-code-review-instructions?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -166,7 +174,7 @@ No Learn module or documentation page covers this task yet.
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Model Context Protocol (MCP) - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/context/mcp" target="_blank"/>
+      <LinkCard title="Model Context Protocol (MCP) - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/customizations/mcp" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -228,7 +236,7 @@ The Microsoft Learn module "Introduction to GitHub" also covers this task. It is
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Pull requests - GitHub Docs" href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" target="_blank"/>
+      <LinkCard title="Pull requests - GitHub Docs" href="https://docs.github.com/en/pull-requests/reference/pull-requests" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -241,19 +249,33 @@ The Microsoft Learn module "Introduction to GitHub" also covers this task. It is
       <LinkCard title="Leveling up code reviews and pull requests with GitHub Copilot" href="https://learn.microsoft.com/training/modules/code-reviews-pull-requests-github-copilot?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Assigning issues and pull requests to other GitHub users - GitHub Docs" href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users" target="_blank"/>
+      <LinkCard title="Requesting a pull request review - GitHub Docs" href="https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review" target="_blank"/>
+    </CardGrid>
+  </TabItem>
 </Tabs>
 
 #### Link pull requests
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Linking a pull request to an issue - GitHub Docs" href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Link project items
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Adding items to your project - GitHub Docs" href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-items-in-your-project/adding-items-to-your-project" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Create and update wikis
 
@@ -261,6 +283,12 @@ No Learn module or documentation page covers this task yet.
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Communicate effectively on GitHub using Markdown" href="https://learn.microsoft.com/training/modules/communicate-using-markdown?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="About wikis - GitHub Docs" href="https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis" target="_blank"/>
+      <LinkCard title="Adding or editing wiki pages - GitHub Docs" href="https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -285,20 +313,28 @@ The Microsoft Learn module "GitHub Copilot Across Environments: IDE, Chat, GitHu
 
 #### Manage sessions, including starting, resuming, renaming, pinning, and archiving
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Working with agent sessions in the GitHub Copilot app - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Select an agent
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="About GitHub Copilot agents - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Use @ mentions to attach content including tools, files, and issues
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "GitHub Copilot Chat cheat sheet - GitHub Docs" also covers this task. It is listed once, under [Use slash commands, including /explain, /fix, /tests, /doc, /clear, /delete, and /chronicle](#use-slash-commands-including-explain-fix-tests-doc-clear-delete-and-chronicle).
 :::
 
 #### Use slash commands, including /explain, /fix, /tests, /doc, /clear, /delete, and /chronicle
@@ -335,28 +371,40 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Prompt engineering for GitHub Copilot - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/prompting/prompt-engineering" target="_blank"/>
+      <LinkCard title="Prompt engineering for GitHub Copilot - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
 #### Define the data to be acted on and input variables
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Prompt files for GitHub Copilot - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Specify structure of the response, such as table format or maximum length
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Prompt engineering techniques | Microsoft Foundry Models" href="https://learn.microsoft.com/azure/foundry/openai/concepts/prompt-engineering?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Revert changes by using checkpoints
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Canceling operations and rolling back changes in GitHub Copilot CLI - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Create and manage custom agents
 
@@ -374,15 +422,24 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Create a custom agent by adding web search to instructions or prompts
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Custom agents - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/customizations/custom-agents" target="_blank"/>
+      <LinkCard title="Custom agents configuration - GitHub Docs" href="https://docs.github.com/en/copilot/reference/custom-agents-configuration" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Save an agent to a GitHub project
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Creating custom agents for Copilot cloud agent - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Implement agent guardrails
 
@@ -401,9 +458,13 @@ No Learn module or documentation page covers this task yet.
 
 #### Review custom agent activities
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Managing agent sessions - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## Design and implement agentic workflows and automations (25–30%)
 
@@ -423,15 +484,21 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Identify use cases that can be optimized by agentic workflows or automations
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Copilot automations - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations" target="_blank"/>
+      <LinkCard title="GitHub Agentic Workflows - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Decompose use cases into processes and tasks
 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Design business processes for agentic workflows" href="https://learn.microsoft.com/training/modules/design-business-processes-agentic-workflows?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Designing Agent Architecture and SDLC Integration" href="https://learn.microsoft.com/training/modules/design-agent-architecture-integration?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -439,15 +506,20 @@ No Learn module or documentation page covers this task yet.
 
 #### Specify decision-making criteria
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Develop agentic workflows in GitHub Actions - GitHub Docs" href="https://docs.github.com/en/actions/tutorials/develop-agentic-workflows-in-github-actions" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Align agentic workflows with common design patterns
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="AI Agent Orchestration Patterns - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Agentic Application Patterns - Azure" href="https://learn.microsoft.com/azure/durable-task/sdks/durable-agents-patterns?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Building an agentic engineering system on GitHub - GitHub Well-Architected" href="https://learn.github.com/well-architected/governance/recommendations/agentic-engineering-system-on-github" target="_blank"/>
     </CardGrid>
@@ -458,52 +530,64 @@ No Learn module or documentation page covers this task yet.
 
 #### Create agentic workflow files
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Creating GitHub Agentic Workflows - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure workflow, schedule, permissions, and output
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Creating GitHub Agentic Workflows - GitHub Docs" also covers this task. It is listed once, under [Create agentic workflow files](#create-agentic-workflow-files).
 :::
 
 #### Configure folder structure for an agentic workflow
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Creating GitHub Agentic Workflows - GitHub Docs" also covers this task. It is listed once, under [Create agentic workflow files](#create-agentic-workflow-files).
 :::
 
 #### Create agentic workflow instructions
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Creating GitHub Agentic Workflows - GitHub Docs" also covers this task. It is listed once, under [Create agentic workflow files](#create-agentic-workflow-files).
 :::
 
 #### Configure self-critique loops
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Getting a second opinion with the rubber duck agent - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Implement automations
 
 #### Select and configure triggers
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Creating automations with Copilot cloud agent - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure prompts and models
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Creating automations with Copilot cloud agent - GitHub Docs" also covers this task. It is listed once, under [Select and configure triggers](#select-and-configure-triggers).
 :::
 
 #### Select and configure tools within automations
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Creating automations with Copilot cloud agent - GitHub Docs" also covers this task. It is listed once, under [Select and configure triggers](#select-and-configure-triggers).
 :::
 
 ### Integrate skills and MCP servers
@@ -525,6 +609,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Adding agent skills for GitHub Copilot CLI - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills" target="_blank"/>
       <LinkCard title="Install and configure Azure Skills" href="https://learn.microsoft.com/azure/developer/azure-skills/install?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -543,9 +628,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Call skills
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Agent skills - GitHub Docs" href="https://docs.github.com/en/copilot/concepts/customizations/agent-skills" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Connect agentic workflows to MCP servers to improve context
 
@@ -575,52 +664,76 @@ The Microsoft Learn module "GitHub Copilot Across Environments: IDE, Chat, GitHu
 
 #### Design and configure escalation paths based on tool usage
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Allowing and denying tool use - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Interact with agentic workflows
 
 #### Respond to requests for interaction from agentic workflows, including approvals, rejections, or revisions
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Managing rationale, confidence, and approvals for issues - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/manage-rationale-confidence-approvals" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Interact with an agentic workflow while it is running
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Managing agent sessions - GitHub Docs" also covers this task. It is listed once, under [Review custom agent activities](#review-custom-agent-activities) in the skill group Create and manage custom agents.
 :::
 
 #### Interact with agentic workflows to resolve failures
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Using workflow run logs - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Stop an agentic workflow that is running
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Canceling a workflow run - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/cancel-a-workflow-run" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Supervise and monitor agentic workflows
 
 #### Ensure that agentic workflows meet requirements
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Review output from Copilot - GitHub Docs" href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Review agentic workflow outputs
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Review output from Copilot - GitHub Docs" also covers this task. It is listed once, under [Ensure that agentic workflows meet requirements](#ensure-that-agentic-workflows-meet-requirements).
 :::
 
 #### Monitor agentic workflow runs
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Viewing workflow run history - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>

@@ -1,123 +1,603 @@
 ---
-// Import necessary components, modules and types
-import MainLayout from "@/layouts/MainLayout.astro";
-import CardBlog from "@components/ui/cards/CardBlog.astro";
-import CardBlogRecent from "@components/ui/cards/CardBlogRecent.astro";
+import { Icon } from "astro-icon/components";
 import { getImage } from "astro:assets";
-import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
+import MainLayout from "@/layouts/MainLayout.astro";
 import { OG, SITE } from "@data/constants";
+import { getNewsExams, getNewsItems, type NewsItem } from "@utils/news";
+import { topics } from "@utils/news-topics.mjs";
+import { entryId, SAVED } from "@utils/news-view.mjs";
+import { examCodesOf } from "@utils/rss-updates.mjs";
 
-const defaultSocialImg = await getImage({
-  src: OG.image,
-  width: 1200,
-  height: 600,
-  format: "png",
+const items = await getNewsItems(Astro.site);
+const exams = await getNewsExams();
+const examGroups = [
+  { label: "Exams", list: exams.filter(({archived}) => !archived) },
+  { label: "Archived exams", list: exams.filter(({archived}) => archived) },
+];
+const codes = (list: string[]) => list.join(" ").toLowerCase() || undefined;
+const days = new Map<string, NewsItem[]>();
+const counts = new Map<string, number>();
+for (const item of items) {
+  const date = item.pubDate.toISOString().slice(0, 10);
+  if (!days.has(date)) days.set(date, []);
+  days.get(date)!.push(item);
+  counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+}
+const dateLabel = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
 });
-const fallbackSocialImage = new URL(defaultSocialImg.src, `${SITE.url}/`).href;
-
-// Get all blog posts and sort them based on publish date
-const allBlogEntries = await getCollection("blog", ({ data }) => {
-  return data.draft !== true;
-});
-
-const blogPosts: CollectionEntry<"blog">[] = allBlogEntries.sort(
-  (a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) =>
-    b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
-
-// Separate the most recent post from others
-const mostRecentPost: CollectionEntry<"blog"> | undefined = blogPosts[0];
-const otherPosts: CollectionEntry<"blog">[] = blogPosts.slice(1);
-
-// Define variables for page content
-const title: string = "Microsoft Hub & Certification News";
-const subTitle: string =
-  "Stay up-to-date with the latest Microsoft certification news, study tips, exam updates, and insights from the MSFTHub community.";
-
-const pageTitle: string = `News | ${SITE.title}`;
-const metaDescription =
-  "Stay up-to-date with the latest Microsoft certification news, exam updates, study tips, and community insights at MSFTHub.";
-const ogTitle = "Microsoft Certification News | MSFTHub";
+const description = "Follow Microsoft certification announcements, exam changes, study guides and vouchers. Choose your topics or your exam and subscribe via RSS.";
+const image = await getImage({ src: OG.image, width: 1200, height: 600, format: "png" });
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE.url}/news/`,
+  url: `${SITE.url}/news/`,
+  name: "News | MSFTHub",
+  description,
+  inLanguage: "en-US",
+  isPartOf: { "@type": "WebSite", url: SITE.url, name: SITE.title },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: items.slice(0, 25).map((item, i) => ({
+      "@type": "ListItem", position: i + 1,
+      item: {
+        "@type": item.publisher ? "NewsArticle" : "Article",
+        url: new URL(item.link, SITE.url).href,
+        headline: item.title, description: item.description,
+        datePublished: item.pubDate.toISOString(),
+        image: new URL(image.src, SITE.url).href,
+        ...(item.publisher && { author: { "@type": "Organization", name: item.publisher } }),
+      },
+    })),
+  },
+};
 ---
 
-<MainLayout
-  title={pageTitle}
-  customDescription={metaDescription}
-  customOgTitle={ogTitle}
-  structuredData={{
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "@id": `${SITE.url}/news/`,
-    url: `${SITE.url}/news/`,
-    name: "News | MSFTHub",
-    description: metaDescription,
-    isPartOf: {
-      "@type": "WebSite",
-      url: `${SITE.url}/`,
-      name: SITE.title,
-      description: SITE.description,
-    },
-    inLanguage: "en-US",
-    blogPost: blogPosts.slice(0, 10).map((post) => ({
-      "@type": "BlogPosting",
-      "@id": `${SITE.url}/news/${post.id}/`,
-      url: `${SITE.url}/news/${post.id}/`,
-      headline: post.data.title,
-      description: post.data.description,
-      datePublished: post.data.pubDate.toISOString(),
-      dateModified: post.data.updatedDate
-        ? post.data.updatedDate.toISOString()
-        : post.data.pubDate.toISOString(),
-      author: post.data.authors.map((a) => ({
-        "@type": "Person",
-        name: a.name,
-      })),
-      image: post.data.cardImage?.src
-        ? new URL(post.data.cardImage.src, `${SITE.url}/`).href
-        : fallbackSocialImage,
-    })),
-  }}
->
-  <section class="mx-auto max-w-[85rem] space-y-8 px-4 pt-16 sm:px-6 lg:px-8 2xl:max-w-full">
-    {/* Page header */}
-    <div class="mx-auto max-w-3xl text-left sm:text-center">
-      <h1 class="block text-4xl font-bold tracking-tight text-balance text-neutral-800 md:text-5xl lg:text-6xl dark:text-neutral-200">
-        {title}
-      </h1>
-
-      <p class="mt-4 text-lg text-pretty text-neutral-600 dark:text-neutral-400">
-        {subTitle}
-      </p>
-    </div>
-  </section>
-
-  {/* Most recent blog post - featured */}
-  {mostRecentPost && (
-    <section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full">
-      <CardBlogRecent blogEntry={mostRecentPost} />
-    </section>
-  )}
-
-  {/* Blog posts grid */}
-  {otherPosts.length > 0 && (
-    <section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full">
-      <div class="grid gap-6 lg:grid-cols-2">
-        {otherPosts.map((blogEntry) => (
-          <CardBlog blogEntry={blogEntry} />
+<MainLayout title={`News | ${SITE.title}`} customDescription={description} customOgTitle="Microsoft Certification News | MSFTHub" structuredData={structuredData}>
+  <section class="news" aria-labelledby="news-title">
+    <header>
+      <h1 id="news-title">News</h1>
+      <button id="compact" hidden aria-pressed="false">
+        <Icon name="ph:rows" /> Compact
+      </button>
+      <a id="calendar" href="/news/calendar.ics"><Icon name="ph:calendar-plus" /> Calendar</a>
+      <a id="subscribe" href="/news/rss"><Icon name="ph:rss-simple" /> <span><span>Subscribe via</span> RSS</span></a>
+    </header>
+    <div class="reader">
+      <aside hidden aria-label="Choose exam and topics">
+        <button id="choose" aria-controls="exam-choice topics" aria-expanded="false">
+          <Icon name="ph:sliders-horizontal" /> Filter <span>All updates</span><Icon name="ph:caret-down" />
+        </button>
+        <div class="exam" id="exam-choice">
+          <label class="eyebrow" for="exam">Exam</label>
+          <select id="exam">
+            <option value="">All exams</option>
+            <option value={SAVED}>My saved exams</option>
+            {examGroups.map(({label, list}) => (
+              <optgroup label={label}>
+                {list.map(({code, name, page}) => (
+                  <option value={code.toLowerCase()} data-page={page}>{name ? `${code}: ${name}` : code}</option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </div>
+        <div class="eyebrow">Topics</div>
+        <div class="filters" id="topics" role="group" aria-label="Filter by topic">
+          <button data-topic="all" aria-pressed="true">
+            <Icon name="ph:squares-four" /> All updates <span>{items.length}</span>
+          </button>
+          {topics.map(({name, slug, icon}) => (
+            <button data-topic={slug} aria-pressed="false">
+              <Icon name={icon} /> {name} <span>{counts.get(name) ?? 0}</span>
+            </button>
+          ))}
+        </div>
+        <p class="hint">Select an exam and one or more topics. Your choices are saved on this device. To share them, copy the page's address.</p>
+      </aside>
+      <div id="timeline">
+        <p id="result" class="sr-only" role="status"></p>
+        <p id="about" hidden></p>
+        <p id="fresh" hidden></p>
+        <p id="empty" hidden><span></span> <button>Show all updates</button></p>
+        {[...days].map(([day, entries]) => (
+          <section class="day">
+            <h2><time datetime={day}>{dateLabel.format(entries[0].pubDate)}</time></h2>
+            <ol>
+              {entries.map((item) => {
+                const topic = topics.find(t => t.name === item.category)!;
+                const additions = item.additions ?? [];
+                // an article of somebody else says only its title, unless we have a sentence of our own about it
+                const summary = item.publisher ? item.note : item.description;
+                return (
+                  <li data-topic={topic.slug} data-news-item={entryId(item.guid)} data-exams={codes(item.exams)}>
+                    <article id={additions.length ? `resources-${day}` : undefined}>
+                      <span class="symbol"><Icon name={topic.icon} /></span>
+                      <div class="story">
+                        <div class="byline">
+                          <span>{item.category}</span>
+                          {item.publisher && <small>{item.publisher}</small>}
+                          <strong class="new" hidden>New</strong>
+                        </div>
+                        <h3>
+                          <a href={item.link} {...(item.publisher && {target:"_blank",rel:"noopener noreferrer"})}>
+                            {item.title}
+                            {item.publisher && <span class="sr-only"> (opens in a new tab)</span>}
+                          </a>
+                        </h3>
+                        {summary && !additions.length && <p class="summary">{summary}</p>}
+                        {additions.length > 0 && (
+                          <details>
+                            <summary>View {additions.length} resources</summary>
+                            <ul>
+                              {additions.map(addition => (
+                                <li data-exams={codes(examCodesOf(addition.pages))}>
+                                  <a href={addition.url} target="_blank" rel="noopener noreferrer">{addition.title}</a>
+                                  <small> {addition.pages.map(path => path.split("/").filter(Boolean).pop()?.toUpperCase()).join(", ")}</small>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </div>
+                      <Icon class="direction" name={item.publisher ? "ph:arrow-up-right" : "ph:caret-right"} />
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
         ))}
       </div>
-    </section>
-  )}
-
-  {/* Empty state */}
-  {blogPosts.length === 0 && (
-    <section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full">
-      <div class="text-center">
-        <p class="text-lg text-neutral-600 dark:text-neutral-400">
-          No blog posts available yet. Check back soon!
-        </p>
+    </div>
+    <dialog id="rss" aria-labelledby="rss-heading">
+      <form method="dialog"><button aria-label="Close"><Icon name="ph:x" /></button></form>
+      <h2 id="rss-heading"><Icon name="ph:rss-simple" /> Subscribe via RSS</h2>
+      <p>Choose what to receive, then paste the link into your RSS reader.</p>
+      <div class="exam">
+        <label for="feed-exam">Exam</label>
+        <select id="feed-exam"><option value="">All exams, by topic</option></select>
       </div>
-    </section>
-  )}
+      <p id="one-exam" hidden>One feed with all news about this exam: its retirement, study guide changes, practice assessment and new resources.</p>
+      <div class="by-topic">
+      <div class="topic-tools">
+        <strong>Topics <span id="topic-total"></span></strong>
+        <button id="all-feeds">
+          <span><Icon name="ph:checks" /> Select all</span>
+          <span hidden><Icon name="ph:minus-circle" /> Clear selection</span>
+        </button>
+      </div>
+      <fieldset>
+        <legend class="sr-only">Subscription topics</legend>
+        {topics.map(({name, slug}) => <label><input type="checkbox" value={slug} /> {name}</label>)}
+      </fieldset>
+      </div>
+      <input aria-label="RSS feed URL" readonly />
+      <div class="copy-row">
+        <a href="/news/rss">Open RSS feed <Icon name="ph:arrow-square-out" /></a>
+        <button><Icon name="ph:copy" /> Copy link</button>
+      </div>
+      <p role="status"></p>
+    </dialog>
+
+    <dialog id="dates" aria-labelledby="dates-heading">
+      <form method="dialog"><button aria-label="Close"><Icon name="ph:x" /></button></form>
+      <h2 id="dates-heading"><Icon name="ph:calendar-plus" /> Exam dates in your calendar</h2>
+      <p>The days on which exams retire, study guides change and voucher offers end. Add the link once, and your calendar app updates the dates by itself. That can take more than a day.</p>
+      <ul>
+        <li><strong>Outlook.com or Outlook on the web:</strong> open the calendar, select <b>Add calendar</b> and <b>Subscribe from web</b>, paste the link and select <b>Import</b>.</li>
+        <li><strong>Google Calendar on a computer:</strong> select the plus sign next to <b>Other calendars</b>, then <b>From URL</b>, paste the link and select <b>Add calendar</b>.</li>
+      </ul>
+      <input aria-label="Calendar URL" readonly />
+      <div class="copy-row">
+        <a href="/news/calendar.ics">Open in calendar app <Icon name="ph:arrow-square-out" /></a>
+        <button><Icon name="ph:copy" /> Copy link</button>
+      </div>
+      <p role="status"></p>
+    </dialog>
+  </section>
 </MainLayout>
+
+<script>
+  import { BOOKMARKS_CHANGED, readBookmarks } from "@utils/bookmarks-client";
+  import { savedExams } from "@utils/bookmarks-format.mjs";
+  import { examFeedPath, feedPath, topics } from "@utils/news-topics.mjs";
+  import { addressOf, choiceInAddress, cleanChoice, newSince, SAVED } from "@utils/news-view.mjs";
+  const root = document.querySelector<HTMLElement>(".news")!;
+  const buttons = root.querySelectorAll<HTMLButtonElement>("button[data-topic]");
+  const rows = root.querySelectorAll<HTMLElement>("[data-news-item]");
+  const compact = root.querySelector<HTMLButtonElement>("#compact")!;
+  const choose = root.querySelector<HTMLButtonElement>("#choose")!;
+  choose.onclick = () => choose.setAttribute("aria-expanded", String(choose.getAttribute("aria-expanded") !== "true"));
+  const examSelect = root.querySelector<HTMLSelectElement>("#exam")!;
+  const examOption = (code: string) => examSelect.querySelector<HTMLOptionElement>(`option[value="${code}"]`);
+  const examCode = (code: string) => code.toUpperCase();
+  const selected = new Set<string>();
+  const key = "msfthub:news:v1";
+  // A shared address counts more than the saved choice, and does not replace it before the reader changes something.
+  let choice = choiceInAddress(location.href);
+  try {
+    const prefs = JSON.parse(localStorage.getItem(key) ?? "{}");
+    choice ??= cleanChoice(prefs);
+    root.classList.toggle("compact", prefs?.compact === true);
+  } catch { /* Storage can be unavailable in private browsing. */ }
+  for (const slug of choice?.topics ?? []) selected.add(slug);
+  if (choice?.exam && examOption(choice.exam)) examSelect.value = choice.exam;
+
+  // The entries that were not on the page at the last visit
+  let lastVisit: number | null = null;
+  try {
+    const seenKey = "msfthub:news:seen:v1";
+    const ids = [...rows].map(row => row.dataset.newsItem!);
+    let stored = null;
+    try { stored = JSON.parse(localStorage.getItem(seenKey) ?? "null"); } catch { /* Not ours: a first visit. */ }
+    const { fresh, since, record } = newSince(stored, ids, Date.now());
+    localStorage.setItem(seenKey, JSON.stringify(record));
+    lastVisit = since;
+    for (const row of rows) {
+      if (fresh.has(row.dataset.newsItem!)) row.querySelector<HTMLElement>(".new")!.hidden = false;
+    }
+  } catch { /* Without storage nothing is marked. */ }
+
+  /** "About AZ-104: Microsoft Azure Administrator", or the saved exams, with links to their pages. */
+  function describe(followed: string[]) {
+    const about = root.querySelector<HTMLElement>("#about")!;
+    about.hidden = !followed.length;
+    about.replaceChildren(examSelect.value !== SAVED ? "About " : followed.length > 1 ? "Your saved exams: " : "Your saved exam: ");
+    followed.forEach((code, index) => {
+      const option = examOption(code);
+      const link = document.createElement("a");
+      link.href = option?.dataset.page ?? "/certs/";
+      link.textContent = followed.length > 1 ? examCode(code) : option?.textContent ?? examCode(code);
+      about.append(index ? ", " : "", link);
+    });
+  }
+
+  function render(save = true) {
+    const dense = root.classList.contains("compact");
+    const exam = examSelect.value;
+    const saved = savedExams(readBookmarks()).filter(examOption);
+    examOption(SAVED)!.textContent = saved.length ? `My saved exams (${saved.length})` : "My saved exams";
+    // The entries of these exams only; null for all of them
+    const followed = exam === SAVED ? saved : exam ? [exam] : null;
+    const isAbout = (element: HTMLElement) =>
+      !followed || (element.dataset.exams?.split(" ") ?? []).some(code => followed.includes(code));
+    const examLabel = exam === SAVED ? "My saved exams" : examCode(exam);
+    const topicLabel = !selected.size ? "All updates" :
+      selected.size === 1 ? topics.find(topic => selected.has(topic.slug))!.name : `${selected.size} topics`;
+    describe(followed ?? []);
+    root.classList.toggle("single", selected.size === 1);
+    choose.querySelector("span")!.textContent = !exam ? topicLabel : selected.size ? `${examLabel}, ${topicLabel}` : examLabel;
+    compact.setAttribute("aria-pressed", String(dense));
+    for (const button of buttons) {
+      const slug = button.dataset.topic!;
+      button.setAttribute("aria-pressed", String(slug === "all" ? !selected.size : selected.has(slug)));
+      button.querySelector("span")!.textContent =
+        String([...rows].filter(row => (slug === "all" || row.dataset.topic === slug) && isAbout(row)).length);
+    }
+    let count = 0;
+    let news = 0;
+    for (const row of rows) {
+      row.hidden = !isAbout(row) || (selected.size > 0 && !selected.has(row.dataset.topic!));
+      if (row.hidden) continue;
+      count++;
+      // of a list of new resources only the ones for these exams
+      const resources = [...row.querySelectorAll<HTMLElement>("details li")];
+      for (const resource of resources) resource.hidden = !isAbout(resource);
+      const left = resources.filter(resource => !resource.hidden).length;
+      if (left) row.querySelector("summary")!.textContent = `View ${left} resource${left === 1 ? "" : "s"}`;
+      if (row.querySelector(".new:not([hidden])")) news++;
+    }
+    for (const group of root.querySelectorAll<HTMLElement>(".day")) {
+      group.hidden = !group.querySelector("[data-news-item]:not([hidden])");
+    }
+    const empty = root.querySelector<HTMLElement>("#empty")!;
+    empty.hidden = count > 0;
+    empty.querySelector("span")!.textContent =
+      exam === SAVED && !saved.length ? "You have not saved an exam yet. Open the page of an exam and select Save." :
+      exam === SAVED ? "No updates about your saved exams here yet." :
+      exam ? `No updates about ${examLabel} here yet.` : "No updates for these topics yet.";
+    root.querySelector("#result")!.textContent = `Showing ${count} of ${rows.length} updates.`;
+    const fresh = root.querySelector<HTMLElement>("#fresh")!;
+    const day = lastVisit && new Date(lastVisit).toLocaleDateString("en-US", {month: "long", day: "numeric"});
+    fresh.hidden = !news;
+    fresh.textContent = `${news} new since your last visit${day ? ` on ${day}` : ""}`;
+    const address = addressOf(location.href, {topics: [...selected], exam});
+    if (address !== location.href) history.replaceState(history.state, "", address);
+    if (save) {
+      try { localStorage.setItem(key, JSON.stringify({topics: [...selected], exam, compact: dense})); }
+      catch { root.querySelector(".hint")!.textContent = "Preferences apply to this page only."; }
+    }
+  }
+  for (const button of buttons) {
+    button.onclick = () => {
+      const slug = button.dataset.topic!;
+      if (slug === "all") selected.clear();
+      else if (!selected.delete(slug)) selected.add(slug);
+      render();
+    };
+  }
+  examSelect.onchange = () => render();
+  document.addEventListener(BOOKMARKS_CHANGED, () => render(false));
+  root.querySelector<HTMLButtonElement>("#empty button")!.onclick = () => {
+    examSelect.value = "";
+    buttons[0].click();
+    (choose.offsetHeight ? choose : buttons[0]).focus();
+  };
+  compact.onclick = () => { root.classList.toggle("compact"); render(); };
+  compact.hidden = false;
+  root.querySelector("aside")!.hidden = false;
+  render(false);
+  function revealDigest() {
+    if (!/^#resources-\d{4}-\d{2}-\d{2}$/.test(location.hash)) return;
+    const article = document.getElementById(location.hash.slice(1));
+    const details = article?.querySelector("details");
+    if (!details || !article) return;
+    if (article.closest("[hidden]")) { selected.clear(); examSelect.value = ""; render(false); }
+    details.open = true;
+    article.scrollIntoView();
+  }
+  window.addEventListener("hashchange", revealDigest);
+  revealDigest();
+
+  /** A window with a link to copy. The button in the header opens it; without this script it opens the file itself. */
+  function linkWindow(id: string, button: string, prepare: () => void) {
+    const dialog = root.querySelector<HTMLDialogElement>(id)!;
+    const address = dialog.querySelector<HTMLInputElement>("[readonly]")!;
+    const copy = dialog.querySelector<HTMLButtonElement>(".copy-row button")!;
+    const open = dialog.querySelector<HTMLAnchorElement>(".copy-row a")!;
+    const feedback = dialog.querySelector("[role=status]")!;
+    dialog.setAttribute("closedby", "any");
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      // Older browsers send backdrop clicks to the dialog itself.
+      const outside = (event: MouseEvent) => {
+        const rect = dialog.getBoundingClientRect();
+        return event.target === dialog &&
+          (event.clientX < rect.left || event.clientX > rect.right ||
+           event.clientY < rect.top || event.clientY > rect.bottom);
+      };
+      let startedOutside = false;
+      dialog.onpointerdown = event => { startedOutside = outside(event); };
+      dialog.onclick = event => {
+        if (startedOutside && outside(event)) dialog.close();
+        startedOutside = false;
+      };
+    }
+    root.querySelector<HTMLAnchorElement>(button)!.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || !dialog.showModal) return;
+      event.preventDefault();
+      feedback.textContent = "";
+      prepare();
+      dialog.showModal();
+    };
+    address.onclick = () => address.select();
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(address.value);
+        feedback.textContent = "Link copied.";
+      } catch {
+        address.select();
+        feedback.textContent = "Select Copy to copy the highlighted link.";
+      }
+    };
+    return { dialog, address, copy, open, feedback };
+  }
+
+  const dates = linkWindow("#dates", "#calendar", () => {});
+  dates.address.value = dates.open.href;
+  // this address opens the calendar app of the device instead of downloading the file
+  dates.open.href = dates.open.href.replace(/^https?:/, "webcal:");
+
+  const { dialog, address, copy, open, feedback } = linkWindow("#rss", "#subscribe", () => {
+    for (const box of boxes) box.checked = !selected.size || selected.has(box.value);
+    const [firstSaved = ""] = savedExams(readBookmarks()).filter(examOption);
+    feedExam.value = examSelect.value === SAVED ? firstSaved : examSelect.value;
+    updateLink();
+  });
+  const boxes = [...dialog.querySelectorAll<HTMLInputElement>("[type=checkbox]")];
+  const toggleAll = dialog.querySelector<HTMLButtonElement>("#all-feeds")!;
+  const feedExam = dialog.querySelector<HTMLSelectElement>("#feed-exam")!;
+  for (const group of examSelect.querySelectorAll("optgroup")) feedExam.append(group.cloneNode(true));
+  function updateLink() {
+    const exam = feedExam.value;
+    dialog.querySelector<HTMLElement>(".by-topic")!.hidden = Boolean(exam);
+    dialog.querySelector<HTMLElement>("#one-exam")!.hidden = !exam;
+    const slugs = boxes.filter(box => box.checked).map(box => box.value);
+    const path = exam ? examFeedPath(exam) : feedPath(slugs.length === boxes.length ? [] : slugs);
+    const chosen = Boolean(exam) || slugs.length > 0;
+    address.value = chosen ? new URL(path, location.origin).href : "";
+    copy.disabled = open.hidden = !chosen;
+    open.href = path;
+    dialog.querySelector("#topic-total")!.textContent = `${slugs.length}/${boxes.length}`;
+    const [select, clear] = toggleAll.querySelectorAll("span");
+    select.hidden = slugs.length === boxes.length;
+    clear.hidden = !select.hidden;
+    feedback.textContent = chosen ? "" : "Select at least one topic.";
+  }
+  dialog.onchange = updateLink;
+  toggleAll.onclick = () => {
+    const check = !boxes.every(box => box.checked);
+    boxes.forEach(box => box.checked = check);
+    updateLink();
+  };
+</script>
+
+<style>
+  .news {
+    --paper: #dfe7ed;
+    --ink: #233546;
+    --muted: #405467;
+    --rule: rgb(35 53 70 / 18%);
+    --accent: #104e75;
+    --orange: oklch(46% .14 47);
+    max-width: 1136px;
+    padding: 32px 24px 80px;
+    margin: auto;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  :global(.dark) .news {
+    --paper: oklch(22% .002 255);
+    --ink: oklch(96% .003 255);
+    --muted: oklch(78% .012 255);
+    --rule: rgb(255 255 255 / 13%);
+    --accent: oklch(81% .105 246);
+    --orange: oklch(78% .15 55);
+  }
+  .news [hidden] { display: none; }
+  .news :is(h1,h2,h3) { font-family: inherit; margin: 0; color: inherit; }
+  .news :is(button, a, summary) { cursor: pointer; }
+  .news :is(button, a, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .news :global(svg) { width: 19px; height: 19px; flex: none; }
+  header, .news button, header a, .copy-row, dialog h2, .copy-row a, label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  header { margin-bottom: 28px; }
+  .news h1 { font-size: clamp(28px,4vw,38px); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; margin-right: auto; }
+  .news button, header a {
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  header a, #compact, aside, .day ol, dialog {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+  }
+  header a { color: var(--ink); }
+  #calendar :global(svg), #dates-heading :global(svg) { color: var(--accent); }
+  #calendar:hover { border-color: var(--accent); }
+  #subscribe :global(svg), #rss-heading :global(svg) { color: var(--orange); }
+  #subscribe:hover { border-color: var(--orange); }
+  .reader { display: grid; gap: 32px; align-items: start; }
+  .reader:has(aside:not([hidden])) { grid-template-columns: 232px minmax(0,1fr); }
+  aside { position: sticky; top: 92px; padding: 12px; border-radius: 14px; }
+  .eyebrow { margin: 6px 10px 12px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  .filters { display: grid; gap: 3px; }
+  .news #choose { display: none; }
+  .news .filters button { padding: 0 10px; gap: 10px; }
+  aside .exam { margin-bottom: 18px; }
+  aside .exam .eyebrow { display: block; min-height: 0; }
+  .news select { width: 100%; min-height: 40px; padding: 0 34px 0 10px; border: 1px solid var(--rule); border-radius: 8px; background-color: transparent; color: inherit; font-size: 14px; text-overflow: ellipsis; cursor: pointer; }
+  .news select :is(option, optgroup) { background: var(--paper); color: var(--ink); }
+  dialog .exam { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 14px; }
+  dialog .exam label { font-weight: 700; }
+  .filters span { font-variant-numeric: tabular-nums; font-size: 12px; margin-left: auto; }
+  .news button:hover, .news label:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+  .news button[aria-pressed=true] {
+    background: color-mix(in oklab, var(--accent) 15%, var(--paper));
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .hint { margin: 12px 10px 4px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+  [data-topic] { --tone: var(--accent); }
+  [data-topic="guides"] { --tone: light-dark(oklch(43% .15 295),oklch(80% .11 295)); }
+  [data-topic="vouchers"] { --tone: light-dark(oklch(40% .09 164),oklch(81% .12 164)); }
+  [data-topic="videos"] { --tone: light-dark(oklch(46% .16 18),oklch(78% .12 18)); }
+  [data-topic="beta"] { --tone: var(--orange); }
+  [data-topic="exams"] { --tone: light-dark(oklch(40% .08 210),oklch(81% .1 210)); }
+  [data-topic="hub"] { --tone: light-dark(oklch(46% .13 345),oklch(82% .12 345)); }
+  .news { color-scheme: light; }
+  :global(.dark) .news { color-scheme: dark; }
+  .filters :global(svg), .symbol, .byline span { color: var(--tone); }
+  .day { margin-bottom: 24px; }
+  .day h2 { display: flex; gap: 14px; align-items: center; font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .day h2::after { content:""; height: 1px; background: var(--rule); flex: 1; }
+  .day ol { list-style: none; border-radius: 14px; margin: 0; padding: 0; overflow: hidden; }
+  [data-news-item]:not([hidden]) ~ [data-news-item] { border-top: 1px solid var(--rule); }
+  article { position: relative; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; padding: 20px; scroll-margin-top: 100px; }
+  .symbol { display: grid; place-items: center; height: 40px; width: 40px; border-radius: 11px; background: color-mix(in oklab, var(--tone) 12%, transparent); }
+  .symbol :global(svg) { width: 23px; height: 23px; }
+  .byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 13px; font-weight: 600; }
+  .byline small, details small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .byline small::before { content: "·"; margin-right: 10px; }
+  .news.single .byline span, .news.single .byline small::before { display: none; }
+  .news.single .byline:not(:has(small, .new:not([hidden]))) { display: none; }
+  .news .story h3 { font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -.012em; text-wrap: pretty; }
+  .byline:not(:empty) { margin-bottom: 4px; }
+  .new { padding: 0 7px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 15%, var(--paper)); color: var(--accent); font-size: 12px; line-height: 1.6; }
+  #about { margin: 0 0 16px; font-weight: 600; }
+  #about :global(a) { color: var(--accent); }
+  #fresh { margin: 0 0 16px; color: var(--accent); font-size: 14px; font-weight: 600; }
+  .story h3 a { color: inherit; text-decoration: none; }
+  .story h3 a::after { content:""; position: absolute; inset: 0; }
+  .news article :global(.direction) { color: var(--muted); align-self: center; }
+  article:has(h3 a:is(:hover,:focus-visible)) { background: color-mix(in oklab, var(--accent) 6%, transparent); }
+  .story h3 a:is(:hover,:focus-visible) { color: var(--accent); }
+  .summary { color: var(--muted); margin: 7px 0 0; line-height: 1.55; }
+  .compact .summary { display: none; }
+  .compact article { padding-block: 12px; align-items: center; }
+  .compact .story h3 { font-size: 16px; }
+  details { position: relative; margin-top: 8px; overflow-wrap: anywhere; }
+  details a, summary, .copy-row a, .news #all-feeds { color: var(--accent); }
+  details ul { margin-top: 8px; display: grid; gap: 8px; }
+  dialog { margin: auto; width: min(460px,94vw); max-height: 90dvh; border-radius: 16px; padding: 24px; color: var(--ink); }
+  dialog::backdrop { background: rgb(0 0 0 / 58%); }
+  dialog form { float: right; margin: -8px -10px 0 0; }
+  .news dialog h2 { font-size: 20px; font-weight: 700; }
+  dialog p { color: var(--muted); margin: 12px 0; }
+  dialog ul { display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
+  dialog :is(strong, b) { color: var(--ink); }
+  dialog b { font-weight: 600; }
+  fieldset { display: grid; grid-template-columns: 1fr 1fr; }
+  label { cursor: pointer; font-size: 14px; min-height: 40px; border-radius: 6px; }
+  input[type=checkbox] { border-radius: 4px; color: #245aa6; }
+  .topic-tools { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 12px; margin-bottom: 6px; font-size: 14px; }
+  #topic-total { margin-left: 4px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .news #all-feeds { min-height: 34px; padding: 0 9px; font-size: 13px; background: color-mix(in oklab, var(--accent) 9%, transparent); }
+  #all-feeds span:not([hidden]) { display: flex; align-items: center; gap: 6px; }
+  #all-feeds :global(svg), .copy-row a :global(svg) { width: 17px; height: 17px; }
+  .news #all-feeds:hover, .copy-row a:hover { background: color-mix(in oklab, var(--accent) 16%, transparent); }
+  .copy-row { margin-top: 10px; }
+  .copy-row > :is(a,button) { flex: 1 0 auto; justify-content: center; }
+  dialog input[readonly] { width: 100%; margin-top: 16px; color: var(--muted); }
+  input[readonly] { min-width: 0; flex: 1; background: transparent; border: 1px solid var(--rule); border-radius: 8px; font-size: 14px; }
+  .news .copy-row button { color: var(--paper); background: var(--accent); }
+  .copy-row button:disabled { opacity: .55; cursor: default; }
+  dialog [role=status] { font-size: 14px; }
+  dialog [role=status]:empty { margin: 0; }
+  .copy-row a { border: 1px solid var(--rule); padding: 0 10px; min-height: 40px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+  @media (max-width: 360px) { .copy-row { flex-direction: column; align-items: stretch; } }
+  @media (max-height: 650px) {
+    aside { position: static; }
+  }
+  @media (max-width: 800px) {
+    .reader:has(aside:not([hidden])) { grid-template-columns: minmax(0,1fr); gap: 16px; }
+    aside { position: static; padding: 6px; }
+    .eyebrow:not(label), #choose[aria-expanded=false] ~ :is(.hint,.filters,.exam) { display: none; }
+    aside .exam { margin: 4px 6px 10px; }
+    aside .exam .eyebrow { margin: 6px 0; }
+    .news #choose { display: flex; width: 100%; padding: 0 6px; }
+    #choose span { margin-left: auto; color: var(--accent); font-size: 13px; }
+    #choose[aria-expanded=true] :global(svg:last-child) { transform: rotate(180deg); }
+    .filters { grid-template-columns: repeat(auto-fit,minmax(185px,1fr)); }
+    .news .filters button { gap: 5px; padding: 0 7px; font-size: 13px; }
+  }
+  @media (max-width: 560px) {
+    .news { padding: 22px 14px 52px; }
+    header { flex-wrap: wrap; margin-bottom: 16px; }
+    .news h1 { flex-basis: 100%; margin-bottom: 5px; }
+    .news header a, .news #compact { padding: 0 8px; font-size: 13px; }
+    /* one row of buttons: only "RSS" is shown, a screen reader still says the whole name */
+    #subscribe span span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .byline small::before { display: none; }
+    .byline small { width: 100%; }
+    article { padding: 14px; gap: 9px; grid-template-columns: 30px minmax(0,1fr); }
+    .symbol { width: 30px; height: 30px; border-radius: 8px; }
+    .symbol :global(svg) { width: 18px; height: 18px; }
+    article :global(.direction) { display: none; }
+    .news .story h3 { font-size: 16px; }
+    .summary { font-size: 14px; }
+    dialog { padding: 16px; }
+    .copy-row { flex-wrap: wrap; }
+    fieldset { grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); }
+  }
+</style>

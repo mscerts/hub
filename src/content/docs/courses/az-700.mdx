@@ -5,22 +5,22 @@ description: "Follow a structured AZ-700 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AZ-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-700?WT.mc_id=studentamb_165290) (July 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AZ-700 labs page](/certs/labs/azure/az-700/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AZ-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-700?WT.mc_id=studentamb_165290) (July 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AZ-700 labs page](/certs/labs/azure/az-700/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AZ-700 Study Materials](/certs/azure/az-700/) page.
 :::
 
 ## Audience profile
 
-As an Azure network engineer your responsibilities include optimizing performance, resiliency, scale, and security of Azure networking solutions. You proactively monitor network environments to identify issues and minimize risk. You also identify and resolve connectivity issues.
-
-### As a candidate for this exam, you should have subject matter expertise in planning, implementing, and managing Azure networking solutions, including
+As a candidate for this exam, you should have subject matter expertise in planning, implementing, and managing Azure networking solutions, including:
 
 - Core network infrastructure
 - Hybrid connectivity
 - Application delivery services
 - Private access to Azure services
 - Network security
+
+As an Azure network engineer your responsibilities include optimizing performance, resiliency, scale, and security of Azure networking solutions. You proactively monitor network environments to identify issues and minimize risk. You also identify and resolve connectivity issues.
 
 ### To deliver Azure solutions, you work with
 
@@ -30,7 +30,7 @@ As an Azure network engineer your responsibilities include optimizing performanc
 - Application developers
 - DevOps engineers
 
-### As a candidate for this exam, you should have experience creating and managing compute, storage, and networking resources in Azure. You should understand networking fundamentals, such as
+As a candidate for this exam, you should have experience creating and managing compute, storage, and networking resources in Azure. You should understand networking fundamentals, such as:
 
 - Name resolution
 - Network protocols
@@ -45,16 +45,12 @@ As an Azure network engineer your responsibilities include optimizing performanc
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Introduction to Azure VPN Gateway" href="https://learn.microsoft.com/training/modules/intro-to-azure-vpn-gateway?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="What is IP address management (IPAM) in Azure Virtual Network Manager?" href="https://learn.microsoft.com/azure/virtual-network-manager/concept-ip-address-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of IPv6 for Azure Virtual Network" href="https://learn.microsoft.com/azure/virtual-network/ip-services/ipv6-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure IP Address 168.63.129.16 Overview" href="https://learn.microsoft.com/azure/virtual-network/what-is-ip-address-168-63-129-16?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is Azure Virtual Network?" href="https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Routing preference in Azure" href="https://learn.microsoft.com/azure/virtual-network/ip-services/routing-preference-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -235,7 +231,6 @@ The Microsoft Learn module "Design and implement private access to Azure Service
       <LinkCard title="Fallback to internet for Azure Private DNS zones" href="https://learn.microsoft.com/azure/dns/private-dns-fallback?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Import and export a domain zone file for Azure private DNS - Azure CLI" href="https://learn.microsoft.com/azure/dns/private-dns-import-export?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Import and export a private DNS zone file - Azure portal" href="https://learn.microsoft.com/azure/dns/private-dns-import-export-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Migrating legacy Azure DNS private zones to the new resource model" href="https://learn.microsoft.com/azure/dns/private-dns-migration-guide?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create and manage reverse DNS zones in Azure Private DNS" href="https://learn.microsoft.com/azure/dns/private-reverse-dns?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Reliability in Azure DNS private zones" href="https://learn.microsoft.com/azure/reliability/reliability-dns-private?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -283,24 +278,6 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 </Tabs>
 
 ### Design and implement VNet connectivity and routing
-
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Introduction to Azure Network Watcher" href="https://learn.microsoft.com/training/modules/intro-to-azure-network-watcher?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Azure network security groups overview" href="https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Azure Virtual Network?" href="https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
 
 #### Design service chaining, including gateway transit
 
@@ -414,9 +391,14 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Design and implement Azure Route Server
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Multi-region networking with Azure Route Server" href="https://learn.microsoft.com/azure/route-server/multiregion?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is Azure Route Server?" href="https://learn.microsoft.com/azure/route-server/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Identify appropriate use cases for Azure NAT Gateway
 
@@ -439,12 +421,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Introduction to Azure Network Watcher" href="https://learn.microsoft.com/training/modules/intro-to-azure-network-watcher?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe core infrastructure security services in Azure" href="https://learn.microsoft.com/training/modules/describe-basic-security-capabilities-azure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Azure Firewall" href="https://learn.microsoft.com/training/modules/introduction-azure-firewall?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Azure Network Watcher Overview" href="https://learn.microsoft.com/azure/network-watcher/network-watcher-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Network Insights" href="https://learn.microsoft.com/azure/network-watcher/network-insights-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is network monitoring and management?" href="https://learn.microsoft.com/azure/networking/monitoring-management/network-monitoring-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -510,6 +493,11 @@ The Microsoft Learn module "Design and implement network security" also covers t
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to Azure VPN Gateway" href="https://learn.microsoft.com/training/modules/intro-to-azure-vpn-gateway?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="About gateway SKUs" href="https://learn.microsoft.com/azure/vpn-gateway/about-gateway-skus?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -776,9 +764,13 @@ The Microsoft Learn module "Design and implement hybrid networking" also covers 
 
 #### Specify Azure requirements for Azure Network Adapter
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Connect server to Azure Virtual Network - Azure Network Adapter" href="https://learn.microsoft.com/windows-server/manage/windows-admin-center/azure/use-azure-network-adapter?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Design, implement, and manage Azure ExpressRoute
 
@@ -829,9 +821,14 @@ The Microsoft Learn module "Design and implement Azure ExpressRoute" also covers
 
 #### Design and implement ExpressRoute to meet requirements, including cross-region connectivity, redundancy, and disaster recovery
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Design and architect Azure ExpressRoute for resiliency" href="https://learn.microsoft.com/azure/expressroute/design-architecture-for-resiliency?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure ExpressRoute: Designing for disaster recovery" href="https://learn.microsoft.com/azure/expressroute/designing-for-disaster-recovery-with-expressroute-privatepeering?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Design and implement ExpressRoute options, including Global Reach, FastPath, and ExpressRoute Direct
 
@@ -930,11 +927,6 @@ The Microsoft Learn module "Design and implement Azure ExpressRoute" also covers
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Introduction to Azure Firewall Manager" href="https://learn.microsoft.com/training/modules/intro-to-azure-firewall-manager?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Azure Virtual WAN Overview" href="https://learn.microsoft.com/azure/virtual-wan/virtual-wan-about?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1013,7 +1005,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
     <CardGrid>
       <LinkCard title="About gateway settings for Virtual WAN" href="https://learn.microsoft.com/azure/virtual-wan/gateway-settings?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Connect a virtual network gateway to an Azure Virtual WAN" href="https://learn.microsoft.com/azure/virtual-wan/connect-virtual-network-gateway-vwan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure customer-controlled maintenance for your Virtual WAN gateways" href="https://learn.microsoft.com/azure/virtual-wan/customer-controlled-gateway-maintenance?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure customer-controlled maintenance for your Virtual WAN - Azure Virtual WAN" href="https://learn.microsoft.com/azure/virtual-wan/customer-controlled-maintenance?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure VPN NAT rules for your gateway" href="https://learn.microsoft.com/azure/virtual-wan/nat-rules-vpn-gateway?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure VPN NAT rules for your gateway using PowerShell" href="https://learn.microsoft.com/azure/virtual-wan/nat-rules-vpn-gateway-powershell?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1143,9 +1135,13 @@ The Microsoft Learn module "Load balance non-HTTP(S) traffic in Azure" also cove
 
 #### Implement Gateway Load Balancer
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Gateway load balancer" href="https://learn.microsoft.com/azure/load-balancer/gateway-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Implement a load balancing rule
 
@@ -1192,8 +1188,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="TLS policy overview for Azure Application Gateway" href="https://learn.microsoft.com/azure/application-gateway/application-gateway-ssl-policy-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Azure Application Gateway" href="https://learn.microsoft.com/azure/application-gateway/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="TLS policy overview for Azure Application Gateway" href="https://learn.microsoft.com/azure/application-gateway/application-gateway-ssl-policy-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Azure Application Gateway v2?" href="https://learn.microsoft.com/azure/application-gateway/overview-v2?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Enabling end to end TLS on Azure Application Gateway" href="https://learn.microsoft.com/azure/application-gateway/ssl-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Application Gateway configuration overview" href="https://learn.microsoft.com/azure/application-gateway/configuration-overview?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1270,9 +1266,14 @@ The Microsoft Learn module "Load balance HTTP(S) traffic in Azure" also covers t
 
 #### Configure routing rules
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Azure Application Gateway request routing rules configuration" href="https://learn.microsoft.com/azure/application-gateway/configuration-request-routing-rules?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure Application Gateway URL-based content routing overview" href="https://learn.microsoft.com/azure/application-gateway/url-route-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure HTTP settings
 
@@ -1286,6 +1287,11 @@ The Microsoft Learn module "Load balance HTTP(S) traffic in Azure" also covers t
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Plan and implement security for public access to Azure resources" href="https://learn.microsoft.com/training/modules/security-public-access-azure-resources?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure TLS termination with Key Vault certificates - Portal" href="https://learn.microsoft.com/azure/application-gateway/configure-key-vault-portal?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1518,7 +1524,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Azure Network Watcher Overview" href="https://learn.microsoft.com/azure/network-watcher/network-watcher-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Azure network security groups overview" href="https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1552,6 +1558,7 @@ The Microsoft Learn module "Design and implement network security" also covers t
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Create, Change, or Delete Azure Network Interfaces" href="https://learn.microsoft.com/azure/virtual-network/virtual-network-network-interface?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Network security groups and application security groups" href="https://learn.microsoft.com/azure/networking/design-guide/network-application-security-groups?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Application Security Groups Overview" href="https://learn.microsoft.com/azure/virtual-network/application-security-groups?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1585,7 +1592,7 @@ The Microsoft Learn module "Design and implement network monitoring" also covers
       <LinkCard title="Virtual Network Flow Logs" href="https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Migrate to Virtual Network Flow Logs" href="https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create a Virtual Network Flow Log by Using Bicep" href="https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-bicep?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Filter Virtual Network Flow Logs (Preview)" href="https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-filtering?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Filter Virtual Network Flow Logs - Azure Network Watcher" href="https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-filtering?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Managed Identity for Virtual Network Flow Logs" href="https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Audit and Deploy Virtual Network Flow Logs Using Azure Policy" href="https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-policy?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create a Virtual Network Flow Log by Using an ARM Template" href="https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-template?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1658,6 +1665,12 @@ The Microsoft Learn module "Plan and implement security for virtual networks" al
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to Azure Firewall" href="https://learn.microsoft.com/training/modules/introduction-azure-firewall?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to Azure Firewall Manager" href="https://learn.microsoft.com/training/modules/intro-to-azure-firewall-manager?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="What is Azure Firewall?" href="https://learn.microsoft.com/azure/firewall/overview?WT.mc_id=studentamb_165290" target="_blank"/>

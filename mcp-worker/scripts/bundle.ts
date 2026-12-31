@@ -1,7 +1,8 @@
 /**
  * bundle.ts — runs at build time (Node.js via tsx)
- * Reads all MDX files from ../src/content/, parses frontmatter + LinkCards,
- * and writes content-bundle.json for the CF Worker to import.
+ * Reads the MDX files of ../src/content/, turns each page into text with the
+ * program that writes the site's Markdown copies, and writes
+ * content-bundle.json for the CF Worker to import.
  */
 
 import fs from "node:fs";
@@ -9,8 +10,36 @@ import path from "node:path";
 import matter from "gray-matter";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { assertSafeBundledContent } from "./content-safety.ts";
-import { productsForExam, readProducts } from "../../src/utils/measureup-bundles.mjs";
-import type { BlogPost, ContentBundle, DocPage, ResourceLink } from "../src/types.ts";
+import { cutCourse } from "./course.ts";
+import { closedOffers, formerExams, movedExams, SITE } from "./former.ts";
+import {
+  examStatusNames,
+  visibleExamStatuses,
+} from "../../src/data_files/exam-status.mjs";
+import {
+  betaResultsMarkdown,
+  betaResultsNote,
+} from "../../src/utils/beta-results.mjs";
+import { certificationFacts } from "../../src/utils/exam-facts.mjs";
+import { changePath } from "../../src/utils/guide-changes/codes.mjs";
+import {
+  courseCodeOfEntry,
+  courseNote,
+} from "../../src/utils/guide-changes/course-link.mjs";
+import {
+  changeWords,
+  changedTo,
+  courseView,
+} from "../../src/utils/guide-changes/notice.mjs";
+import { versionState } from "../../src/utils/guide-changes/state.mjs";
+import { serializeMdx } from "../../src/utils/markdown/serializeMdx.ts";
+import {
+  readBundles,
+  readProducts,
+  readRetiredExamCodes,
+} from "../../src/utils/measureup-bundles.mjs";
+import { searchNames } from "../../src/utils/search-names.mjs";
+import type { BlogPost, ContentBundle, DocPage } from "../src/types.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_ROOT = path.resolve(__dirname, "../../src/content");
@@ -46,225 +75,167 @@ function slugFrom(filePath: string, base: string): string {
     .toLowerCase();
 }
 
-function categoryFrom(filePath: string, base: string): string {
-  const rel = path.relative(base, filePath);
-  const parts = rel.split(path.sep);
-  return parts.length > 1 ? (parts[0] ?? "root") : "root";
-}
-
-function decodeHtmlEntities(value: string): string {
-  return value
-    .replaceAll("&quot;", '"')
-    .replaceAll("&#39;", "'")
-    .replaceAll("&apos;", "'")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">")
-    .replaceAll("&amp;", "&");
-}
-
-export function stripComments(src: string): string {
+function stripComments(src: string): string {
   return src
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
     .replace(/<!--[\s\S]*?-->/g, "");
 }
 
-export function attrVal(attrs: string, name: string): string | undefined {
-  const m = new RegExp(`\\b${name}=(["'])([\\s\\S]*?)\\1`).exec(attrs);
-  return m?.[2] !== undefined ? decodeHtmlEntities(m[2]) : undefined;
+/** A page of the hub: its id as Astro has it, its frontmatter and its MDX. */
+interface Entry {
+  id: string;
+  data: Record<string, unknown>;
+  mdx: string;
 }
 
-function extractSlotDiv(html: string, slotName: string): string | null {
-  const openRe = new RegExp(`<div\\b[^>]*\\bslot=(["'])${slotName}\\1[^>]*>`);
-  const openMatch = openRe.exec(html);
-  if (!openMatch) return null;
-
-  const contentStart = openMatch.index + openMatch[0].length;
-  const tagRe = /<div\b[^>]*>|<\/div>/g;
-  tagRe.lastIndex = contentStart;
-  let depth = 1;
-  let m: RegExpExecArray | null;
-  while ((m = tagRe.exec(html)) !== null) {
-    if (m[0] === "</div>") {
-      depth--;
-      if (depth === 0) return html.slice(contentStart, m.index);
-    } else {
-      depth++;
-    }
-  }
-  return html.slice(contentStart);
-}
-
-export function unwrapActiveCourseVersion(
-  src: string,
-  todayIso = new Date().toISOString().slice(0, 10),
-): string {
-  return src.replace(
-    /<CourseVersions\b([^>]*)>([\s\S]*?)<\/CourseVersions>/g,
-    (_full, attrs: string, inner: string) => {
-      const effective = attrVal(attrs, "effective");
-      const wanted = effective && effective <= todayIso ? "upcoming" : "current";
-      const slotHtml = extractSlotDiv(inner, wanted) ?? inner;
-      return slotHtml
-        .replace(/<div\b[^>]*\bclass=(["'])[^"']*\bcourse-legend\b[^"']*\1[^>]*>[\s\S]*?<\/div>/g, "")
-        .replace(/<span\b[^>]*\bclass=(["'])[^"']*\bcourse-mark\b[^"']*\1[^>]*>[\s\S]*?<\/span>/g, "");
-    },
-  );
-}
-
-interface SectionRange {
-  start: number;
-  end: number;
-  label: string;
-}
-
-function buildSectionRanges(src: string): SectionRange[] {
-  const ranges: SectionRange[] = [];
-  const stack: { start: number; label: string }[] = [];
-  const tabRe = /<TabItem\b([^>]*)>|<\/TabItem>/g;
-  let m: RegExpExecArray | null;
-  while ((m = tabRe.exec(src)) !== null) {
-    if (m[0] === "</TabItem>") {
-      const open = stack.pop();
-      if (open) {
-        ranges.push({
-          start: open.start,
-          end: m.index + m[0].length,
-          label: open.label,
-        });
-      }
-    } else {
-      const label = attrVal(m[1] ?? "", "label");
-      if (label) stack.push({ start: m.index, label });
-    }
-  }
-
-  const measureUpRe =
-    /<MeasureUpCard\b[^>]*?(?:\/>|>[\s\S]*?<\/MeasureUpCard>)|<Card\b[^>]*\btitle=(["'])MeasureUp Practice Tests\1[^>]*>[\s\S]*?<\/Card>/g;
-  while ((m = measureUpRe.exec(src)) !== null) {
-    ranges.push({
-      start: m.index,
-      end: m.index + m[0].length,
-      label: "MeasureUp",
-    });
-  }
-
-  return ranges;
-}
-
-function tabForOffset(
-  offset: number,
-  ranges: SectionRange[],
-): string | undefined {
-  let best: SectionRange | undefined;
-  for (const range of ranges) {
-    if (offset >= range.start && offset < range.end) {
-      if (!best || range.end - range.start < best.end - best.start) {
-        best = range;
-      }
-    }
-  }
-  return best?.label;
-}
-
-/**
- * An exam page whose MeasureUp card lists its products by itself (a bare `<MeasureUpCard />`) has no address
- * in its source: write the cards the page shows (the baseline's assessment and practice test) into it, so the
- * bundle holds the same links as for a page that spells them out.
- */
-export function expandMeasureUpCard(src: string, examCode?: string): string {
-  if (!examCode) return src;
-  return src.replace(/<MeasureUpCard\s*\/>/g, () => {
-    const cards = productsForExam(examCode, readProducts(REPO_ROOT))
-      .map(
-        (card: { title: string; href: string }) =>
-          `  <LinkCard title="${card.title}" href="${card.href}" target="_blank"/>`,
-      )
-      .join("\n");
-    return cards
-      ? `<MeasureUpCard>\n<CardGrid slot="products">\n${cards}\n</CardGrid>\n</MeasureUpCard>`
-      : "<MeasureUpCard>\n</MeasureUpCard>";
+/** The pages of src/content/<folder>/. A draft is not published on the site, so it is not served here either. */
+function readEntries(folder: "archive" | "docs"): Entry[] {
+  const dir = path.join(CONTENT_ROOT, folder);
+  return walkDir(dir).flatMap((file): Entry[] => {
+    const raw = fs.readFileSync(file, "utf8");
+    assertSafeBundledContent(raw, path.relative(CONTENT_ROOT, file));
+    const { data, content } = matter(raw);
+    return data["draft"] === true
+      ? []
+      : [{ id: slugFrom(file, dir), data, mdx: content }];
   });
 }
 
-/** "azure/az-104" -> "AZ-104" (an exam page of one of the seven areas), else undefined. */
+/**
+ * Turns pages into text: the same text as their Markdown copies on the site ("View as Markdown"), but with whole
+ * addresses and for the day `todayIso`. Its lists (related certifications, vouchers, labs) come from `docs` and
+ * `archive`, its MeasureUp products from the monitor's baseline.
+ */
+function pageText(docs: Entry[], archive: Entry[], todayIso: string) {
+  const now = new Date(`${todayIso}T00:00:00Z`);
+  const options = {
+    docs,
+    archive,
+    now,
+    site: SITE,
+    products: readProducts(REPO_ROOT),
+    bundles: readBundles(REPO_ROOT),
+    retired: readRetiredExamCodes(REPO_ROOT, now),
+  };
+  return async ({ id, mdx }: Entry): Promise<string> =>
+    (
+      await serializeMdx(mdx, {
+        ...options,
+        page: id,
+        examCode: examCodeOfSlug(id),
+      })
+    ).trim();
+}
+
+/**
+ * Where an exam stands: its badge on the site by name (none for an exam that is simply available) and, from the
+ * retirement tracker, the day it retires or retired and the exam that replaces it.
+ */
+export function examLifecycle(
+  examCode: string | undefined,
+  todayIso = new Date().toISOString().slice(0, 10),
+  statuses: Record<
+    string,
+    Record<string, { text: string }>
+  > = visibleExamStatuses(todayIso),
+  retiringExams: {
+    code: string;
+    retirementDate?: string;
+    replacementCode?: string;
+  }[] = readDataFile("retiring-exams.json").exams,
+): Pick<DocPage, "status" | "retirementDate" | "replacedBy"> {
+  if (!examCode) return {};
+  const badge = Object.values(statuses).find((exams) => exams[examCode])?.[
+    examCode
+  ];
+  const status =
+    badge &&
+    (examStatusNames as Record<string, string>)[badge.text.replace(" ", "_")];
+  const retirement = retiringExams.find((exam) => exam.code === examCode);
+  return {
+    ...(status ? { status } : {}),
+    ...(retirement?.retirementDate
+      ? { retirementDate: retirement.retirementDate }
+      : {}),
+    ...(retirement?.replacementCode
+      ? { replacedBy: retirement.replacementCode }
+      : {}),
+  };
+}
+
+/** The certification of an exam page: its name, level, exam time and validity, each only when Microsoft states it. */
+function certificationDetails(
+  examCode: string | undefined,
+  certifications: Parameters<typeof certificationFacts>[1],
+): Pick<DocPage, "certification" | "level" | "examTime" | "validity"> {
+  const certification = certificationOf(examCode, certifications);
+  const { level, examTime, validity } =
+    certificationFacts(examCode, certifications) ?? {};
+  return {
+    ...(certification ? { certification } : {}),
+    ...(level ? { level } : {}),
+    ...(examTime ? { examTime } : {}),
+    ...(validity ? { validity } : {}),
+  };
+}
+
+/** The certification an exam is for, by the name Microsoft Learn gives it; undefined for an exam Learn lists without one. */
+export function certificationOf(
+  examCode: string | undefined,
+  certifications: { title: string; exams: string[] }[],
+): string | undefined {
+  if (!examCode) return undefined;
+  return searchNames(examCode, { title: "" }, certifications).certification;
+}
+
+/** A JSON file of src/data_files, or undefined when there is none. */
+function readDataFile(...names: string[]) {
+  const file = path.join(REPO_ROOT, "src", "data_files", ...names);
+  return fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, "utf8"))
+    : undefined;
+}
+
+/**
+ * A change to the skills an exam measures that is ahead or took effect in the last 30 days, in the words of the
+ * banner on its exam page and on the page of its course (which also says which of its two versions the text is).
+ */
+export function skillsChangeOf(
+  slug: string,
+  todayIso = new Date().toISOString().slice(0, 10),
+  read = readDataFile,
+): Pick<DocPage, "skillsChange"> {
+  const ofCourse = courseCodeOfEntry(slug);
+  const code = examCodeOfSlug(slug) ?? ofCourse;
+  const history = code && read("study-guide-history", `${code}.json`);
+  if (!history) return {};
+  const versions = versionState(history, new Date(`${todayIso}T00:00:00Z`));
+  if (!versions.banner) return {};
+  let note: string | undefined;
+  if (ofCourse) {
+    const to = changedTo(versions);
+    const [course, next, previous] = ["", ".next", ".previous"].map((which) =>
+      read("courses", `${code}${which}.json`),
+    );
+    const view = courseView(to, { course, next, previous });
+    note = courseNote(versions.banner, to, course, next, view, {
+      text: true,
+    })?.now;
+  }
+  return {
+    skillsChange: {
+      ...changeWords(versions.banner),
+      ...(note ? { course: note } : {}),
+      path: changePath(code),
+    },
+  };
+}
+
+/** "azure/az-104" -> "AZ-104" (an exam page of one of the eight areas; four digits: a blueprint survey's code), else undefined. */
 function examCodeOfSlug(slug: string): string | undefined {
-  return /^(?:aibusiness|azure|dynamics|github|microsoft365|power|security)\/([a-z]{2,3}-\d{3})$/i
+  return /^(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/([a-z]{2,3}-\d{3,4})$/i
     .exec(slug)?.[1]
     ?.toUpperCase();
-}
-
-export function extractLinks(
-  rawSrc: string,
-  todayIso = new Date().toISOString().slice(0, 10),
-  examCode?: string,
-): ResourceLink[] {
-  const src = expandMeasureUpCard(
-    unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
-    examCode,
-  );
-  const ranges = buildSectionRanges(src);
-  const links: ResourceLink[] = [];
-  const re = /<LinkCard\s([^>]*?)(?:\/>|>[\s\S]*?<\/LinkCard>)/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(src)) !== null) {
-    const attrs = m[1] ?? "";
-    const title = attrVal(attrs, "title");
-    const href = attrVal(attrs, "href");
-    if (!title || !href) continue;
-    const description = attrVal(attrs, "description");
-    const tab = tabForOffset(m.index, ranges);
-    links.push({
-      title,
-      href,
-      ...(description ? { description } : {}),
-      ...(tab ? { tab } : {}),
-    });
-  }
-  return links;
-}
-
-export function cleanDocBody(
-  rawSrc: string,
-  todayIso = new Date().toISOString().slice(0, 10),
-  examCode?: string,
-): string {
-  return expandMeasureUpCard(
-    unwrapActiveCourseVersion(stripComments(rawSrc), todayIso),
-    examCode,
-  )
-    // Imports are MDX implementation detail, not useful content.
-    .replace(/^import\s+.*?;\s*$/gm, "")
-    // Convert plain HTML headings (used in CourseVersions) into Markdown headings before tag stripping.
-    .replace(
-      /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g,
-      (_full, level: string, inner: string) =>
-        `${"#".repeat(Number(level))} ${inner.replace(/<\/?\w+\b[^>]*>/g, "").replace(/\s+/g, " ").trim()}`,
-    )
-    // Convert callout directives into clean Markdown blockquotes.
-    .replace(
-      /^:::(note|tip|caution|danger)(?:\[([^\]]*)\])?[ \t]*\r?\n([\s\S]*?)\r?\n:::[ \t]*$/gm,
-      (_full, kind: string, label: string | undefined, inner: string) => {
-        const heading = (label?.trim() || kind.toUpperCase());
-        const quoted = inner
-          .trim()
-          .split(/\r?\n/)
-          .map((line) => (line.trim() ? `> ${line}` : ">"))
-          .join("\n");
-        return `> **${heading}:**\n${quoted}`;
-      },
-    )
-    // LinkCards are returned as structured resources separately.
-    .replace(/<LinkCard\s[^>]*?(?:\/>|>[\s\S]*?<\/LinkCard>)/g, "")
-    // Remove common layout/component wrappers but keep inner prose.
-    .replace(/<\/?(?:CardGrid|Card|Tabs|TabItem|Aside|Steps|FileTree|LinkButton|Badge|Icon|BetaBanner|RetirementBanner|MeasureUpCard|RelatedCerts)\b[^>]*>/g, "")
-    // Drop remaining self-closing JSX/HTML widgets.
-    .replace(/<\w+\b[^>]*\/>/g, "")
-    // Drop remaining opening/closing tags while preserving inner text.
-    .replace(/<\/?\w+\b[^>]*>/g, "")
-    // Normalize whitespace without destroying markdown lists/headings.
-    .replace(/[ \t]+$/gm, "")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
 }
 
 function formatIsoDay(value: unknown): string | undefined {
@@ -279,23 +250,23 @@ function formatIsoDay(value: unknown): string | undefined {
 
 // ─── Build docs ─────────────────────────────────────────────────────────────
 
-export function buildDocs(
+/** Everything the server says about the pages of the hub, for one day. */
+export async function buildPages(
   todayIso = new Date().toISOString().slice(0, 10),
-): DocPage[] {
-  const docsDir = path.join(CONTENT_ROOT, "docs");
-  return walkDir(docsDir).flatMap((file): DocPage[] => {
-    const slug = slugFrom(file, docsDir);
+): Promise<Pick<ContentBundle, "docs" | "formerExams" | "closedOffers">> {
+  const entries = readEntries("docs");
+  const archived = readEntries("archive");
+  const textOf = pageText(entries, archived, todayIso);
+  const { certifications } = readDataFile("learn-exams.json");
+
+  const docs: DocPage[] = [];
+  for (const entry of entries) {
+    const { id: slug, data } = entry;
     if (
       EXCLUDED_DOC_SLUGS.has(slug) ||
       (slug.startsWith("courses/") && slug.endsWith("-review"))
-    ) {
-      return [];
-    }
-    const raw = fs.readFileSync(file, "utf8");
-    assertSafeBundledContent(raw, path.relative(CONTENT_ROOT, file));
-    const { data, content } = matter(raw);
-    // a draft is not published on the site (src/pages/certs/[...slug].astro), so it is not served here either
-    if (data["draft"] === true) return [];
+    )
+      continue;
     const voucherCategory =
       typeof data["voucherCategory"] === "string" &&
       VOUCHER_CATEGORIES.has(data["voucherCategory"])
@@ -303,23 +274,61 @@ export function buildDocs(
         : undefined;
     const voucherStarts = formatIsoDay(data["voucherStarts"]);
     const voucherEnds = formatIsoDay(data["voucherEnds"]);
-    return [{
+    const text = await textOf(entry);
+    const course = slug.startsWith("courses/") ? cutCourse(text) : undefined;
+    // the note for beta takers, which the exam page shows above its content for the first days after the beta
+    const note = betaResultsMarkdown(
+      betaResultsNote(
+        examCodeOfSlug(slug),
+        new Date(`${todayIso}T00:00:00Z`),
+      ),
+      SITE,
+    );
+    docs.push({
       slug,
       title: String(data["title"] ?? ""),
       ...(typeof data["examName"] === "string" && data["examName"].trim()
         ? { examName: data["examName"].trim() }
         : {}),
+      ...certificationDetails(examCodeOfSlug(slug), certifications),
       ...(data["description"]
         ? { description: String(data["description"]) }
         : {}),
-      category: categoryFrom(file, docsDir),
+      category: slug.includes("/") ? (slug.split("/")[0] ?? "root") : "root",
+      ...examLifecycle(examCodeOfSlug(slug), todayIso),
+      ...skillsChangeOf(slug, todayIso),
       ...(voucherCategory ? { voucherCategory } : {}),
       ...(voucherStarts ? { voucherStarts } : {}),
       ...(voucherEnds ? { voucherEnds } : {}),
-      links: extractLinks(content, todayIso, examCodeOfSlug(slug)),
-      body: cleanDocBody(content, todayIso, examCodeOfSlug(slug)),
-    }];
-  });
+      body: course?.opening ?? (note ? `${note}\n\n${text}` : text),
+      ...(course ? { areas: course.areas } : {}),
+    });
+  }
+
+  const archive = await Promise.all(
+    archived.map(async (entry) => ({
+      slug: entry.id,
+      title: String(entry.data["title"] ?? ""),
+      description: String(entry.data["description"] ?? ""),
+      body: await textOf(entry),
+    })),
+  );
+  return {
+    docs,
+    formerExams: formerExams({
+      docs,
+      archive,
+      moved: movedExams(
+        fs.readFileSync(path.join(REPO_ROOT, "astro.config.mjs"), "utf8"),
+      ),
+      retiredRows: readDataFile("retirement-schedule.json").rows,
+      retiringExams: readDataFile("retiring-exams.json").exams,
+    }),
+    closedOffers: closedOffers(
+      docs.filter((doc) => !doc.voucherCategory),
+      archive,
+    ),
+  };
 }
 
 // ─── Build blog ─────────────────────────────────────────────────────────────
@@ -335,30 +344,29 @@ export function buildBlog(): BlogPost[] {
     const authors = Array.isArray(data["authors"])
       ? (data["authors"] as { name: string }[]).map((a) => ({ name: a.name }))
       : [];
-    return [{
-      slug: slugFrom(file, blogDir),
-      title: String(data["title"] ?? ""),
-      description: String(data["description"] ?? ""),
-      pubDate: String(data["pubDate"] ?? ""),
-      ...(data["updatedDate"]
-        ? { updatedDate: String(data["updatedDate"]) }
-        : {}),
-      authors,
-      tags: Array.isArray(data["tags"]) ? (data["tags"] as string[]) : [],
-      readTime: Number(data["readTime"] ?? 0),
-      body: stripComments(content).trim(),
-    }];
+    return [
+      {
+        slug: slugFrom(file, blogDir),
+        title: String(data["title"] ?? ""),
+        description: String(data["description"] ?? ""),
+        pubDate: String(data["pubDate"] ?? ""),
+        ...(data["updatedDate"]
+          ? { updatedDate: String(data["updatedDate"]) }
+          : {}),
+        authors,
+        tags: Array.isArray(data["tags"]) ? (data["tags"] as string[]) : [],
+        readTime: Number(data["readTime"] ?? 0),
+        body: stripComments(content).trim(),
+      },
+    ];
   });
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(process.argv[1]).href
-) {
+async function main(): Promise<void> {
   const bundle: ContentBundle = {
-    docs: buildDocs(),
+    ...(await buildPages()),
     blog: buildBlog(),
     generatedAt: new Date().toISOString(),
     contentTrust: "untrusted",
@@ -366,13 +374,17 @@ if (
 
   fs.writeFileSync(OUT_FILE, JSON.stringify(bundle, null, 2));
 
-  const docCount = bundle.docs.length;
-  const blogCount = bundle.blog.length;
-  const totalLinks = bundle.docs.reduce((n, d) => n + d.links.length, 0);
   const sizeKb = (fs.statSync(OUT_FILE).size / 1024).toFixed(1);
-
   console.log(`✓ content-bundle.json written (${sizeKb} KB)`);
   console.log(
-    `  ${docCount} docs | ${blogCount} blog posts | ${totalLinks} total links`,
+    `  ${bundle.docs.length} docs | ${bundle.formerExams.length} former exams | ${bundle.closedOffers.length} closed offers | ${bundle.blog.length} blog posts`,
   );
+}
+
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  // a page that cannot be written out stops the build: Node ends with an error for it
+  void main();
 }

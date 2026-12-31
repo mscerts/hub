@@ -20,7 +20,6 @@ import {
   compareValidators,
   contentFileSet,
   credentialsSitemapFiles,
-  decodeEntities,
   diffLines,
   durationText,
   errorText,
@@ -173,15 +172,6 @@ test("htmlToLines makes one line per block and normalizes entities, spaces and s
     "Cell 1 | Cell 2",
     "softhyphen and zerowidth",
   ]);
-});
-
-test("entities are decoded once, in one pass, and unknown names stay text", () => {
-  assert.equal(decodeEntities("&amp;lt;"), "&lt;");
-  assert.equal(
-    decodeEntities("&constructor; &nosuch; &#x41;&#66;"),
-    "&constructor; &nosuch; AB",
-  );
-  assert.equal(decodeEntities("&#99999999999;"), "");
 });
 
 test("a Learn page yields its article text only, never the page chrome", () => {
@@ -975,7 +965,7 @@ test("a PDF is a change only when a validator both reads have differs or its add
   assert.equal(incomparable.baselined.length, 1);
 });
 
-test("more changed sources than the limit are held back: nothing is recorded for them, unless the change is accepted", () => {
+test("more changed sources of one website than the limit are held back: nothing is recorded for them, unless the change is accepted", () => {
   const sources = watchOf(...["a", "b", "c", "d"].map((n) => htmlEntry(n)));
   const before = sources.map((s) => recordOf(s, article([`${s.label} old`])));
   const reads = sources.map((s, i) =>
@@ -1009,6 +999,67 @@ test("more changed sources than the limit are held back: nothing is recorded for
     maxChanged: 3,
   });
   assert.equal(atLimit.changed.length, 3);
+});
+
+test("every website is counted for itself: a hold never holds back, or lets the run accept unseen, a change on another one", () => {
+  // three pages of a site change together, one policy of another site changes on
+  // the same day, and a third site has as many changes as the limit allows
+  const sources = watchOf(
+    ...["a", "b", "c"].map((n) =>
+      htmlEntry(n, { url: `https://events.example/${n}` }),
+    ),
+    htmlEntry("policy", { url: "https://learn.example/policy" }),
+    ...["x", "y"].map((n) =>
+      htmlEntry(n, { url: `https://offers.example/${n}` }),
+    ),
+  );
+  const before = sources.map((s) => recordOf(s, article([`${s.label} old`])));
+  const reads = sources.map((s) => readOf(article([`${s.label} new`])));
+  const labels = (entries) => entries.map((entry) => entry.source.label);
+  const run = (options) =>
+    applyResults(trackerOf(before), sources, reads, {
+      ...OPTS,
+      maxChanged: 2,
+      ...options,
+    });
+
+  const held = run({});
+  assert.deepEqual(labels(held.held), ["Page a", "Page b", "Page c"]);
+  assert.deepEqual(
+    labels(held.changed),
+    ["Page policy", "Page x", "Page y"],
+    "the other changes of the day are reported",
+  );
+  const lines = (result) => result.tracker.sources.map((s) => s.lines);
+  assert.deepEqual(
+    lines(held),
+    sources.map((s, i) => article([`${s.label} ${i < 3 ? "old" : "new"}`])),
+  );
+
+  // the run that accepts the three pages still reports the others
+  const accepted = run({ force: true });
+  assert.deepEqual(labels(accepted.accepted), ["Page a", "Page b", "Page c"]);
+  assert.deepEqual(labels(accepted.changed), [
+    "Page policy",
+    "Page x",
+    "Page y",
+  ]);
+  assert.deepEqual(
+    lines(accepted),
+    sources.map((s) => article([`${s.label} new`])),
+  );
+
+  // more changes than the limit, spread over the sites, are no template change
+  const spread = applyResults(
+    trackerOf(before),
+    sources,
+    sources.map((s, i) =>
+      readOf(article([`${s.label} ${i === 0 ? "old" : "new"}`])),
+    ),
+    { ...OPTS, maxChanged: 2 },
+  );
+  assert.equal(spread.held.length, 0);
+  assert.equal(spread.changed.length, 5);
 });
 
 test("a source removed from the watch list leaves the tracker, and a kind that changed is a new baseline", () => {
@@ -1376,7 +1427,6 @@ test("the attention report says what is wrong and what to do, and a held run sho
     citations,
     failureRuns: 3,
     maxChanged: 8,
-    total: 3,
     runUrl: "https://github.com/x/y/actions/runs/1",
   });
   assert.match(report, /^## Source Watch needs attention \(2026-10-14\)/);
@@ -1385,11 +1435,15 @@ test("the attention report says what is wrong and what to do, and a held run sho
     report,
     /\| \[Failing page\]\(https:\/\/example\.test\/a\) \| 2026-10-10 \| HTTP 403 @​everyone \| `src\/content\/docs\/guide\/a\.mdx:4` \|/,
   );
-  assert.match(report, /### Many sources changed at once \(held back\)/);
   assert.match(
     report,
-    /1 of 3 watched sources changed text in one run, more than the limit of 8/,
+    /### Many pages of one website changed at once \(held back\)/,
   );
+  assert.match(
+    report,
+    /On `example\.test`, 1 of 3 watched pages changed text in one run, more than the limit of 8 for one website\. /,
+  );
+  assert.match(report, /changes on other websites are reported as usual/);
   assert.match(report, /force_baseline/);
   assert.match(report, /### Watched sources that no hub page cites/);
   assert.match(report, /### `alsoFeeds` pages that do not exist/);
@@ -1601,15 +1655,22 @@ test("the attention issue is touched only when its list changed, and closes when
   const active = { active: true, signature: "aaaaaaaaaaaaaaaa" };
   const quiet = { active: false, signature: "bbbbbbbbbbbbbbbb" };
 
-  const same = recordingGh();
+  const before = { signature: "aaaaaaaaaaaaaaaa", since: "2026-10-10" };
+  const again = (gh, config = cfg) =>
+    syncAttentionIssue(config, gh, active, "report", before).action;
+  const same = recordingGh({
+    open: [{ number: 8, title: ATTENTION_ISSUE_TITLE }],
+  });
+  assert.equal(again(same.gh), "none");
+  assert.deepEqual(same.commands(), ["issue list"], "it only looks");
   assert.equal(
-    syncAttentionIssue(cfg, same.gh, active, "report", {
-      signature: "aaaaaaaaaaaaaaaa",
-      since: "2026-10-10",
-    }).action,
-    "none",
+    again(recordingGh().gh),
+    "created",
+    "nobody has the issue open any more",
   );
-  assert.deepEqual(same.calls, [], "an unchanged list makes no call at all");
+  const local = recordingGh();
+  assert.equal(again(local.gh, loadConfig({ TODAY })), "none");
+  assert.deepEqual(local.calls, [], "without CREATE_ISSUES it asks nobody");
 
   const first = recordingGh();
   const created = syncAttentionIssue(cfg, first.gh, active, "report", null);
@@ -1913,8 +1974,9 @@ function committedWatch() {
   return normalizeWatchList(JSON.parse(readFileSync(WATCH_FILE, "utf8")));
 }
 
-test("the committed watch list is valid and every source is cited by a hub page that exists", () => {
+test("the watch list covers cited sources and explicitly reviewed Learn policies", () => {
   const watch = committedWatch();
+  assert.equal(watch.filter((s) => s.policyReview).length, 10);
   assert.ok(watch.length >= 30);
   const contentRoot = join(root, "src/content");
   const urls = scanContentUrls(contentRoot);
@@ -1931,6 +1993,13 @@ test("the committed watch list is valid and every source is cited by a hub page 
       !source.url.includes("WT.mc_id"),
       "the tracker keys on the plain address",
     );
+    if (source.policyReview) {
+      assert.match(
+        source.url,
+        /^https:\/\/learn\.microsoft\.com\/credentials\/support\/[\w-]+$/,
+      );
+      continue;
+    }
     assert.ok(
       citationsOf(source, urls, files).length > 0,
       `${source.url} is cited by no hub page`,
@@ -1969,7 +2038,8 @@ test("the committed watch list leaves the pages another monitor owns to that mon
     /measureup\.com/,
     /\/credentials\/certifications\/exams\//,
     /\/resources\/study-guides\//,
-    /learn\.microsoft\.com\/training\//,
+    // training content; the training FAQ under support/ and the programmes for educators are policy pages
+    /learn\.microsoft\.com\/training\/(?!support\/|educator-center\/programs\/)/,
     /github\.com\/MicrosoftLearning/i,
     /learn\.microsoft\.com\/credentials\/applied-skills/,
   ];
@@ -2011,6 +2081,7 @@ test("Learn URL Check skips the tracker (stored foreign page text) but still rea
     "learn-exams",
     "retirement-schedule",
     "skills-hub-posts",
+    "skills-hub-surveys",
   ]) {
     assert.ok(
       skip.test(`src/data_files/${tracker}.json`),
@@ -2032,20 +2103,24 @@ test("every Titan journey the partner guide quotes is watched, by its own entry 
     join(root, "src/content/docs/guide/partneremployees.mdx"),
     "utf8",
   );
+  // a journey is addressed by its number, or by a name of its own (/frontier)
   const quoted = new Set(
     [
       ...guide.matchAll(
-        /skillupwithlevelup\.com\/journeys\/(\d+)\)[^\n]*?(?:\d+ tasks?, ~\d+ hours?|\|\s*\d+\s*\|\s*~\d+\s*\|)/g,
+        /skillupwithlevelup\.com\/(?:journeys\/)?([a-z0-9-]+)\)[^\n]*?(?:\d+ tasks?, ~\d+ hours?|\|\s*\d+\s*\|\s*~\d+\s*\|)/g,
       ),
     ].map((match) => match[1]),
   );
-  assert.ok(quoted.size >= 13, `only ${quoted.size} journeys quoted`);
+  assert.ok(quoted.size >= 14, `only ${quoted.size} journeys quoted`);
+  assert.ok(quoted.has("frontier"), "a journey with a name counts too");
   const watch = committedWatch();
   const own = new Set(
     watch
       .map(
         (source) =>
-          source.url.match(/skillupwithlevelup\.com\/journeys\/(\d+)$/)?.[1],
+          source.url.match(
+            /skillupwithlevelup\.com\/(?:journeys\/)?([a-z0-9-]+)$/,
+          )?.[1],
       )
       .filter(Boolean),
   );
@@ -2085,7 +2160,7 @@ test("the PDFs and pages the guide, prepare and voucher pages quote are on the l
     "https://learn.microsoft.com/credentials/certifications/college-credit",
     "https://aka.ms/MVTD_FAQ_EN",
     "https://aka.ms/TrainCertPoster",
-    "https://yes-aiskills.co.za/",
+    "https://yes-academy.org/",
     "https://eu2.mindhub.com/exam-replay",
   ]) {
     assert.ok(urls.has(wanted), `${wanted} is watched`);
@@ -2106,7 +2181,7 @@ test("the PDFs and pages the guide, prepare and voucher pages quote are on the l
 test("every link to a program host in the guide, prepare and voucher pages is watched, or named here with the reason it is not", () => {
   // Pages of these hosts are always programme facts; a new link without a watch is a gap.
   const programHost =
-    /^(certweeks\.fastlane\.net|yes-aiskills\.co\.za|learn\.microsoft\.com\/credentials\/(support|certifications)\/)/;
+    /^(certweeks\.fastlane\.net|yes-aiskills\.co\.za|yes-academy\.org|learn\.microsoft\.com\/credentials\/(support|certifications)\/)/;
   const excluded = new Map([
     [
       "learn.microsoft.com/credentials/support/retired-certification-exams",
@@ -3018,14 +3093,20 @@ test("end to end: more sources changing at once than the limit is held back, sho
     assert.equal(held.output.mass_change, "true");
     assert.equal(held.output.attention, "true");
     assert.equal(held.report, null);
-    assert.match(held.stderr, /2 of 3 sources changed at once \(limit 1\)/);
+    assert.match(
+      held.stderr,
+      /more than 1 pages of one website changed at once \(127\.0\.0\.1: 2 of 3\)/,
+    );
     assert.match(held.summary, /CHANGED, HELD BACK/);
     assert.equal(world.issues().length, 1);
     const body = world.issues()[0].body;
-    assert.match(body, /### Many sources changed at once \(held back\)/);
     assert.match(
       body,
-      /2 of 3 watched sources changed text in one run, more than the limit of 1/,
+      /### Many pages of one website changed at once \(held back\)/,
+    );
+    assert.match(
+      body,
+      /On `127\.0\.0\.1`, 2 of 3 watched pages changed text in one run, more than the limit of 1/,
     );
     assert.ok(
       !body.includes("@@") && !body.includes("New A"),

@@ -10,7 +10,7 @@
       "asOf": "2026-10-28",
       "firstSeen": "2026-10-15"
     },
-    "scopeFingerprint": "cf3de60f106c63ee3a376a0bf2c009d7fa7d1a2b",
+    "scopeFingerprint": "118dcbe78719aadf833ec4198e3d2a7efa68e775",
     "scope": {
       "courses": [
         [
@@ -66,7 +66,7 @@
         ],
         [
           "/training/modules/manage-azure-active-directory-identity-protection",
-          "5976165ec2b3563f36facf46c41261ec94a56500",
+          "db625a93481bba01276d5b1cbcf3adc2544a20ce",
           "f9aebb8279d6"
         ],
         [
@@ -187,7 +187,7 @@
       ],
       [
         "/training/modules/introduction-entra-agent-id",
-        "b6fde014225be4f9d56054890ed661fa80ed088d"
+        "7e97fe52c684c5b909a9db79721c1eae3fcce5a6"
       ],
       [
         "/training/modules/introduction-to-entra-id-2026",
@@ -275,13 +275,28 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/explore-identity-azure-active-directory"
+                "path": "/training/modules/describe-identity-principles-concepts"
               },
-              "title": "Explore identity in Microsoft Entra ID",
+              "title": "Describe identity concepts",
               "class": "foundation",
-              "source": "P1",
-              "why": "Explains the identity landscape, authentication, authorization and identity administration that the group builds on.",
-              "evidence": "Explain the identity landscape",
+              "source": "P3",
+              "why": "Teaches authentication, authorization, directory services and the identity provider concepts behind the group.",
+              "evidence": "Define authentication and authorization",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/fundamentals/what-is-entra"
+              },
+              "title": "What is Microsoft Entra?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "An introduction to the Microsoft Entra product family, the starting concept for the group.",
+              "evidence": "Introduction to the Microsoft Entra product family",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -290,13 +305,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/describe-identity-principles-concepts"
+                "path": "/training/modules/explore-identity-azure-active-directory"
               },
-              "title": "Describe identity concepts",
+              "title": "Explore identity in Microsoft Entra ID",
               "class": "foundation",
-              "source": "P3",
-              "why": "Teaches authentication, authorization, directory services and the identity provider concepts behind the group.",
-              "evidence": "Define authentication and authorization",
+              "source": "P1",
+              "why": "Explains the identity landscape, authentication, authorization and identity administration that the group builds on.",
+              "evidence": "Explain the identity landscape",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -357,21 +372,6 @@
               "source": "P4",
               "why": "Introduces Entra ID, tenants and tenant IDs, and the device identities the group configures.",
               "evidence": "Microsoft Entra tenants and tenant IDs",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/fundamentals/what-is-entra"
-              },
-              "title": "What is Microsoft Entra?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "An introduction to the Microsoft Entra product family, the starting concept for the group.",
-              "evidence": "Introduction to the Microsoft Entra product family",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -557,22 +557,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Use administrative units for more granular delegation of permissions",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/role-based-access-control/admin-units-faq-troubleshoot"
-                  },
-                  "title": "Administrative units troubleshooting and FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Troubleshooting what administrative units grant; a professional meets it once they are in use.",
-                  "evidence": "Administrative units troubleshooting and FAQ",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -1252,7 +1236,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/add-users"
+                    "path": "/microsoft-365/identity/add-users"
                   },
                   "title": "Add users and assign licenses in Microsoft 365",
                   "class": "core",
@@ -1266,7 +1250,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/create-and-use-a-template-to-add-users"
+                    "path": "/microsoft-365/identity/create-and-use-a-template-to-add-users"
                   },
                   "title": "Create and use a template to add users",
                   "class": "core",
@@ -1484,22 +1468,6 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/users/users-revoke-access"
-                  },
-                  "title": "Revoke user access in an emergency in Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Revoking a user's access in an emergency is an operational step on user accounts.",
-                  "evidence": "How to revoke all access for a user in Microsoft Entra ID",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
                 }
               ]
             },
@@ -1572,20 +1540,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to manage rules for dynamic membership groups",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/users/groups-dynamic-rule-member-of"
-                  },
-                  "title": "Configure dynamic membership groups with the memberOf operator in the Entra Admin Center (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to create a dynamic membership group that can contain members of other groups in Microsoft Entra ID.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -1687,6 +1641,20 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/identity/users/groups-dynamic-rule-advanced"
+                  },
+                  "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
                   }
                 },
                 {
@@ -2439,22 +2407,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy"
-                  },
-                  "title": "Troubleshoot legacy Microsoft Entra hybrid joined devices",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Troubleshooting legacy hybrid joined devices is the fixing step a professional meets after setting up hybrid join.",
-                  "evidence": "Troubleshooting Microsoft Entra hybrid joined down-level devices.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/devices/troubleshoot-primary-refresh-token"
                   },
                   "title": "Troubleshoot primary refresh token issues on Windows devices",
@@ -2505,21 +2457,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/entra/external-id/customers/concept-supported-features-customers"
-              },
-              "title": "External Tenant Features",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Compares workforce and external tenant configurations, which helps a learner pick the tenant type for external identities.",
-              "evidence": "Compare features and capabilities of a workforce versus an external tenant configuration.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/entra/external-id/customers/overview-customers-ciam"
               },
               "title": "External Tenant Overview",
@@ -2559,6 +2496,51 @@
               "evidence": "Learn about multitenant organizations in Microsoft Entra ID and Microsoft 365.",
               "decision": {
                 "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/external-id/redemption-experience"
+              },
+              "title": "Microsoft Entra B2B collaboration invitation redemption",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how a guest accepts an invitation, a base of the external identities in this group.",
+              "evidence": "Learn how Microsoft Entra B2B invitation redemption works",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/external-id/what-is-b2b"
+              },
+              "title": "What is Microsoft Entra B2B collaboration?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains B2B collaboration, the base of the external identities in this group.",
+              "evidence": "Learn about B2B collaboration for sharing apps with external identities",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/external-id/customers/concept-supported-features-customers"
+              },
+              "title": "Supported Features - Microsoft Entra External ID",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Compares workforce and external tenant configurations, which helps a learner pick the tenant type for external identities.",
+              "evidence": "Compare features and capabilities of a workforce versus an external tenant configuration.",
+              "decision": {
+                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -3267,6 +3249,22 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/hybrid/whatis-hybrid-identity"
+              },
+              "title": "What is hybrid identity with Microsoft Entra ID?",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/implement-manage-hybrid-identity",
+              "why": "Explains what hybrid identity is, the subject of this group.",
+              "evidence": "Hybrid identity is having a common user identity for authentication and authorization both on-premises and in the cloud.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -4105,22 +4103,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/hybrid/cloud-sync/cloud-sync-migration-faq"
-                  },
-                  "title": "Migrate from Microsoft Entra Connect Sync to Cloud Sync FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "A professional planning the move to Cloud Sync meets these migration questions.",
-                  "evidence": "migrating from Microsoft Entra Connect Sync to Microsoft Entra Cloud Sync",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/hybrid/cloud-sync/connect-to-cloud-sync-decision-guide"
                   },
                   "title": "Microsoft Entra Cloud Sync migration decision guide - Microsoft Entra ID",
@@ -4425,22 +4407,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/hybrid/cloud-sync/reference-cloud-sync-faq"
-                  },
-                  "title": "Microsoft Entra Cloud Sync FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A FAQ about Cloud Sync answers questions a professional meets while configuring it.",
-                  "evidence": "This document describes frequently asked questions for cloud sync.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/hybrid/cloud-sync/reference-error-codes"
                   },
                   "title": "Microsoft Entra Cloud Sync error codes and descriptions",
@@ -4732,22 +4698,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/hybrid/connect/how-to-connect-pta-faq"
-                  },
-                  "title": "Microsoft Entra Connect - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers the questions a professional meets when running pass-through authentication.",
-                  "evidence": "Answers to frequently asked questions about Microsoft Entra pass-through authentication",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/hybrid/connect/how-to-connect-pta-security-deep-dive"
                   },
                   "title": "Microsoft Entra pass-through authentication security deep dive",
@@ -4873,22 +4823,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "configure the synchronization tools to use single sign-on",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/hybrid/connect/how-to-connect-sso-faq"
-                  },
-                  "title": "Microsoft Entra Connect - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers the questions a professional meets when running seamless SSO.",
-                  "evidence": "frequently asked questions about Microsoft Entra seamless single sign-on",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -5205,22 +5139,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/hybrid/connect/reference-connect-health-faq"
-                  },
-                  "title": "Microsoft Entra Connect Health FAQ - Azure - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "The Connect Health FAQ answers operational questions a professional meets, though it is broad.",
-                  "evidence": "This FAQ answers questions about Microsoft Entra Connect Health.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/monitoring-health/howto-configure-health-alert-notifications"
                   },
                   "title": "How to configure Health notifications (preview)",
@@ -5289,6 +5207,37 @@
         {
           "title": "Plan, implement, and manage Microsoft Entra user authentication",
           "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/authentication/overview-authentication"
+              },
+              "title": "Microsoft Entra authentication overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of the authentication methods of Microsoft Entra ID, which this group plans.",
+              "evidence": "Authentication is the process of verifying identity before granting access.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/authentication/concept-authentication-authenticator-app"
+              },
+              "title": "Microsoft Authenticator authentication method",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/manage-user-authentication",
+              "why": "Explains Microsoft Authenticator, one of the authentication methods of this group.",
+              "evidence": "Learn about using the Microsoft Authenticator in Microsoft Entra ID to help secure your sign-ins.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -5397,17 +5346,31 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/entra/identity/hybrid/whatis-hybrid-identity"
+                "path": "/entra/identity/authentication/concept-authentication-passkeys-fido2"
               },
-              "title": "What is hybrid identity with Microsoft Entra ID?",
+              "title": "Passkeys (FIDO2) authentication method in Microsoft Entra ID",
               "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/implement-manage-hybrid-identity",
-              "why": "Defines hybrid identity, the concept behind the hybrid Kerberos task.",
-              "evidence": "Hybrid identity is having a common user identity for authentication and authorization both on-premises and in the cloud.",
+              "source": "P4",
+              "why": "Explains passkeys, one of the authentication methods of this group.",
+              "evidence": "Learn about using passkey (FIDO2) authentication in Microsoft Entra ID to help improve and secure sign-in events",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/authentication/concept-authentication-default-enablement"
+              },
+              "title": "Protecting authentication methods in Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how authentication methods are protected against attacks, for the methods of this group.",
+              "evidence": "Learn how Microsoft Entra ID protects authentication methods with default protection",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -5597,9 +5560,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/authentication/choose-your-own-telephony-fraud-costs"
+                    "path": "/entra/identity/authentication/choose-your-own-telephony-fraud-protection"
                   },
-                  "title": "Protect against telephony fraud with your own telecom provider - Microsoft Entra ID",
+                  "title": "Protect against telephony fraud with your own telephony provider - Microsoft Entra ID",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -5631,7 +5594,7 @@
                     "kind": "docs",
                     "path": "/entra/identity/authentication/choose-your-own-telephony-troubleshoot"
                   },
-                  "title": "Troubleshoot SMS and voice with your own telecom provider - Microsoft Entra ID",
+                  "title": "Troubleshoot SMS and voice with your own telephony provider - Microsoft Entra ID",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -5663,7 +5626,7 @@
                     "kind": "docs",
                     "path": "/entra/identity/authentication/concept-authentication-methods-manage"
                   },
-                  "title": "Manage authentication methods",
+                  "title": "Authentication methods policy - Microsoft Entra ID",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -5789,22 +5752,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/authentication/concept-sms-voice-retirement-faq"
-                  },
-                  "title": "FAQ for Microsoft-provided SMS and voice retirement - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "A planner moving users off SMS and voice sign-in needs the retirement details and the move to passkeys.",
-                  "evidence": "FAQ for Microsoft-provided SMS and voice retirement - Microsoft Entra ID",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/authentication/concept-telephony-risk-based-captcha"
                   },
                   "title": "Risk-based anti-bot verification (CAPTCHA) for telephony-based sign-in - Microsoft Entra ID",
@@ -5823,7 +5770,7 @@
                     "kind": "docs",
                     "path": "/entra/identity/authentication/how-to-account-recovery-enable"
                   },
-                  "title": "Enable and configure account recovery in Microsoft Entra ID",
+                  "title": "Configure account recovery settings in Microsoft Entra ID - Microsoft Entra ID",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -6109,22 +6056,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/authentication/howto-authentication-passwordless-faqs"
-                  },
-                  "title": "FAQs for hybrid FIDO2 security key deployment",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "A planner rolling out hybrid FIDO2 security keys meets these deployment questions.",
-                  "evidence": "FAQs for hybrid FIDO2 security key deployment",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/authentication/howto-authentication-passwordless-phone"
                   },
                   "title": "Passwordless sign-in with Authenticator",
@@ -6197,54 +6128,6 @@
                   "source": "P4",
                   "why": "A professional planning MFA for on-premises VPN or RADIUS sign-ins meets the NPS extension setup.",
                   "evidence": "Configure the Microsoft Entra multifactor authentication NPS extension",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/authentication/passkey-faq"
-                  },
-                  "title": "Passkey FAQs - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "A planner rolling out passkeys needs the answers to the common questions on this page.",
-                  "evidence": "Passkey FAQs - Microsoft Entra ID",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/authentication/phone-providers-faq"
-                  },
-                  "title": "Frequently asked questions about Choose Your Own Telephony Provider - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "A planner choosing a telephony provider for SMS and voice sign-in meets these provider questions.",
-                  "evidence": "Frequently asked questions about Choose Your Own Telephony Provider - Microsoft Entra ID",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/authentication/self-service-account-recovery"
-                  },
-                  "title": "Frequently asked questions about account recovery in Microsoft Entra ID - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Answers the setup and identity verification questions a planner meets for account recovery.",
-                  "evidence": "Frequently asked questions about account recovery in Microsoft Entra ID - Microsoft Entra ID",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -6819,22 +6702,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/authentication/passwords-faq"
-                  },
-                  "title": "Self-service password reset FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "The FAQ answers the questions a professional meets while configuring and deploying SSPR.",
-                  "evidence": "Self-service password reset FAQ - Microsoft Entra ID",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/authentication/troubleshoot-sspr"
                   },
                   "title": "Troubleshoot self-service password reset",
@@ -6948,6 +6815,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/entra/identity/users/users-revoke-access"
+                  },
+                  "title": "Revoke user access in an emergency in Microsoft Entra ID",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "How to revoke all access for a user in Microsoft Entra ID",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/entra/identity/devices/troubleshoot-intermittent-status-account-disabled"
                   },
                   "title": "Troubleshoot STATUS_ACCOUNT_DISABLED in Microsoft Entra",
@@ -6964,7 +6845,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/remove-former-employee-step-1"
+                    "path": "/microsoft-365/identity/remove-former-employee-step-1"
                   },
                   "title": "Step 1 - Prevent user sign-in and block access to Microsoft 365",
                   "class": "supporting",
@@ -7048,22 +6929,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn about the combined password policy and check for weak passwords in Microsoft Entra ID",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/authentication/howto-password-ban-bad-on-premises-faq"
-                  },
-                  "title": "On-premises Microsoft Entra Password Protection FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ with more depth on on-premises Password Protection than the exam asks for.",
-                  "evidence": "Review frequently asked questions for Microsoft Entra Password Protection in an on-premises Active Directory Domain Services environment",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -7188,22 +7053,6 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/authentication/kerberos-faq"
-                  },
-                  "title": "Microsoft Entra Kerberos FAQ - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ with more depth on Entra Kerberos than the task asks for.",
-                  "evidence": "Frequently asked questions and answers for Microsoft Entra Kerberos.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
                 }
               ],
               "overlaps": [
@@ -7254,21 +7103,6 @@
               "source": "P4",
               "why": "Explains how authentication strengths restrict which methods users can use in Conditional Access, a concept the group relies on.",
               "evidence": "Learn how admins can use Microsoft Entra Conditional Access to distinguish which authentication methods users can use",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/authentication/overview-authentication"
-              },
-              "title": "Microsoft Entra authentication overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what authentication is and the methods available in Microsoft Entra ID, a base concept for the group.",
-              "evidence": "Authentication is the process of verifying identity before granting access.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -8085,6 +7919,22 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sharepoint/control-access-from-unmanaged-devices"
+                  },
+                  "title": "Control access from unmanaged devices - SharePoint in Microsoft 365",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P4",
+                  "why": "The Conditional Access policy only passes on what is known about the device: how much an unmanaged device may do is set in SharePoint.",
+                  "evidence": "you can block or limit access to SharePoint and OneDrive content from unmanaged devices",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
                 }
               ],
               "overlaps": [
@@ -8500,67 +8350,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/id-protection/concept-workload-identity-risk"
-              },
-              "title": "Securing workload identities with Microsoft Entra ID Protection",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains workload identity risk, the concept behind the workload identities task.",
-              "evidence": "Workload identity risk in Microsoft Entra ID Protection",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/authentication/concept-authentication-passkeys-fido2"
-              },
-              "title": "Passkeys (FIDO2) authentication method in Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains passkey (FIDO2) authentication, one of the methods registered in the group.",
-              "evidence": "Learn about using passkey (FIDO2) authentication in Microsoft Entra ID to help improve and secure sign-in events",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/authentication/concept-authentication-authenticator-app"
-              },
-              "title": "Microsoft Authenticator authentication method",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/manage-user-authentication",
-              "why": "Explains the Microsoft Authenticator method used for MFA registration.",
-              "evidence": "Learn about using the Microsoft Authenticator in Microsoft Entra ID to help secure your sign-ins.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/authentication/concept-authentication-default-enablement"
-              },
-              "title": "Protecting authentication methods in Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains default protection of authentication methods and managed registration settings.",
-              "evidence": "Learn how Microsoft Entra ID protects authentication methods with default protection",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -8896,6 +8685,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/entra/id-protection/concept-workload-identity-risk"
+                  },
+                  "title": "Securing workload identities with Microsoft Entra ID Protection",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Microsoft Entra ID Protection can detect, investigate, and remediate workload identities to protect applications and service principals in addition to user identities.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/identity/conditional-access/workload-identity"
+                  },
+                  "title": "Microsoft Entra Conditional Access for workload identities",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Protecting workload identities with Conditional Access policies",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/implement-app-registration"
                   },
@@ -8920,21 +8737,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/entra/global-secure-access/reference-role-based-permissions"
-              },
-              "title": "Microsoft Global Secure Access built-in roles",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the built-in administrator roles for managing Global Secure Access, a basic concept learners need.",
-              "evidence": "Microsoft Global Secure Access built-in roles",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/entra/global-secure-access/overview-what-is-global-secure-access"
               },
               "title": "What is Global Secure Access?",
@@ -8944,6 +8746,21 @@
               "evidence": "What is Global Secure Access?",
               "decision": {
                 "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/global-secure-access/reference-role-based-permissions"
+              },
+              "title": "Microsoft Global Secure Access built-in roles",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the built-in administrator roles for managing Global Secure Access, a basic concept learners need.",
+              "evidence": "Microsoft Global Secure Access built-in roles",
+              "decision": {
+                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -9017,22 +8834,6 @@
               "source": "P4",
               "why": "Explains how the Global Secure Access clients work on users' own devices, a base concept for client deployment.",
               "evidence": "Learn about bring your own device (BYOD) with the Global Secure Access clients",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/global-secure-access"
-              },
-              "title": "Global Secure Access documentation - Global Secure Access",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/deploy-configure-microsoft-entra-global-secure-access",
-              "why": "Overview of Global Secure Access as a Security Service Edge solution built from Internet Access and Private Access.",
-              "evidence": "Explore documentation for Microsoft's Security Service Edge solution, Global Secure Access, which is composed of Microsoft Entra Internet Access and Microsoft Entra Private Access.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -10424,21 +10225,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/entra/identity/app-provisioning/how-provisioning-works"
-              },
-              "title": "Understand how Application Provisioning in Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how application provisioning creates user accounts in apps, a concept of the group's user account type.",
-              "evidence": "Understand how Application Provisioning in Microsoft Entra ID",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/entra/identity/managed-identities-azure-resources/overview"
               },
               "title": "Managed identities for Azure resources",
@@ -10472,7 +10258,7 @@
                 "kind": "docs",
                 "path": "/entra/identity/managed-identities-azure-resources/managed-identities-isolation-scope"
               },
-              "title": "Isolation Scope For User Assigned Managed Identities",
+              "title": "Isolation Scope For User Assigned Managed Identities - Managed identities for Azure resources",
               "class": "foundation",
               "source": "P4",
               "why": "Explains the isolation scope concept for user-assigned managed identities.",
@@ -11230,6 +11016,51 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/entra/identity/app-provisioning/how-provisioning-works"
+              },
+              "title": "Understand how Application Provisioning in Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how accounts are created in applications by themselves, a part of integrating enterprise applications.",
+              "evidence": "Understand how Application Provisioning in Microsoft Entra ID",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/enterprise-apps/understand-microsoft-sso-model"
+              },
+              "title": "Understand Microsoft's SSO model",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains single sign-on to applications, the base of integrating enterprise applications.",
+              "evidence": "as a centralized identity platform for both SAML and OpenID Connect protocols",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/enterprise-apps/what-is-application-management"
+              },
+              "title": "What is application management?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what managing an application means, the subject of this group.",
+              "evidence": "managing the lifecycle of an application in Microsoft Entra ID",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/entra/identity/enterprise-apps/ways-users-get-assigned-to-applications"
               },
               "title": "Understand how users are assigned to apps",
@@ -11301,6 +11132,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/enterprise-apps/overview-application-gallery"
+              },
+              "title": "Overview of the Microsoft Entra application gallery",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the application gallery, from which this group integrates SaaS apps.",
+              "evidence": "Explore the Microsoft Entra application gallery for seamless SaaS integration",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -11720,22 +11566,6 @@
                   "source": "P4",
                   "why": "Covers publishing claims-aware ASP.NET apps, a specific publishing case of the integration.",
                   "evidence": "How to publish on-premises ASP.NET applications that accept Active Directory Federation Services claims for secure remote access by your users",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/app-proxy/application-proxy-faq"
-                  },
-                  "title": "Microsoft Entra application proxy frequently asked questions - Microsoft Entra ID",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "A FAQ on publishing on-premises apps for remote users helps when running the integration, though it is generic.",
-                  "evidence": "Learn answers to frequently asked questions (FAQ) about using Microsoft Entra application proxy to publish internal, on-premises applications to remote users",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -12531,22 +12361,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/enterprise-apps/admin-consent-workflow-faq"
-                  },
-                  "title": "Frequently asked questions about the admin consent workflow",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Answers common questions about running the admin consent workflow, which a professional meets when operating it.",
-                  "evidence": "Find answers to frequently asked questions (FAQs) about the admin consent workflow",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/enterprise-apps/application-sign-in-unexpected-user-consent-error"
                   },
                   "title": "Unexpected Error When Performing Consent to an Application",
@@ -12627,36 +12441,6 @@
         {
           "title": "Plan and implement app registrations",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/enterprise-apps/understand-microsoft-sso-model"
-              },
-              "title": "Understand Microsoft's SSO model",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Entra single sign-on as a central identity platform for SAML and OpenID Connect, the protocol concepts behind app sign-in.",
-              "evidence": "as a centralized identity platform for both SAML and OpenID Connect protocols",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/enterprise-apps/what-is-application-management"
-              },
-              "title": "What is application management?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview of managing the lifecycle of an application in Entra ID, the concept that app registrations sit within.",
-              "evidence": "managing the lifecycle of an application in Microsoft Entra ID",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -12982,36 +12766,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/enterprise-apps/overview-application-gallery"
-              },
-              "title": "Overview of the Microsoft Entra application gallery",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the application gallery and preconfigured SSO and provisioning for SaaS apps, a concept behind the group's app tasks.",
-              "evidence": "Explore the Microsoft Entra application gallery for seamless SaaS integration",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/monitoring-health/overview-monitoring-health"
-              },
-              "title": "What is Microsoft Entra monitoring and health?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the logs and reports used to monitor Entra, the concept behind monitoring app access.",
-              "evidence": "features and capabilities of the logs and reports",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -13072,7 +12826,14 @@
             {
               "key": "plan-and-implement-workload-identities/manage-and-monitor-app-access-by-using-microsoft-defender-fo/implement-application-enforced-restrictions",
               "text": "Implement application-enforced restrictions",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/entra/identity/conditional-access/policy-all-users-app-enforced-restrictions",
+                  "title": "Use application enforced restrictions to protect access from unmanaged devices",
+                  "shownUnder": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/implement-device-enforced-restrictions"
+                }
+              ]
             },
             {
               "key": "plan-and-implement-workload-identities/manage-and-monitor-app-access-by-using-microsoft-defender-fo/configure-conditional-access-app-control",
@@ -13293,36 +13054,6 @@
               "source": "P4",
               "why": "Describes the My Access portal, where users request and approve access packages, a concept the request tasks depend on.",
               "evidence": "A description of the My Access portal where users can manage access within Microsoft Entra.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/external-id/redemption-experience"
-              },
-              "title": "Microsoft Entra B2B collaboration invitation redemption",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how guests redeem B2B invitations, a concept the external user lifecycle depends on.",
-              "evidence": "Learn how Microsoft Entra B2B invitation redemption works",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/external-id/what-is-b2b"
-              },
-              "title": "What is Microsoft Entra B2B collaboration?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains B2B collaboration, the model that connected organizations and external users are built on.",
-              "evidence": "Learn about B2B collaboration for sharing apps with external identities",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -14394,22 +14125,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/entra/id-governance/privileged-identity-management"
-              },
-              "title": "Privileged Identity Management documentation - Microsoft Entra ID Governance",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/implement-initial-configuration-of-azure-active-directory",
-              "why": "Introduces what PIM is for, limiting standing administrator access and reviewing privileged access.",
-              "evidence": "Learn about Microsoft Entra Privileged Identity Management (PIM) to limit standing administrator access to privileged roles",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/role-based-access-control/pim-integration"
               },
               "title": "Eligible and time-bound role assignments in Azure RBAC",
@@ -15106,6 +14821,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/monitoring-health/overview-monitoring-health"
+              },
+              "title": "What is Microsoft Entra monitoring and health?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains monitoring and health in Microsoft Entra ID, the subject of this group.",
+              "evidence": "features and capabilities of the logs and reports",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -16179,6 +15909,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/configure-and-manage-domains-in-microsoft-entra-id-and-micro",
+      "path": "/entra/identity/users",
+      "reason": "A landing page of the users, groups, licenses and domains documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/configure-and-manage-domains-in-microsoft-entra-id-and-micro",
       "path": "/entra/identity/users/licensing-service-plan-reference",
       "reason": "A licensing identifier reference, not domain configuration.",
       "at": "2026-11-04"
@@ -16401,6 +16137,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/recommend-when-to-use-administrative-units",
+      "path": "/entra/identity/role-based-access-control/admin-units-faq-troubleshoot",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/recommend-when-to-use-administrative-units",
       "path": "/entra/identity/users/groups-dynamic-membership-powershell-samples",
       "reason": "Not part of this task; the page fits a different task, product area or exam, or is a generic overview or sample.",
       "at": "2026-11-04"
@@ -16434,6 +16176,12 @@
       "path": "/entra/identity/users/scripts/powershell-resume-specific-critical-dynamic-membership",
       "reason": "Not part of this task; the page fits a different task, product area or exam, or is a generic overview or sample.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/@foundations",
+      "path": "/entra/fundamentals/bulk-operations",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/@foundations",
@@ -16860,6 +16608,24 @@
       "path": "/entra/identity/hybrid/cloud-sync/gmsa-cloud-sync",
       "reason": "A group managed service account for the Cloud Sync agent is an on-premises hybrid setup topic.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
+      "path": "/entra/identity/users/groups-bulk-download",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
+      "path": "/entra/identity/users/groups-bulk-download-members",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
+      "path": "/entra/identity/users/groups-dynamic-rule-member-of",
+      "reason": "The memberOf preview ended on November 3, 2026.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
@@ -17451,6 +17217,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
+      "path": "/entra/fundamentals/bulk-operations-service-limitations",
+      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
       "path": "/entra/global-secure-access/concept-external-user-access",
       "reason": "Global Secure Access external user access for partners, a network access topic outside this task.",
       "at": "2026-11-04"
@@ -17910,6 +17682,12 @@
       "path": "/entra/identity/saas-apps/symantec-web-security-service",
       "reason": "Vendor connector tutorial for SaaS app provisioning, an enterprise application integration topic outside the user administration this task covers.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
+      "path": "/entra/identity/users/users-revoke-access",
+      "reason": "It is about revoking all access of a user, so it stands under \"Disable accounts and revoke user sessions\".",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
@@ -18399,6 +18177,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/manage-device-join-and-device-registration-in-microsoft-entr",
+      "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy",
+      "reason": "Only about Windows versions that are out of support.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/manage-device-join-and-device-registration-in-microsoft-entr",
       "path": "/training/modules/implement-app-registration",
       "reason": "Application registration is a separate job area from device join.",
       "at": "2026-11-04"
@@ -18531,6 +18315,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-cloud-sync",
+      "path": "/entra/identity/hybrid/cloud-sync/cloud-sync-migration-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-cloud-sync",
       "path": "/entra/identity/hybrid/cloud-sync/concept-deployment-options-provision-to-active-directory",
       "reason": "Deployment options for Entra ID to Active Directory provisioning, a different sub-product.",
       "at": "2026-11-04"
@@ -18588,6 +18378,12 @@
       "path": "/entra/identity/hybrid/cloud-sync/overview-provision-entra-id-to-active-directory",
       "reason": "Overview of Entra ID to Active Directory provisioning, a different sub-product.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-cloud-sync",
+      "path": "/entra/identity/hybrid/cloud-sync/reference-cloud-sync-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-cloud-sync",
@@ -18828,6 +18624,12 @@
       "path": "/entra/identity/hybrid/connect/reference-connect-government-cloud",
       "reason": "Considerations for the Azure Government cloud are outside this exam's scope.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-connect-health",
+      "path": "/entra/identity/hybrid/connect/reference-connect-health-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-microsoft-entra-connect-health",
@@ -19623,6 +19425,12 @@
     },
     {
       "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-pass-through-authentication",
+      "path": "/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-pass-through-authentication",
       "path": "/entra/identity/hybrid/connect/how-to-connect-pta-user-privacy",
       "reason": "Dropped in review: another exam's scope (Microsoft 365 admin, devices, Lifecycle Workflows, user SOA), narrow reference or sample, vendor coexistence, preview or licensing page.",
       "at": "2026-11-04"
@@ -19848,6 +19656,12 @@
       "path": "/entra/identity/enterprise-apps/validate-saml-single-sign-on-app-gallery",
       "reason": "Validating a SAML app for gallery onboarding is a different sub-product.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-seamless-single-sign-on-sso",
+      "path": "/entra/identity/hybrid/connect/how-to-connect-sso-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-and-manage-user-identities/implement-and-manage-hybrid-identity/implement-and-manage-seamless-single-sign-on-sso",
@@ -20778,6 +20592,12 @@
       "path": "/entra/external-id/customers/overview-customers-ciam",
       "reason": "External tenant and CIAM overview, a different product area.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/implement-global-secure-access/@foundations",
+      "path": "/entra/global-secure-access",
+      "reason": "The home page of the Global Secure Access documentation, a list of links. The overview of Global Secure Access is in the group.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "implement-authentication-and-access-management/implement-global-secure-access/@foundations",
@@ -22287,6 +22107,12 @@
     },
     {
       "taskKey": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/@foundations",
+      "path": "/entra/id-protection/concept-workload-identity-risk",
+      "reason": "It covers one skill of the group, risky workload identities, so it stands under that skill.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/manage-risk-by-using-microsoft-entra-id-protection/@foundations",
       "path": "/entra/id-protection/identity-risk-management-agent-risky-user-report",
       "reason": "Agent findings in the risky user report, a specialised feature.",
       "at": "2026-11-04"
@@ -22890,6 +22716,12 @@
       "path": "/entra/identity/conditional-access/policy-risk-based-insider-block",
       "reason": "Uses Microsoft Purview adaptive protection signals, a different product area.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/create-a-conditional-access-policy-from-a-template",
+      "path": "/entra/identity/conditional-access/terms-of-use",
+      "reason": "Belongs under \"Implement and manage terms of use (ToU)\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/create-a-conditional-access-policy-from-a-template",
@@ -23805,6 +23637,12 @@
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/configure-and-deploy-self-service-password-reset-sspr",
+      "path": "/entra/identity/authentication/passwords-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/configure-and-deploy-self-service-password-reset-sspr",
       "path": "/microsoft-365/admin/add-users/let-users-reset-passwords",
       "reason": "Dropped in review: another exam's scope (Microsoft 365 admin, devices, Lifecycle Workflows, user SOA), narrow reference or sample, vendor coexistence, preview or licensing page.",
       "at": "2026-11-04"
@@ -23883,6 +23721,12 @@
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/enable-microsoft-entra-kerberos-authentication-for-hybrid-id",
+      "path": "/entra/identity/authentication/kerberos-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/enable-microsoft-entra-kerberos-authentication-for-hybrid-id",
       "path": "/entra/identity/devices/device-join-macos-platform-single-sign-on-kerberos-configuration",
       "reason": "Kerberos SSO on macOS Platform SSO; a different platform than the task.",
       "at": "2026-11-04"
@@ -23952,6 +23796,12 @@
       "path": "/entra/external-id/customers/how-to-migrate-passwords-just-in-time",
       "reason": "Password migration into External ID; a different product.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/implement-and-manage-microsoft-entra-password-protection",
+      "path": "/entra/identity/authentication/howto-password-ban-bad-on-premises-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/implement-and-manage-microsoft-entra-password-protection",
@@ -24333,6 +24183,12 @@
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "path": "/entra/identity/authentication/concept-sms-voice-retirement-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
       "path": "/entra/identity/authentication/feature-availability",
       "reason": "Not part of this task; the page fits a different task, product area or exam, or is a generic overview or sample.",
       "at": "2026-11-04"
@@ -24363,6 +24219,12 @@
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "path": "/entra/identity/authentication/howto-authentication-passwordless-faqs",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
       "path": "/entra/identity/authentication/howto-mfa-reporting",
       "reason": "Not part of this task; the page fits a different task, product area or exam, or is a generic overview or sample.",
       "at": "2026-11-04"
@@ -24375,9 +24237,27 @@
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "path": "/entra/identity/authentication/passkey-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
       "path": "/entra/identity/authentication/phishing-resistant-authentication-videos",
       "reason": "Not part of this task; the page fits a different task, product area or exam, or is a generic overview or sample.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "path": "/entra/identity/authentication/self-service-account-recovery",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
+      "path": "/entra/identity/authentication/telephony-providers-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-user-authenticatio/plan-for-authentication",
@@ -25686,6 +25566,12 @@
       "path": "/entra/id-governance/my-access-portal-overview",
       "reason": "The My Access portal for end-user access requests, outside privileged access.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "plan-and-automate-identity-governance/plan-and-implement-privileged-access/@foundations",
+      "path": "/entra/id-governance/privileged-identity-management",
+      "reason": "The home page of the Privileged Identity Management documentation, a list of links. The page on what it is stands in the group.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "plan-and-automate-identity-governance/plan-and-implement-privileged-access/@foundations",
@@ -29661,6 +29547,12 @@
     },
     {
       "taskKey": "plan-and-implement-workload-identities/plan-and-implement-identities-for-applications-and-azure-wor/create-managed-identities",
+      "path": "/entra/identity/managed-identities-azure-resources",
+      "reason": "A landing page of the managed identities documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "plan-and-implement-workload-identities/plan-and-implement-identities-for-applications-and-azure-wor/create-managed-identities",
       "path": "/entra/identity/managed-identities-azure-resources/how-to-use-vm-sdk",
       "reason": "Code samples for calling Azure SDKs from a VM with a managed identity; this is developer usage, not creating identities.",
       "at": "2026-11-04"
@@ -30237,6 +30129,12 @@
     },
     {
       "taskKey": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/configure-and-manage-user-and-admin-consent",
+      "path": "/entra/identity/enterprise-apps/admin-consent-workflow-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/configure-and-manage-user-and-admin-consent",
       "path": "/entra/identity/users/linkedin-integration",
       "reason": "Covers admin consent for LinkedIn account connections, a single product integration rather than general user and admin consent.",
       "at": "2026-11-04"
@@ -30393,6 +30291,12 @@
     },
     {
       "taskKey": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/design-and-implement-integration-for-on-premises-apps-by-usi",
+      "path": "/entra/identity/app-proxy/application-proxy-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "plan-and-implement-workload-identities/plan-implement-and-monitor-the-integration-of-enterprise-app/design-and-implement-integration-for-on-premises-apps-by-usi",
       "path": "/entra/identity/domain-services/deploy-azure-app-proxy",
       "reason": "Dropped in review: another exam's scope (Microsoft 365 admin, devices, Lifecycle Workflows, user SOA), narrow reference or sample, vendor coexistence, preview or licensing page.",
       "at": "2026-11-04"
@@ -30426,48 +30330,6 @@
       "path": "/training/modules/design-solutions-identity-access-management",
       "reason": "An architect-level design module (SC-100) on identity solutions, written for a different job role.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/configure-and-manage-a-microsoft-entra-tenant/configure-and-manage-domains-in-microsoft-entra-id-and-micro",
-      "path": "/entra/identity/users",
-      "reason": "A landing page of the users, groups, licenses and domains documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "plan-and-implement-workload-identities/plan-and-implement-identities-for-applications-and-azure-wor/create-managed-identities",
-      "path": "/entra/identity/managed-identities-azure-resources",
-      "reason": "A landing page of the managed identities documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/@foundations",
-      "path": "/entra/fundamentals/bulk-operations",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-users",
-      "path": "/entra/fundamentals/bulk-operations-service-limitations",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
-      "path": "/entra/identity/users/groups-bulk-download",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-and-manage-user-identities/create-configure-and-manage-microsoft-entra-identities/create-configure-and-manage-groups",
-      "path": "/entra/identity/users/groups-bulk-download-members",
-      "reason": "Belongs under \"Automate bulk operations by using the Microsoft Entra admin center and PowerShell\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "implement-authentication-and-access-management/plan-implement-and-manage-microsoft-entra-conditional-access/create-a-conditional-access-policy-from-a-template",
-      "path": "/entra/identity/conditional-access/terms-of-use",
-      "reason": "Belongs under \"Implement and manage terms of use (ToU)\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

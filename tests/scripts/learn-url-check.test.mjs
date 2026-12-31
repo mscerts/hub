@@ -4,19 +4,22 @@ import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import test, { after } from "node:test";
 import { pathToFileURL } from "node:url";
+import { loadWorkflows, root as repoRoot } from "./helpers/workflows.mjs";
 import {
+  DATA_READERS,
   DEFAULT_IDLE_WAIT_MINUTES,
   DEFAULT_STALE_ALERT_DAYS,
-  FULL_AUDIT_MAX_AGE_DAYS,
   FULL_AUDIT_RULE,
   MAX_REPORT_CHARS,
   MAX_TABLE_ROWS,
+  SCHEDULED_WEEKDAYS,
   SPARSE_PATHS,
   STALE_ISSUE_LABEL,
   STALE_ISSUE_TITLE,
+  affectedReaders,
   buildFreshComment,
   buildReport,
   buildStaleReport,
@@ -30,8 +33,6 @@ import {
   extractLearnUrls,
   failedSyncSections,
   heartbeatNotes,
-  isFullAuditDay,
-  isFullAuditOverdue,
   issueTitle,
   ledgerFreshness,
   ledgerNotes,
@@ -103,16 +104,32 @@ test("the repo scan finds Learn URLs with locations and skips generated trackers
     join(dir, "src", "data_files", "applied-skills-cache.json"),
     '{"u":"https://learn.microsoft.com/credentials/applied-skills/x"}',
   );
+  // the RSS Publish tracker holds generated Learn addresses too
+  await writeFile(
+    join(dir, "src", "data_files", "rss-publications.json"),
+    '{"u":"https://learn.microsoft.com/training/modules/generated/x"}',
+  );
   const map = collectRepoUrls(dir, canonical, ["src"]);
   assert.deepEqual([...map.keys()], ["/training/modules/m/exercise"]);
   assert.deepEqual(map.get("/training/modules/m/exercise").locations, [
     "src/content/page.mdx:2",
   ]);
+  assert.ok(
+    ![...map.values()].some((entry) =>
+      entry.locations.some((place) => place.includes("rss-publications.json")),
+    ),
+    "rss-publications.json is written by a script and must be skipped",
+  );
 });
 
 test("every tracker a script writes is skipped by the repo scan, the hand-edited lists are not", async () => {
   // The data files the scripts name, minus the lists a person edits.
-  const handEdited = new Set(["watched-sources", "lab-repos-ignore"]);
+  const handEdited = new Set([
+    "watched-sources",
+    "watched-channels",
+    "lab-repos-ignore",
+    "news-notes",
+  ]);
   const named = new Set();
   const scriptsDir = resolve(import.meta.dirname, "../../scripts");
   for (const file of readdirSync(scriptsDir).filter((f) =>
@@ -242,7 +259,13 @@ const frozenRuns = (
   ],
   "docs-catalog-monitor.yml": [waitRun(4, "success", "2026-10-12T17:00:00Z")],
 });
+/** The heartbeat sections of the two syncs this check does not use itself. */
+const otherSyncs = (at) => ({
+  moduleLinks: { generatedAt: at },
+  docsToc: { generatedAt: at },
+});
 const frozenStatus = () => ({
+  ...otherSyncs("2026-10-12T20:20:00Z"),
   learn: { generatedAt: "2026-10-06T22:06:45.322Z" },
   docs: { generatedAt: "2026-10-12T17:36:55.849Z", complete: true },
 });
@@ -662,7 +685,7 @@ test("a text that is long for another reason than its tables is cut, not refused
 });
 
 // ---------------------------------------------------------------------------
-// Source selection: change files (weekly) or the full caches (monthly)
+// Source selection: change files or the full caches (once a month)
 // ---------------------------------------------------------------------------
 test("CHECK_SOURCE defaults to the change files and rejects typos", () => {
   assert.equal(selectCheckSource(undefined), "changes");
@@ -675,257 +698,105 @@ test("CHECK_SOURCE defaults to the change files and rejects typos", () => {
   assert.throws(() => selectCheckSource("change"), /Invalid CHECK_SOURCE/);
 });
 
-test("the workflow runs the full audit on the first Tuesday and on demand, the change files otherwise", () => {
-  const at = (iso) => new Date(`${iso}T06:00:00Z`);
-  // scheduled: day of the month 1-7 (the first Tuesday) is the full audit
-  assert.equal(isFullAuditDay(at("2026-10-06")), true);
-  assert.equal(isFullAuditDay(at("2026-11-03")), true);
-  assert.equal(isFullAuditDay(at("2026-10-01")), true);
-  assert.equal(isFullAuditDay(at("2026-10-07")), true);
-  assert.equal(isFullAuditDay(at("2026-10-08")), false);
-  assert.equal(isFullAuditDay(at("2026-10-13")), false);
-  assert.equal(isFullAuditDay(at("2026-10-27")), false);
-  // with a full audit on record (a tracker that never recorded one is overdue: see below)
-  const scheduled = (iso) =>
-    chooseCheckSource({
-      eventName: "schedule",
-      now: at(iso),
-      lastFullAudit: "2026-10-06",
-    });
-  assert.equal(scheduled("2026-10-06"), "cache");
-  assert.equal(scheduled("2026-10-13"), "changes");
-  assert.equal(scheduled("2026-10-20"), "changes");
-  assert.equal(scheduled("2026-10-27"), "changes");
-  assert.equal(scheduled("2026-11-03"), "cache");
-  // manual: only the full_audit input asks for the full audit, whatever the day
-  const manual = (fullAudit, iso = "2026-10-06") =>
-    chooseCheckSource({
-      eventName: "workflow_dispatch",
-      fullAudit,
-      now: at(iso),
-    });
-  assert.equal(manual("true"), "cache");
-  assert.equal(manual(true, "2026-10-20"), "cache");
-  assert.equal(manual("false"), "changes");
-  assert.equal(manual("", "2026-10-06"), "changes");
-  assert.equal(manual(undefined), "changes");
-  // learnsync's repository_dispatch (any day) and anything else: change files
-  for (const eventName of ["repository_dispatch", "push", "", undefined]) {
-    assert.equal(
-      chooseCheckSource({ eventName, now: at("2026-10-06") }),
-      "changes",
-    );
-  }
-  assert.equal(
-    chooseCheckSource({
-      eventName: "repository_dispatch",
-      fullAudit: "true",
-      now: at("2026-10-06"),
-    }),
-    "changes",
-  );
-});
-
-test("the next scheduled full audit is the next first Tuesday once an audit is on record", () => {
-  const next = (iso, last) =>
-    nextFullAuditDate(new Date(`${iso}T00:00:00Z`), last);
-  assert.equal(next("2026-10-06", "2026-10-06"), "2026-11-03");
-  assert.equal(next("2026-10-01", "2026-09-01"), "2026-10-06");
-  assert.equal(next("2026-11-04", "2026-11-03"), "2026-12-01");
-  assert.equal(next("2026-12-31", "2026-12-01"), "2027-01-05");
-  assert.match(FULL_AUDIT_RULE, /first Tuesday of each month/);
-  assert.match(FULL_AUDIT_RULE, /full_audit/);
-});
-
-test("a full audit is overdue when none is on record or the last one is more than 35 days old, to the day", () => {
-  assert.equal(FULL_AUDIT_MAX_AGE_DAYS, 35);
-  const overdue = (last, iso) =>
-    isFullAuditOverdue(last, new Date(`${iso}T06:00:00Z`));
-  assert.equal(overdue("2026-10-06", "2026-10-06"), false);
-  // the first Tuesdays of two months are 28 or 35 days apart: a month that was audited is never overdue
-  assert.equal(overdue("2026-10-06", "2026-11-03"), false, "28 days");
-  assert.equal(overdue("2026-12-01", "2027-01-05"), false, "35 days");
-  assert.equal(overdue("2026-10-06", "2026-11-10"), false, "35 days");
-  assert.equal(overdue("2026-10-06", "2026-11-11"), true, "36 days");
-  assert.equal(overdue("2026-10-06", "2026-11-17"), true, "42 days");
-  // whole UTC days: the time of the run does not move the limit
-  assert.equal(
-    isFullAuditOverdue("2026-10-06", new Date("2026-11-10T23:59:59Z")),
-    false,
-  );
-  assert.equal(
-    isFullAuditOverdue("2026-10-06", new Date("2026-11-11T00:00:00Z")),
-    true,
-  );
-  // none on record (a tracker that never recorded an audit): overdue, so the first scheduled run does it
-  for (const last of [null, undefined, ""]) {
-    assert.equal(overdue(last, "2026-10-20"), true, JSON.stringify(last));
-    assert.equal(overdue(last, "2026-11-17"), true, JSON.stringify(last));
-  }
-  // something is recorded, but nothing that says an audit is missing: a malformed or a future date
-  for (const last of [
-    "never",
-    "last month",
-    "2026-1-6",
-    "20261006",
-    20261006,
-  ]) {
-    assert.equal(overdue(last, "2026-11-17"), false, String(last));
-  }
-  assert.equal(overdue("2027-01-01", "2026-11-17"), false, "in the future");
-  // the limit is a parameter
-  assert.equal(
-    isFullAuditOverdue("2026-10-06", new Date("2026-10-14T00:00:00Z"), 7),
-    true,
-  );
-});
-
-test("a scheduled run also does the full audit when the last one is overdue: a dropped first-Tuesday run is made up, the rule of the month stays", () => {
+test("a scheduled run does the full audit while its month has none on record; a manual one does it on demand", () => {
   const at = (iso) => new Date(`${iso}T06:00:00Z`);
   const scheduled = (iso, lastFullAudit) =>
     chooseCheckSource({ eventName: "schedule", now: at(iso), lastFullAudit });
-  // a healthy month: audited on the first Tuesday, the Tuesdays after it use the change files
-  assert.equal(scheduled("2026-10-13", "2026-10-06"), "changes");
-  assert.equal(scheduled("2026-10-27", "2026-10-06"), "changes");
+  // the first run of November is a Tuesday, the first of January a Friday; the later ones read the change files
   assert.equal(scheduled("2026-11-03", "2026-10-06"), "cache");
-  // 2026-11-03 did not run (dropped, or failed before the tracker was written): the audit of October
-  // is 35 days old on the 10th, still inside the limit, and 42 days old on the 17th
-  assert.equal(scheduled("2026-11-10", "2026-10-06"), "changes");
-  assert.equal(scheduled("2026-11-17", "2026-10-06"), "cache");
+  assert.equal(scheduled("2026-11-06", "2026-11-03"), "changes");
+  assert.equal(scheduled("2026-11-27", "2026-11-03"), "changes");
+  assert.equal(scheduled("2027-01-01", "2026-12-01"), "cache");
+  assert.equal(scheduled("2027-01-05", "2027-01-01"), "changes");
+  // the audit of the first run did not happen (dropped, or it failed): the next scheduled run does it
+  assert.equal(scheduled("2026-11-06", "2026-10-06"), "cache");
   assert.equal(scheduled("2026-11-24", "2026-10-06"), "cache");
-  // once it ran, the Tuesdays after it are the change files again
-  assert.equal(scheduled("2026-11-24", "2026-11-17"), "changes");
-  // the first-Tuesday rule does not need the tracker
-  assert.equal(scheduled("2026-11-03", null), "cache");
-  assert.equal(scheduled("2026-11-03", undefined), "cache");
-  // no audit on record is overdue too: the first scheduled run does it, whatever the day
-  assert.equal(scheduled("2026-10-20", null), "cache");
-  assert.equal(scheduled("2026-11-17", null), "cache");
-  assert.equal(scheduled("2026-11-17", undefined), "cache");
-  assert.equal(scheduled("2026-11-17", ""), "cache");
+  // the same month of another year is another month
+  assert.equal(scheduled("2027-11-02", "2026-11-03"), "cache");
+  // none on record, or something that is no date
+  for (const last of [null, undefined, "", "last month", 20261103])
+    assert.equal(scheduled("2026-11-17", last), "cache", String(last));
   assert.equal(
     chooseCheckSource({ eventName: "schedule", now: at("2026-11-17") }),
     "cache",
     "a caller that passes no tracker date has none on record",
   );
-  // a date that cannot be an audit (malformed, or in the future) is no evidence that one is missing
-  assert.equal(scheduled("2026-11-17", "last month"), "changes");
-  assert.equal(scheduled("2026-11-17", "2027-01-01"), "changes");
-  // a manual run keeps its explicit choice, whatever the tracker says; so does everything unscheduled
-  const dispatch = (fullAudit, lastFullAudit) =>
+  // manual: only the full_audit input asks for the full audit, whatever the tracker says
+  const manual = (fullAudit, lastFullAudit = "2026-10-06") =>
     chooseCheckSource({
       eventName: "workflow_dispatch",
       fullAudit,
       now: at("2026-11-17"),
       lastFullAudit,
     });
-  assert.equal(dispatch("false", "2026-01-01"), "changes");
-  assert.equal(dispatch(false, "2026-01-01"), "changes");
-  assert.equal(dispatch("", "2026-01-01"), "changes");
-  assert.equal(dispatch("false", null), "changes");
-  assert.equal(dispatch("", undefined), "changes");
-  assert.equal(dispatch("true", "2026-11-10"), "cache");
-  for (const eventName of ["repository_dispatch", "push", "", undefined]) {
-    for (const lastFullAudit of ["2026-01-01", null]) {
+  assert.equal(manual("true"), "cache");
+  assert.equal(manual(true, "2026-11-10"), "cache");
+  for (const input of ["false", false, "", undefined]) {
+    assert.equal(manual(input), "changes");
+    assert.equal(manual(input, null), "changes");
+  }
+  // learnsync's repository_dispatch and anything else: change files
+  for (const eventName of ["repository_dispatch", "push", "", undefined])
+    for (const lastFullAudit of ["2026-01-01", null])
       assert.equal(
         chooseCheckSource({
           eventName,
+          fullAudit: "true",
           now: at("2026-11-17"),
           lastFullAudit,
         }),
         "changes",
         `${eventName} ${lastFullAudit}`,
       );
-    }
-  }
 });
 
-test("a tracker without a recorded audit gets one on its first scheduled run, then the monthly rhythm; an audit that fails is tried again every Tuesday", () => {
-  const at = (iso) => new Date(`${iso}T06:00:00Z`);
-  // The sources of the scheduled runs on these days. Only an audit that passed records its day:
-  // the tracker is written at the end of a successful run.
-  const timeline = (tuesdays, passes = () => true, last = null) =>
-    tuesdays.map((iso) => {
+test("the full audit comes once a month, and one that fails is tried again by every scheduled run until it passes", () => {
+  // Only an audit that passed records its day: the tracker is written at the end of a successful run.
+  const audits = (days, passes, last) =>
+    days.filter((iso) => {
       const source = chooseCheckSource({
         eventName: "schedule",
-        now: at(iso),
+        now: new Date(`${iso}T06:00:00Z`),
         lastFullAudit: last,
       });
       if (source === "cache" && passes(iso)) last = iso;
-      return source;
+      return source === "cache";
     });
-  // the tracker as it is committed today has no lastFullAudit: 2026-10-20 is the first scheduled
-  // run, the first Tuesday of November audits again
+  const days = [
+    "2026-11-24",
+    "2026-11-27",
+    "2026-12-01",
+    "2026-12-04",
+    "2026-12-08",
+    "2026-12-11",
+    "2027-01-01",
+    "2027-01-05",
+  ];
   assert.deepEqual(
-    timeline([
-      "2026-10-20",
-      "2026-10-27",
-      "2026-11-03",
-      "2026-11-10",
-      "2026-11-17",
-      "2026-11-24",
-      "2026-12-01",
-      "2026-12-08",
-    ]),
-    [
-      "cache",
-      "changes",
-      "cache",
-      "changes",
-      "changes",
-      "changes",
-      "cache",
-      "changes",
-    ],
+    audits(days, () => true, "2026-11-03"),
+    ["2026-12-01", "2027-01-01"],
   );
-  // with nothing recorded, an audit that fails (the systemic guard, a crash) is tried again on
-  // every Tuesday until one passes
-  const failing = new Set(["2026-10-20", "2026-10-27", "2026-11-03"]);
   assert.deepEqual(
-    timeline(
-      ["2026-10-20", "2026-10-27", "2026-11-03", "2026-11-10", "2026-11-17"],
-      (iso) => !failing.has(iso),
-    ),
-    ["cache", "cache", "cache", "cache", "changes"],
-  );
-  // with an audit on record the retries start on the first Tuesday that is more than 35 days after it
-  assert.deepEqual(
-    timeline(
-      [
-        "2026-11-03",
-        "2026-11-10",
-        "2026-11-17",
-        "2026-11-24",
-        "2026-12-01",
-        "2026-12-08",
-      ],
-      (iso) => iso === "2026-12-01",
-      "2026-10-06",
-    ),
-    ["cache", "changes", "cache", "cache", "cache", "changes"],
+    audits(days, (iso) => iso >= "2026-12-08", "2026-11-03"),
+    ["2026-12-01", "2026-12-04", "2026-12-08", "2027-01-01"],
   );
 });
 
-test("the next scheduled full audit is announced the way the rule will pick it, none on record and overdue audits included", () => {
+test("the next scheduled full audit is announced the way the rule will pick it, on the days of the workflow", () => {
   const next = (iso, last) =>
     nextFullAuditDate(new Date(`${iso}T00:00:00Z`), last);
-  // healthy: the next first Tuesday, with the date of an audit on record
-  assert.equal(next("2026-10-13", "2026-10-06"), "2026-11-03");
-  assert.equal(next("2026-11-04", "2026-11-03"), "2026-12-01");
-  // none on record: the next scheduled run does it, 2026-10-20 being the first one after today
-  assert.equal(next("2026-10-14", null), "2026-10-20");
-  assert.equal(next("2026-10-20", null), "2026-10-27");
-  assert.equal(next("2026-11-04", null), "2026-11-10");
-  assert.equal(next("2026-11-04", undefined), "2026-11-10");
-  // the audit of 2026-11-03 did not happen: the first Tuesday that is more than 35 days after
-  // 2026-10-06 is the 17th
-  assert.equal(next("2026-11-04", "2026-10-06"), "2026-11-17");
-  assert.equal(next("2026-11-10", "2026-10-06"), "2026-11-17");
-  // already overdue on a Tuesday: the next one, a week on
-  assert.equal(next("2026-11-17", "2026-10-06"), "2026-11-24");
-  // the rule says so too
-  assert.match(FULL_AUDIT_RULE, /no full audit is on record/);
-  assert.match(FULL_AUDIT_RULE, /more than 35 days old/);
+  assert.equal(next("2026-10-06", "2026-10-06"), "2026-11-03", "a Tuesday");
+  assert.equal(next("2026-12-31", "2026-12-01"), "2027-01-01", "a Friday");
+  assert.equal(next("2026-11-04", "2026-10-06"), "2026-11-06", "made up");
+  assert.equal(next("2026-11-04", null), "2026-11-06", "none on record");
+  assert.equal(next("2026-11-06", undefined), "2026-11-10");
+  assert.match(FULL_AUDIT_RULE, /first scheduled run of each month/);
+  assert.match(FULL_AUDIT_RULE, /full_audit/);
+  // the workflow runs on the weekdays that the announcement counts with
+  assert.match(
+    WORKFLOW,
+    new RegExp(`^ {4}- cron: "0 6 \\* \\* ${SCHEDULED_WEEKDAYS}"`, "m"),
+  );
 });
 
 test("the tracker's last full audit is read tolerantly, and --choose-source decides with it", async () => {
@@ -948,7 +819,7 @@ test("the tracker's last full audit is read tolerantly, and --choose-source deci
     }),
   );
   assert.equal(readLastFullAudit(tracker), "2026-10-06");
-  assert.deepEqual(choose("schedule", "2026-11-10"), {
+  assert.deepEqual(choose("schedule", "2026-10-09"), {
     source: "changes",
     lastFullAudit: "2026-10-06",
   });
@@ -963,7 +834,7 @@ test("the tracker's last full audit is read tolerantly, and --choose-source deci
   );
 
   // No audit on record (the tracker of a repository that never ran one), no file, a file that
-  // cannot be read: overdue, so a scheduled run does the full audit on any day, and nothing
+  // cannot be read: a scheduled run does the full audit on any day, and nothing
   // throws. A manual and a repository_dispatch run are not affected.
   for (const text of [
     JSON.stringify({ lastRun: null, open: {}, issues: {} }),
@@ -994,16 +865,13 @@ test("the tracker's last full audit is read tolerantly, and --choose-source deci
     "cache",
   );
 
-  // a value that is not a date is recorded, just not an audit date: it is read as it is, so it
-  // stays malformed and is not mistaken for "none on record"
+  // a value that is not a date is no audit of this month
   for (const value of [20261006, "never"]) {
     await writeFile(tracker, JSON.stringify({ lastFullAudit: value }));
-    assert.equal(readLastFullAudit(tracker), String(value));
     assert.deepEqual(choose("schedule", "2026-11-17"), {
-      source: "changes",
+      source: "cache",
       lastFullAudit: String(value),
     });
-    assert.equal(choose("schedule", "2026-11-03").source, "cache");
   }
 });
 
@@ -2031,7 +1899,7 @@ test("the change-file report says what the run checked, what it did not and how 
   }
   assert.match(
     report,
-    /Only the monthly full audit checks those: the first Tuesday of each month/,
+    /Only the monthly full audit checks those: the first scheduled run of each month/,
   );
   assert.match(report, /`full_audit` input/);
   assert.match(report, /next scheduled one is 2026-11-03/);
@@ -2353,7 +2221,8 @@ async function scenario({
   }
   await writeFile(
     join(learnsync, "data", "status.json"),
-    JSON.stringify(status),
+    // the module links and the docs sidebar are fresh unless a test says otherwise
+    JSON.stringify({ ...otherSyncs(stampAgo(1)), ...status }),
   );
   const paths = {
     tracker: join(base, "tracker.json"),
@@ -2702,7 +2571,15 @@ const freshLedger = () =>
     10,
   );
 const judge = (status, ledger = freshLedger(), extra = {}) =>
-  learnsyncStaleness({ status, ledger, now: STALE_NOW, ...extra });
+  learnsyncStaleness({
+    status:
+      status && typeof status === "object"
+        ? { ...otherSyncs(hoursBefore(12)), ...status }
+        : status,
+    ledger,
+    now: STALE_NOW,
+    ...extra,
+  });
 
 test("fresh heartbeats, a complete docs index and fresh change files are not stale", () => {
   const out = judge(freshStatus());
@@ -2734,9 +2611,9 @@ test("a Learn or docs heartbeat older than 6 days is stale; exactly 6 days is no
     ["docs-old"],
   );
 
-  // the replay that motivated 6 instead of 8: at the Tuesday 2026-10-13 06:00 UTC
-  // check the Learn heartbeat (2026-10-06 22:06 UTC) was 6.3 days old, and an
-  // 8-day limit would not have listed it until 2026-10-20
+  // the replay that motivated 6 instead of 8 (when both ran once a week): at the check of
+  // 2026-10-13 06:00 UTC the Learn heartbeat (2026-10-06 22:06 UTC) was 6.3 days old, and
+  // an 8-day limit would not have listed it until 2026-10-20
   const replayDefault = learnsyncStaleness({
     status: frozenStatus(),
     ledger: null,
@@ -2787,6 +2664,125 @@ test("a Learn or docs heartbeat older than 6 days is stale; exactly 6 days is no
   assert.deepEqual(
     both.problems.map((p) => p.id),
     ["learn-old", "docs-old"],
+  );
+});
+
+test("the module links and the docs sidebar are judged like the other two, with a link to their runs", () => {
+  const old = (section, days) =>
+    judge({
+      ...freshStatus(),
+      [section]: { generatedAt: hoursBefore(days * 24) },
+    });
+  // both run on Mondays and Thursdays, so one missed run is not stale yet
+  assert.equal(old("moduleLinks", 6).stale, false);
+  assert.equal(old("docsToc", 6).stale, false);
+  const links = old("moduleLinks", 8).problems;
+  assert.deepEqual(
+    links.map((p) => [p.id, p.section]),
+    [["module-links-old", "moduleLinks"]],
+  );
+  assert.equal(
+    links[0].text,
+    "**Links of the modules:** the last good module links sync finished 2026-10-05 06:00 UTC (8 days ago; the limit is 6). See [its runs](https://github.com/mscerts/learnsync/actions/workflows/module-links-monitor.yml).",
+  );
+  const sidebar = old("docsToc", 8).problems;
+  assert.deepEqual(
+    sidebar.map((p) => [p.id, p.section]),
+    [["docs-toc-old", "docsToc"]],
+  );
+  assert.match(sidebar[0].text, /workflows\/docs-toc-monitor\.yml\)\.$/);
+  // a section that is not in the file: no sync can be shown to have finished
+  const gone = judge({ ...freshStatus(), docsToc: undefined }).problems;
+  assert.deepEqual(
+    gone.map((p) => p.id),
+    ["docs-toc-heartbeat-missing"],
+  );
+  assert.match(gone[0].text, /`docsToc\.generatedAt`/);
+  const facts = judge(freshStatus()).facts;
+  assert.equal(facts.moduleLinksAt, hoursBefore(12));
+  assert.equal(facts.docsTocAt, hoursBefore(12));
+});
+
+test("the issue names every check that works with the stale part of the data, and only those", () => {
+  const named = (status, ledger) =>
+    affectedReaders(judge(status, ledger).problems).map((r) => r.name);
+  const all = DATA_READERS.map((r) => r.name);
+  const [urls, labs, ended, , tools] = all;
+  assert.equal(all.length, 5);
+  assert.deepEqual(named(freshStatus()), []);
+  // Learn's modules and courses are read by all of them, the documentation pages by all but the course tracker
+  const learn = {
+    ...freshStatus(),
+    learn: { generatedAt: hoursBefore(13 * 24) },
+  };
+  assert.deepEqual(named(learn), all);
+  const docs = {
+    ...freshStatus(),
+    docs: { generatedAt: hoursBefore(13 * 24), complete: true },
+  };
+  assert.deepEqual(named(docs), [urls, labs, ended, tools]);
+  assert.deepEqual(
+    named({
+      ...freshStatus(),
+      docs: { ...freshStatus().docs, complete: false },
+    }),
+    [urls, labs, ended, tools],
+  );
+  const links = { ...freshStatus(), moduleLinks: {} };
+  assert.deepEqual(named(links), [labs, tools]);
+  assert.deepEqual(named({ ...freshStatus(), docsToc: {} }), [tools]);
+  // the change files are read by the link check only
+  const ledger = ledgerFreshness(
+    ledgerOf({ learn: hoursBefore(14), docs: null }),
+    STALE_NOW,
+    10,
+  );
+  assert.deepEqual(named(freshStatus(), ledger), [urls]);
+  // no heartbeat at all says nothing about any part
+  assert.deepEqual(named(null), all);
+
+  const issue = (status, kind) =>
+    buildStaleReport({
+      staleness: judge(status),
+      today: "2026-10-13",
+      kind,
+    });
+  for (const kind of ["issue", "comment"]) {
+    const body = issue(links, kind);
+    assert.match(
+      body,
+      /### What works with this data\n\n- \*\*Lab Registry Monitor:\*\* new exercises, [^\n]+\n- \*\*The course tools:\*\* /,
+    );
+    assert.ok(!body.includes("Learn URL Check:**"), body);
+  }
+});
+
+test("every workflow that reads learnsync is named in the stale-data issue", () => {
+  const files = (file, seen = new Set()) => {
+    if (seen.has(file) || !existsSync(file)) return seen;
+    seen.add(file);
+    const text = readFileSync(file, "utf8");
+    for (const [, path] of text.matchAll(
+      /(?:from|import)\s*\(?\s*"(\.{1,2}\/[^"]+)"/g,
+    ))
+      files(resolve(dirname(file), path), seen);
+    return seen;
+  };
+  const readers = loadWorkflows()
+    .filter(({ code }) =>
+      [...code.matchAll(/node (?:--[\w-]+ )*(scripts\/[\w./-]+\.mjs)/g)].some(
+        ([, script]) =>
+          [...files(join(repoRoot, script))].some((file) =>
+            readFileSync(file, "utf8").includes("LEARNSYNC_DIR"),
+          ),
+      ),
+    )
+    .map(({ name }) => name);
+  assert.ok(readers.length > 3, `found only ${readers.join(", ")}`);
+  assert.deepEqual(
+    readers,
+    DATA_READERS.flatMap((r) => r.workflow ?? []).sort(),
+    "a workflow that starts to read learnsync belongs into DATA_READERS of scripts/learn-url-check.mjs",
   );
 });
 
@@ -3046,8 +3042,14 @@ test("the stale-data issue says what is stale, what learnsync reports and what t
     today: "2026-10-13",
     runUrl: "https://github.com/mscerts/hub/actions/runs/42",
   });
-  assert.match(body, /takes its data from \[mscerts\/learnsync\]/);
-  assert.match(body, /"no broken link found" means little/);
+  assert.match(
+    body,
+    /take their data about Microsoft Learn from \[mscerts\/learnsync\]/,
+  );
+  assert.match(
+    body,
+    /- \*\*Learn URL Check:\*\* "no broken link found" means little/,
+  );
   assert.match(body, /### What is stale \(2026-10-13\)/);
   assert.match(body, /last good Learn sync finished 2026-09-30 22:06 UTC/);
   assert.match(body, /Docs index incomplete/);
@@ -3069,7 +3071,7 @@ test("the stale-data issue says what is stale, what learnsync reports and what t
   assert.match(body, /`HUB_DISPATCH_TOKEN`/);
   assert.match(body, /Optional/);
   assert.match(body, /This alert does not need it/);
-  assert.match(body, /own Tuesday schedule/);
+  assert.match(body, /own schedule \(Tuesdays and Fridays\)/);
   assert.match(body, /label `broken-link`/);
   assert.match(body, /closes it with a comment once the data is fresh again/);
   assert.match(
@@ -3515,6 +3517,10 @@ test("fresh data closes the open stale-data issue with a comment and makes no AP
   assert.deepEqual(r.ghCalls[1].args.slice(0, 3), ["issue", "close", "40"]);
   assert.match(r.ghCalls[1].comment, /^learnsync data is fresh again as of /);
   assert.match(r.ghCalls[1].comment, /docs heartbeat .* \(index complete\)/);
+  assert.match(
+    r.ghCalls[1].comment,
+    /module links \d{4}-\d\d-\d\d .*, docs sidebar \d{4}-\d\d-\d\d /,
+  );
   assert.deepEqual(
     r.apiRequests.map((url) =>
       url.replace(/\?.*/, "").replace(/.*\/workflows\//, ""),
@@ -3736,6 +3742,40 @@ test("the full audit judges the validator's freshness the same way", async () =>
   });
   assert.equal(fresh.status, 0, fresh.stderr + fresh.stdout);
   assert.deepEqual(fresh.ghCommands, ["issue list"]);
+
+  // the validator knows nothing about the module links: their age comes from status.json here too
+  const links = await scenario({
+    links: ["/training/modules/fine"],
+    status: { moduleLinks: { generatedAt: stampAgo(9) } },
+    env: { CHECK_SOURCE: "cache", CREATE_ISSUES: "0" },
+  });
+  assert.equal(links.status, 0, links.stderr + links.stdout);
+  assert.match(links.staleReport, /module links sync finished .*\(9 days ago/);
+  assert.ok(!links.staleReport.includes("Learn URL Check:**"));
+});
+
+test("old module links raise the issue, but the links that the run reports are not in doubt", async () => {
+  const run = (status) =>
+    scenario({
+      links: ["/training/modules/recent-gone"],
+      removed: [learnEntry("/training/modules/recent-gone", "gone")],
+      status,
+      env: { CREATE_ISSUES: "1" },
+    });
+  const caveat = /learnsync's data is stale, so this report may be incomplete/;
+  const links = await run({
+    learn: { generatedAt: stampAgo(1) },
+    docs: { generatedAt: stampAgo(1), complete: true },
+    moduleLinks: { generatedAt: stampAgo(9) },
+  });
+  assert.equal(links.status, 0, links.stderr + links.stdout);
+  assert.match(links.output, /learnsync_stale=true/);
+  const [, , stale, , broken] = links.ghCalls;
+  assert.match(stale.body, /module links sync finished/);
+  assert.match(broken.body, /recent-gone/);
+  assert.doesNotMatch(broken.body, caveat);
+  const learn = await run(staleLearnStatus());
+  assert.match(learn.ghCalls[4].body, caveat);
 });
 
 test("a failed Learn sync is reported on the first check after it, before the heartbeat is old enough to alarm", async () => {
@@ -4099,9 +4139,12 @@ test("--check then --publish does exactly what one run does: the same issues in 
   assert.equal(published.status, 0, published.stderr + published.stdout);
   assert.deepEqual(published.ghCommands, whole.ghCommands);
   // two runs of the scenario differ only by the folders they use and the time they were made
+  // (the stale-data text gives a time to the minute, "2026-12-04 09:45 UTC", which differs
+  // between two runs that start on either side of a minute boundary)
   const same = (text) =>
     String(text ?? "")
       .replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g, "<time>")
+      .replace(/\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC/g, "<time>")
       .replace(/\S*learn-url-e2e-\w+[\\/]/g, "<dir>/");
   assert.deepEqual(
     published.ghCalls.map((c) => [same(c.args.join(" ")), same(c.body)]),
@@ -4132,7 +4175,7 @@ test("--publish with DRY_RUN touches no issue and no tracker, but still writes t
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert.deepEqual(r.ghCommands, []);
   assert.deepEqual(r.tracker, r.originalTracker);
-  assert.match(r.report, /^The weekly Microsoft Learn URL check found/);
+  assert.match(r.report, /^The Microsoft Learn URL check found/);
   assert.match(r.output, /tracker_updated=false/);
 });
 

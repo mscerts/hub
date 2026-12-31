@@ -3,12 +3,11 @@
   "code": "DP-800",
   "name": "Developing AI-Enabled Database Solutions",
   "inputs": {
-    "guideHash": "7783b6fab0764b9aa97868a6d866f9f69b88226c2c8fad5c4a0d7287126ca57a",
-    "guideAsOf": "March 12, 2026",
+    "guideAsOf": "January 14, 2027",
     "guideVersion": {
-      "n": 2,
-      "asOf": "2026-03-12",
-      "firstSeen": "2026-10-29"
+      "n": 3,
+      "asOf": "2027-01-14",
+      "firstSeen": "2026-12-16"
     },
     "scopeFingerprint": "9b08ef18073c5798156e90c1c8d752fcaf10584d",
     "scope": {
@@ -146,7 +145,7 @@
         "cf0c84b8577bb5eae89fdbe92d5b946fa7bf9002"
       ]
     ],
-    "builtAt": "2026-11-04"
+    "builtAt": "2026-12-16"
   },
   "audience": {
     "intro": [
@@ -158,6 +157,7 @@
       {
         "lead": "Your responsibilities include",
         "kind": "role",
+        "after": 2,
         "items": [
           {
             "text": "Designing and developing database solutions that include both structured and semi-structured data."
@@ -250,7 +250,7 @@
           "tasks": [
             {
               "key": "design-and-develop-database-solutions/design-and-implement-database-objects/design-and-implement-tables-including-data-types-size-column",
-              "text": "Design and implement tables, including data types, size, columns, indexes, and column store indexes",
+              "text": "Design and implement tables, including data types, size, columns, indexes, and columnstore indexes",
               "picks": [
                 {
                   "target": {
@@ -2255,14 +2255,26 @@
                     "path": "/training/modules/write-subqueries"
                   },
                   "title": "Write Subqueries in T-SQL",
-                  "class": "supporting",
-                  "relation": "prerequisite",
+                  "class": "core",
                   "source": "P3",
-                  "why": "An introductory subquery module that includes correlated subqueries, which a learner needs before writing correlated queries.",
                   "evidence": "Use self-contained or correlated subqueries",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sql/relational-databases/performance/subqueries"
+                  },
+                  "title": "Subqueries (SQL Server) - SQL Server",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In queries that include a correlated subquery (also known as a repeating subquery), the subquery depends on the outer query for its values.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
                 }
               ]
@@ -2390,9 +2402,37 @@
               ]
             },
             {
-              "key": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
-              "text": "Enable GitHub Copilot and Microsoft Copilot in Fabric",
+              "key": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
+              "text": "Enable GitHub Copilot and Copilot in Fabric",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/ssms/github-copilot/installation-state"
+                  },
+                  "title": "Install GitHub Copilot - GitHub Copilot in SQL Server Management Studio",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/design-implement-sql-solutions-ai-assisted-tools",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/fabric/fundamentals/copilot-enable-fabric"
+                  },
+                  "title": "Enable and configure Copilot in Microsoft Fabric - Microsoft Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to enable Copilot in Fabric and Power BI by configuring tenant settings, capacity settings, and workspace access for your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -2597,21 +2637,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/data-api-builder/overview"
-              },
-              "title": "What is Data API builder? - Azure Databases",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Data API builder as the tool that generates REST and GraphQL endpoints, the concept behind the endpoint tasks.",
-              "evidence": "Learn about the Data API builder (DAB) tool to generate APIs using REST and GraphQL for Azure Databases.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -2699,7 +2724,7 @@
                     "kind": "docs",
                     "path": "/azure/azure-sql/database/dynamic-data-masking-regex"
                   },
-                  "title": "Regex-based dynamic data masking (preview) - Azure SQL Database",
+                  "title": "Regex-based dynamic data masking - Azure SQL Database",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Use REGEXP_REPLACE in Azure SQL Database dynamic data masking",
@@ -5111,6 +5136,34 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/azure/devops/pipelines/library/link-variable-groups-to-key-vaults"
+                  },
+                  "title": "Link a variable group to secrets in Azure Key Vault - Azure Pipelines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to link a variable group to secrets in Azure Key Vault.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/devops/pipelines/release/key-vault-in-own-project"
+                  },
+                  "title": "Query and Use Azure Key Vault Secrets in Your Pipeline - Azure Pipelines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to set up Azure Key Vault with your own project and use it in your Azure pipelines.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/azure/key-vault/general/overview"
                   },
                   "title": "Azure Key Vault Overview - Azure Key Vault",
@@ -5247,21 +5300,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-provision-deploy-relational-database-offerings-azure"
-              },
-              "title": "Explore relational database services in Azure",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces the Azure SQL services and capabilities that this group integrates with.",
-              "evidence": "Describe Azure SQL services and capabilities",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview"
               },
@@ -5288,6 +5326,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-provision-deploy-relational-database-offerings-azure"
+              },
+              "title": "Explore relational database services in Azure",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces the Azure SQL services and capabilities that this group integrates with.",
+              "evidence": "Describe Azure SQL services and capabilities",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/data-api-builder/overview"
+              },
+              "title": "What is Data API builder? - Azure Databases",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Data API builder is, with which this group opens a database to applications.",
+              "evidence": "Learn about the Data API builder (DAB) tool to generate APIs using REST and GraphQL for Azure Databases.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -5853,6 +5921,48 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-monitor/app/app-insights-overview"
+                  },
+                  "title": "Application Insights OpenTelemetry observability overview - Azure Monitor",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/integrate-sql-solutions-azure-services",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/metrics-diagnostic-telemetry-logging-streaming-export-configure"
+                  },
+                  "title": "Configure Streaming Export of Metrics and Resource Logs - Azure SQL Database & Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to configure streaming export of metrics and resource logs, including intelligent diagnostic analysis from Azure SQL Database and Azure SQL Managed Instance to the destination of your choice to store information about resource utilization and query execution statistics.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/monitoring-sql-database-azure-monitor"
+                  },
+                  "title": "Monitor Azure SQL Database - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Start here to learn how to monitor Azure SQL Database.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/design-solution-to-log-monitor-azure-resources"
                   },
@@ -6033,7 +6143,7 @@
             },
             {
               "key": "implement-ai-capabilities-in-database-solutions/design-and-implement-models-and-embeddings/choose-an-embedding-maintenance-method-including-table-trigg",
-              "text": "Choose an embedding maintenance method, including table triggers, Change Tracking, Azure Functions with SQL trigger binding, Azure Logic Apps, CDC, CES, and Microsoft Foundry",
+              "text": "Choose an embedding maintenance method, including table triggers, Change Tracking, Azure Functions with SQL trigger binding, Azure Logic Apps, CDC, and Microsoft Foundry",
               "picks": [],
               "overlaps": [
                 {
@@ -6631,8 +6741,8 @@
               ]
             },
             {
-              "key": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/choose-between-using-ann-and-enn-for-vector-search",
-              "text": "Choose between using ANN and ENN for vector search",
+              "key": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/choose-between-using-ann-and-knn-for-vector-search",
+              "text": "Choose between using ANN and KNN for vector search",
               "picks": [],
               "overlaps": [
                 {
@@ -6732,22 +6842,6 @@
                   "evidence": "The vector data type stores vector data optimized for machine learning applications and similarity search operations.",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/sql/sql-server/ai/vectors-frequently-asked-questions"
-                  },
-                  "title": "Vector & embeddings frequently asked questions (FAQ) - SQL Server",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A short FAQ on the same SQL vector feature, deeper than the task asks.",
-                  "evidence": "Answers to common questions about vector search and vector indexes in the SQL Database Engine.",
-                  "decision": {
-                    "by": "maintainer",
                     "at": "2026-11-04"
                   }
                 }
@@ -7340,115 +7434,115 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/azure-monitor/optimization-insights/code-optimizations-github-copilot",
       "reason": "Assigning Azure Monitor insights to the Copilot coding agent; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/boards/github/work-item-integration-github-copilot",
       "reason": "Azure Boards work items with GitHub Copilot; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2025/sprint-262-update",
       "reason": "Azure Boards preview release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-269-update",
       "reason": "Azure Boards release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-275-update",
       "reason": "Azure DevOps release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-279-update",
       "reason": "Azure Repos code review release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/2026/sprint-281-update",
       "reason": "Azure Pipelines and Repos release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/release-notes/roadmap/2025/boards/work-item-integration-with-github-coding-agent",
       "reason": "Azure Boards release note; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/repos/git/copilot-code-reviews",
       "reason": "Copilot code review for Azure Repos; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/repos/git/copilot-code-reviews-faq",
       "reason": "Troubleshooting Copilot code review in Azure Repos; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/azure/devops/repos/security/github-advanced-security-autofix",
       "reason": "Copilot Autofix for Azure Repos security alerts; another product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-enable-co-publishers",
       "reason": "Fabric data agent co-publisher management; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-365-copilot",
       "reason": "Consuming a data agent from Microsoft 365 Copilot; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-copilot-feedback",
       "reason": "Reading user feedback on a data agent; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-copilot-studio",
       "reason": "Consuming a data agent in Copilot Studio; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/data-science/data-agent-microsoft-copilot-studio-tool",
       "reason": "Using a Fabric data agent as a Copilot Studio tool; a different feature.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/fabric/database/sql/copilot-faq",
       "reason": "Not part of this task; the page fits a neighbouring task, another product, or is a generic overview.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/training/modules/adopt-finops-on-azure",
       "reason": "Cloud cost management (FinOps) module; a different job role.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-microsoft-copilot-in-fabric",
+      "taskKey": "design-and-develop-database-solutions/design-and-implement-sql-solutions-by-using-ai-assisted-tool/enable-github-copilot-and-copilot-in-fabric",
       "path": "/training/modules/get-started-with-finops",
       "reason": "Cloud cost management (FinOps) module; a different job role.",
       "at": "2026-11-04"
@@ -11228,6 +11322,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "implement-ai-capabilities-in-database-solutions/design-and-implement-intelligent-search/implement-vector-search",
+      "path": "/sql/sql-server/ai/vectors-frequently-asked-questions",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
       "taskKey": "implement-ai-capabilities-in-database-solutions/design-and-implement-models-and-embeddings/@foundations",
       "path": "/azure/machine-learning/concept-automated-ml",
       "reason": "AutoML trains custom models in Azure Machine Learning, not external model endpoints used from SQL.",
@@ -13011,6 +13111,12 @@
     },
     {
       "taskKey": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
+      "path": "/azure/azure-monitor",
+      "reason": "A landing page of the Azure Monitor documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
       "path": "/azure/data-explorer/query-monitor-data",
       "reason": "Azure Data Explorer cross-service queries, another product area from configuring Azure Monitor for the database.",
       "at": "2026-11-04"
@@ -13242,12 +13348,6 @@
       "path": "/training/modules/integrate-sql-solutions-azure-services",
       "reason": "Not part of this task; the page fits a neighbouring task, another product, or is a generic overview.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "secure-optimize-and-deploy-database-solutions/integrate-sql-solutions-with-azure-services/recommend-azure-monitor-configurations-including-application",
-      "path": "/azure/azure-monitor",
-      "reason": "A landing page of the Azure Monitor documentation.",
-      "at": "2026-11-14"
     }
   ]
 }

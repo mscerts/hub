@@ -119,7 +119,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Get started with the data loss prevention on-premises repositories"
+      "title": "Get started with data loss prevention for on-premises repositories"
     },
     {
       "task": "implement-data-loss-prevention-and-retention/create-and-configure-data-loss-prevention-policies/create-and-manage-data-loss-prevention-policies",
@@ -995,6 +995,204 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "implement-information-protection/implement-and-manage-data-classification/configure-optical-character-recognition-ocr-support-for-sens",
+      "target": "/purview/ocr-learn-about",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how optical character recognition (OCR) in Microsoft Purview scans images for sensitive information across Exchange, SharePoint, OneDrive, Teams, and devices.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Learn about optical character recognition in Microsoft Purview"
+    },
+    {
+      "task": "implement-information-protection/implement-information-protection-for-windows-file-shares-and/plan-and-implement-the-microsoft-purview-information-protect",
+      "target": "/purview/information-protection-client",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Extend sensitivity labels to more file types on Windows, using the Microsoft Purview Information Protection client.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Extend sensitivity labeling on Windows"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/configure-policy-indicators",
+      "target": "/purview/insider-risk-management-settings-policy-indicators",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Configure policy indicators in Microsoft Purview Insider Risk Management to define the type of risk activities that you want to detect and investigate.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure policy indicators in Insider Risk Management"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/manage-forensic-evidence-settings",
+      "target": "/purview/insider-risk-management-forensic-evidence",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about Insider Risk Management forensic evidence in Microsoft Purview. Forensic evidence is an investigative tool for viewing captured user activity to help determine whether the user's actions pose a risk and might lead to a security incident.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Learn about Insider Risk Management forensic evidence"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/manage-forensic-evidence-settings",
+      "target": "/purview/insider-risk-management-forensic-evidence-configure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Get started with Insider Risk Management forensic evidence in Microsoft Purview. Forensic evidence is an investigative tool for viewing captured security-related user activity to help determine whether the user's actions pose a risk and might lead to a security incident.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Get started with Insider Risk Management forensic evidence"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "target": "/purview/dspm-for-ai",
+      "decision": "reject",
+      "reason": "Microsoft calls this version classic and has replaced it with the new Data Security Posture Management, whose pages are on the tasks.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-pre-requisites-for-data-security-posture-managemen",
+      "target": "/purview/data-security-posture-management-considerations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use this section to identify prerequisites that aren't included in setup tasks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Considerations for deploying Microsoft Purview Data Security Posture Management"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-pre-requisites-for-data-security-posture-managemen",
+      "target": "/purview/data-security-posture-management-learn-about",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "This solution provides unified visibility and control for both traditional applications and AI apps and agents, supporting data governance across Microsoft 365, Azure, and Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Learn about Microsoft Purview Data Security Posture Management (DSPM)"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-pre-requisites-for-data-security-posture-managemen",
+      "target": "/purview/data-security-posture-management-setup",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Some of these setup tasks include creating preconfigured policies with just one click so you can more quickly gain insights and protect your data.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Setup tasks for Microsoft Purview Data Security Posture Management"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/manage-roles-and-permissions-for-dspm-for-ai",
+      "target": "/purview/data-security-posture-management-permissions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Roles and role groups that can view, create, and edit in Data Security Posture Management:",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Permissions for Microsoft Purview Data Security Posture Management"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/monitor-activities-in-dspm-for-ai",
+      "target": "/purview/dspm-task-mapping",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "To help you navigate the new Data Security Posture Management for the tasks you used to do in previous versions, use the following tables.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Map tasks that you used to do in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in Microsoft Purview Data Security Posture Management (DSPM), to the new version of DSPM"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "target": "/training/modules/understand-foundations-generative-ai-business-leaders",
+      "decision": "reject",
+      "reason": "A module on generative AI for business leaders. The group has an introduction to generative AI and one to Copilot and its agents.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "target": "/training/modules/understand-ai-agents-prompting",
+      "decision": "reject",
+      "reason": "A module that teaches business users how to write prompts. The skills of the group protect the data that AI services use.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "implement-information-protection/implement-and-manage-sensitivity-labels-in-microsoft-purview/@foundations",
+      "target": "/training/modules/explore-sensitivity-labels-microsoft-365",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains sensitivity labels, which this group creates.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-data-loss-prevention-and-retention/create-and-configure-data-loss-prevention-policies/@foundations",
+      "target": "/training/modules/purview-data-loss-prevention-understand-plan",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains data loss prevention and how to plan it, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "implement-information-protection/implement-and-manage-data-classification/identify-sensitive-information-requirements-for-an-organizat",
+      "target": "/purview/sit-sensitive-information-type-learn-about",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Identifying and classifying sensitive items that are under your organization's control is the first step in the Information Protection discipline.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Learn about sensitive information types"
+    },
+    {
+      "task": "implement-information-protection/implement-and-manage-data-classification/identify-sensitive-information-requirements-for-an-organizat",
+      "target": "/training/modules/implement-data-classification-sensitive-information",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Identify how data classification of sensitive items is handled in Microsoft 365.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "implement-data-loss-prevention-and-retention/implement-and-monitor-microsoft-purview-endpoint-dlp/monitor-endpoint-activities",
+      "target": "/purview/data-classification-activity-explorer",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Devices report endpoint activities only while they're online.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Get started with Activity explorer"
+    },
+    {
+      "task": "manage-risks-alerts-and-activities/manage-information-security-alerts-and-activities/analyze-purview-activities-by-using-activity-explorer",
+      "target": "/purview/data-classification-activity-explorer",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Get started with activity explorer"
     }
   ],
   "excludedFamilies": []

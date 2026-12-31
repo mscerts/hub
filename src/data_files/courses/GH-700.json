@@ -21,7 +21,7 @@
       ],
       [
         "/training/modules/code-reviews-pull-requests-github-copilot",
-        "77bc2f5dc1efe0b67c639f080bf58923277e5d98"
+        "0bd1647b1531f6e9814a9112d2fa56ac2ba73ad1"
       ],
       [
         "/training/modules/communicate-using-markdown",
@@ -36,12 +36,16 @@
         "5964bd30e9acbe3d3ddfa965072c001f2cdab991"
       ],
       [
+        "/training/modules/design-business-processes-agentic-workflows",
+        "84dc1e928da57afb08ae9a8facfec1a9fdce1954"
+      ],
+      [
         "/training/modules/foundations-agentic-ai",
         "d6a4582af6d76fadb08aba1443a4e940cd9d4b33"
       ],
       [
         "/training/modules/github-copilot-across-environments",
-        "ec77d9a7d5d7fb3d201f6555d365d4dd11d0598a"
+        "0ca44d06564745e76b0576e24d9fa4070bc9a5e4"
       ],
       [
         "/training/modules/github-copilot-management-and-customizations",
@@ -89,6 +93,7 @@
       {
         "lead": "Your responsibilities for this role include",
         "kind": "role",
+        "after": 2,
         "items": [
           {
             "text": "Using GitHub productivity platform features"
@@ -219,12 +224,70 @@
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/adhere-to-organizational-standards",
               "text": "Adhere to organizational standards",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions"
+                  },
+                  "title": "Adding organization custom instructions for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Customize Copilot responses for members of your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/pull-requests/reference/managing-and-standardizing-pull-requests"
+                  },
+                  "title": "Managing and standardizing pull requests - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Manage and standardize pull requests using templates, code owners, protected branches, rulesets, and automated tools for consistent and secure repository contributions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/understand-considerations-for-secrets-management",
               "text": "Understand considerations for secrets management",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/code-security/concepts/secret-security/secret-leakage-risks"
+                  },
+                  "title": "Secret leakage risks - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Secrets like API keys, passwords, and tokens committed to repositories can be exploited by unauthorized users, creating security, compliance, and financial risk to your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/get-started/learning-to-code/storing-your-secrets-safely"
+                  },
+                  "title": "Storing your secrets safely - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn about secrets in software development and how you can manage them safely.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/evaluate-governance-privacy-usage-and-risk-controls",
@@ -333,20 +396,12 @@
             {
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/identify-how-different-models-affect-model-output-and-explai",
               "text": "Identify how different models affect model output and explainability",
-              "picks": [
+              "picks": [],
+              "docOverlaps": [
                 {
-                  "target": {
-                    "kind": "github",
-                    "path": "/en/copilot/reference/ai-models/model-comparison"
-                  },
-                  "title": "AI model comparison (reference) - GitHub Docs",
-                  "class": "core",
-                  "source": "P6",
-                  "evidence": "Compare available AI models in Copilot Chat and choose the best model for your task.",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-17"
-                  }
+                  "path": "/en/copilot/reference/ai-models/model-comparison",
+                  "title": "AI model comparison - GitHub Docs",
+                  "shownUnder": "use-github-platform-features/apply-github-management-best-practices-and-policies/recognize-considerations-for-choosing-between-models-includi"
                 }
               ]
             },
@@ -373,9 +428,9 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/copilot/tutorials/compare-ai-models"
+                    "path": "/en/copilot/reference/ai-models/model-comparison"
                   },
-                  "title": "AI model comparison (tutorial) - GitHub Docs",
+                  "title": "AI model comparison - GitHub Docs",
                   "class": "core",
                   "source": "P6",
                   "evidence": "Compare available AI models in Copilot Chat and choose the best model for your task.",
@@ -390,6 +445,34 @@
               "key": "use-github-platform-features/apply-github-management-best-practices-and-policies/identify-the-characteristics-of-skills-prompts-and-instructi",
               "text": "Identify the characteristics of skills, prompts, and instructions",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/prompting-and-context/custom-instructions"
+                  },
+                  "title": "Custom instructions for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Customize GitHub Copilot responses to your preferences, project conventions, and organization requirements.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/reference/customization-cheat-sheet"
+                  },
+                  "title": "Copilot customization cheat sheet - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Compare the different customization options for GitHub Copilot.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -429,7 +512,7 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/copilot/concepts/context/mcp"
+                    "path": "/en/copilot/concepts/customizations/mcp"
                   },
                   "title": "Model Context Protocol (MCP) - GitHub Docs",
                   "class": "core",
@@ -563,7 +646,7 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+                    "path": "/en/pull-requests/reference/pull-requests"
                   },
                   "title": "Pull requests - GitHub Docs",
                   "class": "core",
@@ -580,6 +663,34 @@
               "key": "use-github-platform-features/track-and-capture-work/assign-pull-requests",
               "text": "Assign pull requests",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users"
+                  },
+                  "title": "Assigning issues and pull requests to other GitHub users - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Assignees clarify who is working on specific issues and pull requests.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review"
+                  },
+                  "title": "Requesting a pull request review - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Request reviews for your pull requests from individuals or teams to ensure thorough feedback and collaboration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -601,17 +712,75 @@
             {
               "key": "use-github-platform-features/track-and-capture-work/link-pull-requests",
               "text": "Link pull requests",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+                  },
+                  "title": "Linking a pull request to an issue - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can link a pull request or branch to an issue to show that a fix is in progress and to automatically close the issue when the pull request or branch is merged.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/track-and-capture-work/link-project-items",
               "text": "Link project items",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/issues/planning-and-tracking-with-projects/managing-items-in-your-project/adding-items-to-your-project"
+                  },
+                  "title": "Adding items to your project - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Learn how to add pull requests, issues, and draft issues to your projects individually or in bulk.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "use-github-platform-features/track-and-capture-work/create-and-update-wikis",
               "text": "Create and update wikis",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/communities/documenting-your-project-with-wikis/about-wikis"
+                  },
+                  "title": "About wikis - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can host documentation for your repository in a wiki, so that others can use and contribute to your project.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages"
+                  },
+                  "title": "Adding or editing wiki pages - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can add and edit wiki pages directly on GitHub or locally using the command line.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -676,17 +845,54 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/manage-sessions-including-starting-resuming-renaming-pinning",
               "text": "Manage sessions, including starting, resuming, renaming, pinning, and archiving",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/github-copilot-app/agent-sessions"
+                  },
+                  "title": "Working with agent sessions in the GitHub Copilot app - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Run multiple isolated agent sessions simultaneously, each with its own branch, and steer them using different session modes, models, and tools.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
               "text": "Select an agent",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents"
+                  },
+                  "title": "About GitHub Copilot agents - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Copilot agents use context and tools to plan and complete tasks. You can choose where and how you work with them.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/use-mentions-to-attach-content-including-tools-files-and-iss",
               "text": "Use @ mentions to attach content including tools, files, and issues",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/reference/chat-cheat-sheet",
+                  "title": "GitHub Copilot Chat cheat sheet - GitHub Docs",
+                  "shownUnder": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/use-slash-commands-including-explain-fix-tests-doc-clear-del"
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/use-slash-commands-including-explain-fix-tests-doc-clear-del",
@@ -751,7 +957,7 @@
                 {
                   "target": {
                     "kind": "github",
-                    "path": "/en/copilot/concepts/prompting/prompt-engineering"
+                    "path": "/en/copilot/concepts/prompting-and-context/prompt-engineering"
                   },
                   "title": "Prompt engineering for GitHub Copilot - GitHub Docs",
                   "class": "core",
@@ -767,17 +973,62 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/write-instructions-and-prompts-that-produce-reliable-outputs/define-the-data-to-be-acted-on-and-input-variables",
               "text": "Define the data to be acted on and input variables",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/prompting-and-context/prompt-files"
+                  },
+                  "title": "Prompt files for GitHub Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "They can include input variables and additional context so you can reuse a prompt with different inputs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/write-instructions-and-prompts-that-produce-reliable-outputs/specify-structure-of-the-response-such-as-table-format-or-ma",
               "text": "Specify structure of the response, such as table format or maximum length",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/foundry/openai/concepts/prompt-engineering"
+                  },
+                  "title": "Prompt engineering techniques | Microsoft Foundry Models",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Using your prompt to specify the structure of the output can have a significant effect on the nature and quality of the results.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/write-instructions-and-prompts-that-produce-reliable-outputs/revert-changes-by-using-checkpoints",
               "text": "Revert changes by using checkpoints",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes"
+                  },
+                  "title": "Canceling operations and rolling back changes in GitHub Copilot CLI - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Stop an active Copilot CLI operation, or rewind a session to undo changes in conversation history and optionally restore files.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -804,12 +1055,56 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/create-a-custom-agent-by-adding-web-search-to-instructions-o",
               "text": "Create a custom agent by adding web search to instructions or prompts",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/customizations/custom-agents"
+                  },
+                  "title": "Custom agents - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "An agent profile is a Markdown file with YAML frontmatter. It describes the agent's purpose, gives it instructions, and can restrict its available tools.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/reference/custom-agents-configuration"
+                  },
+                  "title": "Custom agents configuration - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "The custom agent tools property controls which tools are available to your agent, including those from MCP servers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/save-an-agent-to-a-github-project",
               "text": "Save an agent to a GitHub project",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents"
+                  },
+                  "title": "Creating custom agents for Copilot cloud agent - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can create specialized agents with tailored expertise for specific development tasks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/implement-agent-guardrails",
@@ -850,7 +1145,22 @@
             {
               "key": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities",
               "text": "Review custom agent activities",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents"
+                  },
+                  "title": "Managing agent sessions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Monitor an agent's progress in real time, steer it with follow-up prompts, and stop or archive sessions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -886,12 +1196,55 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/identify-use-cases-that-can-be-optimized-by-agentic-workflow",
               "text": "Identify use cases that can be optimized by agentic workflows or automations",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations"
+                  },
+                  "title": "Copilot automations - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Automations let you run Copilot cloud agent automatically on a schedule, in response to events in a repository, or programmatically via the API.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows"
+                  },
+                  "title": "GitHub Agentic Workflows - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "GitHub Agentic Workflows are AI-powered repository automations that you define in markdown and run as GitHub Actions workflows.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/decompose-use-cases-into-processes-and-tasks",
               "text": "Decompose use cases into processes and tasks",
               "picks": [
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/design-business-processes-agentic-workflows"
+                  },
+                  "title": "Design business processes for agentic workflows",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Map the inputs, steps, decisions, exceptions, and outputs of a process.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -913,12 +1266,41 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/specify-decision-making-criteria",
               "text": "Specify decision-making criteria",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/tutorials/develop-agentic-workflows-in-github-actions"
+                  },
+                  "title": "Develop agentic workflows in GitHub Actions - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Ask the agent to refine the review criteria, add more checks, or debug a failed run—all in natural language.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/design-agentic-workflows-and-automations/align-agentic-workflows-with-common-design-patterns",
               "text": "Align agentic workflows with common design patterns",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+                  },
+                  "title": "AI Agent Orchestration Patterns - Azure Architecture Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about fundamental orchestration patterns for AI agent architectures, including sequential, concurrent, group chat, handoff, and magentic patterns.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -961,27 +1343,78 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files",
               "text": "Create agentic workflow files",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows"
+                  },
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "To create an agentic workflow, you define the workflow in markdown, compile it into a .lock.yml file, commit both files, then run it through GitHub Actions triggers or the GitHub CLI.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/configure-workflow-schedule-permissions-and-output",
               "text": "Configure workflow, schedule, permissions, and output",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/configure-folder-structure-for-an-agentic-workflow",
               "text": "Configure folder structure for an agentic workflow",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-instructions",
               "text": "Create agentic workflow instructions",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/github-agentic-workflows/creating-github-agentic-workflows",
+                  "title": "Creating GitHub Agentic Workflows - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/create-agentic-workflow-files"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-agentic-workflows/configure-self-critique-loops",
               "text": "Configure self-critique loops",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion"
+                  },
+                  "title": "Getting a second opinion with the rubber duck agent - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Use the rubber duck agent to get an independent critique of plans, code, and tests in GitHub Copilot CLI or the GitHub Copilot app.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -991,17 +1424,46 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-triggers",
               "text": "Select and configure triggers",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations"
+                  },
+                  "title": "Creating automations with Copilot cloud agent - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Create and manage automations to run Copilot cloud agent on a schedule, in response to events in a repository, or programmatically via the API.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-automations/configure-prompts-and-models",
               "text": "Configure prompts and models",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations",
+                  "title": "Creating automations with Copilot cloud agent - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-triggers"
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-tools-within-automations",
               "text": "Select and configure tools within automations",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations",
+                  "title": "Creating automations with Copilot cloud agent - GitHub Docs",
+                  "shownUnder": "design-and-implement-agentic-workflows-and-automations/implement-automations/select-and-configure-triggers"
+                }
+              ]
             }
           ]
         },
@@ -1029,6 +1491,20 @@
               "key": "design-and-implement-agentic-workflows-and-automations/integrate-skills-and-mcp-servers/install-external-skills",
               "text": "Install external skills",
               "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"
+                  },
+                  "title": "Adding agent skills for GitHub Copilot CLI - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Adding a skill that someone else has created",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -1086,7 +1562,22 @@
             {
               "key": "design-and-implement-agentic-workflows-and-automations/integrate-skills-and-mcp-servers/call-skills",
               "text": "Call skills",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/concepts/customizations/agent-skills"
+                  },
+                  "title": "Agent skills - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Agent skills are folders of instructions, scripts, and resources that Copilot can load when relevant to improve its performance in specialized tasks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-agentic-workflows-and-automations/integrate-skills-and-mcp-servers/connect-agentic-workflows-to-mcp-servers-to-improve-context",
@@ -1149,7 +1640,22 @@
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/design-human-review-and-validation-practices/design-and-configure-escalation-paths-based-on-tool-usage",
               "text": "Design and configure escalation paths based on tool usage",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools"
+                  },
+                  "title": "Allowing and denying tool use - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can allow or deny permissions for tools either when you start the CLI or during your interactive session.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1159,22 +1665,74 @@
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/respond-to-requests-for-interaction-from-agentic-workflows-i",
               "text": "Respond to requests for interaction from agentic workflows, including approvals, rejections, or revisions",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/manage-rationale-confidence-approvals"
+                  },
+                  "title": "Managing rationale, confidence, and approvals for issues - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Set up and manage rationale, confidence, and approvals for issues handled by automations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/interact-with-an-agentic-workflow-while-it-is-running",
               "text": "Interact with an agentic workflow while it is running",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+                  "title": "Managing agent sessions - GitHub Docs",
+                  "shownUnder": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities"
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/interact-with-agentic-workflows-to-resolve-failures",
               "text": "Interact with agentic workflows to resolve failures",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/monitor-workflows/use-workflow-run-logs"
+                  },
+                  "title": "Using workflow run logs - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can view, search, and download the logs for each job in a workflow run.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/interact-with-agentic-workflows/stop-an-agentic-workflow-that-is-running",
               "text": "Stop an agentic workflow that is running",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/manage-workflow-runs/cancel-a-workflow-run"
+                  },
+                  "title": "Canceling a workflow run - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can cancel a workflow run, including all jobs and steps, that is in progress.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1184,17 +1742,54 @@
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/ensure-that-agentic-workflows-meet-requirements",
               "text": "Ensure that agentic workflows meet requirements",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output"
+                  },
+                  "title": "Review output from Copilot - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "Inspect the proposed changes in the pull request and ensure that you are comfortable running your workflows on the pull request branch.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/review-agentic-workflow-outputs",
               "text": "Review agentic workflow outputs",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output",
+                  "title": "Review output from Copilot - GitHub Docs",
+                  "shownUnder": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/ensure-that-agentic-workflows-meet-requirements"
+                }
+              ]
             },
             {
               "key": "perform-human-in-the-loop-tasks-for-agentic-workflows/supervise-and-monitor-agentic-workflows/monitor-agentic-workflow-runs",
               "text": "Monitor agentic workflow runs",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "github",
+                    "path": "/en/actions/how-tos/monitor-workflows/view-workflow-run-history"
+                  },
+                  "title": "Viewing workflow run history - GitHub Docs",
+                  "class": "core",
+                  "source": "P6",
+                  "evidence": "You can view logs for each run of a workflow. Logs include the status for each job and step in a workflow.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -6706,7 +7301,7 @@
     },
     {
       "taskKey": "design-and-implement-agentic-workflows-and-automations/integrate-skills-and-mcp-servers/create-custom-skills",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-custom-skills",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "Dropped in review: another product's page or an Azure Repos page that does not teach the GitHub task, or an old release note or roadmap item.",
       "at": "2026-11-04"
     },
@@ -17584,55 +18179,55 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-essentials-overview",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Agent management essentials for Microsoft 365 admins, a different product and role.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-assign-deploy",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Deploying agents for Microsoft 365 Copilot; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-availability",
+      "path": "/microsoft-agent-365/admin/agent-details",
       "reason": "Setting availability of Copilot Studio agents; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-copilot-studio-requested",
+      "path": "/microsoft-agent-365/admin/agent-requests",
       "reason": "Managing requested Copilot Studio agents; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-deploy",
+      "path": "/microsoft-agent-365/admin/agent-registry-overview",
       "reason": "Deploying Copilot Studio agents; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-upload-agents",
+      "path": "/microsoft-agent-365/admin/agent-registry-overview",
       "reason": "Uploading Microsoft 365 Copilot custom agents; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-policies/agent-sideload",
+      "path": "/microsoft-agent-365/admin/agent-settings",
       "reason": "Sideloads Microsoft 365 agents, an admin policy topic.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-policies/agent-submit-marketplace",
+      "path": "/microsoft-agent-365/developer/submit-agent-partner-center",
       "reason": "Submits agents to the Microsoft Commercial Marketplace, a publishing topic for a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/agent-prerequisites",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Prerequisites for Microsoft 365 Copilot agent governance, an admin topic.",
       "at": "2026-11-04"
     },
@@ -17644,31 +18239,31 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Admin guide for deploying Microsoft 365 agents, an admin topic for a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/m365-agents-blueprint",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Agents deployment blueprint for Microsoft 365 admins, a different product and role.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/m365-agents-checklist",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Checklist for Microsoft 365 agents, an admin topic.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/m365-agents-faq",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Agents governance FAQ for Microsoft 365, a different product and role.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/agent-essentials/m365-agents-visual-map",
+      "path": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "reason": "Agents governance visual guide for Microsoft 365 admins, a different product and role.",
       "at": "2026-11-04"
     },
@@ -18298,211 +18893,211 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-dialog-box",
+      "path": "/plugins/adaptive-card-dialog-box",
       "reason": "Adding a dialog box to a declarative agent adaptive card in Microsoft 365 Copilot, not GitHub Copilot Chat.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/adaptive-card-edits",
+      "path": "/plugins/adaptive-card-edits",
       "reason": "Inline editing of Adaptive Card responses in Microsoft 365 agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder",
+      "path": "/plugins/agent-builder",
       "reason": "Agent Builder for Microsoft 365 Copilot declarative agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-add-knowledge",
+      "path": "/plugins/agent-builder-add-knowledge",
       "reason": "Adds knowledge sources in Agent Builder for Microsoft 365, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-add-skills",
+      "path": "/plugins/agent-builder-add-skills",
       "reason": "Adds skills to a declarative agent in Agent Builder, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-build-agents",
+      "path": "/plugins/agent-builder-build-agents",
       "reason": "Builds declarative agents in Agent Builder for Microsoft 365, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-monitor-agents",
+      "path": "/plugins/agent-builder-monitor-agents",
       "reason": "Monitors agents built in Agent Builder for Microsoft 365, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-publication-privacy-terms-of-use",
+      "path": "/plugins/agent-builder-publication-privacy-terms-of-use",
       "reason": "Privacy statement and terms for Agent Builder agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-regional-availability",
+      "path": "/plugins/agent-builder-regional-availability",
       "reason": "Agent Builder regional availability and language support, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents",
+      "path": "/plugins/agent-builder-share-manage-agents",
       "reason": "Sharing agents built in Agent Builder in Microsoft 365; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-submit-to-org-catalog",
+      "path": "/plugins/agent-builder-submit-to-org-catalog",
       "reason": "Submits Agent Builder agents to an organisation catalog, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-icon-management",
+      "path": "/plugins/agent-icon-management",
       "reason": "Designs icons for agent acquisition and management in Microsoft 365, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-ai-learning-advisor",
+      "path": "/plugins/agent-template-ai-learning-advisor",
       "reason": "AI Learning Advisor template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-career-coach",
+      "path": "/plugins/agent-template-career-coach",
       "reason": "Career Coach template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-corporate-communications",
+      "path": "/plugins/agent-template-corporate-communications",
       "reason": "Corporate Communications template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-customer-insight",
+      "path": "/plugins/agent-template-customer-insight",
       "reason": "Customer Insights template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-executive-briefing",
+      "path": "/plugins/agent-template-executive-brief",
       "reason": "Executive Briefing Agent template for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-idea-coach",
+      "path": "/plugins/agent-template-idea-coach",
       "reason": "Idea Coach template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-interview-questions",
+      "path": "/plugins/agent-template-interview-questions",
       "reason": "Interview Question Assistant template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-learning-coach",
+      "path": "/plugins/agent-template-learning-coach",
       "reason": "Learning Coach template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-meeting-coach",
+      "path": "/plugins/agent-template-meeting-coach",
       "reason": "Meeting Coach template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-my-company-policy",
+      "path": "/plugins/agent-template-my-company-policy",
       "reason": "My Company Policy template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-personal-news-digest",
+      "path": "/plugins/agent-template-personal-news-digest",
       "reason": "Personal News Digest template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-plan-my-day",
+      "path": "/plugins/agent-template-plan-my-day",
       "reason": "Plan My Day template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-project-delta-digest",
+      "path": "/plugins/agent-template-project-delta-digest",
       "reason": "Project Delta Digest template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-prompt-coach",
+      "path": "/plugins/agent-template-prompt-coach",
       "reason": "Prompt Coach template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-quiz-tutor",
+      "path": "/plugins/agent-template-quiz-tutor",
       "reason": "Quiz Tutor template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-rfp-assistant",
+      "path": "/plugins/agent-template-request-for-proposal-assistant",
       "reason": "RFP Generator template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-scrum-assistant",
+      "path": "/plugins/agent-template-scrum-assistant",
       "reason": "Scrum Assistant template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-sme-finder",
+      "path": "/plugins/agent-template-expert-finder",
       "reason": "SME Finder template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-status-update-agent",
+      "path": "/plugins/agent-template-status-update-agent",
       "reason": "Status Update Agent template for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-text-translator",
+      "path": "/plugins/agent-template-text-translator",
       "reason": "Text Translator template for a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-writing-coach",
+      "path": "/plugins/agent-template-writing-coach",
       "reason": "Creates a Writing Coach declarative agent from a Microsoft 365 template, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agent-templates-overview",
+      "path": "/plugins/agent-templates-overview",
       "reason": "Agent Builder templates for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/agents-overview",
+      "path": "/plugins/agents-overview",
       "reason": "Compares declarative and custom engine agents for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
@@ -18568,79 +19163,79 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-api-plugins-typespec",
+      "path": "/plugins/build-api-plugins-typespec",
       "reason": "Builds API plugins as declarative agent actions with TypeSpec for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents",
+      "path": "/plugins/build-declarative-agents",
       "reason": "Builds declarative agents for Microsoft 365 Copilot with JSON, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-capabilities",
+      "path": "/plugins/build-declarative-agents-add-capabilities",
       "reason": "Adds capabilities and custom actions to a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-custom-skills",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "Adds skills to a Microsoft 365 declarative agent with Agents Toolkit, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Adds knowledge to declarative agents built with Microsoft 365 Agents Toolkit, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-customize-behavior",
+      "path": "/plugins/build-declarative-agents-customize-behavior",
       "reason": "Adds instructions and conversation starters to a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-typespec",
+      "path": "/plugins/build-declarative-agents-typespec",
       "reason": "Builds Microsoft 365 declarative agents with TypeSpec, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-mcp-plugins",
+      "path": "/plugins/build-mcp-plugins",
       "reason": "Builds a declarative agent plugin from an MCP server for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/build-reuse-declarative-agents",
+      "path": "/plugins/build-reuse-declarative-agents",
       "reason": "Builds a declarative agent for a Microsoft 365 Copilot plugin, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/builder-guide",
+      "path": "/plugins/builder-guide",
       "reason": "Builder guide for Microsoft 365 Copilot plugins, apps and custom engine agents, a different extensibility product outside the exam.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-components",
+      "path": "/plugins/choose-plugin-components",
       "reason": "Choosing agents, skills and connectors for a Microsoft 365 Copilot plugin, a different product from GitHub Copilot Chat.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-development-tools",
+      "path": "/plugins/choose-plugin-development-tools",
       "reason": "Compares development tools for Microsoft 365 Copilot plugins, including GitHub Copilot, but is about building plugins, not selecting an agent.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/code-interpreter",
+      "path": "/plugins/code-interpreter",
       "reason": "Code Interpreter capability for Microsoft 365 declarative agents, a different product.",
       "at": "2026-11-04"
     },
@@ -18658,13 +19253,13 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/copilot-studio-experience",
+      "path": "/plugins/copilot-studio-experience",
       "reason": "Compares Agent Builder and Copilot Studio for building Microsoft 365 agents, an authoring choice outside GitHub Copilot Chat.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio",
+      "path": "/plugins/copy-agent-to-copilot-studio",
       "reason": "Copying an Agent Builder agent to Copilot Studio; a different product.",
       "at": "2026-11-04"
     },
@@ -18688,55 +19283,55 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-copilot-studio",
+      "path": "/plugins/debugging-agents-copilot-studio",
       "reason": "Testing and debugging Microsoft 365 Copilot agents in developer mode; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/debugging-agents-vscode",
+      "path": "/plugins/debugging-agents-vscode",
       "reason": "Tests Microsoft 365 Copilot agents in Agents Toolkit, a different product from selecting an agent in GitHub Copilot Chat.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-architecture",
+      "path": "/plugins/declarative-agent-architecture",
       "reason": "Architecture of declarative agents in Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-best-practices",
+      "path": "/plugins/declarative-agent-best-practices",
       "reason": "Best practices for declarative agents in Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-capabilities-ids",
+      "path": "/plugins/declarative-agent-capabilities-ids",
       "reason": "Capability IDs for the Microsoft 365 declarative agent manifest, a developer reference for a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-connected-agent",
+      "path": "/plugins/declarative-agent-connected-agent",
       "reason": "Connecting declarative agents to other agents in Microsoft 365 Copilot Chat; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-document-interaction",
+      "path": "/plugins/declarative-agent-document-interaction",
       "reason": "Interacts with documents in Microsoft 365 apps through a declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-enable-feedback",
+      "path": "/plugins/declarative-agent-enable-feedback",
       "reason": "Enables feedback for declarative agents in Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-instructions",
+      "path": "/plugins/declarative-agent-instructions",
       "reason": "Writes instructions for Microsoft 365 declarative agents, a different product.",
       "at": "2026-11-04"
     },
@@ -18796,145 +19391,145 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-skills",
+      "path": "/plugins/declarative-agent-skills",
       "reason": "Skills in Microsoft 365 Copilot declarative agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agents-multi-environment",
+      "path": "/plugins/declarative-agents-multi-environment",
       "reason": "Manages environments and versions for declarative agents with Agents Toolkit, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "path": "/plugins/evaluation-design-prompts",
       "reason": "Designs evaluation prompts for Copilot agent testing, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-multi-turn",
+      "path": "/plugins/evaluation-multi-turn",
       "reason": "Evaluates multi-turn conversations for Copilot agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-overview",
+      "path": "/plugins/evaluation-overview",
       "reason": "Agent evaluation overview for Microsoft 365 Copilot declarative and custom engine agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-quality-signals",
+      "path": "/plugins/evaluation-quality-signals",
       "reason": "Quality signals for Microsoft 365 Copilot agent evaluation, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-test-categories",
+      "path": "/plugins/evaluation-test-categories",
       "reason": "Organises test categories for Copilot agent evaluation, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-write-assertions",
+      "path": "/plugins/evaluation-write-assertions",
       "reason": "Writes assertions for Microsoft 365 Copilot agent evaluation, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-create-tests",
+      "path": "/plugins/evaluations-cli-create-tests",
       "reason": "Dataset schema and test design for Agent Evaluations CLI, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-custom-evaluators",
+      "path": "/plugins/evaluations-cli-custom-evaluators",
       "reason": "Adds custom evaluators to Microsoft 365 agent evaluations, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-evaluators",
+      "path": "/plugins/evaluations-cli-evaluators",
       "reason": "Evaluators reference for the Agent Evaluations CLI, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-get-env-values",
+      "path": "/plugins/evaluations-cli-get-env-values",
       "reason": "Gets environment values for the Agent Evaluations CLI, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-overview",
+      "path": "/plugins/evaluations-cli-overview",
       "reason": "Agent Evaluations CLI overview for Microsoft 365 Copilot agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-reference",
+      "path": "/plugins/evaluations-cli-reference",
       "reason": "Agent Evaluations CLI reference for Microsoft 365 Copilot agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/evaluations-cli-troubleshooting",
+      "path": "/plugins/evaluations-cli-troubleshooting",
       "reason": "Troubleshoots the Agent Evaluations CLI for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/image-generator",
+      "path": "/plugins/image-generator",
       "reason": "Image generator capability for Microsoft 365 declarative agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-overview",
+      "path": "/plugins/insights-agent-overview",
       "reason": "Microsoft 365 Insights Agent overview, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-prompt-reference",
+      "path": "/plugins/insights-agent-prompt-reference",
       "reason": "Prompt and capabilities reference for the Microsoft 365 Insights Agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-sample-prompts",
+      "path": "/plugins/insights-agent-sample-prompts",
       "reason": "Sample prompts for the Microsoft 365 Insights Agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-troubleshooting",
+      "path": "/plugins/insights-agent-troubleshooting",
       "reason": "Troubleshoots the Microsoft 365 Insights Agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/instructions-api-plugins",
+      "path": "/plugins/instructions-api-plugins",
       "reason": "Writes instructions for declarative agents with API plugins in Microsoft 365, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/integrate-test-plugin-components",
+      "path": "/plugins/integrate-test-plugin-components",
       "reason": "Testing Microsoft 365 Copilot plugin components before packaging; a developer topic for a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/knowledge-sources",
+      "path": "/plugins/knowledge-sources",
       "reason": "Adds knowledge sources to a Microsoft 365 declarative agent, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/localize-agents",
+      "path": "/plugins/localize-agents",
       "reason": "Localizes Microsoft 365 Copilot agents for other languages, a different product.",
       "at": "2026-11-04"
     },
@@ -18946,25 +19541,25 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/manage",
+      "path": "/plugins/manage",
       "reason": "Governing access to Microsoft 365 Copilot plugins, a Microsoft 365 administration topic outside GitHub Copilot Chat.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/openapi-document-guidance",
+      "path": "/plugins/openapi-document-guidance",
       "reason": "OpenAPI descriptions for extending Microsoft 365 Copilot agents; a different product and developer task.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/optimize-content-retrieval",
+      "path": "/plugins/optimize-content-retrieval",
       "reason": "Optimizes content retrieval for Microsoft 365 Copilot agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/orchestrator",
+      "path": "/plugins/orchestrator",
       "reason": "Explains how the Microsoft 365 Copilot orchestrator chooses actions, a different product from GitHub Copilot agent selection.",
       "at": "2026-11-04"
     },
@@ -18982,73 +19577,73 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent",
+      "path": "/plugins/overview-declarative-agent",
       "reason": "Declarative agents for Microsoft 365 Copilot plugins, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/overview-plugins",
+      "path": "/plugins/overview-plugins",
       "reason": "MCP and API plugins for declarative agents in Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "Describes TypeSpec for building Microsoft 365 Copilot declarative agents and API plugins, a different Microsoft 365 extensibility product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication",
+      "path": "/plugins/plugin-authentication",
       "reason": "Authentication for MCP and API plugins in Microsoft 365 Copilot agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-api-key",
+      "path": "/plugins/plugin-authentication-api-key",
       "reason": "API key authentication for API plugins in Microsoft 365 Copilot agents; a different product and developer task.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-dynamic-client-registration",
+      "path": "/plugins/plugin-authentication-dynamic-client-registration",
       "reason": "Dynamic client registration for MCP plugins in Microsoft 365 Copilot agents; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-entra-sso",
+      "path": "/plugins/plugin-authentication-entra-sso",
       "reason": "Entra SSO for plugins in Microsoft 365 Copilot agents, a different product from GitHub Copilot Chat.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-authentication-troubleshooting",
+      "path": "/plugins/plugin-authentication-troubleshooting",
       "reason": "Troubleshooting MCP and API plugin authentication in Microsoft 365 Copilot agents; a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-citations",
+      "path": "/plugins/plugin-citations",
       "reason": "Citations in Copilot MCP connectors and agents for Microsoft 365, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-dynamic-tool-discovery",
+      "path": "/plugins/plugin-dynamic-tool-discovery",
       "reason": "Dynamic tool discovery for MCP plugins in Microsoft 365 Copilot, a different product from GitHub Copilot Chat.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-ui-guidelines",
+      "path": "/plugins/plugin-mcp-apps-ui-guidelines",
       "reason": "User experience guidelines for MCP apps in Microsoft 365 declarative agents, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/rai-validation",
+      "path": "/plugins/responsible-ai-validation",
       "reason": "Responsible AI validation checks for Microsoft 365 declarative agents, a different product.",
       "at": "2026-11-04"
     },
@@ -19060,7 +19655,7 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/transparency-faq-declarative-agent",
+      "path": "/plugins/transparency-faq-declarative-agent",
       "reason": "Transparency FAQ for Microsoft 365 declarative agents, a different product.",
       "at": "2026-11-04"
     },
@@ -19078,7 +19673,7 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/chat-with-github-copilot/select-an-agent",
-      "path": "/microsoft-365/copilot/extensibility/typespec-scenarios",
+      "path": "/plugins/typespec-scenarios",
       "reason": "TypeSpec agent scenarios for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
@@ -21334,7 +21929,7 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/create-a-custom-agent-by-adding-web-search-to-instructions-o",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-knowledge",
+      "path": "/plugins/build-declarative-agents-add-knowledge",
       "reason": "Adds knowledge sources to Microsoft 365 Copilot declarative agents, a different product.",
       "at": "2026-11-04"
     },
@@ -22258,25 +22853,25 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-monitor-agents",
+      "path": "/plugins/agent-builder-monitor-agents",
       "reason": "Monitors agents built in Agent Builder for Microsoft 365 Copilot, a different product.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-submit-to-org-catalog",
+      "path": "/plugins/agent-builder-submit-to-org-catalog",
       "reason": "Submits Agent Builder agents to the org catalog, a Microsoft 365 publishing task.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-overview",
+      "path": "/plugins/insights-agent-overview",
       "reason": "Microsoft 365 Insights Agent overview for agent adoption, a different product area.",
       "at": "2026-11-04"
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/review-custom-agent-activities",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-sample-prompts",
+      "path": "/plugins/insights-agent-sample-prompts",
       "reason": "Sample prompts for the Microsoft 365 Insights Agent, a different product area.",
       "at": "2026-11-04"
     },
@@ -22984,7 +23579,7 @@
     },
     {
       "taskKey": "enhance-productivity-by-using-github-copilot/create-and-manage-custom-agents/save-an-agent-to-a-github-project",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-development-tools",
+      "path": "/plugins/choose-plugin-development-tools",
       "reason": "Compares development tools for Microsoft 365 Copilot plugins, a different product.",
       "at": "2026-11-04"
     },

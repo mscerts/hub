@@ -194,4 +194,51 @@ describe("MCP HTTP endpoint", () => {
     assert.equal(payload.id, "test");
     assert.ok(payload.result);
   });
+
+  test("every tool has a title of its own and is marked as read-only", async () => {
+    const { result } = await ssePayload(
+      await post('{"jsonrpc":"2.0","id":1,"method":"tools/list"}'),
+    );
+    const { tools } = result as {
+      tools: {
+        name: string;
+        title: string;
+        annotations: Record<string, unknown>;
+      }[];
+    };
+    assert.ok(tools.length >= 12);
+    for (const tool of tools) {
+      assert.match(tool.title, /^[A-Z][a-z]/, tool.name);
+      assert.equal(tool.annotations["title"], tool.title, tool.name);
+      // ChatGPT asks for confirmation before it runs a tool without this mark
+      assert.equal(tool.annotations["readOnlyHint"], true, tool.name);
+      assert.equal(tool.annotations["destructiveHint"], false, tool.name);
+    }
+    assert.equal(new Set(tools.map((tool) => tool.title)).size, tools.length);
+  });
+
+  test("a client that connects is told about every tool, and about no other", async () => {
+    const initialize = {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-03-26",
+        capabilities: {},
+        clientInfo: { name: "test-client", version: "1.0.0" },
+      },
+    };
+    const { instructions } = (
+      await ssePayload(await post(JSON.stringify(initialize)))
+    ).result as { instructions: string };
+    const { tools } = (
+      await ssePayload(
+        await post('{"jsonrpc":"2.0","id":2,"method":"tools/list"}'),
+      )
+    ).result as { tools: { name: string }[] };
+    assert.deepEqual(
+      [...new Set(instructions.match(/msfthub_\w+/g))].sort(),
+      tools.map((tool) => tool.name).sort(),
+    );
+  });
 });

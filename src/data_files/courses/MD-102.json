@@ -296,6 +296,7 @@
       {
         "lead": "As a candidate for this exam, you have subject matter expertise managing devices and client applications in a Microsoft 365 tenant by using Microsoft Intune and agentic tools and workflows. You're responsible for",
         "kind": "role",
+        "after": 0,
         "items": [
           {
             "text": "Implementing solutions for efficient deployment and management of endpoints on various platforms and device types"
@@ -324,6 +325,36 @@
         {
           "title": "Add devices to Microsoft Entra ID",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/understand-azure-active-directory"
+              },
+              "title": "Understand Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Compares Entra ID with Active Directory Domain Services, the on-premises background for hybrid devices.",
+              "evidence": "Compare Microsoft Entra ID and Active Directory Domain Services",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-entra-id-2026"
+              },
+              "title": "Introduction to Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Microsoft Entra ID, tenants and device identities, the base concepts of the group.",
+              "evidence": "Introduction to Microsoft Entra ID",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -386,32 +417,18 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-azure-active-directory"
+                "kind": "docs",
+                "path": "/entra/identity/devices/overview"
               },
-              "title": "Understand Microsoft Entra ID",
+              "title": "What is device identity in Microsoft Entra ID?",
               "class": "foundation",
-              "source": "P3",
-              "why": "Compares Entra ID with Active Directory Domain Services, the on-premises background for hybrid devices.",
-              "evidence": "Compare Microsoft Entra ID and Active Directory Domain Services",
+              "source": "P2",
+              "via": "/training/modules/configure-entraid-device-management",
+              "why": "Explains what a device identity in Microsoft Entra ID is, before this group registers and joins devices.",
+              "evidence": "What is device identity in Microsoft Entra ID?",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-entra-id-2026"
-              },
-              "title": "Introduction to Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Microsoft Entra ID, tenants and device identities, the base concepts of the group.",
-              "evidence": "Introduction to Microsoft Entra ID",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -673,22 +690,6 @@
                   "source": "P4",
                   "why": "Troubleshoots hybrid joined Windows devices, fixing what the join sets up.",
                   "evidence": "Troubleshoot Microsoft Entra hybrid joined devices",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy"
-                  },
-                  "title": "Troubleshoot legacy Microsoft Entra hybrid joined devices",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Fixes hybrid join on down-level devices; a legacy scenario.",
-                  "evidence": "Troubleshoot legacy Microsoft Entra hybrid joined devices",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -999,22 +1000,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/users/groups-dynamic-rule-member-of"
-                  },
-                  "title": "Configure dynamic membership groups with the memberOf operator in the Entra Admin Center (preview)",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A preview rule operator for nested group membership, deeper than the exam asks.",
-                  "evidence": "Configure dynamic membership groups with the memberOf operator in the Entra Admin Center (preview)",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/users/groups-dynamic-membership-powershell-samples"
                   },
                   "title": "PowerShell samples for dynamic membership processing",
@@ -1059,6 +1044,22 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/entra/identity/users/groups-dynamic-rule-advanced"
+                  },
+                  "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID",
+                  "class": "supporting",
+                  "relation": "deeper",
+                  "source": "P4",
+                  "why": "A preview that builds a dynamic group from the members of other groups, deeper than the exam asks.",
+                  "evidence": "It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
+                  }
                 }
               ],
               "overlaps": [
@@ -1077,6 +1078,22 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/intune/fundamentals/what-is-intune"
+              },
+              "title": "What is Microsoft Intune?",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/understand-intune-strategies",
+              "why": "Explains what Microsoft Intune is, in which this group enrolls devices.",
+              "evidence": "Microsoft Intune is a cloud-based endpoint management service that secures and manages devices and apps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/intune/device-enrollment/android/enterprise-work-profile"
               },
               "title": "Overview of Android work profile management in Microsoft Intune",
@@ -1087,6 +1104,37 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/intune/fundamentals/core-concepts"
+              },
+              "title": "Microsoft Intune core concepts",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the main ideas of Microsoft Intune, in which this group enrolls devices.",
+              "evidence": "Learn how Microsoft Intune works across identities, devices, and apps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/intune/device-enrollment/guide"
+              },
+              "title": "Device enrollment guide for Microsoft Intune",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/plan-implement-device-enrollment",
+              "why": "Explains the ways to enroll devices in Intune, the subject of this group.",
+              "evidence": "Decide which enrollment method to use",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -1250,6 +1298,22 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/integrate-azure-virtual-desktop-intune"
+                  },
+                  "title": "Integrate Azure Virtual Desktop with Microsoft Intune",
+                  "class": "supporting",
+                  "relation": "deeper",
+                  "source": "P1",
+                  "why": "The session hosts of Azure Virtual Desktop are enrolled in Intune too.",
+                  "evidence": "Enroll Azure Virtual Desktop session hosts in Microsoft Intune",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 },
                 {
@@ -2225,6 +2289,36 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/plan-implement-administer-conditional-access"
+              },
+              "title": "Plan, implement, and administer Conditional Access",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains how Conditional Access is planned, before this group requires compliant devices with it.",
+              "evidence": "Plan Conditional Access policies",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/policy-security-management-using-microsoft-endpoint-manager"
+              },
+              "title": "Understand Conditional Access policies using Microsoft Intune",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains Conditional Access with Intune, before this group requires compliant devices with it.",
+              "evidence": "Understand Conditional Access",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/intune/device-security/conditional-access-integration/overview"
               },
@@ -2241,9 +2335,84 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/intune/device-security/conditional-access-integration/scenarios"
+              },
+              "title": "Scenarios for using Conditional Access with Microsoft Intune",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Conditional Access and Intune do together, before this group requires compliant devices.",
+              "evidence": "Learn how Conditional Access is commonly used with Intune compliance policy for devices and apps",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/conditional-access/concept-conditional-access-conditions"
+              },
+              "title": "How to Use Conditions in Conditional Access Policies",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the conditions of a Conditional Access policy, before this group requires compliant devices with one.",
+              "evidence": "Explore Conditional Access conditions, including risk, device, network, and agent execution environment signals",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/conditional-access/concept-conditional-access-grant"
+              },
+              "title": "How to Configure Grant Controls in Microsoft Entra",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the controls of a Conditional Access policy, before this group requires compliant devices with one.",
+              "evidence": "configure grant controls in Microsoft Entra Conditional Access policies",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/conditional-access/concept-conditional-access-policies"
+              },
+              "title": "Build Conditional Access policies in Microsoft Entra",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the parts of a Conditional Access policy, before this group requires compliant devices with one.",
+              "evidence": "Understand the phases of Conditional Access policy enforcement in Microsoft Entra",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/entra/identity/conditional-access/overview"
+              },
+              "title": "Microsoft Entra Conditional Access: Zero Trust Policy Engine",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Conditional Access is, before this group requires compliant devices with it.",
+              "evidence": "the Zero Trust policy engine that integrates signals to secure access to resources",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/entra/identity/authentication/concept-authentication-methods-manage"
               },
-              "title": "Manage authentication methods",
+              "title": "Authentication methods policy - Microsoft Entra ID",
               "class": "foundation",
               "source": "P4",
               "why": "Explains the authentication methods policy, the concept behind methods such as Windows Hello for Business.",
@@ -2974,6 +3143,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/autopilot/overview"
+                  },
+                  "title": "Overview of Windows Autopilot",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "When new Windows devices are initially deployed, Windows Autopilot uses the OEM-optimized version of Windows client.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/deploy-manage-applications-intune"
                   },
@@ -2983,23 +3166,6 @@
                   "source": "P1",
                   "why": "Applications are deployed to devices that Autopilot has just provisioned, the next step of the same workflow.",
                   "evidence": "Deploy and manage applications using Microsoft Intune",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/autopilot/troubleshooting-faq"
-                  },
-                  "title": "Windows Autopilot Troubleshooting FAQ",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P2",
-                  "via": "/training/modules/deploy-windows-autopilot",
-                  "why": "A professional fixes the common Autopilot issues this deployment meets.",
-                  "evidence": "Windows Autopilot Troubleshooting FAQ",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -3016,7 +3182,7 @@
                     "kind": "docs",
                     "path": "/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp"
                   },
-                  "title": "Troubleshoot the Enrollment Status Page (ESP)",
+                  "title": "Troubleshoot the Enrollment Status Page (ESP) - Intune",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -3026,6 +3192,13 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/intune/device-enrollment/windows/setup-status-page",
+                  "title": "Set up the Enrollment Status Page in the admin center copy",
+                  "shownUnder": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/configure-enrollment-settings-in-microsoft-intune"
                 }
               ]
             },
@@ -3110,6 +3283,22 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/explore-azure-virtual-desktop"
+                  },
+                  "title": "Explore Azure Virtual Desktop",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Helps to decide between a Cloud PC and Azure Virtual Desktop.",
+                  "evidence": "Compare Azure Virtual Desktop with Windows 365 to match each option to the right scenario",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
                 }
               ]
             },
@@ -3154,22 +3343,6 @@
         {
           "title": "Plan and implement device configuration profiles",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/intune/device-enrollment/guide"
-              },
-              "title": "Device enrollment guide for Microsoft Intune",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/plan-implement-device-enrollment",
-              "why": "Gives the conceptual overview of Intune enrollment methods across platforms, the prerequisite for profiles reaching devices.",
-              "evidence": "Decide which enrollment method to use",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "module",
@@ -4471,6 +4644,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/intune/fundamentals"
+              },
+              "title": "Fundamentals - Microsoft Intune",
+              "class": "foundation",
+              "source": "P4",
+              "why": "The Intune fundamentals hub covers architecture, tenant setup, RBAC and platform support, the base for the group.",
+              "evidence": "Get started with Microsoft Intune",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/intune/endpoint-analytics"
               },
               "title": "Endpoint analytics overview",
@@ -4510,21 +4698,6 @@
               "source": "P4",
               "why": "Describes the fundamentals of Microsoft Intune cloud PKI, the concept behind the cloud PKI task.",
               "evidence": "Describes fundamentals for Microsoft Intune cloud PKI.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/intune/fundamentals"
-              },
-              "title": "Fundamentals - Microsoft Intune",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The Intune fundamentals hub covers architecture, tenant setup, RBAC and platform support, the base for the group.",
-              "evidence": "Get started with Microsoft Intune",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -4907,12 +5080,47 @@
             {
               "key": "manage-and-maintain-devices/perform-remote-actions-on-devices/perform-bulk-remote-actions",
               "text": "Perform bulk remote actions",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/intune/device-management/actions",
+                  "title": "Device Actions - Wipe, Lock, Locate, and More - Microsoft Intune",
+                  "shownUnder": "manage-and-maintain-devices/perform-remote-actions-on-devices/sync-restart-retire-or-wipe-devices"
+                }
+              ]
             },
             {
               "key": "manage-and-maintain-devices/perform-remote-actions-on-devices/update-microsoft-defender-antivirus-security-intelligence",
               "text": "Update Microsoft Defender Antivirus security intelligence",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus"
+                  },
+                  "title": "Manage how and where Microsoft Defender Antivirus receives updates",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Manage the fallback order for how Microsoft Defender Antivirus receives protection updates.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/microsoft-defender-antivirus-updates"
+                  },
+                  "title": "Microsoft Defender Antivirus security intelligence and product updates and support",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about security intelligence updates, platform updates, and engine updates for Microsoft Defender Antivirus, including rollback and support options.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -5076,22 +5284,6 @@
         {
           "title": "Configure endpoint security",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/intune/fundamentals/what-is-intune"
-              },
-              "title": "What is Microsoft Intune?",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/understand-intune-strategies",
-              "why": "Introduces what Microsoft Intune is and how it secures and manages devices, the base concept for the group.",
-              "evidence": "Microsoft Intune is a cloud-based endpoint management service that secures and manages devices and apps",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -5643,24 +5835,6 @@
         },
         {
           "title": "Manage device updates",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/devices/overview"
-              },
-              "title": "What is device identity in Microsoft Entra ID?",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/configure-entraid-device-management",
-              "why": "Explains what device identity is in Microsoft Entra ID, the identity concept behind device management and update targeting.",
-              "evidence": "What is device identity in Microsoft Entra ID?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "protect-devices/manage-device-updates/plan-for-device-updates-by-using-intune",
@@ -5828,22 +6002,6 @@
                   "source": "P4",
                   "why": "Rollout options control when feature updates reach devices, part of planning a gradual update.",
                   "evidence": "Configure Rollout Options for Feature Update Policies",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/intune/device-updates/windows/driver-updates-faq"
-                  },
-                  "title": "Frequently Asked Questions About Windows Driver Update Policies - Microsoft Intune",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "FAQ on Windows driver update policies is useful to someone planning driver updates.",
-                  "evidence": "Frequently Asked Questions About Windows Driver Update Policies",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -6416,21 +6574,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/intune/fundamentals/core-concepts"
-              },
-              "title": "Microsoft Intune core concepts",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how Intune works across identities, devices and apps, the base concept for the group.",
-              "evidence": "Learn how Microsoft Intune works across identities, devices, and apps",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -6982,21 +7125,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/intune/fundamentals/zero-trust-deployment"
-              },
-              "title": "Zero Trust deployment approach with Microsoft Intune",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the layered Zero Trust progression from app protection onward, the wider context for the group's policies.",
-              "evidence": "from app protection to endpoint data loss prevention",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/intune/app-management/protection/overview"
               },
               "title": "App Protection Policies Overview",
@@ -7004,21 +7132,6 @@
               "source": "P4",
               "why": "Introduces what Intune app protection policies are and how they protect company data, the core concept of the group.",
               "evidence": "how Microsoft Intune app protection policies help protect your company data",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/microsoft-intune-2026"
-              },
-              "title": "Device management with Microsoft Intune",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introductory module on Intune covering app protection policies and adding and assigning apps.",
-              "evidence": "App protection policies",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -7042,6 +7155,36 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/intune/fundamentals/zero-trust-deployment"
+              },
+              "title": "Zero Trust deployment approach with Microsoft Intune",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the layered Zero Trust progression from app protection onward, the wider context for the group's policies.",
+              "evidence": "from app protection to endpoint data loss prevention",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/microsoft-intune-2026"
+              },
+              "title": "Device management with Microsoft Intune",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introductory module on Intune covering app protection policies and adding and assigning apps.",
+              "evidence": "App protection policies",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/intune/fundamentals/protection-configuration-levels"
               },
               "title": "Protection and configuration levels overview in Microsoft Intune",
@@ -7049,111 +7192,6 @@
               "source": "P4",
               "why": "Explains protection and configuration levels for apps, compliance and devices, the concepts behind the group's policies.",
               "evidence": "Learn about the different levels of protection and configuration in Microsoft Intune",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/plan-implement-administer-conditional-access"
-              },
-              "title": "Plan, implement, and administer Conditional Access",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches how Conditional Access policies are planned, assigned and tested, the concept behind the Conditional Access task.",
-              "evidence": "Plan Conditional Access policies",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/policy-security-management-using-microsoft-endpoint-manager"
-              },
-              "title": "Understand Conditional Access policies using Microsoft Intune",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Conditional Access and how it is used with Intune, the concept behind the Conditional Access task.",
-              "evidence": "Understand Conditional Access",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/intune/device-security/conditional-access-integration/scenarios"
-              },
-              "title": "Scenarios for using Conditional Access with Microsoft Intune",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how Conditional Access is used with Intune for devices and apps, the context of the Conditional Access task.",
-              "evidence": "Learn how Conditional Access is commonly used with Intune compliance policy for devices and apps",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/conditional-access/concept-conditional-access-conditions"
-              },
-              "title": "How to Use Conditions in Conditional Access Policies",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the conditions that Conditional Access policies can use, the concept behind the Conditional Access task.",
-              "evidence": "Explore Conditional Access conditions, including risk, device, network, and agent execution environment signals",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/conditional-access/concept-conditional-access-grant"
-              },
-              "title": "How to Configure Grant Controls in Microsoft Entra",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the grant controls of a Conditional Access policy, which is how app protection policies are required in Entra Conditional Access.",
-              "evidence": "configure grant controls in Microsoft Entra Conditional Access policies",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/conditional-access/concept-conditional-access-policies"
-              },
-              "title": "Build Conditional Access policies in Microsoft Entra",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the phases of Conditional Access policy enforcement and how they apply to secure access.",
-              "evidence": "Understand the phases of Conditional Access policy enforcement in Microsoft Entra",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/conditional-access/overview"
-              },
-              "title": "Microsoft Entra Conditional Access: Zero Trust Policy Engine",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Conditional Access as the Zero Trust policy engine, the foundational concept for the Conditional Access task.",
-              "evidence": "the Zero Trust policy engine that integrates signals to secure access to resources",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -7718,7 +7756,7 @@
                     "kind": "docs",
                     "path": "/intune/device-configuration/templates/configure-managed-home-screen-permissions-android"
                   },
-                  "title": "Set permissions to Managed Home Screen using Android Enterprise OEMConfig",
+                  "title": "Grant Android app permissions by using Android Enterprise OEMConfig - Microsoft Intune",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -7968,6 +8006,20 @@
               "key": "optimize-endpoint-operations-by-using-automation-monitoring/automate-management-tasks/analyze-device-performance-by-using-security-copilot-agents",
               "text": "Analyze device performance by using Security Copilot agents in Intune",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/intune/copilot/agents"
+                  },
+                  "title": "Security Copilot Agents in Intune - Microsoft Intune",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Discover how Microsoft Security Copilot enhances Microsoft Intune through AI-powered security agents.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -8287,6 +8339,12 @@
       "path": "/training/modules/integrate-azure-virtual-desktop-intune",
       "reason": "Azure Virtual Desktop integration, a different product.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/implement-windows-client-deployment-by-using-windows-autopil",
+      "path": "/autopilot/troubleshooting-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/implement-windows-client-deployment-by-using-windows-autopil",
@@ -13102,6 +13160,12 @@
     },
     {
       "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/join-devices-to-microsoft-entra-id",
+      "path": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy",
+      "reason": "Only about Windows versions that are out of support.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/join-devices-to-microsoft-entra-id",
       "path": "/entra/identity/devices/troubleshoot-intermittent-status-account-disabled",
       "reason": "Dropped in review: other-role or other-exam page, niche device or platform, narrow troubleshooting, or generic overview.",
       "at": "2026-11-04"
@@ -13195,6 +13259,12 @@
       "path": "/entra/identity/users/directory-overview-user-model",
       "reason": "Dropped in review: other-role or other-exam page, niche device or platform, narrow troubleshooting, or generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/plan-and-implement-groups-for-devices-in-microsoft-entra-id",
+      "path": "/entra/identity/users/groups-dynamic-rule-member-of",
+      "reason": "The memberOf preview ended on November 3, 2026.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/register-devices-to-microsoft-entra-id",
@@ -17047,6 +17117,12 @@
       "path": "/intune/device-updates/apple/deprecated-mdm-policies-macos",
       "reason": "Dropped in review: other-role page, niche platform, narrow troubleshooting, or generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "protect-devices/manage-device-updates/plan-for-device-updates-by-using-intune",
+      "path": "/intune/device-updates/windows/driver-updates-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "protect-devices/manage-device-updates/plan-for-device-updates-by-using-intune",

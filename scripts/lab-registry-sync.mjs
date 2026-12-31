@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly sync of the lab registry (src/data_files/lab-registry.json): every Microsoft Learn hands-on page and the
+ * Sync of the lab registry, twice a week (src/data_files/lab-registry.json): every Microsoft Learn hands-on page and the
  * exams it belongs to, so that no exercise, project, demonstration, quickstart or Applied Skill is missed, and the
  * new ones that Learn publishes are found. Runbook: docs/monitors/lab-registry.md. What counts as hands-on, and what
  * an entry is, is in scripts/lib/lab-registry.mjs.
@@ -14,12 +14,14 @@
  *      (LEARNSYNC_DIR) or from mscerts/learnsync on GitHub, the course list of the Learn catalog API, the hub's exam
  *      pages and lab pages, and the Applied Skills Monitor's cache.
  *   2. Builds the universe of hands-on pages from titles and addresses (no page is read for that), and maps every
- *      page of a module of an exam's official course to that exam ("course"). A lab page that links a page ties it to
+ *      page of a module of an exam's official course to that exam ("course"). A module that the hub's own course of an
+ *      exam puts forward ties its exercises to that exam ("hub-course"), and a lab page that links a page ties it to
  *      its exam ("page"). Decisions of the maintainer ("judged", "maintainer", no-exam, excluded, skip) are kept.
  *   3. Reads the page of every unit of a module that is new or whose unitSig changed, up to MAX_PAGE_READS units
  *      a run, and looks for demo hosts (CloudGuides, Highlights): such a unit is an entry ("demo link"). The catalog
- *      holds titles and addresses, not page text, so the links can only be found by reading. The first runs catch up
- *      module by module; a local run with a large MAX_PAGE_READS does it at once.
+ *      holds titles and addresses, not page text, so the links can only be found by reading. No further module is
+ *      started after PAGE_READ_MINUTES, because a job that GitHub stops at its time limit saves nothing. What is left
+ *      waits for the next run; a local run with a large MAX_PAGE_READS does it at once.
  *   4. Compares the registry with the lab pages: a page the registry ties to an exam whose lab page lacks it is
  *      "missing"; a Learn card of a lab page that no entry accounts for is an "extra" (information).
  *   5. Writes the registry when something changed (never for lastSynced alone), writes the report, and keeps ONE
@@ -29,10 +31,13 @@
  * Failsafes (extraction_failed, nothing written):
  *   - the catalog, the course list or an exam's page cannot be read, or the catalog lists fewer than MIN_MODULES
  *     modules, the course list fewer than MIN_COURSES courses;
- *   - more than MAX_GONE_PCT of the registry's pages vanish from the universe at once (the data changed shape).
- *     FORCE_BASELINE=1 accepts that;
+ *   - more than MAX_GONE_PCT of the registry's pages vanish from the universe at once (the data changed shape), counted
+ *     for the pages of the catalog and for the docs tutorials and quickstarts on their own. FORCE_BASELINE=1 accepts
+ *     that;
  *   - a corrupt registry.
- * A page that cannot be read is never evidence: more than MAX_PAGE_FAILURE_PCT failures stop the page reads (a
+ * Data that cannot be read is never evidence: without docs-catalog.json or module-links.json (a warning) every docs
+ * tutorial and quickstart keeps its entry and its decision, and the next run catches up.
+ * A page that cannot be read is no evidence either: more than MAX_PAGE_FAILURE_PCT failures stop the page reads (a
  * warning), the module stays unscanned and is tried again next run.
  *
  * Env overrides (defaults shown):
@@ -48,12 +53,13 @@
  *   ERROR_FILE          <tmpdir>/lab-registry-error.md
  *   GITHUB_OUTPUT       <tmpdir>/github-output
  *   GITHUB_STEP_SUMMARY (job summary, optional)
- *   MAX_PAGE_READS      1000   (units; 0 = no page reads; a module is never split)
+ *   MAX_PAGE_READS      3000   (units; 0 = no page reads; a module is never split)
+ *   PAGE_READ_MINUTES   40     (after that long no further module is read)
  *   SCAN_SCOPE          hub    (hub: the modules of the hub exams' courses, the modules the lab pages link and the
  *                              modules that have an entry; all: every module of the catalog, about 27,500 pages)
  *   PAGE_DELAY_MS       350
  *   MIN_MODULES         2000   MIN_COURSES 50   MAX_GONE_PCT 30   MAX_PAGE_FAILURE_PCT 25
- *   DOCS                1      (0: no docs tutorials and quickstarts, the docs catalog is not read)
+ *   DOCS                1      (0: the docs catalog is not read, its tutorials and quickstarts stay as they are)
  *   MAX_ROWS            60     (rows per table of the report)
  *   FORCE_BASELINE      (1 = accept a big drop of the universe silently)
  *   CREATE_ISSUES       0      (1 = create, comment on and close the running issue with the gh CLI)
@@ -82,6 +88,7 @@ import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
 import { buildScopeMap } from "./lib/course-scope.mjs";
 import { makeGh } from "./lib/gh.mjs";
+import { dueAgain } from "./lib/list-issue.mjs";
 import {
   buildReport,
   buildUniverse,
@@ -91,6 +98,7 @@ import {
   demoHostsIn,
   emptyRegistry,
   examOfLabPage,
+  examsByHubCourse,
   examsByModule,
   familiesFromContent,
   familiesFromModuleLinks,
@@ -137,6 +145,7 @@ export function loadConfig(env = process.env) {
     registryFile:
       env.REGISTRY_FILE || join(root, "src/data_files/lab-registry.json"),
     docsDir: env.DOCS_DIR || join(root, "src/content/docs"),
+    hubCoursesDir: env.HUB_COURSES_DIR || join(root, "src/data_files/courses"),
     skillsFile:
       env.APPLIED_SKILLS_FILE ||
       join(root, "src/data_files/applied-skills-cache.json"),
@@ -144,7 +153,8 @@ export function loadConfig(env = process.env) {
     errorFile: env.ERROR_FILE || join(tmp, "lab-registry-error.md"),
     githubOutput: env.GITHUB_OUTPUT || join(tmp, "github-output"),
     stepSummary: env.GITHUB_STEP_SUMMARY || "",
-    maxPageReads: intOr(env.MAX_PAGE_READS, 1000),
+    maxPageReads: intOr(env.MAX_PAGE_READS, 3000),
+    pageReadMs: intOr(env.PAGE_READ_MINUTES, 40) * 60000,
     scanScope: env.SCAN_SCOPE === "all" ? "all" : "hub",
     pageDelayMs: intOr(env.PAGE_DELAY_MS, 350),
     minModules: intOr(env.MIN_MODULES, 2000),
@@ -262,6 +272,26 @@ export function readLabPages(docsDir) {
   return pages;
 }
 
+/**
+ * The course files (<CODE>.json) of the exams that have a lab page. The upcoming and the previous version of a course
+ * (<CODE>.next.json, <CODE>.previous.json) do not count: the lab page serves the course in force.
+ */
+export function readHubCourses(dir, hasLabPage) {
+  const courses = [];
+  for (const file of readDirSafe(dir)) {
+    const code = /^([A-Z]+-\d+)\.json$/.exec(file)?.[1];
+    if (!code || !hasLabPage(code)) continue;
+    try {
+      courses.push(JSON.parse(readFileSync(join(dir, file), "utf8")));
+    } catch (error) {
+      throw new Failsafe(
+        `the course file ${file} cannot be read: ${error.message}`,
+      );
+    }
+  }
+  return courses;
+}
+
 function contentTexts(docsDir) {
   const texts = [];
   const walk = (dir) => {
@@ -334,13 +364,20 @@ export function pickModulesToRead({
  * scanned: Map modulePath -> unitSig, read, failed, stopped }. A module is marked scanned only when every unit page
  * was read; a failure is never evidence of anything.
  */
-export async function readUnitPages(modules, cfg, fetchImpl = fetch) {
+export async function readUnitPages(
+  modules,
+  cfg,
+  fetchImpl = fetch,
+  now = Date.now,
+) {
+  const startedAt = now();
   const demoUnits = new Map();
   const scanned = new Map();
   let read = 0;
   let failed = 0;
   let stopped = false;
   for (const module of modules) {
+    if (now() - startedAt >= cfg.pageReadMs) break;
     let moduleFailed = false;
     for (const unit of module.units) {
       try {
@@ -460,15 +497,22 @@ async function runSync(
       throw new Failsafe(
         `the course list has ${courses?.length ?? 0} courses, fewer than MIN_COURSES (${cfg.minCourses}).`,
       );
+    const notes = [];
+    const docsUnread = (what, error) => {
+      warnLoud(
+        `${what} could not be read (${error.message}): tutorials and quickstarts are left as they are.`,
+        { title: ANNOTATION_TITLE },
+      );
+      notes.push(
+        `${what} could not be read this run, so tutorials and quickstarts stay as they were; the next run catches up.`,
+      );
+    };
     let docs = null;
     if (cfg.docs) {
       try {
         docs = await learnsyncFile("docs-catalog.json", cfg, fetchImpl);
       } catch (error) {
-        warnLoud(
-          `the docs catalog could not be read (${error.message}): tutorials and quickstarts are left as they are.`,
-          { title: ANNOTATION_TITLE },
-        );
+        docsUnread("The docs catalog (docs-catalog.json)", error);
       }
     }
 
@@ -483,38 +527,50 @@ async function runSync(
         moduleLinks: null,
       });
     const courseExams = examsByModule(codes, scopeOf);
+    const hubCourseExams = examsByHubCourse(
+      readHubCourses(cfg.hubCoursesDir, (exam) => pageExams.has(exam)),
+    );
     let moduleLinks = null;
     try {
-      moduleLinks = await learnsyncFile("module-links.json", cfg, fetchImpl);
+      const links = await learnsyncFile("module-links.json", cfg, fetchImpl);
+      if (!Array.isArray(links?.modules) || links.modules.length === 0)
+        throw new Error("it lists no module");
+      moduleLinks = links;
     } catch (error) {
-      warnLoud(
-        `module-links.json could not be read (${error.message}): the docs families of the exam courses are left out.`,
-        { title: ANNOTATION_TITLE },
-      );
+      docsUnread("The link list of the modules (module-links.json)", error);
     }
+    // Without either file the universe lacks docs pages that Learn still has.
+    const docsKnown = docs !== null && moduleLinks !== null;
     const families = new Set([
       ...contentFamilies,
       ...familiesFromModuleLinks(moduleLinks, courseExams.keys()),
     ]);
     const universe = buildUniverse({ catalog, docs, skills, families });
     log(
-      `universe: ${universe.entries.size} pages (${JSON.stringify(universe.stats)}), ${universe.modules.length} modules, ${courseExams.size} modules in an exam course`,
+      `universe: ${universe.entries.size} pages (${JSON.stringify(universe.stats)}), ${universe.modules.length} modules, ${courseExams.size} modules in an exam course, ${hubCourseExams.size} in a course of the hub`,
     );
 
-    // 5. failsafe against a shrinking universe
-    const before = previous.entries.filter(
-      (e) =>
-        e.state !== "retiring" && e.kind !== "docs" && e.why !== "demo link",
-    );
-    const missing = before.filter((e) => !universe.entries.has(e.key));
-    if (
-      !cfg.forceBaseline &&
-      before.length >= 50 &&
-      missing.length / before.length > cfg.maxGonePct / 100
-    )
-      throw new Failsafe(
-        `${missing.length} of ${before.length} hands-on pages vanished from the universe at once (more than ${cfg.maxGonePct} percent): the data probably changed shape. Run again with FORCE_BASELINE=1 if the change is real.`,
+    // 5. failsafe against a shrinking universe. The docs pages come from a file of their own, so they are counted on
+    // their own: their loss must not hide behind the units of the catalog.
+    const groups = [
+      ["hands-on pages", (e) => e.kind !== "docs" && e.why !== "demo link"],
+    ];
+    if (docsKnown)
+      groups.push(["tutorials and quickstarts", (e) => e.kind === "docs"]);
+    for (const [what, belongs] of groups) {
+      const before = previous.entries.filter(
+        (e) => e.state !== "retiring" && belongs(e),
       );
+      const missing = before.filter((e) => !universe.entries.has(e.key));
+      if (
+        !cfg.forceBaseline &&
+        before.length >= 50 &&
+        missing.length / before.length > cfg.maxGonePct / 100
+      )
+        throw new Failsafe(
+          `${missing.length} of ${before.length} ${what} vanished from the universe at once (more than ${cfg.maxGonePct} percent): the data probably changed shape. Run again with FORCE_BASELINE=1 if the change is real.`,
+        );
+    }
 
     // 6. the page reads
     let reads = {
@@ -534,7 +590,6 @@ async function runSync(
         maxUnits: cfg.maxPageReads,
         scope: cfg.scanScope,
       });
-      pending = plan.pending;
       log(
         `reading ${plan.units} unit pages of ${plan.picked.length} modules (${plan.pending} more modules wait)`,
       );
@@ -544,6 +599,11 @@ async function runSync(
           `the page reads stopped after ${reads.failed} failures of ${reads.read + reads.failed}: Learn is unreachable or blocking. The unread modules are tried again next run.`,
           { title: ANNOTATION_TITLE },
         );
+      // A module that was picked and not read completely waits as well.
+      pending = plan.pending + plan.picked.length - reads.scanned.size;
+      log(
+        `read ${reads.read} unit pages, ${reads.scanned.size} modules complete; ${pending} modules wait for the next run`,
+      );
     }
 
     // 7. sync, check, report
@@ -551,9 +611,11 @@ async function runSync(
       previous,
       universe,
       courseExams,
+      hubCourseExams,
       pageExams,
       demoUnits: reads.demoUnits,
       scanned: reads.scanned,
+      docsKnown,
       today: cfg.today,
     });
     const check = checkLabPages({
@@ -562,7 +624,6 @@ async function runSync(
       hasLabPage: (exam) => pageExams.has(exam),
     });
     const work = worklist(registry, pageExams);
-    const notes = [];
     const age = Math.floor(
       (Date.parse(cfg.today) - Date.parse(catalog.lastChecked ?? "")) /
         86400000,
@@ -573,7 +634,7 @@ async function runSync(
       );
     if (pending > 0)
       notes.push(
-        `${pending} modules still wait for their pages to be read (MAX_PAGE_READS ${cfg.maxPageReads} units a run); demo links in them are not found yet.`,
+        `${pending} modules still wait for their pages to be read (up to ${cfg.maxPageReads} pages a run, MAX_PAGE_READS); demo links in them are not found yet.`,
       );
     const report = buildReport({
       registry,
@@ -642,7 +703,8 @@ async function runSync(
 
 /**
  * The running issue: created when something needs a person, a comment when the list changed since the last report,
- * closed when nothing is left. The same list as the last report does nothing (no gh call at all).
+ * closed when nothing is left. The same list as the last report does nothing while its issue is open, and for a week
+ * after a person closed it.
  */
 export function syncIssue(
   cfg,
@@ -654,7 +716,8 @@ export function syncIssue(
     return report ? { action: "skipped", number: null } : none;
   const gh = ghRunner ?? makeGh({ ghCliScript: cfg.ghCliScript });
   if (report) {
-    if (previous?.signature && previous.signature === signature) return none;
+    const about = { title: ISSUE_TITLE, label: ISSUE_LABEL, today: cfg.today };
+    if (previous?.signature === signature && !dueAgain(gh, about)) return none;
     const run = cfg.runUrl ? `\n\nRun: ${cfg.runUrl}` : "";
     const raised = raiseIssue({
       gh,

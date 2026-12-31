@@ -11,12 +11,12 @@ import {
   gateJudged,
   gateStats,
   indexDecisions,
-  kindOfPath,
   learnUrl,
   manualAccepts,
   parseNumbers,
   validateDecisions,
 } from "../../scripts/lib/course-gates.mjs";
+import { kindOfPath } from "../../scripts/lib/course-format.mjs";
 import { exampleJudged } from "./helpers/example-judging.mjs";
 
 const TASK = {
@@ -1175,6 +1175,55 @@ test("an accept may be pinned and may carry the title of its page; a page is pin
   );
 });
 
+test("the list says which of Microsoft's own modules are left out, and an accept takes one back", () => {
+  const module = "/training/modules/intro-to-git";
+  const entry = { target: module, reason: "No skill.", at: TODAY };
+  const problems = (leftOut, decisions = []) =>
+    validateDecisions({ ...emptyDecisions("X"), decisions, leftOut }, "X");
+  assert.deepEqual(problems([entry]), []);
+  assert.match(problems("no")[0], /leftOut must be a list/);
+  assert.match(problems([entry, entry])[0], /left out twice/);
+  assert.match(
+    problems([{ ...entry, target: "/entra/x" }])[0],
+    /needs a target like \/training\/modules/,
+  );
+  assert.match(problems([{ ...entry, reason: "" }])[0], /reason is required/);
+  assert.match(problems([{ ...entry, at: "today" }])[0], /YYYY-MM-DD/);
+  const accept = {
+    task: "t",
+    target: module,
+    decision: "accept",
+    class: "core",
+    reason: "x",
+    by: "maintainer",
+    at: TODAY,
+  };
+  assert.match(problems([entry], [accept])[0], /left out, but accepted for t/);
+
+  // the maintainer accepts the module in the queue: the entry goes, and the others stay
+  const other = { ...entry, target: "/training/modules/intro-to-svn" };
+  const { store, problems: none } = applyAnswers(
+    { ...emptyDecisions("X"), leftOut: [entry, other] },
+    {
+      kind: "queue",
+      code: "X",
+      items: [
+        {
+          id: "1",
+          task: "t",
+          target: { kind: "module", path: module },
+          proposal: { class: "core" },
+          decision: "accept",
+        },
+      ],
+    },
+    { today: TODAY },
+  );
+  assert.deepEqual(none, []);
+  assert.deepEqual(store.leftOut, [other]);
+  assert.deepEqual(validateDecisions(store, "X"), []);
+});
+
 test("a pinned accept reaches the gated item, so that the builder can show the page under that task", () => {
   const pinned = gate(
     {},
@@ -1279,7 +1328,9 @@ test("a page of GitHub's own sites is kind github, and Learn's validator is neve
     kindOfPath("/well-architected/governance/recommendations/governing-agents"),
     "github",
   );
+  assert.equal(kindOfPath("/docs/current/ddl-partitioning.html"), "postgresql");
   assert.equal(kindOfPath("/training/modules/m"), "module");
+  assert.equal(kindOfPath("/training/modules/m/2-unit"), "unit");
   assert.equal(kindOfPath("/azure/storage/blobs"), "docs");
   const asked = [];
   const store = {

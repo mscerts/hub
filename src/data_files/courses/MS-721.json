@@ -214,21 +214,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/plan-teams-phone-system"
-              },
-              "title": "Plan for Microsoft Teams Phone",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches Teams Phone concepts, PSTN connectivity and licensing behind the audio conferencing tasks.",
-              "evidence": "Plan for Teams Phone PSTN connectivity",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/explore-teams"
               },
               "title": "Explore Microsoft Teams",
@@ -283,6 +268,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/meeting-policies-overview"
+                  },
+                  "title": "Manage meeting and events policies in Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn to manage meeting and events policy settings in Teams and use them to control the features available to meeting participants for meetings and events.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/plan-microsoft-teams-rooms-surface-hub"
                   },
@@ -308,7 +307,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/calling-plan-overview"
                   },
-                  "title": "Country/region availability - Audio Conferencing, Calling Plans - Microsoft Teams | Microsoft Docs",
+                  "title": "Country/region availability - Audio Conferencing, Calling Plans - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-teams-phone-system",
@@ -401,7 +400,36 @@
             {
               "key": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-meetings/recommend-methods-for-assigning-policies",
               "text": "Recommend methods for assigning policies",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/assign-policies-users-and-groups"
+                  },
+                  "title": "Assign policies to users and groups - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn the different ways to assign policies to users and groups in Microsoft Teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/policy-assignment-overview"
+                  },
+                  "title": "Assign policies in Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn the different ways to assign policies and policy packages to users and groups in Microsoft Teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-meetings/plan-and-design-teams-policy-packages",
@@ -439,6 +467,23 @@
         },
         {
           "title": "Plan and design Teams Phone and PSTN connectivity",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/plan-teams-phone-system"
+              },
+              "title": "Plan for Microsoft Teams Phone",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces the planning of Teams Phone, the subject of this group.",
+              "evidence": "Plan for Teams Phone PSTN connectivity",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/identify-licensing-requirements-to-enable-teams-phone-for-us",
@@ -539,7 +584,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/operator-connect-plan"
                   },
-                  "title": "Operator Connect in Microsoft Teams",
+                  "title": "Plan for Operator Connect - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-manage-voice-users",
@@ -589,7 +634,36 @@
             {
               "key": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/recommend-an-appropriate-billing-method-for-communications-c",
               "text": "Recommend an appropriate billing method for communications consumption, including domestic, international, and pay-as-you-go (PAYG)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/calling-plans-for-office-365"
+                  },
+                  "title": "Microsoft Teams Calling Plans - Microsoft Teams",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/configure-teams-phone-system",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/what-are-communications-credits"
+                  },
+                  "title": "What are Communication Credits? - Microsoft Teams",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/configure-teams-phone-system",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/plan-for-shared-calling",
@@ -675,7 +749,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/aa-cq-setup-authorized-users"
                   },
-                  "title": "Set up Auto attendant and Call queue authorized users",
+                  "title": "Setup - Authorized Users - Microsoft Teams",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -745,9 +819,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/devices/device-management"
+                    "path": "/microsoftteams/rooms/inventory"
                   },
-                  "title": "Manage your devices in Microsoft Teams",
+                  "title": "Inventory management for resource accounts and devices in Teams Rooms Pro Management portal - Microsoft Teams",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P2",
@@ -789,7 +863,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/direct-routing-survivable-branch-appliance"
                   },
-                  "title": "Survivable Branch Appliance (SBA) for Direct Routing",
+                  "title": "Direct Routing SBA - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-deploy-direct-routing",
@@ -844,7 +918,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/dial-plans-routing-overview"
                   },
-                  "title": "What are dial plans?",
+                  "title": "Microsoft Teams Dial plans for phone call routing - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-teams-phone-system",
@@ -858,7 +932,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/direct-routing-enable-users"
                   },
-                  "title": "Enabling users for direct routing",
+                  "title": "Enable users for Direct Routing - Microsoft Teams",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -985,15 +1059,15 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/teams-recording-policy"
+                    "path": "/microsoftteams/teams-recording-compliance"
                   },
-                  "title": "List of certified partners for Microsoft Teams policy-based compliance recording",
+                  "title": "Microsoft Teams compliance recording (third-party) - Microsoft Teams",
                   "class": "core",
-                  "source": "P2",
-                  "via": "/training/modules/extend-teams-phone-system-additional-services",
+                  "source": "P4",
+                  "evidence": "Microsoft Teams is enhanced to offer compliance recording of call and meeting communications by supporting integrations with certified, third-party, compliance recording solutions.",
                   "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 }
               ]
@@ -1007,7 +1081,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/teams-contact-center"
                   },
-                  "title": "Certified Microsoft Teams Contact Center Solutions",
+                  "title": "Teams Contact Center - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/extend-teams-phone-system-additional-services",
@@ -1136,7 +1210,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/rooms/teams-devices-feature-comparison"
                   },
-                  "title": "Teams Rooms on Windows and Android feature comparison",
+                  "title": "Teams Rooms and Devices feature comparison - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/plan-microsoft-teams-rooms-surface-hub",
@@ -1244,7 +1318,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/rooms/create-resource-account"
                   },
-                  "title": "Create and configure resource accounts for rooms and shared Teams devices",
+                  "title": "How to create and configure resource accounts for Teams Rooms and panels - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/guided-project-prepare-meeting-room-experiences",
@@ -1350,7 +1424,22 @@
             {
               "key": "plan-and-design-collaboration-communications-systems/prepare-the-network-for-teams/specify-the-network-configuration-for-certified-devices",
               "text": "Specify the network configuration for certified devices",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/phones/prepare-network-teams-phones"
+                  },
+                  "title": "Prepare your network for Team phones - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about how to prepare your network infrastructure for deploying Microsoft Teams phones so that you can take advantage of all of the available features.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-design-collaboration-communications-systems/prepare-the-network-for-teams/determine-network-requirements-by-using-the-network-planner",
@@ -1408,7 +1497,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/prepare-network"
                   },
-                  "title": "Prepare your organization's network for Microsoft Teams",
+                  "title": "Prepare your organization's network for Teams - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/plan-optimize-network-performance-for-teams-phone-system",
@@ -1435,7 +1524,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/qos-in-teams"
                   },
-                  "title": "Implement Quality of Service (QoS) in Microsoft Teams",
+                  "title": "Implement Quality of Service in Microsoft Teams - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/plan-optimize-network-performance-for-teams-phone-system",
@@ -1462,7 +1551,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/meetings-real-time-media-traffic"
                   },
-                  "title": "Configure Quality of Service (QoS) settings in the Teams admin center",
+                  "title": "Configure QoS settings in the Teams admin center - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/plan-optimize-network-performance-for-teams-phone-system",
@@ -1476,7 +1565,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/qos-in-teams-clients"
                   },
-                  "title": "Implement Quality of Service (QoS) in Microsoft Teams clients",
+                  "title": "Implement Quality of Service (QoS) in Microsoft Teams desktop clients on Windows - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/plan-optimize-network-performance-for-teams-phone-system",
@@ -1515,7 +1604,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/network-roaming-policy"
                   },
-                  "title": "Manage video and media settings with the network roaming policy",
+                  "title": "Network roaming policy - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/plan-optimize-network-performance-for-teams-phone-system",
@@ -1552,7 +1641,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/cqd-upload-tenant-building-data"
                   },
-                  "title": "Upload tenant and building data in Call Quality Dashboard (CQD) - Microsoft Teams | Microsoft Docs",
+                  "title": "Upload building and endpoint data - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/monitor-troubleshoot-teams-phone-system",
@@ -1681,7 +1770,22 @@
             {
               "key": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-teams-meetings/configure-cloud-video-interop-policies",
               "text": "Configure Cloud Video Interop policies",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/cloud-video-interop"
+                  },
+                  "title": "Manage and set up Cloud Video Interop for Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use Cloud Video Interop(CVI) as an intermediate solution to allow third-party meeting room devices to join Microsoft Teams meetings and events. This article explains how you can plan and set up Cloud Video Interop(CVI) for users in your organization and has release notes. Presenters can join and present in Teams events using their own Video Teleconferencing (VTC) devices, even if they're not Teams Rooms devices. Organizers can share CVI join codes directly from the event's share event dialog with presenters.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-teams-meetings/configure-meeting-recording-and-transcription-to-support-mic",
@@ -1699,6 +1803,20 @@
               "key": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-teams-meetings/configure-virtual-appointments-and-advanced-virtual-appointm",
               "text": "Configure virtual appointments and advanced virtual appointment policies",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/virtual-appointment-meeting-template"
+                  },
+                  "title": "Manage the Virtual appointment meeting template in Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to manage the Virtual appointment meeting template in Teams for your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -2036,7 +2154,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/create-and-manage-dial-plans"
                   },
-                  "title": "Create and manage dial plans in Microsoft Teams",
+                  "title": "Create and manage dial plans - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-manage-voice-users",
@@ -2084,7 +2202,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/settings-policies-reference"
                   },
-                  "title": "Manage voice and calling policies in Microsoft Teams",
+                  "title": "Teams settings and policies reference - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-manage-voice-users",
@@ -2235,7 +2353,7 @@
                     "kind": "docs",
                     "path": "/troubleshoot/microsoftteams/phone-system/direct-routing/issues-with-outbound-calls"
                   },
-                  "title": "Issues with outbound calls",
+                  "title": "Resolve issues with outbound calls - Microsoft Teams",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -2285,7 +2403,22 @@
             {
               "key": "configure-and-manage-teams-phone/create-and-configure-teams-phone-policies/create-and-configure-routing-of-unassigned-numbers",
               "text": "Create and configure routing of unassigned numbers",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/routing-calls-to-unassigned-numbers"
+                  },
+                  "title": "Configure routing options for unassigned phone numbers - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to configure routing options for unassigned phone numbers in Microsoft Teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-phone/create-and-configure-teams-phone-policies/create-and-configure-compliance-recording-policies",
@@ -2330,7 +2463,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/aa-cq-manage-resource-accounts"
                   },
-                  "title": "Manage resource accounts in Microsoft Teams",
+                  "title": "Manage - Resource accounts for voice applications - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-auto-attendants-call-queues",
@@ -2355,7 +2488,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/admin/add-users/add-users"
+                    "path": "/microsoft-365/identity/add-users"
                   },
                   "title": "Add users and assign licenses in Microsoft 365",
                   "class": "supporting",
@@ -2371,7 +2504,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/assign-licenses-to-user-accounts"
+                    "path": "/microsoft-365/identity/assign-licenses-to-user-accounts"
                   },
                   "title": "Assign Microsoft 365 licenses to user accounts",
                   "class": "supporting",
@@ -2387,7 +2520,7 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+                    "path": "/microsoft-365/identity/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
                   },
                   "title": "Assign Microsoft 365 licenses to user accounts with PowerShell",
                   "class": "supporting",
@@ -2524,7 +2657,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/manage-queues-app"
                   },
-                  "title": "Manage the Queues app for Microsoft Teams",
+                  "title": "Manage Queues app for Microsoft Teams - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-auto-attendants-call-queues",
@@ -2616,7 +2749,50 @@
             {
               "key": "configure-and-manage-teams-phone/configure-emergency-calling/configure-networks-and-locations-location-information-servic",
               "text": "Configure networks and locations (Location Information Service (LIS))",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/add-change-remove-emergency-location-organization"
+                  },
+                  "title": "Manage emergency locations - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add, change, or remove an emergency location for your organization and how to assign a location to your users.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/cloud-voice-network-settings"
+                  },
+                  "title": "Network settings for cloud voice features - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the network settings that you must configure for Location-Based Routing for Direct Routing and enhanced emergency services.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/configure-dynamic-emergency-calling"
+                  },
+                  "title": "Configure dynamic emergency calling - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to configure the Teams Phone dynamic emergency calling feature.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-phone/configure-emergency-calling/validate-emergency-address-and-emergency-calling-from-teams",
@@ -2725,7 +2901,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/getting-phone-numbers-for-your-users"
                   },
-                  "title": "Manage phone numbers for your organization in Microsoft Teams",
+                  "title": "Get Microsoft Calling Plan telephone numbers for your organization - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-teams-phone-system",
@@ -2833,7 +3009,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/set-up-phone-system-voicemail"
                   },
-                  "title": "Set up Cloud Voicemail - Microsoft Docs",
+                  "title": "Set up Cloud Voicemail - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/plan-teams-phone-system",
@@ -2854,7 +3030,22 @@
             {
               "key": "configure-and-manage-teams-phone/configure-and-manage-calling-features-for-teams-phone/configure-group-call-pickup",
               "text": "Configure group call pickup",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/call-sharing-and-group-call-pickup"
+                  },
+                  "title": "Call sharing and group call pickup - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Call sharing and group call pickup in Microsoft Teams let users share incoming calls with colleagues so that calls can be captured when the user is unavailable.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-phone/configure-and-manage-calling-features-for-teams-phone/configure-call-forwarding",
@@ -2989,7 +3180,14 @@
             {
               "key": "configure-and-manage-teams-phone/configure-and-manage-direct-routing-for-teams-phone/create-and-configure-a-pstn-gateway",
               "text": "Create and configure a PSTN gateway",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/microsoftteams/direct-routing-connect-the-sbc",
+                  "title": "Connect your Session Border Controller (SBC) to Direct Routing",
+                  "shownUnder": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/plan-and-design-direct-routing"
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-phone/configure-and-manage-direct-routing-for-teams-phone/create-pstn-usage-records",
@@ -3012,7 +3210,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/direct-routing-voice-routing"
                   },
-                  "title": "Configure voice routing for Direct Routing",
+                  "title": "Configure call routing for Direct Routing - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-deploy-direct-routing",
@@ -3056,7 +3254,7 @@
                     "kind": "docs",
                     "path": "/troubleshoot/microsoftteams/phone-system/direct-routing/sip-options-tls-certificate-issues"
                   },
-                  "title": "SBC connectivity issues - Microsoft Teams",
+                  "title": "Resolve SBC connectivity issues - Microsoft Teams",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Describes how to diagnose SIP options or TLS certificate issues with SBC.",
@@ -3178,7 +3376,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/manage-emergency-call-routing-policies"
                   },
-                  "title": "Manage emergency voice routing policies for Direct Routing",
+                  "title": "Manage emergency call routing policies for Direct Routing - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-deploy-direct-routing",
@@ -3227,7 +3425,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/direct-routing-monitor-and-troubleshoot"
                   },
-                  "title": "Monitor and troubleshoot Direct Routing - Microsoft Teams | Microsoft Docs",
+                  "title": "Monitor Direct Routing - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/monitor-troubleshoot-teams-phone-system",
@@ -3320,36 +3518,6 @@
               "source": "P4",
               "why": "Teaches what a Microsoft Entra hybrid joined device is and how Active Directory and Entra ID connect for devices.",
               "evidence": "What is a Microsoft Entra hybrid joined device?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/devices/concept-primary-refresh-token"
-              },
-              "title": "Understanding Primary Refresh Token (PRT) in Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the Primary Refresh Token and its role in device sign-in, a concept behind device authentication in the group.",
-              "evidence": "Understanding Primary Refresh Token (PRT) in Microsoft Entra ID",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/entra/identity/devices/concept-tokens-microsoft-entra-id"
-              },
-              "title": "Understanding Tokens in Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches the types of tokens used in Microsoft Entra and their role in authentication, which underpins device sign-in.",
-              "evidence": "Understanding Tokens in Microsoft Entra ID",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -3503,20 +3671,6 @@
                     "by": "auto",
                     "at": "2026-11-04"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoftteams/rooms/rooms-manage"
-                  },
-                  "title": "Manage Microsoft Teams Rooms",
-                  "class": "core",
-                  "source": "P2",
-                  "via": "/training/modules/configure-deploy-manage-teams-devices",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
                 }
               ],
               "overlaps": [
@@ -3540,7 +3694,36 @@
             {
               "key": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/specify-intune-configuration-requirements-for-teams-devices",
               "text": "Specify Intune configuration requirements for Teams devices",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/devices/teams-aosp-enrollment"
+                  },
+                  "title": "Intune Enrollment for Teams Android Devices - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn to configure Intune for automatic enrollment for Teams Android devices",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/phones/phones-deploy"
+                  },
+                  "title": "Deploy Teams Phones using Conditional Access and Intune - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article gives you an overview of how to deploy and configure Intune and Conditional Access to support Teams Phones.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/deploy-common-area-phones-user-phones-and-conference-phones",
@@ -3575,7 +3758,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/devices/sip-gateway-plan"
                   },
-                  "title": "Plan for SIP Gateway",
+                  "title": "Plan SIP Gateway - Microsoft Teams",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P2",
@@ -3624,9 +3807,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/alerts/device-health-status"
+                    "path": "/microsoftteams/rooms/signals"
                   },
-                  "title": "Microsoft Teams devices Monitoring and Alerting - Microsoft Teams | Microsoft Docs",
+                  "title": "Health signals - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/monitor-troubleshoot-teams-phone-system",
@@ -3847,6 +4030,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/intune/device-configuration/create-device-profile"
+                  },
+                  "title": "Configure Device Configuration Profiles in Microsoft Intune - Microsoft Intune",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "On your Apple, Android, and Windows devices, you can use the settings catalog to configure device features and settings.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/troubleshoot/mem/intune/device-configuration/assign-password-setting-android-fully-managed"
                   },
                   "title": "Tips for assigning device password settings to Android Enterprise fully managed devices in Intune",
@@ -3960,7 +4157,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/rooms/coordinated-meetings"
                   },
-                  "title": "Set up Coordinated Meetings with Microsoft Teams Rooms on Windows and Surface Hub",
+                  "title": "Set up coordinated meetings between multiple Microsoft Teams Rooms - Microsoft Teams",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -4026,7 +4223,22 @@
             {
               "key": "configure-and-manage-teams-rooms-and-devices/configure-and-manage-teams-rooms-on-windows/customize-teams-rooms-on-windows-settings-by-using-an-xml-co",
               "text": "Customize Teams Rooms on Windows settings by using an XML configuration file",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/rooms/xml-config-file"
+                  },
+                  "title": "Remotely manage Microsoft Teams Rooms device settings - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Remote management of the default settings used by a Microsoft Teams Rooms device and creating a master settings file.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-rooms-and-devices/configure-and-manage-teams-rooms-on-windows/configure-settings-for-peripherals-for-teams-rooms-on-window",
@@ -4258,6 +4470,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/microsoftteams/rooms/third-party-join"
+                  },
+                  "title": "Third-party meetings on Teams Rooms - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article discusses how to configure your organization and Teams Rooms devices to support third-party meeting joining to Cisco Webex and Zoom.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/troubleshoot/microsoftteams/teams-rooms-and-devices/resolve-direct-guest-join-issues"
                   },
                   "title": "Resolve Direct Guest Join issues in Teams Rooms - Microsoft Teams",
@@ -4276,7 +4502,22 @@
             {
               "key": "configure-and-manage-teams-rooms-and-devices/configure-optional-features-for-teams-rooms-and-devices/configure-hot-desking-on-teams-shared-devices",
               "text": "Configure hot desking on Teams shared devices",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/devices/hot-desking-teams-displays"
+                  },
+                  "title": "Hot desking Teams displays - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to set up and deploy hot desking for Teams Displays.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-teams-rooms-and-devices/configure-optional-features-for-teams-rooms-and-devices/configure-ai-enabled-voice-and-video-capabilities-for-shared",
@@ -4388,7 +4629,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/rooms/bring-your-own-device"
                   },
-                  "title": "Bring Your Own Device Rooms in Teams Pro Management portal",
+                  "title": "Bring Your Own Device Rooms in Pro Management Portal - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-byod-spaces-bookable-desks",
@@ -4435,6 +4676,12 @@
       "path": "/training/modules/plan-microsoft-teams-rooms-surface-hub",
       "reason": "Covers Microsoft Teams Rooms devices and spaces, a different product area from Audio Conferencing.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-audio-conferencing/assign-a-specific-audio-conferencing-number-to-a-user",
+      "path": "/troubleshoot/microsoftteams/teams-conferencing/need-a-license-error-when-assigning-a-number",
+      "reason": "A troubleshooting article for one error message.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-audio-conferencing/configure-audio-conferencing-for-teams",
@@ -8073,6 +8320,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "configure-and-manage-teams-phone/create-and-configure-auto-attendants-and-call-queues/assign-phone-numbers-to-resource-accounts-including-toll-fre",
+      "path": "/troubleshoot/microsoftteams/teams-administration/following-application-instance-not-present-error",
+      "reason": "A troubleshooting article for one error message.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "configure-and-manage-teams-phone/create-and-configure-auto-attendants-and-call-queues/create-and-configure-resource-accounts",
       "path": "/azure/bot-service/provision-and-publish-a-bot",
       "reason": "Provisioning and publishing a bot in Azure is a developer task, a different job role.",
@@ -8998,6 +9251,18 @@
     },
     {
       "taskKey": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",
+      "path": "/entra/identity/devices/concept-primary-refresh-token",
+      "reason": "About the token behind sign-in in Windows, deeper than anything the exam asks about Teams devices.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",
+      "path": "/entra/identity/devices/concept-tokens-microsoft-entra-id",
+      "reason": "About the kinds of tokens in Microsoft Entra ID, deeper than anything the exam asks about Teams devices.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "configure-and-manage-teams-rooms-and-devices/manage-and-maintain-teams-rooms-and-devices/@foundations",
       "path": "/microsoft-365/admin/security-and-compliance/m365b-devices-basic-mobility-security-overview",
       "reason": "Covers Basic Mobility and Security for small-business mobile device management in the Microsoft 365 admin center, a different product area from Teams devices.",
       "at": "2026-11-04"
@@ -9717,6 +9982,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/identify-an-appropriate-compliance-recording-solution",
+      "path": "/microsoftteams/teams-recording-policy",
+      "reason": "The page is about every kind of Teams recording now; compliance recording has a page of its own.",
+      "at": "2026-12-29"
+    },
+    {
       "taskKey": "plan-and-design-collaboration-communications-systems/plan-and-design-teams-phone-and-pstn-connectivity/plan-and-design-direct-routing",
       "path": "/microsoftteams/direct-routing-whats-new",
       "reason": "Dropped in review: narrow troubleshooting, error-code reference, other-role or generic overview; not needed for the planning task.",
@@ -10249,18 +10520,6 @@
       "path": "/azure/virtual-network/concepts-and-best-practices",
       "reason": "Azure virtual network design, a different product area from the Teams network architecture.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "configure-and-manage-teams-meetings-webinars-and-town-halls/configure-and-manage-audio-conferencing/assign-a-specific-audio-conferencing-number-to-a-user",
-      "path": "/troubleshoot/microsoftteams/teams-conferencing/need-a-license-error-when-assigning-a-number",
-      "reason": "A troubleshooting article for one error message.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "configure-and-manage-teams-phone/create-and-configure-auto-attendants-and-call-queues/assign-phone-numbers-to-resource-accounts-including-toll-fre",
-      "path": "/troubleshoot/microsoftteams/teams-administration/following-application-instance-not-present-error",
-      "reason": "A troubleshooting article for one error message.",
-      "at": "2026-11-14"
     }
   ]
 }

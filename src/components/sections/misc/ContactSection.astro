@@ -7,7 +7,7 @@ import { DISCORD_URL } from "@data/constants";
 // Define the variables that will be used in this component
 const title: string = "Contact us";
 const subTitle: string =
-  "Have questions or want to discuss a partnership/sponsership?";
+  "Have questions or want to discuss a partnership/sponsorship?";
 ---
 
 <!-- Contact Us -->
@@ -45,6 +45,14 @@ const subTitle: string =
           linkURL="https://discord.com/channels/676990910176821270/1224417876002472086/1224418310930825390"
           isArrowVisible={true}
           ><Icon name="chatBubble" />
+          <p slot="note" class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+            Only members can open the ticket channel. Not a member yet?{" "}
+            <a
+              href={DISCORD_URL}
+              class="font-medium underline underline-offset-2 hover:text-neutral-800 dark:hover:text-neutral-200"
+              >Join the Discord first</a
+            >.
+          </p>
         </ContactIconBlock>
 
         <ContactIconBlock

@@ -7,7 +7,7 @@ import { AREA_BY_PREFIX, EXAM_AREAS } from "../../scripts/lib/areas.mjs";
 const root = resolve(import.meta.dirname, "../..");
 const docs = join(root, "src", "content", "docs");
 
-test("the exam areas are the seven folders of exam pages under src/content/docs", () => {
+test("the exam areas are the eight folders of exam pages under src/content/docs", () => {
   assert.deepEqual(
     [...EXAM_AREAS],
     [
@@ -16,6 +16,7 @@ test("the exam areas are the seven folders of exam pages under src/content/docs"
       "dynamics",
       "github",
       "microsoft365",
+      "office",
       "power",
       "security",
     ],

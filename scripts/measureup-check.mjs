@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Weekly check of the MeasureUp Microsoft catalog (not Microsoft Learn), so the
+ * Daily check of the MeasureUp Microsoft catalog (not Microsoft Learn), so the
  * MeasureUp blocks of the exam pages stay complete and their links keep working.
  *
  * Usage:
@@ -16,16 +16,16 @@
  *      on the exam pages) are not tracked: that is why "162 listed" is 93
  *      products followed, with 52 retired and 17 bundles.
  *   2. Compares the active products with the baseline by SET of product ids, never
- *      by count: a new product alerts even when more products retired in the same
- *      week. Products that disappear (retired or no longer listed) are reported
+ *      by count: a new product alerts even when more products retired at the same
+ *      time. Products that disappear (retired or no longer listed) are reported
  *      separately and informationally, and never open an issue on their own.
  *   3. Rewrites the baseline whenever the active set (or a name/type/URL) changed,
  *      silently when nothing new appeared, so it cannot go stale. An unchanged
- *      listing never produces a write, so there are no commits on quiet weeks.
+ *      listing never produces a write, so there are no commits on quiet days.
  *   4. Checks the hub's own MeasureUp links (src/content/docs): a link whose
  *      product is not in the active listing is probed with one GET and reported as
  *      retired, redirected, or not found. Findings are remembered in the baseline
- *      (`staleHubLinks`) so a link is reported once, not every week.
+ *      (`staleHubLinks`) so a link is reported once, not every day.
  *
  * Failsafes (extraction_failed, nothing written):
  *   - the listing is unreachable, malformed or has fewer than MIN_LISTED products;
@@ -87,6 +87,7 @@ import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 export { retryDelayMs };
@@ -205,20 +206,6 @@ function sleep(ms) {
 
 // Plain code-point order, independent of the runner's locale.
 const byCodePoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-
-export function decodeEntities(text) {
-  return String(text ?? "")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#0*39;|&apos;/gi, "'")
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) =>
-      String.fromCodePoint(parseInt(hex, 16)),
-    )
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)));
-}
 
 /**
  * A product name as MeasureUp's JSON gives it: non-breaking spaces and U+FFFD

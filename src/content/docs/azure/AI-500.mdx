@@ -4,6 +4,7 @@ examName: "Designing and Implementing Multi-Agent AI Solutions"
 description: "Find AI-500 preparation resources for designing and implementing multi-agent solutions. Explore agent development training, documentation and exercises."
 ---
 import { Aside, Card, CardGrid, LinkCard, TabItem, Tabs } from '@components/docs';
+import RelatedCerts from '@components/RelatedCerts.astro';
 
 <Card title="Get Started" icon="star">
 
@@ -13,6 +14,7 @@ import { Aside, Card, CardGrid, LinkCard, TabItem, Tabs } from '@components/docs
   <LinkCard title="AI-500 Study Guide Changes" href="/certs/changelog/ai-500/" description="What changed in the study guide, what is coming, and the previous version."/>
   <LinkCard title="Exam Labs" href="/certs/labs/azure/ai-500/" description="Collection of all lab exercises that Microsoft offers. Includes Labs for Microsoft Learn."/>
   <LinkCard title="How to Prepare for Role-Based Exams" href="/certs/prepare/role-based/" description="Guidance on hands-on practice, documentation, and readiness for Microsoft role-based exams."/>
+  <RelatedCerts examCode="AI-500" />
 ---
 <Tabs>
   <TabItem label="Text">
@@ -32,13 +34,17 @@ import { Aside, Card, CardGrid, LinkCard, TabItem, Tabs } from '@components/docs
       <LinkCard title="Microsoft Agent Framework Introduction" href="https://www.youtube.com/watch?v=AAgdMhftj8w" target="_blank" description="A 30-minute introduction to Microsoft Agent Framework and its production-grade agent and workflow capabilities."/>
       <LinkCard title="Foundry IQ: The Future of RAG with Knowledge Retrieval and Azure AI Search" href="https://www.youtube.com/watch?v=slDdNIQCJBQ" target="_blank" description="Explore Foundry IQ and knowledge retrieval for grounding agents with enterprise data."/>
       <LinkCard title="Build Agents with Knowledge, Agentic RAG, and Azure AI Search" href="https://www.youtube.com/watch?v=lW47o2ss3Yg" target="_blank" description="Learn how to combine agents, knowledge sources, agentic retrieval, and Azure AI Search."/>
+      <LinkCard title="John Savill - Model Context Protocol (MCP) Overview - Why You Care!" href="https://www.youtube.com/watch?v=1Pf2rW5FsqQ" target="_blank" description="April 2025, 31 min. Study guide: Design and implement agent memory, context management, and knowledge integration."/>
+      <LinkCard title="John Savill - MCP or A2A" href="https://www.youtube.com/watch?v=IMcDEvXRBkY" target="_blank" description="July 2025, 20 min. Study guide: Integrate existing agents into a multi-agent solution securely by using Agent2Agent (A2A) and/or MCP."/>
+      <LinkCard title="John Savill - Using Logic Apps as MCP Servers for your AI Application" href="https://www.youtube.com/watch?v=9z7x0u99J9s" target="_blank" description="December 2025, 31 min. Study guide: Design and build MCP servers and clients, including Azure Functions, Azure Logic Apps, and Azure API Management."/>
+      <LinkCard title="John Savill - Why do AI Agents Fail" href="https://www.youtube.com/watch?v=xKgY5vnzjMQ" target="_blank" description="October 2026, 43 min. Study guide: Specify monitoring components, including cross-agent coordination tracking, behavioral drift and quality regression detection, and automated remediation for agent failure patterns."/>
     </CardGrid>
   </TabItem>
 
   <TabItem label="Tests">
 
 :::note
-Microsoft usually publishes the free Microsoft Learn practice assessment about 8 weeks after an exam reaches general availability. We will add it here as soon as it is published.
+Microsoft usually publishes the free [practice assessment](https://learn.microsoft.com/credentials/certifications/practice-assessments-for-microsoft-certifications?WT.mc_id=studentamb_165290) within 60 to 90 days after an exam reaches general availability, but it can take longer. We will add it here as soon as it is published.
 :::
 
     <CardGrid>

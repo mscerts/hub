@@ -9,7 +9,7 @@
       "asOf": null,
       "firstSeen": "2026-10-15"
     },
-    "scopeFingerprint": "d4e198d7ee339606ce3ef50ab0f74f0a238bd0a9",
+    "scopeFingerprint": "aa9b2c4ad816402ee1b04eb4e4b6bb2654176566",
     "scope": {
       "courses": [
         [
@@ -25,8 +25,8 @@
         ],
         [
           "/training/modules/automate-configuration-of-windows-server-iaas-virtual-machines",
-          "5d90fdb09f7dde4916531c7c7ad4283d0a3871b0",
-          "51728007e747"
+          "9ef1da7b0930d6712e7dfcaa04c08a509f904a40",
+          "23b644cce95b"
         ],
         [
           "/training/modules/configure-manage-hyper-v",
@@ -70,8 +70,8 @@
         ],
         [
           "/training/modules/enforce-vm-security-machine-configuration",
-          "d44f6395212c9a04882b105e8f2ee8ca60c841a8",
-          "7a8d469fa2a9"
+          "58e942e946122f4e4e99fd0008daec2d1bf81735",
+          "5a4cac2d1d05"
         ],
         [
           "/training/modules/explore-azure-automation-devops",
@@ -331,7 +331,7 @@
       ],
       [
         "/training/modules/configure-defender-cloud-security-controls",
-        "629e332378096e14d8319908416ed8a6b4426065"
+        "4aac9b6e3b36eda2d6e88f0dae69362be67e143b"
       ],
       [
         "/training/modules/configure-defender-vulnerability-management",
@@ -339,7 +339,7 @@
       ],
       [
         "/training/modules/configure-integrate-analytics-agent-defender-cloud",
-        "3536bca6d72f9b90db6582ee2daee43f5db68d9f"
+        "b5960983b0584323efce8c1ee13006580e0494c4"
       ],
       [
         "/training/modules/configure-monitoring-virtual-machines",
@@ -371,7 +371,7 @@
       ],
       [
         "/training/modules/create-log-analytics-workspace-microsoft-defender-cloud",
-        "3fb4eec12f4b6435d4e5034ed3dcb62ff399e0dc"
+        "4d1ffa68cecef6629421ac81398d58ef3ed236c8"
       ],
       [
         "/training/modules/describe-basic-security-capabilities-azure",
@@ -395,11 +395,11 @@
       ],
       [
         "/training/modules/enable-defender-cloud-azure-subscription",
-        "70a61160fb17a90f8f5b28c3e43394d24c480c37"
+        "256f0d90597e1e57664c821202e6c3cbdcd14625"
       ],
       [
         "/training/modules/enable-enforce-just-in-time-vm-access",
-        "9047c1d78e7150551ab5b89eb6bfec05569e173f"
+        "988982be7e32572b863fa120ec51be7a4ff58d7f"
       ],
       [
         "/training/modules/explore-authentication-capabilities",
@@ -579,6 +579,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/introduction-to-ad-ds"
+              },
+              "title": "Introduction to AD DS",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Teaches what AD DS is, with its users, groups, forests, domains and OUs, the base concept for the group.",
+              "evidence": "Define AD DS forests and domains",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-windows-server-administration-tools"
               },
               "title": "Describe Windows Server administration tools",
@@ -589,6 +604,22 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+              },
+              "title": "Active Directory Domain Services overview",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/deploy-manage-active-directory-domain-services-domain-controllers",
+              "why": "Overview of Active Directory Domain Services, the subject of the first skill group.",
+              "evidence": "Active Directory Domain Services overview",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -616,21 +647,6 @@
               "source": "P3",
               "why": "Teaches how Microsoft Entra ID compares with Active Directory Domain Services, a concept the group depends on.",
               "evidence": "Compare Microsoft Entra ID and Active Directory Domain Services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-ad-ds"
-              },
-              "title": "Introduction to AD DS",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches what AD DS is, with its users, groups, forests, domains and OUs, the base concept for the group.",
-              "evidence": "Define AD DS forests and domains",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -728,17 +744,17 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-virtual-machines"
+                "kind": "docs",
+                "path": "/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/active-directory-domain-services-overview"
               },
-              "title": "Introduction to Azure virtual machines",
+              "title": "Overview of Active Directory Domain Services",
               "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Azure virtual machines, the platform for the group's Azure domain controller task.",
-              "evidence": "Describe the options available to create and manage an Azure Virtual Machine",
+              "source": "P4",
+              "why": "Explains the main parts of Active Directory Domain Services, the subject of the first skill group.",
+              "evidence": "Learn about how Active Directory Domain Services, provides the methods for storing directory data",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-05"
+                "at": "2026-12-29"
               }
             },
             {
@@ -1620,6 +1636,20 @@
               "key": "deploy-and-manage-ad-ds/deploy-and-manage-ad-ds-domain-controllers/manage-account-security-on-an-rodc",
               "text": "Manage account security on an RODC",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/services-hub/health/remediation-steps-ad/review-the-removal-of-default-members-from-the-denied-rodc-password-replication-group"
+                  },
+                  "title": "Review the removal of the default members from the Denied RODC Password Replication Group - Microsoft Engage Center",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This group is used to ensure that passwords for certain highly-privileged users or groups are not cached on Read-Only Domain Controllers (RODCs).",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -2674,16 +2704,16 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/active-directory-domain-services-overview"
+                "path": "/windows-server/identity/ad-ds/manage/understand-security-principals"
               },
-              "title": "Overview of Active Directory Domain Services",
+              "title": "Security Principals",
               "class": "foundation",
               "source": "P4",
-              "why": "Explains that AD DS stores directory data and makes it available to network users and administrators, the base for principals.",
-              "evidence": "Learn about how Active Directory Domain Services, provides the methods for storing directory data",
+              "why": "Explains what security principals are, which this group creates and manages.",
+              "evidence": "security principals for Windows Server accounts and security groups",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -3076,22 +3106,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-faq"
-                  },
-                  "title": "Delegated Managed Service Accounts FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ that adds depth on delegated Managed Service Accounts, the same feature the task covers.",
-                  "evidence": "Frequently asked questions about Delegated Managed Service Accounts (dMSA).",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/configure-kerberos-delegation-group-managed-service-accounts"
                   },
                   "title": "Configuring Kerberos Delegation for Group Managed Service Accounts",
@@ -3147,6 +3161,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview"
+              },
+              "title": "Group Policy overview for Windows Server",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Group Policy is, which this group implements.",
+              "evidence": "Learn about what Group Policy does and how it works with Active Directory Domain Services",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"
               },
               "title": "Group Policy processing for Windows",
@@ -3199,21 +3228,6 @@
               "source": "P4",
               "why": "Explains what Group Policy settings do in the Windows authentication process.",
               "evidence": "Learn about the use and impact of Group Policy settings in the authentication process.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/manage/understand-security-principals"
-              },
-              "title": "Security Principals",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains security principals (accounts and groups) and how they work in Active Directory, the objects that Group Policy objects are filtered and applied to.",
-              "evidence": "security principals for Windows Server accounts and security groups",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
@@ -3981,6 +3995,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting"
+              },
+              "title": "Manage single and multiple computers by using Windows PowerShell remoting",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Teaches remote management with Windows PowerShell, which this group configures.",
+              "evidence": "Compare remoting with remote connectivity",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/understand-command-syntax-windows-powershell"
               },
               "title": "Understand the command syntax in Windows PowerShell",
@@ -4036,6 +4065,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/windows-server/manage/windows-admin-center/overview"
+              },
+              "title": "Windows Admin Center overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Windows Admin Center is, with which this group manages servers remotely.",
+              "evidence": "Learn how to manage Windows Server using Windows Admin Center",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -4292,7 +4336,36 @@
             {
               "key": "manage-windows-server-instances-and-workloads-in-a-hybrid-en/configure-remote-management-for-windows-server-instances-in/configure-and-manage-remote-secure-shell-ssh",
               "text": "Configure and manage remote Secure Shell (SSH)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/administration/openssh/openssh-overview"
+                  },
+                  "title": "OpenSSH for Windows overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Overview of the OpenSSH tools used by Windows administrators for cross-platform management of remote systems.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/administration/openssh/openssh-server-configuration"
+                  },
+                  "title": "OpenSSH Server Configuration for Windows",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the Windows-specific configuration options for OpenSSH Server on Windows Server and Windows.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-windows-server-instances-and-workloads-in-a-hybrid-en/configure-remote-management-for-windows-server-instances-in/configure-and-manage-remote-desktop-access",
@@ -7434,6 +7507,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/windows-server/virtualization/hyper-v/enhanced-session-mode"
+                  },
+                  "title": "Share devices with Hyper-V Windows virtual machines",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can also use this button to switch between Basic Session Mode and Enhanced Session Mode.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/troubleshoot/windows-server/virtualization/copy-paste-not-work-hyper-v-vm-vmconnect-enhanced-session-mode"
                   },
                   "title": "Copy-and-paste operations don't work when you connect to a Hyper-V virtual machine by using VMConnect Enhanced Session Mode",
@@ -7442,22 +7529,6 @@
                   "source": "P4",
                   "why": "A professional who enables enhanced session mode meets this troubleshooting page when clipboard copy fails in that mode.",
                   "evidence": "Describes an issue in which clipboard file copy redirection may not work as expected",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/windows-server/virtualization/hyper-v/enhanced-session-mode"
-                  },
-                  "title": "Share devices with Hyper-V Windows virtual machines",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The enhanced session mode page covers the device sharing that the mode adds, which goes beyond the bare enable step.",
-                  "evidence": "Find out how to give a virtual machine access to USB devices, audio, microphones, and mounted drives.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -8339,6 +8410,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/intro-to-azure-virtual-machines"
+              },
+              "title": "Introduction to Azure virtual machines",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces virtual machines in Azure, which this group manages.",
+              "evidence": "Describe the options available to create and manage an Azure Virtual Machine",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/plan-deploy-windows-server-iaas-virtual-machines"
               },
               "title": "Plan and deploy Windows Server IaaS Virtual Machines",
@@ -8616,22 +8702,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-machines/faq-for-disks"
-                  },
-                  "title": "Frequently asked questions about Azure managed disks",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A professional managing Azure managed disks meets these FAQ answers on disk types, snapshots, encryption and migration.",
-                  "evidence": "Get answers to frequently asked questions about Azure managed disks",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-machines/premium-storage-performance"
                   },
                   "title": "Azure premium storage: Design for high performance",
@@ -8787,20 +8857,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Migrate a regional virtual machine to an availability zone",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq"
-                  },
-                  "title": "FAQ - Move Azure single instance Virtual Machines from regional to zonal availability zones",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Move Azure single instance Virtual Machines from regional to zonal availability zones",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -9289,6 +9345,34 @@
               "key": "implement-and-manage-an-on-premises-and-hybrid-networking-in/implement-on-premises-and-hybrid-name-resolution/integrate-domain-name-system-dns-with-ad-ds",
               "text": "Integrate domain name system (DNS) with AD DS",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/identity/ad-ds/plan/dns-and-ad-ds"
+                  },
+                  "title": "DNS and AD DS",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "AD DS enables easy integration of the Active Directory namespace into an existing DNS namespace.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure"
+                  },
+                  "title": "Integrating AD DS into an Existing DNS Infrastructure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This involves creating a DNS server and DNS client configuration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -10272,6 +10356,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
+              },
+              "title": "DHCP (Dynamic Host Configuration Protocol) Basics",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how DHCP hands out addresses, the base of the address management in this group.",
+              "evidence": "DHCP (Dynamic Host Configuration Protocol) Basics",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/intro-to-azure-network-watcher"
               },
@@ -10587,13 +10686,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/explore-provision-deploy-non-relational-data-services-azure"
+                "path": "/training/modules/manage-windows-server-file-servers"
               },
-              "title": "Explore Azure Storage for nonrelational data",
+              "title": "Manage Windows Server file servers",
               "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Azure Files alongside other storage services, giving the base concept of the service.",
-              "evidence": "Explore Azure Files",
+              "source": "P1",
+              "why": "Teaches the Windows Server file system and SMB concepts that file shares and sync build on.",
+              "evidence": "Define the Windows Server file system",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -10602,13 +10701,13 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/manage-windows-server-file-servers"
+                "path": "/training/modules/explore-provision-deploy-non-relational-data-services-azure"
               },
-              "title": "Manage Windows Server file servers",
+              "title": "Explore Azure Storage for nonrelational data",
               "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the Windows Server file system and SMB concepts that file shares and sync build on.",
-              "evidence": "Define the Windows Server file system",
+              "source": "P3",
+              "why": "Introduces Azure Files alongside other storage services, giving the base concept of the service.",
+              "evidence": "Explore Azure Files",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -10718,7 +10817,7 @@
                     "kind": "docs",
                     "path": "/troubleshoot/azure/azure-storage/files/performance/files-troubleshoot-performance"
                   },
-                  "title": "Azure Files performance troubleshooting guide",
+                  "title": "Troubleshoot Azure Files performance problems - Azure",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -11123,6 +11222,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/storage/files/migrate-files-storage-mover"
+                  },
+                  "title": "Migrate to Azure Files using Azure Storage Mover",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to migrate on-premises SMB or NFS file shares to Azure file shares with full fidelity using Azure Storage Mover, a fully managed migration service.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/storage/files/storage-files-migration-overview"
+                  },
+                  "title": "Migration Overview for SMB Azure File Shares",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to migrate to SMB Azure file shares and choose from a table of migration guides using Azure Storage Mover, Robocopy, Azure File Sync, and other tools.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/migrate-file-server-workloads-using-storage-migration-service"
                   },
@@ -11158,6 +11285,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/windows-server/storage/nfs/nfs-overview"
+              },
+              "title": "Network File System (NFS) Overview in Windows Server",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of the Network File System, one of the ways to share files in this group.",
+              "evidence": "Learn about Network File System (NFS) in Windows Server, supported versions, and how it enables file sharing across platforms",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -12099,22 +12241,6 @@
                     "by": "auto",
                     "at": "2026-11-05"
                   }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/windows-server/storage/dfs-replication/dfsr-faq"
-                  },
-                  "title": "DFS Replication - FAQ",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on DFS Replication, extra depth on the feature beyond what the task asks.",
-                  "evidence": "Frequently asked questions about Distributed File System Replication (DFSR) in Windows Server",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
                 }
               ],
               "overlaps": [
@@ -12140,7 +12266,36 @@
             {
               "key": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/configure-smb-settings-and-management",
               "text": "Configure SMB settings and management",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/storage/file-server/manage-smb-dialects"
+                  },
+                  "title": "Manage SMB dialects in Windows and Windows Server 2025",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to manage SMB2 and SMB3 dialects using Group Policy and Windows PowerShell in Windows Server and Windows client.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/storage/file-server/smb-security-hardening"
+                  },
+                  "title": "SMB security hardening in Windows Server and Windows Client",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about SMB security enhancements that help harden your Windows Server 2025 environment and Windows 11 client devices.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -13581,7 +13736,36 @@
             {
               "key": "manage-storage-and-file-services/configure-windows-server-storage/manage-and-recover-encrypted-volumes",
               "text": "Manage and recover encrypted volumes",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows/security/operating-system-security/data-protection/bitlocker/operations-guide"
+                  },
+                  "title": "BitLocker operations guide",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use different tools to manage and operate BitLocker.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"
+                  },
+                  "title": "BitLocker recovery overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about BitLocker recovery scenarios, recovery options, and how to determine root cause of failed automatic unlocks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -13854,7 +14038,22 @@
             {
               "key": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-microsoft-defender-smartscreen",
               "text": "Configure Microsoft Defender SmartScreen",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings"
+                  },
+                  "title": "Available Microsoft Defender SmartScreen settings",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "A list of all available settings for Microsoft Defender SmartScreen using Group Policy and mobile device management (MDM) settings.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "secure-windows-server-infrastructure/secure-windows-server-operating-system/implement-operating-system-security-by-using-group-policies",
@@ -14304,23 +14503,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/defender-for-cloud/faq-defender-for-servers"
-                  },
-                  "title": "Common questions - Defender for Servers - Microsoft Defender for Cloud",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Get answers to frequently asked questions about Microsoft Defender for Servers",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/defender-for-cloud/onboard-machines-with-defender-for-endpoint"
                   },
-                  "title": "Use Direct onboarding for on-premises servers - Microsoft Defender for Cloud",
+                  "title": "Use Direct onboarding for servers - Microsoft Defender for Cloud",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Associate existing endpoint-protected servers with Defender for Servers and review the affected population.",
@@ -14460,7 +14645,7 @@
                     "kind": "docs",
                     "path": "/azure/defender-for-cloud/enable-defender-for-endpoint"
                   },
-                  "title": "Enable Defender for Endpoint Integration in Microsoft Defender for Cloud - Microsoft Defender for Cloud",
+                  "title": "Configure Defender for Endpoint protection - Microsoft Defender for Cloud",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to enable Microsoft Defender for Endpoint integration in Microsoft Defender for Cloud",
@@ -14488,7 +14673,7 @@
                     "kind": "docs",
                     "path": "/azure/defender-for-cloud/integration-defender-for-endpoint"
                   },
-                  "title": "Defender for Endpoint integration in Defender for Cloud",
+                  "title": "Defender for Endpoint protection in Defender for Servers - Microsoft Defender for Cloud",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn about how Microsoft Defender for Endpoint and Microsoft Defender Vulnerability Management integrate with Defender for Cloud",
@@ -14566,7 +14751,7 @@
                     "kind": "module",
                     "path": "/training/modules/manage-cloud-security-posture-management"
                   },
-                  "title": "Manage your cloud security posture management​",
+                  "title": "Manage your cloud security posture management",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P3",
@@ -14684,22 +14869,6 @@
                   "source": "P4",
                   "why": "Describes the plan's enhanced features in more depth than the task asks; the on-premises part applies to Windows Server.",
                   "evidence": "Learn about the enhanced capabilities available in Defender for Servers",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/defender-for-cloud/migrate-file-integrity-monitoring"
-                  },
-                  "title": "Migrate File Integrity Monitoring from MMA or AMA to Defender for Endpoint",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Migrating a Defender for Servers Plan 2 feature to the newer agent is an operating step of the plan.",
-                  "evidence": "Migrate File Integrity Monitoring in Defender for Servers Plan 2 from the Microsoft Monitoring Agent or Azure Monitor Agent",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -15076,22 +15245,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/defender-for-cloud/prepare-deprecation-log-analytics-mma-agent"
-                  },
-                  "title": "Prepare for retirement of the Log Analytics agent",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Servers managed by Defender for Servers depend on the Log Analytics agent, so an administrator must plan its retirement; the page is a retirement notice.",
-                  "evidence": "Understand the retirement of the Log Analytics (MMA) agent in Microsoft Defender for Cloud and review the planned changes to affected Defender plans and features.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/defender-for-cloud/remediate-vulnerability-findings-vm"
                   },
                   "title": "Remediate machine vulnerabilities",
@@ -15161,21 +15314,6 @@
         {
           "title": "Secure AD DS",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview"
-              },
-              "title": "Group Policy overview for Windows Server",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Group Policy does and how it works with AD DS, the mechanism behind the group's settings.",
-              "evidence": "Learn about what Group Policy does and how it works with Active Directory Domain Services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
             {
               "target": {
                 "kind": "module",
@@ -15696,17 +15834,17 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/azure-monitor"
+                "path": "/azure/azure-monitor/fundamentals/overview"
               },
-              "title": "Azure Monitor documentation - Azure Monitor",
+              "title": "Azure Monitor overview",
               "class": "foundation",
               "source": "P2",
-              "via": "/training/modules/monitor-azure-vm-using-diagnostic-data",
-              "why": "Introduces Azure Monitor and the telemetry tools it provides, the concept base for the Azure monitoring tasks.",
-              "evidence": "provides sophisticated tools for collecting and analyzing telemetry",
+              "via": "/training/modules/monitor-windows-server-iaas-virtual-machines-hybrid-instances",
+              "why": "Explains what Azure Monitor is, with which this group monitors servers.",
+              "evidence": "Azure Monitor is Microsoft's unified observability service for collecting, analyzing, and acting on telemetry from cloud and hybrid environments.",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -16121,7 +16259,7 @@
                     "kind": "docs",
                     "path": "/windows-server/manage/windows-admin-center/plan/installation-options"
                   },
-                  "title": "What type of installation is right for you",
+                  "title": "Windows Admin Center: Choose an Installation",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P4",
@@ -16584,7 +16722,7 @@
                     "kind": "docs",
                     "path": "/azure/azure-monitor/data-collection/metrics-export-create"
                   },
-                  "title": "Metrics Export Using Data Collection Rules - Azure Monitor",
+                  "title": "Platform Metrics Export Using Data Collection Rules - Azure Monitor",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to create data collection rules for metrics.",
@@ -16694,7 +16832,7 @@
                     "kind": "docs",
                     "path": "/azure/azure-monitor/data-collection/metrics-export-structure"
                   },
-                  "title": "Data collection rule (DCR) structure for metrics export",
+                  "title": "Data Collection Rule (DCR) Structure for Platform Metrics Export - Azure Monitor",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -18051,36 +18189,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/windows-server/manage/windows-admin-center/overview"
-              },
-              "title": "Windows Admin Center overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Windows Admin Center, the management tool used to monitor and troubleshoot servers.",
-              "evidence": "Learn how to manage Windows Server using Windows Admin Center",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting"
-              },
-              "title": "Manage single and multiple computers by using Windows PowerShell remoting",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains PowerShell remoting and how it differs from remote connectivity, a concept the connectivity task assumes.",
-              "evidence": "Compare remoting with remote connectivity",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/windows-server/networking/ncsi/ncsi-overview"
               },
               "title": "Network Connectivity Status Indicator overview for Windows",
@@ -18090,21 +18198,6 @@
               "evidence": "The Network Connectivity Status Indicator (NCSI) helps to detect network connectivity and troubleshoot via network probing and passive polling",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/troubleshoot/dynamic-host-configuration-protocol-basics"
-              },
-              "title": "DHCP (Dynamic Host Configuration Protocol) Basics",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the basics of DHCP, the network configuration service behind connectivity and name resolution issues.",
-              "evidence": "DHCP (Dynamic Host Configuration Protocol) Basics",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-05"
               }
             },
@@ -18166,21 +18259,6 @@
               "evidence": "Azure Storage protects your data by encrypting it at rest before persisting it to Storage clusters",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/storage/nfs/nfs-overview"
-              },
-              "title": "Network File System (NFS) Overview in Windows Server",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the NFS file-sharing protocol in Windows Server, a storage concept behind the storage troubleshooting task.",
-              "evidence": "Learn about Network File System (NFS) in Windows Server, supported versions, and how it enables file sharing across platforms",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-05"
               }
             }
@@ -19399,7 +19477,7 @@
                     "kind": "docs",
                     "path": "/troubleshoot/azure/virtual-machines/windows/serial-console-windows"
                   },
-                  "title": "Azure Serial Console for Windows - Virtual Machines",
+                  "title": "Azure Serial Console for Windows VMs and scale sets - Virtual Machines",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P2",
@@ -19464,7 +19542,7 @@
                     "kind": "docs",
                     "path": "/troubleshoot/windows-server/installing-updates-features-roles/known-issue-rollback"
                   },
-                  "title": "Known Issue Rollback",
+                  "title": "Known Issue Rollback (KIR) for Windows updates - Windows Server",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -19822,22 +19900,6 @@
                   "source": "P4",
                   "why": "Planning a WSUS deployment comes before the WSUS work that the troubleshooting depends on.",
                   "evidence": "Plan Your WSUS Deployment",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/windows-server/manage/windows-admin-center/azure/azure-update-management"
-                  },
-                  "title": "Use Windows Admin Center to manage operating system updates with Azure Update Management",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Setting up Azure Update Management from Windows Admin Center is a neighbouring step of managing server updates.",
-                  "evidence": "Use Windows Admin Center to manage operating system updates with Azure Update Management",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -21060,20 +21122,6 @@
                 },
                 {
                   "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/windows/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Windows VMs - Azure Virtual Machines",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "answers to frequently asked questions about Microsoft Azure Disk Encryption for Windows IaaS VMs",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
                     "kind": "module",
                     "path": "/training/modules/implement-disk-encryption-azure-virtual-machines"
                   },
@@ -21901,22 +21949,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/troubleshoot/windows-server/backup-and-storage/guid-partitioning-table-disk-faq"
-                  },
-                  "title": "FAQs about GUID Partitioning Table disk",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "A GUID Partition Table disk FAQ gives disk architecture depth behind storage work, beyond what the exam asks.",
-                  "evidence": "Provides a list of frequently asked questions about the GUID Partition Table disk architecture",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/troubleshoot/windows-server/backup-and-storage/mirror-system-boot-partition-raid1"
                   },
                   "title": "Mirror the system and boot partition",
@@ -22172,24 +22204,6 @@
         },
         {
           "title": "Troubleshoot Active Directory",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
-              },
-              "title": "Active Directory Domain Services overview",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/deploy-manage-active-directory-domain-services-domain-controllers",
-              "why": "Explains what Active Directory Domain Services is and what it does, the base concept for all the group's tasks.",
-              "evidence": "Active Directory Domain Services overview",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-active-directory/restore-objects-from-ad-recycle-bin",
@@ -25228,6 +25242,12 @@
       "path": "/windows-server/identity/ad-cs/create-domain-user-account-ndes-service-account",
       "reason": "Service account for the NDES role of AD CS, a role outside the AZ-802 Windows Server scope.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "deploy-and-manage-ad-ds/create-and-manage-ad-ds-security-principals/select-and-manage-service-accounts",
+      "path": "/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "deploy-and-manage-ad-ds/create-and-manage-ad-ds-security-principals/select-and-manage-service-accounts",
@@ -28963,6 +28983,12 @@
     },
     {
       "taskKey": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/implement-and-configure-dfs",
+      "path": "/windows-server/storage/dfs-replication/dfsr-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-storage-and-file-services/configure-and-manage-windows-server-file-shares/implement-and-configure-dfs",
       "path": "/windows-server/storage/dfs-replication/migrate-sysvol-to-dfsr",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
@@ -30001,6 +30027,12 @@
     },
     {
       "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-availability-sets-and-zones",
+      "path": "/azure/virtual-machines/move-virtual-machines-regional-zonal-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-availability-sets-and-zones",
       "path": "/azure/well-architected/design-guides/regions-availability-zones",
       "reason": "Neighbouring task, other product, generic or legacy page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -30376,6 +30408,12 @@
       "path": "/azure/virtual-machines/disks-benchmarks",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-storage-for-windows-server-vms-in-azure",
+      "path": "/azure/virtual-machines/faq-for-disks",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-virtual-machines/manage-windows-server-vms-in-azure/manage-storage-for-windows-server-vms-in-azure",
@@ -32788,6 +32826,12 @@
       "path": "/windows-server/administration/windows-server-update-services/deploy/1-install-the-wsus-server-role",
       "reason": "Installing the WSUS server role is an on-premises update product, not Azure Update Manager.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/monitor-by-using-windows-server-tools-and-azure-services/@foundations",
+      "path": "/azure/azure-monitor",
+      "reason": "The home page of the Azure Monitor documentation, a list of links. The overview of Azure Monitor takes its place.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/monitor-by-using-windows-server-tools-and-azure-services/@foundations",
@@ -38569,6 +38613,12 @@
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-disk-encryption-issues",
+      "path": "/azure/virtual-machines/windows/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-disk-encryption-issues",
       "path": "/azure/virtual-machines/windows/disk-encryption-overview-aad",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
@@ -43027,6 +43077,12 @@
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-storage-issues",
+      "path": "/troubleshoot/windows-server/backup-and-storage/guid-partitioning-table-disk-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-storage-issues",
       "path": "/troubleshoot/windows-server/backup-and-storage/logs-multiple-events-specify-event-id-640",
       "reason": "Neighbouring task, other product, generic or legacy page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -44299,6 +44355,12 @@
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
+      "path": "/troubleshoot/windows-client/installing-updates-features-roles/automatic-updates-cannot-download-updates-event-16",
+      "reason": "A troubleshooting article for one event ID on Windows client.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
       "path": "/troubleshoot/windows-client/installing-updates-features-roles/command-line-switches-deploy-update-packages",
       "reason": "Neighbouring task, other product, generic or legacy page; not a teaching step for this task.",
       "at": "2026-11-05"
@@ -44320,6 +44382,12 @@
       "path": "/troubleshoot/windows-client/installing-updates-features-roles/error-0x8007000e-0x800705aa-insufficient-virtual-memory",
       "reason": "Dropped on review: single KB, client, legacy, other-product or niche page.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
+      "path": "/troubleshoot/windows-client/installing-updates-features-roles/error-0x8024402c-installing-update-feature-on-demand",
+      "reason": "A troubleshooting article for one error code on Windows client.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
@@ -46840,6 +46908,12 @@
       "path": "/windows-server/manage/system-insights/adding-and-developing-capabilities",
       "reason": "Developing System Insights capabilities for developers; not Windows Update.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
+      "path": "/windows-server/manage/windows-admin-center/azure/azure-update-management",
+      "reason": "Uses Update Management of Azure Automation, which Azure Update Manager has replaced.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
@@ -49387,6 +49461,12 @@
     },
     {
       "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "path": "/azure/defender-for-cloud/faq-defender-for-servers",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
       "path": "/azure/defender-for-cloud/faq-defender-for-storage",
       "reason": "Defender for Storage, a different plan.",
       "at": "2026-11-05"
@@ -49495,6 +49575,12 @@
     },
     {
       "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "path": "/azure/defender-for-cloud/migrate-file-integrity-monitoring",
+      "reason": "Only moves rules from the earlier version of file integrity monitoring; the course has the current one.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
       "path": "/azure/defender-for-cloud/on-demand-malware-scanning",
       "reason": "Defender for Storage, a different plan.",
       "at": "2026-11-05"
@@ -49570,6 +49656,12 @@
       "path": "/azure/defender-for-cloud/posture-for-serverless-containers",
       "reason": "Serverless containers, a different area.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
+      "path": "/azure/defender-for-cloud/prepare-deprecation-log-analytics-mma-agent",
+      "reason": "The Log Analytics agent retired in November 2024.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "secure-windows-server-infrastructure/secure-windows-server-operating-system/configure-and-manage-defender-for-servers",
@@ -49834,18 +49926,6 @@
       "path": "/azure/osconfig/server2025machineconfigdoc",
       "reason": "Neighbouring task, other product, generic or legacy page; not a teaching step for this task.",
       "at": "2026-11-05"
-    },
-    {
-      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
-      "path": "/troubleshoot/windows-client/installing-updates-features-roles/automatic-updates-cannot-download-updates-event-16",
-      "reason": "A troubleshooting article for one event ID on Windows client.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "monitor-and-troubleshoot-windows-server-environments/troubleshoot-windows-server-issues/troubleshoot-windows-update",
-      "path": "/troubleshoot/windows-client/installing-updates-features-roles/error-0x8024402c-installing-update-feature-on-demand",
-      "reason": "A troubleshooting article for one error code on Windows client.",
-      "at": "2026-11-14"
     }
   ]
 }

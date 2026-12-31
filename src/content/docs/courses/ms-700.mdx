@@ -5,7 +5,7 @@ description: "Follow a structured MS-700 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MS-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-700?WT.mc_id=studentamb_165290) (October 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MS-700 labs page](/certs/labs/microsoft365/ms-700/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MS-700 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-700?WT.mc_id=studentamb_165290) (October 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Some skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MS-700 labs page](/certs/labs/microsoft365/ms-700/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [MS-700 Study Materials](/certs/microsoft365/ms-700/) page.
 :::
@@ -15,8 +15,6 @@ The course follows the approach of [How to Prepare for Role-Based Exams](/certs/
 As a Microsoft Teams administrator, you plan, implement, manage, and maintain internal and external collaboration and communication solutions using Teams.
 
 You're responsible for configuring and managing teams, channels, chat, apps, events, and calling.
-
-As a candidate for this exam, you should have a working knowledge of how Teams integrates into Microsoft 365 services.
 
 ### You collaborate with owners of other areas, including
 
@@ -28,6 +26,8 @@ As a candidate for this exam, you should have a working knowledge of how Teams i
 - Compliance
 - Devices
 - Networking
+
+As a candidate for this exam, you should have a working knowledge of how Teams integrates into Microsoft 365 services.
 
 ## Configure and manage a Teams environment (40–45%)
 
@@ -41,16 +41,21 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Explore Microsoft Teams" href="https://learn.microsoft.com/training/modules/explore-teams?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Teams meetings and calling" href="https://learn.microsoft.com/training/modules/introduction-teams-meetings-calling?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to collaborating with Microsoft Teams" href="https://learn.microsoft.com/training/modules/introduction-to-collaborating-microsoft-teams?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
 #### Calculate network bandwidth capacity for Teams voice, video, meetings, and events
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use the Network planner for Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/network-planner?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Prepare your organization's network for Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/prepare-network?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Analyze network impact by using Teams Network planner
 
@@ -74,6 +79,12 @@ The Microsoft Learn module "Plan and configure network settings for Microsoft Te
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Monitor your Microsoft Teams environment" href="https://learn.microsoft.com/training/modules/monitor-your-microsoft-teams-environment?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Assessing Microsoft 365 network connectivity" href="https://learn.microsoft.com/microsoft-365/networking/assessing-network-connectivity?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft 365 network connectivity test tool" href="https://learn.microsoft.com/microsoft-365/networking/office-365-network-mac-perf-onboarding-tool?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -165,9 +176,14 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Identify where Teams stores content
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Location of data in Microsoft Teams - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/privacy/location-of-data-in-teams?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Teams and SharePoint integration - SharePoint in Microsoft 365" href="https://learn.microsoft.com/sharepoint/teams-connected-sites?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Plan and manage update policies
 
@@ -327,23 +343,16 @@ The Microsoft Learn module "Manage access for external users" also covers this t
 
 #### Configure a multitenant organization (MTO)
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
-
-### Manage Teams clients and devices
-
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
 <Tabs>
-  <TabItem label="Learning">
+  <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Introduction to collaborating with Microsoft Teams" href="https://learn.microsoft.com/training/modules/introduction-to-collaborating-microsoft-teams?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Plan for multitenant organizations in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/tenant/plan-multi-tenant-org-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up a multitenant org in Microsoft 365" href="https://learn.microsoft.com/microsoft-365/tenant/set-up-multi-tenant-org?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
+
+### Manage Teams clients and devices
 
 #### Identify licensing requirements for Teams Phone accounts and resource accounts
 
@@ -373,7 +382,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Microsoft Teams Rooms licenses" href="https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Teams add-on licenses - Microsoft Docs" href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Teams add-on licenses - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -388,7 +397,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage your devices in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/devices/device-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Inventory management for resource accounts and devices in Teams Rooms Pro Management portal - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/inventory?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -406,12 +415,11 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Create and configure resource accounts for rooms and shared Teams devices" href="https://learn.microsoft.com/microsoftteams/rooms/create-resource-account?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to create and configure resource accounts for Teams Rooms and panels - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/create-resource-account?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Transitioning Teams Android device management from Teams admin center to the Teams Rooms Pro Management portal" href="https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up Coordinated Meetings with Microsoft Teams Rooms on Windows and Surface Hub" href="https://learn.microsoft.com/microsoftteams/rooms/coordinated-meetings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Microsoft Teams Rooms" href="https://learn.microsoft.com/microsoftteams/rooms/rooms-manage?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up coordinated meetings between multiple Microsoft Teams Rooms - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/coordinated-meetings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Teams Rooms Pro management - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Plan for Microsoft Teams Rooms" href="https://learn.microsoft.com/microsoftteams/rooms/rooms-plan?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Teams Rooms Pro Management" href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -518,9 +526,15 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Create and manage frontline teams and experiences
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Deploy frontline teams with flexible membership" href="https://learn.microsoft.com/microsoft-365/frontline/deploy-flexible-membership-teams-at-scale?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Deploy frontline static teams at scale with PowerShell for frontline workers" href="https://learn.microsoft.com/microsoft-365/frontline/deploy-teams-at-scale?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to find the best frontline team solution for your organization" href="https://learn.microsoft.com/microsoft-365/frontline/frontline-team-options?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Manage channels and chats
 
@@ -631,6 +645,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Introduction to delivering virtual events using Microsoft Teams and Microsoft 365" href="https://learn.microsoft.com/training/modules/m365-introduction-deliver-virtual-events-using-microsoft-teams?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to Teams meetings and calling" href="https://learn.microsoft.com/training/modules/introduction-teams-meetings-calling?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -711,7 +726,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage phone numbers for your organization in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/getting-phone-numbers-for-your-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Get Microsoft Calling Plan telephone numbers for your organization - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/getting-phone-numbers-for-your-users?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -731,7 +746,7 @@ The Microsoft Learn module "Plan for Microsoft Teams Phone" also covers this tas
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Set up Cloud Voicemail - Microsoft Docs" href="https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up Cloud Voicemail - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -745,7 +760,7 @@ The Microsoft Learn module "Configure auto attendants and call queues" also cove
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Set up Auto attendant and Call queue authorized users" href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Setup - Authorized Users - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -762,7 +777,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage voice and calling policies in Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/settings-policies-reference?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Teams settings and policies reference - Microsoft Teams" href="https://learn.microsoft.com/microsoftteams/settings-policies-reference?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -863,9 +878,13 @@ The Microsoft Learn module "Troubleshoot audio, video, and client issues" also c
 
 #### Troubleshoot Microsoft 365 Copilot and AI experiences in Teams
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Microsoft Copilot service plan diagnostic tool and service plans" href="https://learn.microsoft.com/copilot/implement/copilot-service-diagnostic-tool?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Troubleshoot issues with joining meetings and accessing features in meetings
 

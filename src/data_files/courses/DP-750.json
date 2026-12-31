@@ -3,12 +3,11 @@
   "code": "DP-750",
   "name": "Implementing Data Engineering Solutions Using Azure Databricks",
   "inputs": {
-    "guideHash": "235e3f6915546f34e40fd595889765ebd30a2368f2e317e1c3c64363ae8659b8",
-    "guideAsOf": "March 11, 2026",
+    "guideAsOf": "October 19, 2026",
     "guideVersion": {
-      "n": 2,
-      "asOf": "2026-03-11",
-      "firstSeen": "2026-10-29"
+      "n": 1,
+      "asOf": "2026-10-19",
+      "firstSeen": "2026-10-15"
     },
     "scopeFingerprint": "d95f52a32f2e85ba2e879bcf43de3997c41ab2fd",
     "scope": {
@@ -110,7 +109,7 @@
         "8dafa0ed1ddcf1315db3f154b841e469dbe245cf"
       ]
     ],
-    "builtAt": "2026-11-04"
+    "builtAt": "2026-12-25"
   },
   "audience": {
     "intro": [
@@ -122,6 +121,7 @@
       {
         "lead": "Your responsibilities for this role include",
         "kind": "role",
+        "after": 2,
         "items": [
           {
             "text": "Setting up and configuring an Azure Databricks environment."
@@ -163,6 +163,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/databricks/introduction"
+              },
+              "title": "What is Azure Databricks? - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Azure Databricks is, the product of the exam.",
+              "evidence": "Learn what the Azure Databricks Data + AI Platform is",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -409,6 +424,37 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/databricks/data-governance/unity-catalog"
+              },
+              "title": "What is Unity Catalog? - Azure Databricks",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/explore-azure-databricks",
+              "why": "Explains what Unity Catalog is, in which this group creates objects.",
+              "evidence": "perform unified data governance for data and AI assets",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/databricks/catalogs"
+              },
+              "title": "What are catalogs in Azure Databricks? - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains catalogs, which this group creates and organizes.",
+              "evidence": "Learn about catalogs in Azure Databricks and how they work in Unity Catalog.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/databricks/catalog-explorer"
               },
               "title": "What is Catalog Explorer? - Azure Databricks",
@@ -419,6 +465,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/databricks/volumes"
+              },
+              "title": "What are Unity Catalog volumes? - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains volumes, which this group creates and organizes.",
+              "evidence": "Learn how Unity Catalog volumes govern access to non-tabular data",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -934,6 +995,62 @@
               "key": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/implement-data-definition-language-ddl-operations-on-managed",
               "text": "Implement data definition language (DDL) operations on managed and external tables",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/data-governance/unity-catalog/managed-versus-external"
+                  },
+                  "title": "Managed versus external assets in Unity Catalog - Azure Databricks",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about managed and external tables and volumes in Unity Catalog, including the key differences and when to use each.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-alter-table"
+                  },
+                  "title": "ALTER TABLE - Azure Databricks - Databricks SQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Change the schema, properties, or partitions of a table, or convert external and foreign tables to managed tables, with ALTER TABLE.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/tables/external"
+                  },
+                  "title": "Work with external tables - Azure Databricks",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can create external tables using SQL commands or DataFrame write operations.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/tables/managed"
+                  },
+                  "title": "Unity Catalog managed tables for Delta Lake and Apache Iceberg - Azure Databricks",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You need certain privileges to create, update, delete, or query managed tables.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -1718,6 +1835,36 @@
             },
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/databricks/delta"
+              },
+              "title": "What is Delta Lake in Azure Databricks? - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Delta Lake is, the format behind the tables that this group models.",
+              "evidence": "Delta Lake is the default open-source storage format for all Azure Databricks tables",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/databricks/lakehouse/acid"
+              },
+              "title": "What are ACID guarantees on Azure Databricks? - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what the ACID guarantees of Delta tables mean, for the tables that this group models.",
+              "evidence": "Learn about the ACID transaction guarantees between reads and writes on Azure Databricks",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/explore-fundamentals-stream-processing"
               },
@@ -1967,7 +2114,7 @@
             },
             {
               "key": "prepare-and-process-data/design-and-implement-data-modeling-in-unity-catalog/design-and-implement-a-clustering-strategy-including-liquid",
-              "text": "Design and implement a clustering strategy, including liquid clustering, Z-ordering, and deletion vectors",
+              "text": "Design and implement a clustering strategy, including liquid clustering and Z-ordering",
               "picks": [
                 {
                   "target": {
@@ -2001,38 +2148,6 @@
         },
         {
           "title": "Ingest data into Unity Catalog",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/catalogs"
-              },
-              "title": "What are catalogs in Azure Databricks? - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It teaches what catalogs are in Unity Catalog, the top level of the tables that ingestion writes to.",
-              "evidence": "Learn about catalogs in Azure Databricks and how they work in Unity Catalog.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/volumes"
-              },
-              "title": "What are Unity Catalog volumes? - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "It explains how volumes govern non-tabular files, the file-based source that ingestion reads from.",
-              "evidence": "Learn how Unity Catalog volumes govern access to non-tabular data",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "prepare-and-process-data/ingest-data-into-unity-catalog/ingest-data-by-using-lakeflow-connect-including-batch-and-st",
@@ -2287,6 +2402,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/sql/language-manual/sql-ref-datatype-rules"
+                  },
+                  "title": "SQL data type rules - Azure Databricks - Databricks SQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The rules Azure Databricks uses to resolve conflicts among data types, including precedence and implicit casting, in Databricks SQL and Databricks Runtime.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/databricks/sql/language-manual/sql-ref-datatypes"
+                  },
+                  "title": "Data types - Azure Databricks - Databricks SQL",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The SQL data types supported by Databricks SQL and Databricks Runtime, with their value ranges, literals, and usage.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/implement-manage-data-quality-constraints-unity-catalog"
                   },
@@ -2463,24 +2606,6 @@
         },
         {
           "title": "Implement and manage data quality constraints in Unity Catalog",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/data-governance/unity-catalog"
-              },
-              "title": "What is Unity Catalog? - Azure Databricks",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/explore-azure-databricks",
-              "why": "Introduces Unity Catalog, the governance layer in which the group's constraints are defined.",
-              "evidence": "perform unified data governance for data and AI assets",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "prepare-and-process-data/implement-and-manage-data-quality-constraints-in-unity-catal/implement-validation-checks-including-nullability-data-cardi",
@@ -2601,6 +2726,36 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/databricks/ldp/concepts/pipelines"
+              },
+              "title": "What are pipelines? - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what pipelines are, which this group designs.",
+              "evidence": "A pipeline is the unit of development and execution in Lakeflow pipelines",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/databricks/ldp/concepts"
+              },
+              "title": "Pipeline concepts - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Defines Lakeflow pipelines as a declarative framework with flows, streaming tables and materialized views, the vocabulary of the group.",
+              "evidence": "Lakeflow pipelines are a declarative framework for batch and streaming pipelines",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/databricks/lakehouse"
               },
               "title": "What is a data lakehouse? - Azure Databricks",
@@ -2616,6 +2771,21 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/databricks/ldp/concepts/pipeline-mode"
+              },
+              "title": "Triggered vs. continuous pipeline mode - Azure Databricks",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains triggered and continuous pipelines, between which this group decides.",
+              "evidence": "Compare triggered and continuous pipeline modes in Lakeflow pipelines",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/databricks/ldp"
               },
               "title": "Spark Declarative Pipelines on Lakeflow - Azure Databricks",
@@ -2623,21 +2793,6 @@
               "source": "P4",
               "why": "Introduces Lakeflow Spark Declarative Pipelines as a framework for batch and streaming pipelines, the concept the group's tasks build on.",
               "evidence": "provide a framework for building batch and streaming data pipelines in SQL and Python",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/ldp/concepts"
-              },
-              "title": "Pipeline concepts - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Defines Lakeflow pipelines as a declarative framework with flows, streaming tables and materialized views, the vocabulary of the group.",
-              "evidence": "Lakeflow pipelines are a declarative framework for batch and streaming pipelines",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -3189,21 +3344,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/ldp/concepts/pipeline-mode"
-              },
-              "title": "Triggered vs. continuous pipeline mode - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches triggered versus continuous execution, the concept behind job and pipeline triggers and restarts.",
-              "evidence": "Compare triggered and continuous pipeline modes in Lakeflow pipelines",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -3480,38 +3620,6 @@
         },
         {
           "title": "Implement development lifecycle processes in Azure Databricks",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/introduction"
-              },
-              "title": "What is Azure Databricks? - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what the Azure Databricks platform is, the starting concept for the group.",
-              "evidence": "Learn what the Azure Databricks Data + AI Platform is",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/ldp/concepts/pipelines"
-              },
-              "title": "What are pipelines? - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the pipeline as the unit of development and execution, a concept the bundle tasks rely on.",
-              "evidence": "A pipeline is the unit of development and execution in Lakeflow pipelines",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/apply-version-control-best-practices-using-git",
@@ -3573,8 +3681,8 @@
               ]
             },
             {
-              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
-              "text": "Configure and package Databricks Asset Bundles",
+              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
+              "text": "Configure and package Declarative Automation Bundles",
               "picks": [],
               "overlaps": [
                 {
@@ -3585,8 +3693,8 @@
               ]
             },
             {
-              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-azure-databricks-command-line-i",
-              "text": "Deploy a bundle by using the Azure Databricks command-line interface (CLI)",
+              "key": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-databricks-cli",
+              "text": "Deploy a bundle by using the Databricks CLI",
               "picks": [
                 {
                   "target": {
@@ -3644,36 +3752,6 @@
         {
           "title": "Monitor, troubleshoot, and optimize workloads in Azure Databricks",
           "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/delta"
-              },
-              "title": "What is Delta Lake in Azure Databricks? - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Delta Lake, the default storage format whose tables the optimize tasks act on.",
-              "evidence": "Delta Lake is the default open-source storage format for all Azure Databricks tables",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/databricks/lakehouse/acid"
-              },
-              "title": "What are ACID guarantees on Azure Databricks? - Azure Databricks",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the ACID guarantees on Delta tables, a concept the table optimization tasks depend on.",
-              "evidence": "Learn about the ACID transaction guarantees between reads and writes on Azure Databricks",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -3967,31 +4045,31 @@
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
       "path": "/azure/databricks/machine-learning/ai-runtime/monitor-deploy/configure-bundle-tasks",
       "reason": "Bundle tasks for AI Runtime GPU training are a specialty outside this group.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
       "path": "/azure/databricks/oltp/projects/dabs-typical-project",
       "reason": "A Lakebase project example is a different product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-databricks-asset-bundles",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/configure-and-package-declarative-automation-bundles",
       "path": "/azure/databricks/oltp/update-to-autoscaling-dabs",
       "reason": "Updating a bundle for Lakebase Autoscaling resources is a different product area.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-azure-databricks-command-line-i",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-databricks-cli",
       "path": "/azure/databricks/admin/workspace/azure-cli",
       "reason": "Deploying a workspace with the Azure CLI is an administrator task, not deploying a bundle.",
       "at": "2026-11-04"
     },
     {
-      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-azure-databricks-command-line-i",
+      "taskKey": "deploy-and-maintain-data-pipelines-and-workloads/implement-development-lifecycle-processes-in-azure-databrick/deploy-a-bundle-by-using-the-databricks-cli",
       "path": "/azure/databricks/dev-tools/databricks-sql-cli",
       "reason": "The SQL CLI runs queries on SQL warehouses and is not a bundle deployment tool.",
       "at": "2026-11-04"

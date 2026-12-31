@@ -2,17 +2,17 @@ name: Learn URL Check
 
 # Checks every learn.microsoft.com URL in this repo against mscerts/learnsync and
 # opens an issue for links that no longer work. It must run AFTER learnsync has
-# synced. GitHub starts learnsync's scheduled runs 6-8 hours after their cron
-# time (learn catalog Mon 07:00 UTC, docs catalog Mon 08:00 UTC, docs job limit
-# 120 min), so this runs the next morning and the script also waits while a
+# synced. GitHub starts learnsync's scheduled runs hours after their cron time
+# (Monday and Thursday, learn catalog 07:17 UTC, docs catalog 07:43 UTC, docs job
+# limit 120 min), so this runs the next morning and the script also waits while a
 # learnsync sync is queued or running (up to 150 minutes), or up to 30 minutes
 # for a late-starting one when learnsync's data/status.json heartbeat does not yet
-# show both syncs finished this week; it does not wait for a sync whose latest
+# show both syncs of the day before; it does not wait for a sync whose latest
 # run already failed, because nothing will refresh the data. learnsync can trigger this
 # workflow right after a sync with a repository_dispatch event of type
 # "learnsync-synced". That needs the repository secret HUB_DISPATCH_TOKEN in
 # learnsync, which is optional: without it this workflow simply runs on its own
-# Tuesday schedule below, and nothing else depends on the secret.
+# schedule below, and nothing else depends on the secret.
 #
 # When learnsync stops syncing, this workflow says so. After the wait, the check
 # step judges the data it is about to use (a Learn or docs heartbeat older than
@@ -30,23 +30,19 @@ name: Learn URL Check
 #            change files (data/changes/removed.json and moved.json) through a
 #            sparse checkout, so the multi-MB caches are never downloaded. Reports
 #            what learnsync has recorded as removed or moved.
-#   cache    the monthly FULL AUDIT: the scheduled run on day 1-7 of the month
-#            (the first Tuesday), a later scheduled run when no full audit is on
-#            record (the tracker's lastFullAudit is empty: the first scheduled run) or
-#            the last one is more than 35 days old, so a dropped or failed
-#            first-Tuesday run is made up at the next scheduled run, or any manual run
-#            with full_audit enabled. A full audit that fails records nothing, so the
-#            next scheduled run does it again: one that keeps failing fails every
-#            Tuesday until it passes. Clones all of learnsync and validates every URL
-#            against the complete caches, which also covers what the change files
+#   cache    the monthly FULL AUDIT: the first scheduled run of a month that has
+#            none on record in the tracker's lastFullAudit (one that was dropped or
+#            failed records nothing, so the next scheduled run does it), or any manual
+#            run with full_audit enabled. Clones all of learnsync and validates every
+#            URL against the complete caches, which also covers what the change files
 #            never list (shows, collections, practice assessments, legacy
 #            /certifications/ paths, credentials support pages, typos, brand-new
 #            pages).
-# The day-of-month and the age rule are computed in that step (the script's
-# chooseCheckSource), not in the cron expression.
+# That rule is computed in that step (the script's chooseCheckSource), not in the
+# cron expression.
 on:
   schedule:
-    - cron: "0 6 * * 2" # Tuesday 06:00 UTC, after Monday's learnsync runs
+    - cron: "0 6 * * 2,5" # Tuesday and Friday 06:00 UTC, the day after learnsync's runs
   workflow_dispatch:
     inputs:
       dry_run:
@@ -58,7 +54,7 @@ on:
         type: boolean
         default: false
       full_audit:
-        description: "Full audit: validate every URL against the complete learnsync caches instead of the change files (this runs monthly on the first Tuesday anyway)"
+        description: "Full audit: validate every URL against the complete learnsync caches instead of the change files (the first scheduled run of each month does this anyway)"
         type: boolean
         default: false
   repository_dispatch:
@@ -91,7 +87,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -142,7 +138,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -189,12 +185,20 @@ jobs:
           exit 1
 
       - name: Create issue if the check failed
+        # ONE issue with a stable title for a failing check: a comment for every
+        # further failed run, closed by the next healthy run.
         # A report-only dispatch (dry_run) touches no issue, so a failing one opens no failure
         # issue either (inputs.dry_run is empty on schedule and repository_dispatch runs).
         # failure() is also true when the check job, an ancestor of this one, failed.
         if: failure() && (needs.check.outputs.check_failed == 'true' || steps.publish.outputs.check_failed == 'true') && !inputs.dry_run
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
-        with:
-          title: "Learn URL Check Failed — ${{ github.run_id }}"
-          content-filepath: /tmp/learn-url-check-error.md
-          labels: bug
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs raise --title "Learn URL Check Failed" --label bug --file /tmp/learn-url-check-error.md
+
+      - name: Close the failure issue once the check runs again
+        if: needs.check.outputs.check_failed == 'false' && steps.publish.outputs.check_failed == 'false' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "Learn URL Check Failed" --label bug --comment "The Learn URL Check ran normally again. Closing this issue."

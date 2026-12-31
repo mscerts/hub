@@ -209,7 +209,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-05",
-      "title": "Environment variables for Power Platform overview"
+      "title": "Use environment variables in Power Platform solutions - Power Apps"
     },
     {
       "task": "create-a-foundation-for-intelligent-applications/design-microsoft-power-platform-solutions-by-using-ai-enable/@foundations",
@@ -448,7 +448,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-05",
-      "title": "Use Power Fx in commanding"
+      "title": "Use Power Fx with commands with Power Apps - Power Apps"
     },
     {
       "task": "create-intelligent-applications/create-model-driven-apps/configure-access-to-forms-and-views-for-model-driven-apps",
@@ -515,7 +515,303 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "create-intelligent-applications/create-model-driven-apps/create-generative-pages-by-using-natural-language",
+      "target": "/power-apps/maker/model-driven-apps/generative-pages",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use natural language to create an AI-generative page in a model-driven app.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Generate a page using natural language with model-driven apps in Power Apps - Power Apps"
+    },
+    {
+      "task": "create-intelligent-applications/create-canvas-apps/test-canvas-apps-including-using-monitor",
+      "target": "/power-apps/maker/canvas-apps/test-studio",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Describes Test Studio with overview, terminology, best practices, and limitations.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Test Studio - Power Apps"
+    },
+    {
+      "task": "create-intelligent-applications/create-canvas-apps/test-canvas-apps-including-using-monitor",
+      "target": "/power-apps/maker/monitor-canvasapps",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about debugging canvas apps by using Live monitor.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Debugging canvas apps with Live monitor - Power Apps"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/implement-flow-control-with-conditions-and-loops",
+      "target": "/power-automate/add-condition",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Specify that a cloud flow performs one or more tasks only if a condition is true.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Add a condition to a cloud flow in Power Automate - Power Automate"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/implement-flow-control-with-conditions-and-loops",
+      "target": "/power-automate/apply-to-each",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use Power Automate to loop through an array of items to check multiple conditions and take actions based on those conditions.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use the Apply to each action to process a list of items periodically - Power Automate"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/implement-flow-control-with-conditions-and-loops",
+      "target": "/power-automate/use-expressions-in-conditions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use expressions such as 'and', 'or', 'empty', 'less', and 'greater' in Power Automate Conditions.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use expressions in conditions in Power Automate - Power Automate"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/customize-prompt-settings-including-models",
+      "target": "/microsoft-copilot-studio/prompt-model-settings",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to change model versions and settings in the prompt builder to optimize the performance and behavior of your Microsoft Copilot Studio agents.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Change the model version and settings - Microsoft Copilot Studio"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/consume-an-ai-model-in-apps",
+      "target": "/ai-builder/powerfx-in-powerapps",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to add more powerful and flexible integrations of AI models into your Power App.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use AI Builder models in Power Apps - AI Builder"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/consume-an-ai-model-in-apps",
+      "target": "/ai-builder/use-in-powerapps-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Provides an overview of the AI Builder components that are available to use with canvas and model-driven apps in Power Apps.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Overview of AI Builder in Power Apps - AI Builder"
+    },
+    {
+      "task": "create-intelligent-applications/create-model-driven-apps/@foundations",
+      "target": "/power-apps/maker",
+      "decision": "reject",
+      "reason": "The home page of the Power Apps documentation for makers, a list of links.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "create-intelligent-applications/create-model-driven-apps/@foundations",
+      "target": "/training/modules/get-started-with-model-driven-apps-in-powerapps",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces model-driven apps, which this group creates.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "create-a-foundation-for-intelligent-applications/build-data-models/@foundations",
+      "target": "/training/modules/describe-microsoft-dataverse",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes what Microsoft Dataverse is, the base of the data models in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/@foundations",
+      "target": "/training/modules/power-automate-architecture",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Power Automate works, the base of the cloud flows in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/@foundations",
+      "target": "/training/modules/fundamentals-machine-learning",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the kinds of machine learning models, the base of the AI models in AI Hub.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-prompts-and-models-in-ai-hub/@foundations",
+      "target": "/training/modules/create-prompts-for-generative-ai-training-tools",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches how to write effective prompts, the base of the prompts that this group builds.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "create-a-foundation-for-intelligent-applications/design-microsoft-power-platform-solutions-by-using-ai-enable/recommend-environment-types",
+      "target": "/power-platform/guidance/adoption/environment-strategy",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The following table describes the types of environments you can create, their characteristics, and their intended uses.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Develop a tenant environment strategy to adopt Power Platform at scale - Power Platform"
+    },
+    {
+      "task": "create-a-foundation-for-intelligent-applications/build-data-models/configure-prompt-columns",
+      "target": "/power-apps/maker/data-platform/prompt-column",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Understand how to create, manage, and use prompt columns with Power Apps and Dataverse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Prompt columns in Microsoft Dataverse - Power Apps"
+    },
+    {
+      "task": "create-intelligent-applications/create-canvas-apps/create-a-copilot-studio-agent-from-a-canvas-app",
+      "target": "/power-apps/maker/canvas-apps/add-custom-copilot",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Add a custom Copilot created in Microsoft Copilot Studio and enable it for your canvas app.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Add a custom Copilot to a canvas app - Power Apps"
+    },
+    {
+      "task": "create-intelligent-applications/create-canvas-apps/create-a-copilot-studio-agent-from-a-canvas-app",
+      "target": "/power-apps/maker/canvas-apps/agent-builder",
+      "decision": "accept",
+      "class": "core",
+      "reason": "How to create an agent to help automate business processes in a canvas app using agent builder.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Automate your business processes with agent builder in a canvas app - Power Apps"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/evaluate-and-recommend-connectors",
+      "target": "/connectors/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Get an overview of Power Platform connectors, including the Microsoft products you can use them in.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Connectors overview"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/evaluate-and-recommend-connectors",
+      "target": "/power-apps/maker/canvas-apps/connections-list",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Overview of all the available connections that you can use to build canvas apps.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Overview of connectors for canvas apps - Power Apps"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/manage-approvals-by-using-cloud-flows",
+      "target": "/power-automate/get-started-approvals",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the permissions and general details about Power Automate approvals.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Get started with Power Automate approvals - Power Automate"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/manage-approvals-by-using-cloud-flows",
+      "target": "/power-automate/modern-approvals",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to automate approval workflows that integrate with SharePoint, Dynamics CRM, Salesforce, OneDrive for work or school, Zendesk, or WordPress.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create and test an approval workflow with Power Automate - Power Automate"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/configure-cloud-flow-actions",
+      "target": "/power-automate/multi-step-logic-flow",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Expand a cloud flow to include an advanced option, such as how to add collaboration comments to actions and triggers, set email to high priority, and add another action for the same event.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Move, delete, and add options to actions in a cloud flow - Power Automate"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/create-cloud-flows/configure-cloud-flow-actions",
+      "target": "/power-automate/scopes",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use scope control actions to group related actions together in Power Automate cloud flows for better organization and error handling.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Use scopes to organize actions in cloud flows - Power Automate"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/implement-business-and-process-logic/evaluate-use-cases-for-business-logic",
+      "target": "/power-apps/maker/canvas-apps/app-business-logic",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In this article, you find an overview of the key methods and offer guidance to help determine the most suitable approach building business logic for Power Apps.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Build business logic - Power Apps"
+    },
+    {
+      "task": "build-business-application-logic-and-automation/implement-business-and-process-logic/evaluate-use-cases-for-business-logic",
+      "target": "/power-apps/maker/data-platform/processes",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the different types of business logic you can use in your app",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Apply business logic in Microsoft Dataverse - Power Apps"
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/power-pages-studio",
+      "reason": "The study guide has no skill on Power Pages sites.",
+      "at": "2026-12-29"
+    }
+  ]
 }

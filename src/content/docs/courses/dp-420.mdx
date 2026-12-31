@@ -2,10 +2,10 @@
 title: DP-420 Study Guide Course
 description: "Follow a structured DP-420 course organized by study guide task, with Microsoft Learn training and documentation for Building AI Applications with Azure Cosmos DB."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-420 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-420?WT.mc_id=studentamb_165290) (October 6, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-420 labs page](/certs/labs/azure/dp-420/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-420 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-420?WT.mc_id=studentamb_165290) (October 6, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-420 labs page](/certs/labs/azure/dp-420/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [DP-420 Study Materials](/certs/azure/dp-420/) page.
 :::
@@ -13,10 +13,6 @@ The course follows the approach of [How to Prepare for Role-Based Exams](/certs/
 ## Audience profile
 
 As an Azure Cosmos DB Developer Associate, you design, build, and optimize cost effective high-performance scalable applications that use Azure Cosmos DB including system of record for agent memory, conversation state, retrieval indexes, grounding data, and application data.
-
-In this role, you collaborate with AI engineers, application developers, solution architects, data engineers, and security professionals to design and implement cost effective high-performance scalable applications.
-
-You should have experience developing applications by using C# or Python. You should be familiar with Azure services, generative AI concepts, retrieval-based systems, and application development practices.
 
 ### Your responsibilities include
 
@@ -27,6 +23,10 @@ You should have experience developing applications by using C# or Python. You sh
 - Building AI retrieval and RAG solutions
 - Designing and implementing agent memory systems
 - Integration of Azure Cosmos DB with Microsoft Fabric for analytical querying and operational insights
+
+In this role, you collaborate with AI engineers, application developers, solution architects, data engineers, and security professionals to design and implement cost effective high-performance scalable applications.
+
+You should have experience developing applications by using C# or Python. You should be familiar with Azure services, generative AI concepts, retrieval-based systems, and application development practices.
 
 ## Design and develop database solutions (40–45%)
 
@@ -39,9 +39,15 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Explore Azure Cosmos DB for NoSQL" href="https://learn.microsoft.com/training/modules/explore-azure-cosmos-db-nosql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore fundamentals of Azure Cosmos DB" href="https://learn.microsoft.com/training/modules/explore-non-relational-data-stores-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore Azure Cosmos DB for NoSQL" href="https://learn.microsoft.com/training/modules/explore-azure-cosmos-db-nosql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Azure Cosmos DB for NoSQL" href="https://learn.microsoft.com/training/modules/introduction-to-azure-cosmos-db-sql-api?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Serverless Consumption-Based Account Type - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/serverless?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Unified AI Database - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -121,14 +127,18 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Create a Container Using JavaScript - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-javascript-create-container?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create Containers With Large Partition Key - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/large-partition-keys?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Define Unique Keys for a Container - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-define-unique-keys?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provision Throughput for Containers and Databases - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/set-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create an Account - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-create-account?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provision Autoscale Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-autoscale-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Azure Resource Manager Templates - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/samples-resource-manager-templates?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Soft Delete (Preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/soft-delete?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Provision Container Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-container-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Merge partitions (preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/merge?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (7)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Provision Throughput for Containers and Databases - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/set-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create an Account - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-create-account?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provision Autoscale Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-autoscale-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Azure Resource Manager Templates - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/samples-resource-manager-templates?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Soft Delete (Preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/soft-delete?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Provision Container Throughput - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/how-to-provision-container-throughput?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Merge partitions (preview) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/merge?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -410,7 +420,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Integrations for AI - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/gen-ai/integrations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of Indexing - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/index-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -434,18 +443,6 @@ The Microsoft Learn module "Implement AI-assisted development tools for Azure Co
 ## Secure, optimize, and deploy database solutions (30–35%)
 
 ### Implement database security controls
-
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Unified AI Database - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
 
 #### Configure authentication mechanisms
 
@@ -533,11 +530,9 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Same-account (in-account) restore for continuous backup - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/restore-in-account-continuous-backup-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Restore Azure Cosmos DB account using Azure portal - Azure Backup" href="https://learn.microsoft.com/azure/backup/backup-azure-cosmos-db-restore?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Auditing the Point in Time Restore Action for Continuous Backup Mode - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/audit-restore-continuous?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Frequently asked questions about continuous backup - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/continuous-backup-restore-frequently-asked-questions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Resource Model for the Point-in-Time Restore Feature. - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/continuous-backup-restore-resource-model?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Get the Latest Restorable Timestamp for Accounts With Continuous Backup Mode - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/get-latest-restore-timestamp?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Latest Restorable Timestamp Use Cases, Examples for an Container - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/latest-restore-timestamp-continuous-backup?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Frequently asked questions about continuous backup point-in-time restore in same account - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/restore-in-account-continuous-backup-frequently-asked-questions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Resource model for same account restore - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/restore-in-account-continuous-backup-resource-model?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -576,6 +571,18 @@ The Microsoft Learn module "Design multi-region availability and failover in Azu
 </Tabs>
 
 ### Optimize and remediate database performance
+
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Overview of Indexing - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/index-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Optimize query performance
 
@@ -676,7 +683,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Fleets Overview - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/fleet?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Serverless Consumption-Based Account Type - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/serverless?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -744,7 +750,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Use Full-Text Search - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/gen-ai/full-text-search?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Full Text Search FAQ - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/gen-ai/full-text-search-faq?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Full text search stopwords list - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/gen-ai/stopwords?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -871,6 +876,10 @@ The Microsoft Learn module "Design and implement agent memory stores in Azure Co
 
 #### Implement semantic memory
 
+:::note
+The Microsoft Learn documentation page "Agent Memory in Azure Cosmos DB for NoSQL - Azure Cosmos DB for NoSQL" also covers this task. It is listed once, under [Design durable memory stores](#design-durable-memory-stores).
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
@@ -897,7 +906,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Reverse extract, transform, & load (ETL) - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/reverse-extract-transform-load?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Fabric Mirrored Databases From Azure Cosmos DB - Microsoft Fabric" href="https://learn.microsoft.com/fabric/mirroring/azure-cosmos-db?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Analytics with Azure Synapse Link - Azure Cosmos DB" href="https://learn.microsoft.com/azure/cosmos-db/synapse-link?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Mirroring Limitations in Cosmos DB" href="https://learn.microsoft.com/fabric/database/cosmos-db/mirroring-limitations?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -939,7 +947,6 @@ The Microsoft Learn module "Implement operational analytics with Microsoft Fabri
       <LinkCard title="How to: Join mirrored Azure Cosmos DB data with other mirrored databases in Microsoft Fabric" href="https://learn.microsoft.com/fabric/mirroring/azure-cosmos-db-how-to-join-multiple?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Migrate from Azure Synapse Link to Azure Cosmos DB mirroring in Microsoft Fabric" href="https://learn.microsoft.com/fabric/mirroring/azure-cosmos-db-migrate-synapse-link?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Mirrored database operation logs" href="https://learn.microsoft.com/fabric/mirroring/monitor-logs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Frequently asked questions for Microsoft Fabric mirrored databases from Azure Cosmos DB - Microsoft Fabric" href="https://learn.microsoft.com/fabric/mirroring/azure-cosmos-db-faq?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Troubleshoot Microsoft Fabric mirrored databases from Azure Cosmos DB - Microsoft Fabric" href="https://learn.microsoft.com/fabric/mirroring/azure-cosmos-db-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Get Started with Mirroring in Fabric" href="https://learn.microsoft.com/fabric/mirroring/get-started-with-mirroring?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Troubleshoot Fabric Mirrored Databases" href="https://learn.microsoft.com/fabric/mirroring/troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>

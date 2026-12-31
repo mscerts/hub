@@ -15,6 +15,8 @@
  * inside the skills section is a skill group, and the bullets under it are its tasks.
  */
 
+import { statedDate } from "./guide-date.mjs";
+
 const DASHES = /[‐-―−]/g;
 
 /** Whitespace collapsed, typographic quotes and dashes made plain, trimmed. Case is kept. */
@@ -54,49 +56,21 @@ export function parseHeading(line) {
   return match ? { level: match[1].length, text: squish(match[2]) } : null;
 }
 
-const MONTHS = [
-  "january",
-  "february",
-  "march",
-  "april",
-  "may",
-  "june",
-  "july",
-  "august",
-  "september",
-  "october",
-  "november",
-  "december",
-];
-
 /**
  * The "as of" date of the skills measured: from `## Skills measured as of April 17, 2026`
  * or `### Skills at a glance as of January 2026` (month only). { text, iso } where `iso` is
- * YYYY-MM-DD for a full date, YYYY-MM for a month, or null; the whole object is null when
- * the guide states none.
+ * YYYY-MM-DD for a full date, YYYY-MM for a month, or null when it cannot be read (guide-date.mjs);
+ * the whole object is null when the guide states none.
  */
 export function parseAsOf(lines) {
   for (const line of lines) {
     const heading = parseHeading(line);
     if (!heading || !/skills/i.test(heading.text)) continue;
-    const match = heading.text.match(/\bas of\s+(.+)$/i);
-    if (!match) continue;
-    const text = squish(match[1]);
-    const full = text.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
-    const monthIndex = (name) => MONTHS.indexOf(name.toLowerCase());
-    if (full && monthIndex(full[1]) >= 0) {
-      return {
-        text,
-        iso: `${full[3]}-${String(monthIndex(full[1]) + 1).padStart(2, "0")}-${full[2].padStart(2, "0")}`,
-      };
-    }
-    const partial = text.match(/^([A-Za-z]+)\s+(\d{4})$/);
-    if (partial && monthIndex(partial[1]) >= 0)
-      return {
-        text,
-        iso: `${partial[2]}-${String(monthIndex(partial[1]) + 1).padStart(2, "0")}`,
-      };
-    return { text, iso: null };
+    const text = squish(heading.text);
+    const stated = statedDate(text);
+    if (stated) return stated;
+    const unread = text.match(/\bas of\s+(.+)$/i);
+    if (unread) return { text: unread[1], iso: null };
   }
   return null;
 }
@@ -170,12 +144,13 @@ const PREREQUISITE_LEAD =
   /\b(familiar|experience|knowledge|proficien|background|competenc|skilled|understanding|training in)/i;
 
 /**
- * The audience profile section of a study guide as the New Exam Monitor stores it (`lines`): the text before the
- * first list (`intro`) and every list with the line that leads it. A list is a `prerequisite` list when its lead
- * says what the candidate should be familiar with, know or have experience with, else a `role` list (the
- * candidate's responsibilities), which needs no resource. Returns null when the guide has no such section.
- * `{ intro: [text], lists: [{ lead, kind, items: [text] }] }`; a guide that only describes the audience in prose
- * has no list: the maintainer then writes the concepts into the decisions file.
+ * The audience profile section of a study guide as the New Exam Monitor stores it (`lines`): its paragraphs
+ * (`intro`) and every list with the line that leads it. A list is a `prerequisite` list when its lead says what the
+ * candidate should be familiar with, know or have experience with, else a `role` list (the candidate's
+ * responsibilities), which needs no resource. Returns null when the guide has no such section.
+ * `{ intro: [text], lists: [{ lead, kind, items: [text], after? }] }`: `after` is the number of paragraphs that come
+ * before the list, and is left out when all of them do. A guide that only describes the audience in prose has no
+ * list: the maintainer then writes the concepts into the decisions file.
  */
 export function parseAudience(lines) {
   const list = Array.isArray(lines) ? lines.map((l) => String(l ?? "")) : [];
@@ -190,41 +165,44 @@ export function parseAudience(lines) {
   const intro = [];
   const lists = [];
   let current = null;
+  const open = (lead) => {
+    current = { lead, items: [], after: intro.length };
+    lists.push(current);
+  };
+  /** Ends the current list; a line with a colon that no list followed was a paragraph. */
+  const close = () => {
+    if (current && current.items.length === 0) {
+      lists.pop();
+      intro.push(`${current.lead}:`);
+    }
+    current = null;
+  };
   for (const raw of list.slice(at + 1, end)) {
     const line = raw.trim();
     if (!line) continue;
     const bullet = /^[-*]\s+(.*\S)\s*$/.exec(line);
     if (bullet) {
-      if (!current) {
-        current = { lead: null, items: [] };
-        lists.push(current);
-      }
+      if (!current) open(null);
       current.items.push(squish(bullet[1]));
-    } else if (/:\s*$/.test(line)) {
-      current = { lead: squish(line.replace(/:\s*$/, "")), items: [] };
-      lists.push(current);
-    } else {
-      current = null;
-      intro.push(squish(line));
-    }
-  }
-  const kept = [];
-  for (const l of lists) {
-    if (l.items.length === 0) {
-      if (l.lead) intro.push(`${l.lead}:`);
       continue;
     }
-    const lead = l.lead ?? "";
-    kept.push({
-      lead: l.lead,
+    close();
+    if (/:\s*$/.test(line)) open(squish(line.replace(/:\s*$/, "")));
+    else intro.push(squish(line));
+  }
+  close();
+  return {
+    intro,
+    lists: lists.map(({ lead, items, after }) => ({
+      lead,
       kind:
-        !ROLE_LEAD.test(lead) && PREREQUISITE_LEAD.test(lead)
+        !ROLE_LEAD.test(lead ?? "") && PREREQUISITE_LEAD.test(lead ?? "")
           ? "prerequisite"
           : "role",
-      items: l.items,
-    });
-  }
-  return { intro, lists: kept };
+      items,
+      ...(after < intro.length ? { after } : {}),
+    })),
+  };
 }
 
 /**

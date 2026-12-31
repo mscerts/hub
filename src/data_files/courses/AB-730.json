@@ -10,7 +10,7 @@
       "asOf": "2026-10-20",
       "firstSeen": "2026-10-15"
     },
-    "scopeFingerprint": "7242711de532cc6c2a8bd72a707fd5c49c1e6e16",
+    "scopeFingerprint": "7b45322786c3c49626f3e05687879f6bab9f1f0e",
     "scope": {
       "courses": [
         [
@@ -26,8 +26,8 @@
         ],
         [
           "/training/modules/delegate-work-copilot-cowork",
-          "3bd450a7e79ab3ea5b4a295fb736a0d2e5e31fa0",
-          "c60e6878ebed"
+          "55ce8004175af0d9a3c4d490f8a8294e24d51957",
+          "322d7acc1dda"
         ],
         [
           "/training/modules/draft-refine-business-content",
@@ -36,23 +36,23 @@
         ],
         [
           "/training/modules/get-started-microsoft-365-copilot-business-chat",
-          "cb29d8745be82a81056990705333bcaff4bea26c",
+          "30c21778bad57e7bbee6d4a3e9d3d88e4c340ef9",
           "97d170e1550e"
         ],
         [
           "/training/modules/manage-meetings-collaboration",
-          "e07a58142e5d71042f8517fd41ad89d51e5a6d53",
-          "97d170e1550e"
+          "b31babd9789d2d626ffeca3da90dd08ac1ef2110",
+          "7c7c2da15535"
         ],
         [
           "/training/modules/what-generative-ai",
-          "3978dc5b7bada9e0f142eb4698a93f543b851003",
+          "b55d61db2605e1840c8ad2548adaee2b1a0800f5",
           "97d170e1550e"
         ],
         [
           "/training/modules/work-smarter-with-microsoft-365-copilot-chat",
-          "771ed1a9bbf571dd9e5e000af312788e84626230",
-          "97d170e1550e"
+          "1e65ad46642f59ae03307fd2136819b5a2ea8c21",
+          "73062568b257"
         ],
         [
           "/training/modules/write-effective-prompts-do-more-prompting",
@@ -96,7 +96,7 @@
       ],
       [
         "/training/modules/from-prompts-to-goals",
-        "6bc60295d1ebb9a89d2a91174eb1aa15b2a033bd"
+        "5bd0951b18cb1eb575c480da57a5c29d732ad94c"
       ],
       [
         "/training/modules/get-started-ai-fundamentals",
@@ -123,8 +123,16 @@
         "aec9bde81ea493ac9cb4c86432569a4f343991d4"
       ],
       [
+        "/training/modules/make-your-meetings-more-productive-ai",
+        "39148d505f1d675a3a9b501cdb244eef239560d9"
+      ],
+      [
+        "/training/modules/run-end-to-end-work-copilot",
+        "33f34884658d7a1b21b237cf113293ea02f6470a"
+      ],
+      [
         "/training/modules/understand-ai-agents-prompting",
-        "bd8e57437c7a4c2ba845f1608ee751c1148d7d27"
+        "dd29fe89a945faf828ebe87988f9e1a8e1cc6874"
       ],
       [
         "/training/modules/understand-foundations-generative-ai-business-leaders",
@@ -132,11 +140,11 @@
       ],
       [
         "/training/modules/unlock-power-microsoft-agents",
-        "960bc5c34da2f35c30042562417fa539efb828ea"
+        "c700ab51cbe27f12aba98fdb9e18c6e70d64538c"
       ],
       [
         "/training/modules/work-on-repeat",
-        "c0fa7d8309f5f7869d669530ebf94d4f21769891"
+        "af17aeb28b7b447364aa5fb01286ae0ed585517a"
       ]
     ],
     "builtAt": "2026-11-05"
@@ -160,6 +168,36 @@
         {
           "title": "Understand generative AI capabilities across Microsoft 365 experiences",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/get-started-ai-fundamentals"
+              },
+              "title": "Introduction to AI concepts",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces the basic ideas of AI, the subject of the first skill group.",
+              "evidence": "Generative AI and agents",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-generative-ai-explore-basics"
+              },
+              "title": "Introduction to generative AI - Exploring the basics",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces generative AI, the subject of the first skill group.",
+              "evidence": "What are large language models (LLMs)?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -188,6 +226,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/what-generative-ai"
+              },
+              "title": "Prepare to use generative AI at work",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains what generative AI is, the responsible AI basics and which Copilot mode fits which kind of work.",
+              "evidence": "What is generative AI?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -249,21 +302,6 @@
                 "by": "auto",
                 "at": "2026-11-05"
               }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/what-generative-ai"
-              },
-              "title": "Prepare to use generative AI at work",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains what generative AI is, the responsible AI basics and which Copilot mode fits which kind of work.",
-              "evidence": "What is generative AI?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
-              }
             }
           ],
           "tasks": [
@@ -289,7 +327,22 @@
             {
               "key": "understand-generative-ai-fundamentals/understand-generative-ai-capabilities-across-microsoft-365-e/understand-how-the-context-like-work-iq-web-data-or-the-app",
               "text": "Understand how the context, like Work IQ, web data, or the app you're using, can affect Copilot responses",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/manage-public-web-access"
+                  },
+                  "title": "Data, privacy, and security for web search in Microsoft Copilot and Microsoft Copilot Chat",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to manage Microsoft Copilot and Microsoft 365 access to web content for your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "understand-generative-ai-fundamentals/understand-generative-ai-capabilities-across-microsoft-365-e/understand-when-to-use-microsoft-365-copilot-chat-agents-and",
@@ -390,6 +443,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-microsofts-responsible-ai-approach"
+              },
+              "title": "Introduction to Microsoft's Responsible AI Approach",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Microsoft's responsible AI principles, the subject of this group.",
+              "evidence": "Discover Microsoft's responsible AI principles",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/copilot/plan/ai-models-overview"
               },
@@ -425,22 +493,124 @@
             {
               "key": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/identify-common-risks-including-inaccuracies-prompt-injectio",
               "text": "Identify common risks, including inaccuracies, prompt injection, and over-reliance",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/copilot-prompt-defense-in-depth"
+                  },
+                  "title": "Microsoft Copilot prompt defense in depth",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Microsoft Copilot uses defense-in-depth protections throughout the prompt lifecycle to help secure prompts, grounded data, web content, and AI-generated responses.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/microsoft-365-copilot-application-card"
+                  },
+                  "title": "Application card: Microsoft Copilot (for organizations)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Provides transparency about Microsoft Copilot, including information about responsible AI, key features, available models, intended uses, limitations, evaluations, safety components and mitigations, and best practices.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/select-verification-steps-appropriate-to-the-task-including",
               "text": "Select verification steps appropriate to the task, including citation checks and human review",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/run-end-to-end-work-copilot"
+                  },
+                  "title": "Run end-to-end work in Microsoft Copilot",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Bring the right context into a task, and verify key claims against their sources.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/recognize-and-mitigate-risks-to-sensitive-data",
               "text": "Recognize and mitigate risks to sensitive data",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/microsoft-365-copilot-privacy"
+                  },
+                  "title": "Data, Privacy, and Security for Microsoft Copilot",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Microsoft Copilot uses data and how it stores and protects that data.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/security-microsoft-copilot"
+                  },
+                  "title": "Security for Microsoft Copilot",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Microsoft secures Microsoft Copilot and how Copilot inherits Microsoft 365 security, compliance, and privacy protections.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "understand-generative-ai-fundamentals/identify-responsible-ai-and-data-protection-practices/understand-how-data-protection-restricts-prompt-results",
               "text": "Understand how data protection restricts prompt results",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/architecture-data-protection-auditing"
+                  },
+                  "title": "Data protection and auditing for Microsoft Copilot",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand how Microsoft Purview data protection, SharePoint oversharing controls, and auditing work with Microsoft Copilot. Also learn about Microsoft Purview sensitivity labels, SharePoint oversharing controls, and Purview tools like eDiscovery and retention policies affect Copilot.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/plan/enterprise-data-protection"
+                  },
+                  "title": "Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn what enterprise data protection means for Microsoft Copilot and Microsoft Copilot Chat.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -456,51 +626,6 @@
         {
           "title": "Create and manage prompts in Microsoft 365 Copilot",
           "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/copilot-declarative-agent-intro"
-              },
-              "title": "Introduction to declarative agents for Microsoft 365 Copilot",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what declarative agents are and how they work, concepts behind agent instructions, though written for developers.",
-              "evidence": "What are declarative agents?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/get-started-ai-fundamentals"
-              },
-              "title": "Introduction to AI concepts",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches core AI concepts including generative AI and agents, a fundamentals base from another exam.",
-              "evidence": "Generative AI and agents",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-generative-ai-explore-basics"
-              },
-              "title": "Introduction to generative AI - Exploring the basics",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what generative AI and large language models are, the core concepts the group builds on.",
-              "evidence": "What are large language models (LLMs)?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
             {
               "target": {
                 "kind": "docs",
@@ -565,7 +690,14 @@
             {
               "key": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/schedule-a-prompt",
               "text": "Schedule a prompt",
-              "picks": []
+              "picks": [],
+              "docOverlaps": [
+                {
+                  "path": "/copilot/manage/scheduled-prompts",
+                  "title": "Manage Scheduled Prompts for Microsoft Copilot",
+                  "shownUnder": "drive-business-outcomes-by-using-agents/perform-business-tasks-by-using-microsoft-copilot-cowork/manage-scheduled-tasks-or-prompts"
+                }
+              ]
             },
             {
               "key": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/share-a-prompt",
@@ -618,22 +750,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/copilot/plan/copilot-app-overview"
-              },
-              "title": "Microsoft Copilot app",
-              "class": "foundation",
-              "source": "P4",
-              "was": "/microsoft-365/copilot/copilot-app-overview",
-              "why": "Describes the Microsoft Copilot app, the interface where chats are kept, and its features by licence.",
-              "evidence": "The app is available as a website and an app that can be installed on Windows, Android, and iOS devices.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/copilot/plan/copilot-overview"
               },
               "title": "What is Microsoft Copilot?",
@@ -642,6 +758,22 @@
               "was": "/microsoft-365/copilot/copilot-overview",
               "why": "Explains what Microsoft Copilot is and its common features, the base concept for the chat tasks.",
               "evidence": "What is Microsoft Copilot?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-14"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/copilot/plan/copilot-app-overview"
+              },
+              "title": "Microsoft Copilot app",
+              "class": "foundation",
+              "source": "P4",
+              "was": "/microsoft-365/copilot/copilot-app-overview",
+              "why": "Describes the Microsoft Copilot app, the interface where chats are kept, and its features by licence.",
+              "evidence": "The app is available as a website and an app that can be installed on Windows, Android, and iOS devices.",
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-14"
@@ -864,6 +996,20 @@
                 {
                   "target": {
                     "kind": "module",
+                    "path": "/training/modules/make-your-meetings-more-productive-ai"
+                  },
+                  "title": "Make your meetings more productive with AI",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Prepare for a meeting using Copilot in Teams and Outlook",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
                     "path": "/training/modules/empower-workforce-microsoft-365-copilot-communications-use-case"
                   },
                   "title": "Empower your workforce with Microsoft Copilot: Communications",
@@ -914,7 +1060,22 @@
             {
               "key": "manage-business-content-and-collaboration-by-using-microsoft/manage-meetings-and-collaboration-by-using-microsoft-365-cop/use-the-facilitator-agent",
               "text": "Use the Facilitator agent",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/facilitator-teams"
+                  },
+                  "title": "Set up Facilitator in Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about how Facilitator in Microsoft Teams enables group collaboration powered by Copilot.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-business-content-and-collaboration-by-using-microsoft/manage-meetings-and-collaboration-by-using-microsoft-365-cop/use-real-time-catchup",
@@ -989,6 +1150,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/copilot-declarative-agent-intro"
+              },
+              "title": "Introduction to declarative agents for Microsoft 365 Copilot",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces declarative agents, the kind of agent that this group selects and applies.",
+              "evidence": "What are declarative agents?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/copilot-custom-engine-agents-intro"
               },
               "title": "Introduction to custom engine agents",
@@ -1003,23 +1179,8 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-microsofts-responsible-ai-approach"
-              },
-              "title": "Introduction to Microsoft's Responsible AI Approach",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains Microsoft's responsible AI principles that govern the use of agents.",
-              "evidence": "Discover Microsoft's responsible AI principles",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/agent-builder"
+                "path": "/plugins/agent-builder"
               },
               "title": "Agent Builder overview",
               "class": "foundation",
@@ -1034,7 +1195,7 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/microsoft-365/copilot/extensibility/agents-overview"
+                "path": "/plugins/agents-overview"
               },
               "title": "Compare declarative and custom engine agents",
               "class": "foundation",
@@ -1051,7 +1212,7 @@
                 "kind": "docs",
                 "path": "/copilot/manage/researcher-agent"
               },
-              "title": "What is Researcher Agent in Microsoft 365 Copilot?",
+              "title": "What is Researcher Agent in Microsoft Copilot?",
               "class": "foundation",
               "source": "P4",
               "was": "/microsoft-365/copilot/researcher-agent",
@@ -1150,7 +1311,7 @@
                 "kind": "docs",
                 "path": "/copilot/cowork"
               },
-              "title": "Cowork overview",
+              "title": "Copilot Cowork overview",
               "class": "foundation",
               "source": "P2",
               "via": "/training/modules/delegate-work-copilot-cowork",
@@ -1202,7 +1363,22 @@
             {
               "key": "drive-business-outcomes-by-using-agents/perform-business-tasks-by-using-microsoft-copilot-cowork/choose-between-prebuilt-skills-and-custom-skills",
               "text": "Choose between prebuilt skills and custom skills",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/cowork/use-cowork"
+                  },
+                  "title": "Use Copilot Cowork",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/delegate-work-copilot-cowork",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "drive-business-outcomes-by-using-agents/perform-business-tasks-by-using-microsoft-copilot-cowork/delegate-a-piece-of-work-to-cowork-and-a-prebuilt-skill",
@@ -1237,7 +1413,7 @@
                     "kind": "docs",
                     "path": "/copilot/manage/scheduled-prompts"
                   },
-                  "title": "Manage Scheduled Prompts for Microsoft 365 Copilot",
+                  "title": "Manage Scheduled Prompts for Microsoft Copilot",
                   "class": "core",
                   "source": "P4",
                   "was": "/microsoft-365/copilot/scheduled-prompts",
@@ -1480,7 +1656,7 @@
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/perform-business-tasks-by-using-microsoft-copilot-cowork/choose-between-prebuilt-skills-and-custom-skills",
-      "path": "/microsoft-365/copilot/extensibility/build-declarative-agents-add-custom-skills",
+      "path": "/plugins/build-declarative-agents-add-custom-skills",
       "reason": "Developer procedure for adding skills with the Agents Toolkit, not choosing between skill types.",
       "at": "2026-11-05"
     },
@@ -1576,19 +1752,19 @@
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-copilot-connector",
+      "path": "/plugins/overview-copilot-connector",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "A developer language for building declarative agents.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "at": "2026-11-05"
     },
@@ -1840,19 +2016,19 @@
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/apply-an-agent-to-a-business-process-from-within-various-mic",
-      "path": "/microsoft-365/copilot/extensibility/overview-declarative-agent",
+      "path": "/plugins/overview-declarative-agent",
       "reason": "Developer concept page on declarative agents and their dependencies; it does not show applying an agent.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/apply-an-agent-to-a-business-process-from-within-various-mic",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-ui-guidelines",
+      "path": "/plugins/plugin-mcp-apps-ui-guidelines",
       "reason": "Developer UI guidelines for building MCP apps, not applying an agent.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/apply-an-agent-to-a-business-process-from-within-various-mic",
-      "path": "/microsoft-365/copilot/extensibility/rai-validation",
+      "path": "/plugins/responsible-ai-validation",
       "reason": "Manifest validation checks for developers building declarative agents.",
       "at": "2026-11-05"
     },
@@ -1942,13 +2118,13 @@
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/filter-chats-by-agents",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents",
+      "path": "/plugins/agent-builder-share-manage-agents",
       "reason": "Maker sharing and ownership of custom agents; not filtering chats.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "drive-business-outcomes-by-using-agents/select-and-apply-prebuilt-microsoft-365-copilot-agents/filter-chats-by-agents",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-connected-agent",
+      "path": "/plugins/declarative-agent-connected-agent",
       "reason": "Developer guidance on declaring connected agents in a manifest.",
       "at": "2026-11-05"
     },
@@ -2110,19 +2286,19 @@
     },
     {
       "taskKey": "manage-business-content-and-collaboration-by-using-microsoft/manage-meetings-and-collaboration-by-using-microsoft-365-cop/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-copilot-connector",
+      "path": "/plugins/overview-copilot-connector",
       "reason": "Developer overview of Copilot connectors for extending knowledge, not meetings or collaboration.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-business-content-and-collaboration-by-using-microsoft/manage-meetings-and-collaboration-by-using-microsoft-365-cop/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "TypeSpec for building agents and plugins, a developer topic.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-business-content-and-collaboration-by-using-microsoft/manage-meetings-and-collaboration-by-using-microsoft-365-cop/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer overview of Copilot plugins, a different job role.",
       "at": "2026-11-05"
     },
@@ -2200,19 +2376,19 @@
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-overview",
+      "path": "/plugins/insights-agent-overview",
       "reason": "An administrator analytics agent for tenant adoption, a different job role.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "A developer language for building declarative agents.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer overview of Copilot plugins from idea to use.",
       "at": "2026-11-05"
     },
@@ -2452,7 +2628,7 @@
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/select-appropriate-resources-to-reference-in-a-prompt",
-      "path": "/microsoft-365/copilot/extensibility/agent-template-prompt-coach",
+      "path": "/plugins/agent-template-prompt-coach",
       "reason": "Developer procedure to create a declarative agent from a template.",
       "at": "2026-11-05"
     },
@@ -2506,31 +2682,31 @@
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/select-appropriate-resources-to-reference-in-a-prompt",
-      "path": "/microsoft-365/copilot/extensibility/evaluation-design-prompts",
+      "path": "/plugins/evaluation-design-prompts",
       "reason": "Designing evaluation prompts for testing agents, a developer topic.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/select-appropriate-resources-to-reference-in-a-prompt",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-prompt-reference",
+      "path": "/plugins/insights-agent-prompt-reference",
       "reason": "Reference for the Insights Agent's metrics and prompts, an administrator tool.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/select-appropriate-resources-to-reference-in-a-prompt",
-      "path": "/microsoft-365/copilot/extensibility/insights-agent-sample-prompts",
+      "path": "/plugins/insights-agent-sample-prompts",
       "reason": "Sample questions for the Insights Agent about tenant adoption, an administrator topic.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/select-appropriate-resources-to-reference-in-a-prompt",
-      "path": "/microsoft-365/copilot/extensibility/plugin-confirmation-prompts",
+      "path": "/plugins/plugin-confirmation-prompts",
       "reason": "Developer and admin setting for confirmation prompts in MCP and API plugins.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/create-and-manage-prompts-in-microsoft-365-copilot/select-appropriate-resources-to-reference-in-a-prompt",
-      "path": "/microsoft-365/copilot/extensibility/rai-validation",
+      "path": "/plugins/responsible-ai-validation",
       "reason": "Responsible AI validation checks that run on declarative agent manifests, a developer topic.",
       "at": "2026-11-05"
     },
@@ -2662,7 +2838,7 @@
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/manage-chats-in-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/agents-overview",
+      "path": "/plugins/agents-overview",
       "reason": "Compares declarative and custom engine agents for developers, a different job role.",
       "at": "2026-11-05"
     },
@@ -2680,19 +2856,19 @@
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/manage-chats-in-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-copilot-connector",
+      "path": "/plugins/overview-copilot-connector",
       "reason": "Developer overview of Copilot connectors for extending knowledge, not chat management.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/manage-chats-in-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/overview-typespec",
+      "path": "/plugins/overview-typespec",
       "reason": "TypeSpec for building agents and plugins, a developer topic.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "manage-prompts-and-chats-by-using-microsoft-365-copilot/manage-chats-in-microsoft-365-copilot/@foundations",
-      "path": "/microsoft-365/copilot/extensibility/plugins-overview",
+      "path": "/plugins/overview",
       "reason": "Developer overview of Copilot plugins, a different job role.",
       "at": "2026-11-05"
     },
@@ -3082,7 +3258,7 @@
     },
     {
       "taskKey": "understand-generative-ai-fundamentals/understand-generative-ai-capabilities-across-microsoft-365-e/understand-the-differences-in-features-and-capabilities-acro",
-      "path": "/microsoft-365/copilot/extensibility/plugin-mcp-apps-ui-guidelines",
+      "path": "/plugins/plugin-mcp-apps-ui-guidelines",
       "reason": "UX guidelines for developers building MCP apps, not a comparison of Copilot experiences.",
       "at": "2026-11-05"
     },
@@ -3148,19 +3324,19 @@
     },
     {
       "taskKey": "understand-generative-ai-fundamentals/understand-generative-ai-capabilities-across-microsoft-365-e/understand-when-to-use-microsoft-365-copilot-chat-agents-and",
-      "path": "/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents",
+      "path": "/plugins/agent-builder-share-manage-agents",
       "reason": "Maker and administrator steps for sharing and managing agents, not when to use an agent.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "understand-generative-ai-fundamentals/understand-generative-ai-capabilities-across-microsoft-365-e/understand-when-to-use-microsoft-365-copilot-chat-agents-and",
-      "path": "/microsoft-365/copilot/extensibility/choose-plugin-development-tools",
+      "path": "/plugins/choose-plugin-development-tools",
       "reason": "Compares development tools for building Microsoft 365 Copilot plugins, a developer topic.",
       "at": "2026-11-05"
     },
     {
       "taskKey": "understand-generative-ai-fundamentals/understand-generative-ai-capabilities-across-microsoft-365-e/understand-when-to-use-microsoft-365-copilot-chat-agents-and",
-      "path": "/microsoft-365/copilot/extensibility/declarative-agent-connected-agent",
+      "path": "/plugins/declarative-agent-connected-agent",
       "reason": "Developer manifest reference for connected agents using worker_agents.",
       "at": "2026-11-05"
     },

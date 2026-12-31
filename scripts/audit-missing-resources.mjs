@@ -30,6 +30,7 @@ const AREAS = [
   "dynamics",
   "github",
   "microsoft365",
+  "office",
   "power",
   "security",
 ];
@@ -56,7 +57,12 @@ const RESOURCE_TYPES = [
   {
     key: "MS Learn Exam Readiness Zone",
     test: ({ titles }) =>
-      titles.some((t) => t === "Microsoft Learn Exam Readiness Zone"),
+      // the second is the name of the same kind of videos today
+      titles.some(
+        (t) =>
+          t === "Microsoft Learn Exam Readiness Zone" ||
+          t === "Microsoft Learn Exam Prep Videos",
+      ),
   },
   {
     key: "Exam Labs",
@@ -74,6 +80,16 @@ const RESOURCE_TYPES = [
     test: ({ titles }) =>
       titles.some(
         (t) => t.startsWith("MeasureUp ") && t !== "MeasureUp Subscriptions",
+      ),
+  },
+  {
+    // The generated card at the bottom of a page always shows what MeasureUp has
+    // for the exam, but the same cards of the Tests tab are written by hand, so a
+    // page can lack them without anybody noticing.
+    key: "MeasureUp in the Tests tab",
+    test: ({ testsTabTitles, products }) =>
+      products.every((product) =>
+        testsTabTitles.some((title) => title.startsWith(product)),
       ),
   },
   {
@@ -124,17 +140,11 @@ const LINKCARD_TITLE_RE = /<LinkCard\b[^>]*?\btitle="([^"]*)"/g;
 // (src/data_files/measureup-products.json), so the titles it shows count as the page's buttons.
 const BARE_MEASUREUP_CARD_RE = /<MeasureUpCard\s*\/>/;
 
-function collectTitles(examMdx, code, repoRoot) {
-  const titles = [];
-  for (const m of examMdx.matchAll(LINKCARD_TITLE_RE)) titles.push(m[1].trim());
-  if (BARE_MEASUREUP_CARD_RE.test(examMdx))
-    titles.push(
-      ...productsForExam(code, readProducts(repoRoot)).map(
-        (card) => card.title,
-      ),
-    );
-  return titles;
-}
+const linkCardTitles = (mdx) =>
+  [...mdx.matchAll(LINKCARD_TITLE_RE)].map((m) => m[1].trim());
+
+const TESTS_TAB_RE =
+  /<TabItem\b[^>]*\blabel="Tests"[^>]*>([\s\S]*?)<\/TabItem>/;
 
 function buildLabText(repoRoot, area, codeLower) {
   const labPath = join(
@@ -162,6 +172,7 @@ export function computeMissingResources(repoRoot = root) {
   }
 
   let scannedCount = 0;
+  const allProducts = readProducts(repoRoot);
 
   for (const area of AREAS) {
     const areaDir = join(repoRoot, "src", "content", "docs", area);
@@ -178,9 +189,16 @@ export function computeMissingResources(repoRoot = root) {
       scannedCount++;
 
       const examMdx = stripComments(raw);
-      const titles = collectTitles(examMdx, code, repoRoot);
+      const products = productsForExam(code, allProducts).map(
+        (card) => card.title,
+      );
+      const titles = linkCardTitles(examMdx);
+      if (BARE_MEASUREUP_CARD_RE.test(examMdx)) titles.push(...products);
+      const testsTabTitles = linkCardTitles(
+        examMdx.match(TESTS_TAB_RE)?.[1] ?? "",
+      );
       const labText = buildLabText(repoRoot, area, code.toLowerCase());
-      const ctx = { titles, labText, code };
+      const ctx = { titles, testsTabTitles, products, labText, code };
 
       for (const { key, test } of RESOURCE_TYPES) {
         if (test(ctx)) continue;

@@ -3,3 +3,29 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# A type is only set for a single address: a rule for many would also count for the page that says that an address does not exist.
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/news/rss
+  Content-Type: application/rss+xml; charset=utf-8
+/news/calendar.ics
+  Content-Type: text/calendar; charset=utf-8
+
+# The Markdown copies of the pages: assistants may read them, search engines should show the page instead.
+/*.md
+  X-Robots-Tag: noindex
+
+# The same site is also open at addresses of the hosting service. Search engines should only show msfthub.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# These files get a new name whenever their content changes, so a browser never has to ask for them again.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/pictures/*
+  Cache-Control: public, max-age=31536000, immutable
+/resource-favicons/*
+  Cache-Control: public, max-age=31536000, immutable

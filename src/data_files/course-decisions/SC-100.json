@@ -578,7 +578,7 @@
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
-      "target": "/microsoft-365/copilot/extensibility/data-privacy-security",
+      "target": "/plugins/data-privacy-security",
       "decision": "reject",
       "reason": "Dropped in review: implementation detail, outdated or other-role page, video episode, billing or landing page.",
       "by": "maintainer",
@@ -593,7 +593,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Learn about Data Security Posture Management"
+      "title": "Learn about Microsoft Purview Data Security Posture Management (DSPM)"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
@@ -604,7 +604,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Security for AI"
+      "title": "Build a strong security posture for AI"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
@@ -615,7 +615,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Discover, sanction, and block AI apps"
+      "title": "How do I discover AI apps and the sensitive data these use in my organization?"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
@@ -743,17 +743,6 @@
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
-      "target": "/azure/web-application-firewall/afds/waf-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Azure Web Application Firewall on Azure Front Door - Frequently Asked Questions"
-    },
-    {
-      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
       "target": "/azure/web-application-firewall/ag/application-gateway-customize-waf-rules-cli",
       "decision": "reject",
       "reason": "Dropped in review: implementation detail, outdated or other-role page, video episode, billing or landing page.",
@@ -775,17 +764,6 @@
       "reason": "Dropped in review: implementation detail, outdated or other-role page, video episode, billing or landing page.",
       "by": "maintainer",
       "at": "2026-11-04"
-    },
-    {
-      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
-      "target": "/azure/web-application-firewall/ag/application-gateway-waf-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "deeper",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Azure Web Application Firewall on Application Gateway - Frequently Asked Questions"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
@@ -905,7 +883,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Mobile Application Management (MAM) for unenrolled devices in Microsoft Intune"
+      "title": "Mobile Application Management for Unenrolled Devices in Microsoft Intune - Microsoft Intune"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/evaluate-solutions-for-securing-microsoft-365/evaluate-device-management-solutions-that-include-microsoft",
@@ -972,7 +950,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Deploy an information protection solution"
+      "title": "Deploy an information protection solution with Microsoft Purview"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/evaluate-solutions-for-securing-microsoft-365/evaluate-solutions-for-securing-data-in-microsoft-365-by-usi",
@@ -2003,7 +1981,7 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Microsoft Cybersecurity Reference Architecture (MCRA)"
+      "title": "Microsoft Cybersecurity Reference Architectures (MCRA)"
     },
     {
       "task": "design-security-solutions-for-applications-and-data/evaluate-solutions-for-securing-microsoft-365/@foundations",
@@ -2047,8 +2025,406 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Microsoft Copilot data protection architecture"
+      "title": "Data protection and auditing for Microsoft Copilot"
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-devsecops-process-that-aligns-with-best-practices-i",
+      "target": "/azure/cloud-adoption-framework/ready/considerations/devops-principles-and-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Design area guidance for DevOps considerations in Azure Landing Zones.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "DevOps considerations - Cloud Adoption Framework"
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-devsecops-process-that-aligns-with-best-practices-i",
+      "target": "/azure/cloud-adoption-framework/ready/landing-zone/design-area/platform-automation-devops",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Scope: The goal of platform automation and DevOps is to align your desired DevOps principles and practices to Azure Landing Zone lifecycle management.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Platform automation and DevOps design area - Cloud Adoption Framework"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-a-solution-for-centralized-logging-and-auditing-inclu",
+      "target": "/purview/audit-solutions-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explore Microsoft Purview's unified audit log to monitor thousands of user and admin operations across your organization’s services.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Learn about auditing solutions in Microsoft Purview"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-a-solution-for-centralized-logging-and-auditing-inclu",
+      "target": "/security/zero-trust/sfi/centralize-access-to-security-logs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Centralize access to security logs is part of the Monitor and detect threats pillar of the Secure Future Initiative (SFI). This pillar supports Microsoft environments providing high-fidelity signals, comprehensive visibility, and advanced detection capabilities to identify and respond to evolving threats",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Centralize access to security logs - Microsoft Secure Future Initiative"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-and-evaluate-threat-detection-coverage-by-using-mitre",
+      "target": "/azure/sentinel/mitre-coverage",
+      "decision": "accept",
+      "class": "core",
+      "reason": "View your organization's MITRE ATT&CK coverage in Microsoft Sentinel. Identify active detections and available rules to strengthen security.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "View MITRE ATT&CK Coverage in Microsoft Sentinel"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/specify-priorities-for-mitigating-threats-to-data",
+      "target": "/azure/defender-for-cloud/concept-data-security-posture",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can prioritize your security team's concerns while considering your organization's specific context and conventions.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Overview - Data security posture management"
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/design-solutions-for-security-posture-management-in-hybrid-a/design-integrated-security-posture-management-solutions-that",
+      "target": "/azure/defender-for-cloud/concept-data-security-posture",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Data posture across multicloud environments in Defender for Cloud is a neighbouring part of an integrated posture design.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Overview - Data security posture management"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-security-for-data-used-in-ai-workloads",
+      "target": "/purview/dspm-for-ai",
+      "decision": "reject",
+      "reason": "Microsoft calls this version classic and has replaced it with the new Data Security Posture Management, which is on this task.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/describe-threat-protection-with-microsoft-365-defender",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes threat protection with Microsoft Defender XDR, a base of the security operations in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/introduction-microsoft-365-threat-protection",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces threat protection with Microsoft Defender XDR, a base of the security operations in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/defender-introduction",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Microsoft Defender XDR, a base of the security operations in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-securing-privileged-access/@foundations",
+      "target": "/training/modules/just-in-time-access",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains just-in-time access to virtual machines, a way to secure privileged access.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/understand-security-operations-centers-manage-cybersecurity",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a security operations center does, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/@foundations",
+      "target": "/training/modules/tm-introduction-to-threat-modeling",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces threat modeling, with which the security of applications is designed.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/@foundations",
+      "target": "/training/modules/design-solutions-security-operations",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches the design of security operations, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/@foundations",
+      "target": "/training/modules/design-solutions-secure-organization-data",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches how the data of an organization is secured, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/design-solutions-for-security-posture-management-in-hybrid-a/@foundations",
+      "target": "/training/modules/describe-security-management-capabilities-of-azure",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Describes the tools for managing the security of Azure, the base of the security posture in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/@foundations",
+      "target": "/training/modules/design-solutions-align-cloud-adoption-framework-well-architected-framework",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Teaches designs that follow the Cloud Adoption Framework and the Well-Architected Framework, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/design-solutions-for-security-posture-management-in-hybrid-a/@foundations",
+      "target": "/training/modules/manage-cloud-security-posture-management",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how the security posture of a cloud is managed, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/specify-requirements-for-securing-server-and-client-endpoint/@foundations",
+      "target": "/intune/fundamentals/what-is-intune",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Intune is, with which the endpoints of this group are secured.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Intune?"
+    },
+    {
+      "task": "design-security-solutions-for-infrastructure/specify-requirements-for-securing-server-and-client-endpoint/@foundations",
+      "target": "/intune/device-security/microsoft-defender/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Defender for Endpoint and Intune check devices together, a base of securing endpoints.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Integrate Microsoft Defender for Endpoint with Intune for Device Compliance"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
+      "target": "/azure/web-application-firewall/afds/waf-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-applications/design-solutions-that-secure-applications-by-using-azure-web",
+      "target": "/azure/web-application-firewall/ag/application-gateway-waf-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-a-resiliency-strategy-for-ransomware-and-other-attack/evaluate-solutions-for-security-updates",
+      "target": "/azure/update-manager/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article describes features and benefits of Azure Update Manager for updating Windows and Linux machines in Azure, on-premises, and in other cloud environments.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Azure Update Manager Overview"
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-new-or-evaluate-an-existing-strategy-for-security-a",
+      "target": "/azure/cloud-adoption-framework/govern/assess-cloud-risks",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to assess cloud risks effectively for cloud governance.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Assess cloud risks - Cloud Adoption Framework"
+    },
+    {
+      "task": "design-solutions-that-align-with-security-best-practices-and/design-solutions-that-align-with-the-microsoft-cloud-adoptio/design-a-new-or-evaluate-an-existing-strategy-for-security-a",
+      "target": "/azure/well-architected/security/checklist",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use this checklist for Security to identify the best infrastructure and application design for your workload.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Design review checklist for Security - Microsoft Azure Well-Architected Framework"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-a-solution-for-detection-and-response-that-includes-e",
+      "target": "/security/zero-trust/siem-xdr-implement",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Transform your security posture with Microsoft Sentinel and Defender XDR.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Zero Trust Security with Microsoft Sentinel and Defender XDR"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-a-solution-for-detection-and-response-that-includes-e",
+      "target": "/security/zero-trust/siem-xdr-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to integrate Microsoft Sentinel and Defender XDR to quickly respond to incidents and improve Zero Trust security.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Incident Response with XDR and Integrated SIEM"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-monitoring-to-support-hybrid-and-multicloud-environme",
+      "target": "/azure/azure-monitor/fundamentals/best-practices-multicloud",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Guidance and recommendations for using Azure Monitor to monitor resources and applications in other clouds.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Multicloud monitoring with Azure Monitor"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-and-evaluate-security-workflows-including-incident-re",
+      "target": "/defender-xdr/plan-incident-response",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Plan an incident response workflow in the Microsoft Defender portal, including triage, investigation, containment, resolution, and post-incident review.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Plan an incident response workflow in the Microsoft Defender portal - Microsoft Defender XDR"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-security-operations/design-and-evaluate-security-workflows-including-incident-re",
+      "target": "/security/zero-trust/security-adoption-discipline-security-operations-incidents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Plan and run incident operations across preparation, investigation, containment, recovery, and continuous improvement.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Plan and run SecOps incident operations"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-regulatory-compliance/design-azure-policy-solutions-to-address-security-and-compli",
+      "target": "/azure/governance/policy/concepts/regulatory-compliance",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Describes how to use an initiative definition to group policies by regulatory domain such as Access Control, Configuration Management, and others.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Regulatory Compliance in initiative definitions"
+    },
+    {
+      "task": "design-security-operations-identity-and-compliance-capabilit/design-solutions-for-regulatory-compliance/design-azure-policy-solutions-to-address-security-and-compli",
+      "target": "/azure/governance/policy/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "An overview of the Azure Policy service that you use to create, assign, and manage policy definitions in your Azure environment.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Overview of Azure Policy"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-a-security-solution-for-data-in-azure-workloads-inclu",
+      "target": "/azure/azure-sql/database/security-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about security in Azure SQL Database and Azure SQL Managed Instance, including how it differs from SQL Server.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Security Overview - Azure SQL Database & Azure SQL Managed Instance"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-a-security-solution-for-data-in-azure-workloads-inclu",
+      "target": "/azure/cosmos-db/security-considerations",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Review considerations and best practices for securing your Azure Cosmos DB account including features that Microsoft implements for your account's security.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Security considerations - Azure Cosmos DB"
+    },
+    {
+      "task": "design-security-solutions-for-applications-and-data/design-solutions-for-securing-an-organization-s-data/design-a-security-solution-for-data-in-azure-workloads-inclu",
+      "target": "/azure/synapse-analytics/guidance/security-white-paper-introduction",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Overview of the Azure Synapse Analytics security white paper series of articles.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Azure Synapse Analytics security white paper"
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/case-study-access-control-threat-resilience",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/case-study-apps-data",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/case-study-endpoints-infrastructure",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/case-study-identity-data-security",
+      "reason": "An interactive case study: it is on the lab page.",
+      "at": "2026-12-29"
+    }
+  ]
 }

@@ -9,7 +9,7 @@
       "asOf": null,
       "firstSeen": "2026-10-15"
     },
-    "scopeFingerprint": "7e9f7866d5a6fa871a18727e80d3a21fec018699",
+    "scopeFingerprint": "62111736addcafcf1ac6138a79b839498f4cf5d7",
     "scope": {
       "courses": [
         [
@@ -30,12 +30,12 @@
         ],
         [
           "/training/modules/centralize-traffic-inspection-azure-firewall",
-          "d6bb745fd2f6f583e09694f516ec700a05546b58",
+          "b5292db60481d89016b6ae946bb969df54c2cf46",
           "318107f1c912"
         ],
         [
           "/training/modules/configure-ai-gateway-security-foundry",
-          "13b247393522ce300571a7639a448bc9d51d9730",
+          "76f65873a8dcd42e15d36491481b4c2eadbeca5b",
           "97d170e1550e"
         ],
         [
@@ -50,7 +50,7 @@
         ],
         [
           "/training/modules/configure-defender-cloud-security-controls",
-          "629e332378096e14d8319908416ed8a6b4426065",
+          "4aac9b6e3b36eda2d6e88f0dae69362be67e143b",
           "949bdb90943b"
         ],
         [
@@ -75,7 +75,7 @@
         ],
         [
           "/training/modules/configure-trusted-launch-azure-virtual-machines",
-          "70862b7c19253d969ed5defcebccaa3ef492e977",
+          "cb4022fdbe10202861981c297361087aa04f8982",
           "9327fd117190"
         ],
         [
@@ -140,7 +140,7 @@
         ],
         [
           "/training/modules/eliminate-public-exposure-paas-private-link",
-          "bc6ebc8c0e5767106d0ea43d8918cb8a3ce9120f",
+          "13e878e905e4f4fa6e30dceea77358c06d186316",
           "409dbb89c102"
         ],
         [
@@ -150,8 +150,8 @@
         ],
         [
           "/training/modules/enable-enforce-just-in-time-vm-access",
-          "9047c1d78e7150551ab5b89eb6bfec05569e173f",
-          "3228a8e6f366"
+          "988982be7e32572b863fa120ec51be7a4ff58d7f",
+          "a23ac95b9363"
         ],
         [
           "/training/modules/enable-protection-copilot-studio-agents",
@@ -160,13 +160,13 @@
         ],
         [
           "/training/modules/enforce-governance-azure-policy-resource-locks",
-          "c05d0ae7d6cc4f3192009d85ea0bb2101ed26b87",
-          "bd0338301c90"
+          "94881ab8d7e3774dfe0856306b7106bfcc3c213b",
+          "d8bb8d9f0aac"
         ],
         [
           "/training/modules/enforce-vm-security-machine-configuration",
-          "d44f6395212c9a04882b105e8f2ee8ca60c841a8",
-          "7a8d469fa2a9"
+          "58e942e946122f4e4e99fd0008daec2d1bf81735",
+          "5a4cac2d1d05"
         ],
         [
           "/training/modules/evaluate-regulatory-compliance",
@@ -230,7 +230,7 @@
         ],
         [
           "/training/modules/implement-security-controls-function-logic-apps",
-          "ac1f2dbc02049187cbedbdf544a6e851eda984ab",
+          "051e4b81e8794290859d5ffc710444ebfb91da83",
           "12ede6515f69"
         ],
         [
@@ -353,7 +353,7 @@
       ],
       [
         "/training/modules/configure-azure-key-vault-networking-settings",
-        "7e1f3befdad8d3ef66de2f903ff59b463ae6548e"
+        "0db4192be5a0a1821d1ad60fa835741657265686"
       ],
       [
         "/training/modules/configure-azure-kubernetes-service-cluster",
@@ -465,7 +465,7 @@
       ],
       [
         "/training/modules/enable-defender-cloud-azure-subscription",
-        "70a61160fb17a90f8f5b28c3e43394d24c480c37"
+        "256f0d90597e1e57664c821202e6c3cbdcd14625"
       ],
       [
         "/training/modules/entra-ai-understand",
@@ -557,7 +557,7 @@
       ],
       [
         "/training/modules/intro-to-azure-application-gateway",
-        "50077de337095b296138dfac1e9b394de6036b25"
+        "ca06bc7209ad14d2e2ac87d5fa4e13cea6b57696"
       ],
       [
         "/training/modules/intro-to-azure-firewall-manager",
@@ -581,7 +581,7 @@
       ],
       [
         "/training/modules/introduction-entra-agent-id",
-        "b6fde014225be4f9d56054890ed661fa80ed088d"
+        "7e97fe52c684c5b909a9db79721c1eae3fcce5a6"
       ],
       [
         "/training/modules/introduction-microsoft-365-threat-protection",
@@ -760,6 +760,7 @@
       {
         "lead": "In this role, your responsibilities include",
         "kind": "role",
+        "after": 1,
         "items": [
           {
             "text": "Securing access to resources by using Microsoft Entra ID and Azure Key Vault."
@@ -794,6 +795,36 @@
         {
           "title": "Secure access to resources by using Microsoft Entra ID",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/understand-azure-active-directory"
+              },
+              "title": "Understand Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P3",
+              "why": "An overview of Entra ID as the directory for cloud apps, which a professional needs before the access tasks; it is at fundamentals level.",
+              "evidence": "Examine Microsoft Entra ID as a directory service for cloud apps",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-to-entra-id-2026"
+              },
+              "title": "Introduction to Microsoft Entra ID",
+              "class": "foundation",
+              "source": "P4",
+              "why": "An introduction to Entra ID that covers strong authentication, risk-based access and tenants, which the access tasks build on; it is at fundamentals level.",
+              "evidence": "Risk-based conditional access",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -866,21 +897,6 @@
               "evidence": "Describe the concept of Zero Trust",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-azure-active-directory"
-              },
-              "title": "Understand Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P3",
-              "why": "An overview of Entra ID as the directory for cloud apps, which a professional needs before the access tasks; it is at fundamentals level.",
-              "evidence": "Examine Microsoft Entra ID as a directory service for cloud apps",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             },
@@ -1021,21 +1037,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-entra-id-2026"
-              },
-              "title": "Introduction to Microsoft Entra ID",
-              "class": "foundation",
-              "source": "P4",
-              "why": "An introduction to Entra ID that covers strong authentication, risk-based access and tenants, which the access tasks build on; it is at fundamentals level.",
-              "evidence": "Risk-based conditional access",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/entra/identity/conditional-access/concept-conditional-access-policy-plans"
               },
@@ -1091,21 +1092,6 @@
               "evidence": "Enforcement for baseline scopes in Conditional Access",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/manage-right-size-rbac-role-assignments"
-              },
-              "title": "Manage and right-size RBAC role assignments for least privilege",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Right-sizing Azure RBAC role assignments is a neighbouring step of controlling access to resources.",
-              "evidence": "Assign and manage Azure built-in roles",
-              "decision": {
-                "by": "auto",
                 "at": "2026-11-04"
               }
             }
@@ -3145,20 +3131,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/entra/identity/managed-identities-azure-resources/managed-identities-faq"
-                  },
-                  "title": "Managed identities for Azure resources frequently asked questions",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Frequently asked questions about managed identities",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/entra/identity/managed-identities-azure-resources/managed-identity-best-practice-recommendations"
                   },
                   "title": "Best practice recommendations for managed system identities",
@@ -3515,7 +3487,7 @@
                     "kind": "docs",
                     "path": "/entra/identity/managed-identities-azure-resources/managed-identities-isolation-scope"
                   },
-                  "title": "Isolation Scope For User Assigned Managed Identities",
+                  "title": "Isolation Scope For User Assigned Managed Identities - Managed identities for Azure resources",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -3775,21 +3747,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-basic-security-capabilities-azure"
-              },
-              "title": "Describe core infrastructure security services in Azure",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introductory module describing core Azure security services, including Azure Key Vault, which is the base the group builds on.",
-              "evidence": "Describe Azure Key Vault",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/key-vault/general/overview"
               },
@@ -3890,51 +3847,6 @@
               "evidence": "Overview of Azure Key Vault REST interface and developer details for keys, secrets and certificates",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/identify-security-risks-posture-management"
-              },
-              "title": "Identify security risks by using Cloud Security Posture Management",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the concepts of Cloud Security Posture Management and posture visibility that the Defender CSPM secrets-scanning task builds on.",
-              "evidence": "Identify security risks by using Cloud Security Posture Management",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/describe-security-management-capabilities-of-azure"
-              },
-              "title": "Describe the security management capabilities in Azure",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces Defender for Cloud and Cloud Security Posture Management, the concepts behind the group's Defender tasks.",
-              "evidence": "Describe Cloud security posture management",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/microsoft-defender-cloud-security-posture"
-              },
-              "title": "Manage security posture by using Microsoft Defender for Cloud",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Overview module on Defender for Cloud posture management, the product base for the Defender CSPM and Defender for Key Vault tasks.",
-              "evidence": "Manage security posture by using Microsoft Defender for Cloud",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             }
@@ -4208,7 +4120,7 @@
                     "kind": "docs",
                     "path": "/azure/key-vault/general/access-control-default"
                   },
-                  "title": "Prepare for Key Vault API version 2026-02-01 and later - Azure RBAC as default",
+                  "title": "Plan for Azure RBAC as the default access control model in Key Vault",
                   "class": "core",
                   "source": "P4",
                   "evidence": "establishes Azure RBAC as the default access control model",
@@ -5114,7 +5026,7 @@
                     "kind": "module",
                     "path": "/training/modules/manage-cloud-security-posture-management"
                   },
-                  "title": "Manage your cloud security posture management​",
+                  "title": "Manage your cloud security posture management",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P3",
@@ -5136,22 +5048,6 @@
                   "source": "P4",
                   "why": "Setting up Defender for Cloud and its regulatory compliance view is needed before the compliance evaluation can be done.",
                   "evidence": "Improve your regulatory compliance",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/defender-for-cloud/faq-regulatory-compliance"
-                  },
-                  "title": "Common questions - regulatory compliance questions - Microsoft Defender for Cloud",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQ on regulatory compliance in Defender for Cloud; extra depth on the same feature that helps with the task.",
-                  "evidence": "Frequently asked general questions about regulatory compliance",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -6225,6 +6121,19 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "module",
+                    "path": "/training/modules/manage-right-size-rbac-role-assignments"
+                  },
+                  "title": "Manage and right-size RBAC role assignments for least privilege",
+                  "class": "core",
+                  "source": "P1",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "docs",
                     "path": "/azure/role-based-access-control/overview"
                   },
@@ -6280,7 +6189,7 @@
                     "kind": "docs",
                     "path": "/azure/backup/security-overview"
                   },
-                  "title": "Overview of security features - Azure Backup",
+                  "title": "Overview of security and cyber recovery in Azure Backup - Azure Backup",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/protect-backup-data-azure-backup-security",
@@ -6384,6 +6293,21 @@
         {
           "title": "Implement security for storage accounts",
           "foundations": [
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/storage/common/storage-account-overview"
+              },
+              "title": "Storage Account Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the types of storage accounts, redundancy and encryption, the base object of every task of the group.",
+              "evidence": "Learn about the types of storage accounts in Azure Storage",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -6492,21 +6416,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/storage/common/storage-account-overview"
-              },
-              "title": "Storage Account Overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains the types of storage accounts, redundancy and encryption, the base object of every task of the group.",
-              "evidence": "Learn about the types of storage accounts in Azure Storage",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/storage/common/storage-introduction"
               },
               "title": "Introduction to Azure Storage - Cloud storage on Azure",
@@ -6546,21 +6455,6 @@
               "evidence": "An overview of networking considerations and options for Azure Files",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/enable-configure-workload-protection-plans"
-              },
-              "title": "Enable and configure workload protection plans in Microsoft Defender for Cloud",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces the Defender for Cloud workload protection plan catalog, where Defender for Storage sits.",
-              "evidence": "Understand the Defender for Cloud CWPP plan catalog",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-04"
               }
             }
@@ -7476,21 +7370,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/eliminate-public-exposure-paas-private-link"
-              },
-              "title": "Eliminate public network exposure of Azure PaaS services",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches why public PaaS endpoints are a risk and how private endpoints remove that exposure, the network basis of Azure SQL platform security.",
-              "evidence": "Assess the risk of public PaaS endpoint exposure",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/explore-provision-deploy-relational-database-offerings-azure"
               },
               "title": "Explore relational database services in Azure",
@@ -7626,21 +7505,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/security-private-access-azure-resources"
-              },
-              "title": "Plan and implement security for private access to Azure resources",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches service endpoints, private endpoints and Private Link, the network-access concepts behind securing Azure SQL.",
-              "evidence": "Plan and implement Private Endpoints",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/defender-for-cloud/sql-azure-vulnerability-assessment-overview"
               },
@@ -7705,6 +7569,48 @@
               "key": "secure-storage-databases-and-networking/implement-security-for-databases/implement-platform-level-security-configurations-in-azure-sq",
               "text": "Implement platform-level security configurations in Azure SQL",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/authentication-azure-ad-only-authentication"
+                  },
+                  "title": "Microsoft Entra-Only Authentication - Azure SQL Database & Azure SQL Managed Instance",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides information on the Microsoft Entra-only authentication feature with Azure SQL.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/connectivity-settings"
+                  },
+                  "title": "Connectivity Settings - Azure SQL Database and SQL database in Fabric",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article introduces settings that control connectivity to the server for Azure SQL Database and SQL database in Microsoft Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-sql/database/firewall-configure"
+                  },
+                  "title": "IP Firewall Rules - Azure SQL Database",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure server-level IP firewall rules for a database in Azure SQL Database firewall.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -8118,6 +8024,21 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/describe-basic-security-capabilities-azure"
+              },
+              "title": "Describe core infrastructure security services in Azure",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the services that secure networks in Azure, the subject of this group.",
+              "evidence": "Describe Azure Key Vault",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/introduction-to-azure-virtual-networks"
               },
               "title": "Introduction to Azure Virtual Networks",
@@ -8128,6 +8049,36 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/eliminate-public-exposure-paas-private-link"
+              },
+              "title": "Eliminate public network exposure of Azure PaaS services",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how the public access to Azure services is closed, a subject of this group.",
+              "evidence": "Assess the risk of public PaaS endpoint exposure",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/security-private-access-azure-resources"
+              },
+              "title": "Plan and implement security for private access to Azure resources",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains private access to Azure resources, a subject of this group.",
+              "evidence": "Plan and implement Private Endpoints",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -10386,20 +10337,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/firewall/firewall-faq"
-                  },
-                  "title": "Azure Firewall FAQ",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "FAQ for Azure Firewall",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/firewall/ip-groups"
                   },
                   "title": "IP Groups in Azure Firewall",
@@ -11980,7 +11917,7 @@
                     "kind": "docs",
                     "path": "/entra/id-governance/agent-id-governance-overview"
                   },
-                  "title": "Governing Agent Identities - Microsoft Entra ID Governance",
+                  "title": "Governing Agent identities and access - Microsoft Entra ID Governance",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -12149,7 +12086,7 @@
                     "kind": "docs",
                     "path": "/azure/foundry/configuration/enable-ai-api-management-gateway-portal"
                   },
-                  "title": "Configure AI Gateway in your Foundry resources",
+                  "title": "Configure Azure AI Gateway in your Foundry resources - Microsoft Foundry",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Enable AI Gateway with Azure API Management to apply tokens-per-minute limits and token quotas to model deployments in Microsoft Foundry.",
@@ -12179,7 +12116,7 @@
                     "kind": "docs",
                     "path": "/azure/foundry/agents/how-to/tools/governance"
                   },
-                  "title": "Govern MCP Tools by Using an AI Gateway",
+                  "title": "Govern MCP Tools by Using a Gateway - Microsoft Foundry",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -12483,7 +12420,7 @@
                     "kind": "docs",
                     "path": "/azure/foundry/control-plane/how-to-manage-compliance-security"
                   },
-                  "title": "Manage compliance and security in Microsoft Foundry",
+                  "title": "Monitor AI governance and compliance in Microsoft Foundry - Microsoft Foundry",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -12701,7 +12638,7 @@
                 "kind": "docs",
                 "path": "/azure/security/fundamentals/virtual-machines-overview"
               },
-              "title": "Azure Virtual Machines security overview",
+              "title": "Azure Virtual Machines security overview - Azure security",
               "class": "foundation",
               "source": "P4",
               "why": "The overview explains the core Azure security features available for virtual machines, the base concepts of this group.",
@@ -12990,22 +12927,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-machines/linux/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Linux VMs - Azure Virtual Machines",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions about configuring ADE on Linux VMs, which an implementer meets.",
-                  "evidence": "FAQ - Azure Disk Encryption for Linux VMs - Azure Virtual Machines",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/virtual-machines/linux/disk-encryption-key-vault"
                   },
                   "title": "Creating and configuring a key vault for Azure Disk Encryption",
@@ -13126,22 +13047,6 @@
                   "source": "P4",
                   "why": "Verifying encryption status is the monitoring step a professional does after ADE is configured.",
                   "evidence": "Verify encryption status for Linux - Azure Disk Encryption",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/virtual-machines/windows/disk-encryption-faq"
-                  },
-                  "title": "FAQ - Azure Disk Encryption for Windows VMs - Azure Virtual Machines",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers common questions about configuring ADE on Windows VMs, which an implementer meets.",
-                  "evidence": "FAQ - Azure Disk Encryption for Windows VMs - Azure Virtual Machines",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -14821,7 +14726,7 @@
                     "kind": "docs",
                     "path": "/azure/aks/kms-data-encryption"
                   },
-                  "title": "Enable KMS data encryption in Azure Kubernetes Service (AKS) clusters (Preview) - Azure Kubernetes Service",
+                  "title": "Enable KMS data encryption in Azure Kubernetes Service (AKS) clusters - Azure Kubernetes Service",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to enable Key Management Service (KMS) data encryption with platform-managed keys or customer-managed keys in AKS.",
@@ -14993,34 +14898,6 @@
                   "class": "core",
                   "source": "P4",
                   "evidence": "Enable Group Managed Service Accounts (GMSA) for your Windows Server nodes",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/aks/use-kms-etcd-encryption"
-                  },
-                  "title": "Use Key Management Service (KMS) Etcd Encryption in Azure Kubernetes Service (AKS) (legacy)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to use Key Management Service (KMS) etcd encryption for a public or private key vault with AKS",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/aks/use-kms-v2"
-                  },
-                  "title": "Migrate to Key Management Service (KMS) v2 in Azure Kubernetes Service (AKS) (legacy)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Migrate to Key Management Service (KMS) v2 in Azure Kubernetes Service (AKS) (legacy)",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -15259,7 +15136,7 @@
                     "kind": "docs",
                     "path": "/azure/aks/migrate-key-management-service-platform-managed-key-customer-managed-key"
                   },
-                  "title": "Migrate to Key Management Service (KMS) infrastructure encryption with platform-managed or customer-managed keys in Azure Kubernetes Service (AKS)",
+                  "title": "Migrate from legacy KMS to KMS data encryption in Azure Kubernetes Service (AKS) - Azure Kubernetes Service",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -15617,22 +15494,6 @@
                   "source": "P4",
                   "why": "Rotating cluster service principal or Entra app credentials is a credential maintenance step a professional runs on AKS.",
                   "evidence": "Learn how update or rotate the service principal or Microsoft Entra Application credentials",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/aks/update-kms-key-vault"
-                  },
-                  "title": "Update the Key Vault Mode for an Azure Kubernetes Service (AKS) Cluster with KMS Etcd Encryption (legacy)",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Changing the key vault mode of KMS etcd encryption is an operating task on the encryption control, though the page is marked legacy.",
-                  "evidence": "Update the Key Vault Mode for an Azure Kubernetes Service (AKS) Cluster with KMS Etcd Encryption (legacy)",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -17278,7 +17139,7 @@
                     "kind": "docs",
                     "path": "/azure/web-application-firewall/afds/front-door-exceptions"
                   },
-                  "title": "Azure Front Door WAF Exceptions List (Preview)",
+                  "title": "Azure Front Door WAF Exceptions List - Azure Web Application Firewall",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -17566,7 +17427,7 @@
                     "kind": "docs",
                     "path": "/azure/web-application-firewall/ag/application-gateway-exceptions"
                   },
-                  "title": "Azure Application Gateway WAF Exceptions List (Preview)",
+                  "title": "Azure Application Gateway WAF Exceptions List",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -17742,7 +17603,7 @@
                     "kind": "docs",
                     "path": "/azure/web-application-firewall/ag/insights"
                   },
-                  "title": "Azure Application Gateway WAF Insights (Preview)",
+                  "title": "Azure Application Gateway WAF Insights",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -18136,6 +17997,51 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-security-management-capabilities-of-azure"
+              },
+              "title": "Describe the security management capabilities in Azure",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes the tools for managing the security of Azure, the base of the security posture in this group.",
+              "evidence": "Describe Cloud security posture management",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/microsoft-defender-cloud-security-posture"
+              },
+              "title": "Manage security posture by using Microsoft Defender for Cloud",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the security posture in Microsoft Defender for Cloud, the subject of this group.",
+              "evidence": "Manage security posture by using Microsoft Defender for Cloud",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/identify-security-risks-posture-management"
+              },
+              "title": "Identify security risks by using Cloud Security Posture Management",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains cloud security posture management in Defender for Cloud, the subject of this group.",
+              "evidence": "Identify security risks by using Cloud Security Posture Management",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/defender-for-cloud/concept-cloud-security-posture-management"
               },
@@ -18163,6 +18069,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/enable-configure-workload-protection-plans"
+              },
+              "title": "Enable and configure workload protection plans in Microsoft Defender for Cloud",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains the protection plans of Microsoft Defender for Cloud, which this group switches on.",
+              "evidence": "Understand the Defender for Cloud CWPP plan catalog",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -18364,7 +18285,7 @@
               "overlaps": [
                 {
                   "path": "/training/modules/manage-cloud-security-posture-management",
-                  "title": "Manage your cloud security posture management​",
+                  "title": "Manage your cloud security posture management",
                   "shownUnder": "manage-identity-access-and-governance/implement-governance-to-enforce-security-and-regulatory-comp/evaluate-regulatory-compliance-by-using-microsoft-defender-f"
                 },
                 {
@@ -18739,7 +18660,7 @@
                     "kind": "docs",
                     "path": "/azure/defender-for-cloud/integration-defender-for-endpoint"
                   },
-                  "title": "Defender for Endpoint integration in Defender for Cloud",
+                  "title": "Defender for Endpoint protection in Defender for Servers - Microsoft Defender for Cloud",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P2",
@@ -18813,22 +18734,6 @@
                   "source": "P4",
                   "why": "Querying software vulnerabilities on VMs in Cloud Security Explorer is a neighbouring step to reviewing the scanned findings.",
                   "evidence": "identify software vulnerabilities in virtual machines and container images",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/defender-for-cloud/faq-scanner-detection"
-                  },
-                  "title": "Common questions about integrating vulnerability scanning in Microsoft Defender for Cloud - Microsoft Defender for Cloud",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "FAQ answers on the integrated Defender Vulnerability Management scanning help a professional run the settings the task configures.",
-                  "evidence": "Common questions about the integrated Microsoft Defender Vulnerability Management solution",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
@@ -19083,6 +18988,36 @@
             {
               "target": {
                 "kind": "module",
+                "path": "/training/modules/intro-to-azure-sentinel"
+              },
+              "title": "Introduction to Microsoft Sentinel",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces what Microsoft Sentinel is and how it works, the base for every task in this group.",
+              "evidence": "How Microsoft Sentinel works",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/sentinel/sentinel-overview"
+              },
+              "title": "What is Microsoft Sentinel?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Sentinel is as a cloud-native SIEM platform, the base concept for the group.",
+              "evidence": "Learn about Microsoft Sentinel, an AI-first, cloud-native security information and event management (SIEM)",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
                 "path": "/training/modules/describe-purview-risk-compliance-governance"
               },
               "title": "Describe the data compliance solutions of Microsoft Purview",
@@ -19105,21 +19040,6 @@
               "source": "P3",
               "why": "Teaches the SIEM and SOAR concepts behind Microsoft Sentinel and its threat detection capabilities.",
               "evidence": "Define the concepts of SIEM and SOAR",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-sentinel"
-              },
-              "title": "Introduction to Microsoft Sentinel",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces what Microsoft Sentinel is and how it works, the base for every task in this group.",
-              "evidence": "How Microsoft Sentinel works",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -19150,21 +19070,6 @@
               "source": "P4",
               "why": "Explains what Microsoft Sentinel is as a SIEM and SOAR, the base concept for the group.",
               "evidence": "Learn about Microsoft Sentinel, a scalable, cloud-native SIEM and SOAR",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sentinel/sentinel-overview"
-              },
-              "title": "What is Microsoft Sentinel?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Microsoft Sentinel is as a cloud-native SIEM platform, the base concept for the group.",
-              "evidence": "Learn about Microsoft Sentinel, an AI-first, cloud-native security information and event management (SIEM)",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -20479,7 +20384,7 @@
                     "kind": "docs",
                     "path": "/azure/sentinel/manage-table-tiers-retention"
                   },
-                  "title": "Configure Table Settings in Microsoft Sentinel",
+                  "title": "Manage tables, tiers, and retention in Sentinel",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Configure retention and data tier settings for Microsoft Sentinel and Defender XDR tables",
@@ -20716,7 +20621,7 @@
                     "kind": "docs",
                     "path": "/copilot/security/get-started-security-copilot"
                   },
-                  "title": "Get started with onboarding to Microsoft Security Copilot",
+                  "title": "Get started with Microsoft Security Copilot",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P2",
@@ -20733,7 +20638,7 @@
                     "kind": "docs",
                     "path": "/copilot/security/manage-usage"
                   },
-                  "title": "Manage usage of security compute units",
+                  "title": "Manage security compute unit usage in Security Copilot",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P2",
@@ -20773,7 +20678,7 @@
                     "kind": "docs",
                     "path": "/copilot/security/owner-settings"
                   },
-                  "title": "Configure Copilot settings with the owner role",
+                  "title": "Configure owner settings in Microsoft Security Copilot",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-security-copilot-workspaces",
@@ -20818,7 +20723,7 @@
                     "kind": "docs",
                     "path": "/copilot/security/manage-plugins"
                   },
-                  "title": "Security Copilot plugin ecosystem",
+                  "title": "Manage plugins in Microsoft Security Copilot",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/manage-plugins-agents-security-copilot",
@@ -20832,7 +20737,7 @@
                     "kind": "docs",
                     "path": "/copilot/security/plugin-overview"
                   },
-                  "title": "Plugins overview",
+                  "title": "Plugins overview for Microsoft Security Copilot",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/manage-plugins-agents-security-copilot",
@@ -20846,7 +20751,7 @@
                     "kind": "docs",
                     "path": "/copilot/security/custom-plugins"
                   },
-                  "title": "Custom plugins",
+                  "title": "Create your own custom plugins in Microsoft Security Copilot",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P2",
@@ -20939,7 +20844,7 @@
                     "kind": "docs",
                     "path": "/security/store/what-is-security-store"
                   },
-                  "title": "What is Microsoft Security Store?",
+                  "title": "What is Security Store? - Microsoft Security Store",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P2",
@@ -24223,6 +24128,12 @@
     },
     {
       "taskKey": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/configure-microsoft-defender-vulnerability-management-settin",
+      "path": "/azure/defender-for-cloud/faq-scanner-detection",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-and-monitor-security-posture/manage-security-posture-by-using-defender-for-cloud/configure-microsoft-defender-vulnerability-management-settin",
       "path": "/azure/defender-for-cloud/iac-vulnerabilities",
       "reason": "Infrastructure-as-code scanning in DevOps pipelines is a different feature from VM vulnerability management settings.",
       "at": "2026-11-04"
@@ -24580,6 +24491,12 @@
       "path": "/azure/defender-for-cloud/episode-twenty-one",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/implement-governance-to-enforce-security-and-regulatory-comp/evaluate-regulatory-compliance-by-using-microsoft-defender-f",
+      "path": "/azure/defender-for-cloud/faq-regulatory-compliance",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "manage-identity-access-and-governance/implement-governance-to-enforce-security-and-regulatory-comp/evaluate-regulatory-compliance-by-using-microsoft-defender-f",
@@ -25381,6 +25298,12 @@
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/@foundations",
+      "path": "/training/modules/manage-right-size-rbac-role-assignments",
+      "reason": "It covers one skill of the group, overprivileged role assignments, so it stands under that skill.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/@foundations",
       "path": "/training/modules/rag-fundamentals",
       "reason": "Retrieval-augmented generation is an AI application topic, not access to resources.",
       "at": "2026-11-04"
@@ -25444,6 +25367,12 @@
       "path": "/entra/identity/authentication/concept-mfa-licensing",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-identity-for-applications-including",
+      "path": "/training/modules/implement-security-controls-kubernetes",
+      "reason": "Belongs under \"Implement and configure security controls for Azure Kubernetes Service (AKS)\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-identity-for-applications-including",
@@ -26083,6 +26012,12 @@
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-managed-identities-for-azure-resourc",
+      "path": "/entra/identity/managed-identities-azure-resources/managed-identities-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-managed-identities-for-azure-resourc",
       "path": "/entra/identity/managed-identities-azure-resources/managed-identities-glossary",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
@@ -26194,6 +26129,12 @@
       "path": "/entra/id-governance/entitlement-management-access-package-pim-reference",
       "reason": "Entitlement management reference for access packages, a neighbouring identity-governance feature rather than PIM configuration.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-privileged-identity-management-pim",
+      "path": "/entra/id-governance/privileged-identity-management",
+      "reason": "A landing page of the Privileged Identity Management documentation.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-privileged-identity-management-pim",
@@ -29101,6 +29042,18 @@
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
+      "path": "/azure/key-vault/keys",
+      "reason": "A landing page of the Key Vault keys documentation.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
+      "path": "/azure/key-vault/keys/how-to-configure-key-rotation",
+      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
       "path": "/azure/key-vault/keys/javascript-developer-guide-backup-delete-restore-key",
       "reason": "JavaScript SDK how-to for developers.",
       "at": "2026-11-04"
@@ -29152,6 +29105,12 @@
       "path": "/azure/key-vault/keys/javascript-developer-guide-sign-verify-key",
       "reason": "JavaScript SDK how-to for developers.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
+      "path": "/azure/key-vault/keys/secure-keys",
+      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
@@ -33049,6 +33008,12 @@
     },
     {
       "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "path": "/azure/aks/update-kms-key-vault",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
       "path": "/azure/aks/upgrade-conceptual",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
@@ -33088,6 +33053,18 @@
       "path": "/azure/aks/use-flyte",
       "reason": "Data and ML pipelines with Flyte, a different specialty.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "path": "/azure/aks/use-kms-etcd-encryption",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
+      "path": "/azure/aks/use-kms-v2",
+      "reason": "Microsoft calls it legacy: clusters use KMS data encryption now, which the course has.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "secure-compute/implement-security-for-application-platform-services/implement-and-configure-security-controls-for-azure-kubernet",
@@ -33583,9 +33560,21 @@
     },
     {
       "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
+      "path": "/azure/virtual-machines/linux/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
       "path": "/azure/virtual-machines/linux/disk-encryption-isolated-network",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
+      "path": "/azure/virtual-machines/windows/disk-encryption-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "secure-compute/implement-security-for-servers-and-virtual-machines-vms/implement-and-configure-disk-encryption",
@@ -34510,6 +34499,12 @@
       "path": "/azure/firewall/detect-malware-with-sentinel",
       "reason": "Dropped in review: developer sample, narrow per-service or operations page, Managed HSM or other product area, preview or licensing page, video episode, or a module for another role.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "secure-storage-databases-and-networking/implement-security-for-azure-network-services/implement-and-configure-azure-firewall",
+      "path": "/azure/firewall/firewall-faq",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "secure-storage-databases-and-networking/implement-security-for-azure-network-services/implement-and-configure-azure-firewall",
@@ -38842,36 +38837,6 @@
       "path": "/training/modules/secure-access-entra-agent-identity",
       "reason": "Access for Entra Agent Identity and Conditional Access for agents; a different identity area.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-privileged-identity-management-pim",
-      "path": "/entra/id-governance/privileged-identity-management",
-      "reason": "A landing page of the Privileged Identity Management documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
-      "path": "/azure/key-vault/keys",
-      "reason": "A landing page of the Key Vault keys documentation.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-access-to-resources-by-using-microsoft-entra-id/implement-and-configure-identity-for-applications-including",
-      "path": "/training/modules/implement-security-controls-kubernetes",
-      "reason": "Belongs under \"Implement and configure security controls for Azure Kubernetes Service (AKS)\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
-      "path": "/azure/key-vault/keys/how-to-configure-key-rotation",
-      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-identity-access-and-governance/secure-secrets-and-keys-by-using-azure-key-vault/deploy-key-vault",
-      "path": "/azure/key-vault/keys/secure-keys",
-      "reason": "Belongs under \"Manage keys, secrets, and certificates\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

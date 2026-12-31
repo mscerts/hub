@@ -455,7 +455,7 @@ export const areasByTarget = {
       to: ["Configure Dynamics 365 Sales core features for AI"],
       minor: true,
       label: "Part moved",
-      note: "Document management, Teams collaboration, the common Outlook tasks and the Dynamics 365 App for Outlook become one skill on Microsoft 365 functionality (Teams, SharePoint, Outlook and OneDrive) in the Configure Sales group.",
+      note: "Document management, Teams collaboration, the common Outlook tasks and the Dynamics 365 App for Outlook become one skill on Microsoft 365 functionality (Teams, SharePoint, OneNote, Outlook and OneDrive) in the Configure Sales group.",
     },
     {
       from: ["Configure and customize Dataverse and model-driven apps"],
@@ -477,7 +477,7 @@ export const areasByTarget = {
         "Qualify and prioritize leads by using AI",
         "Develop deals by using intelligent opportunity research",
       ],
-      note: "Two new domains built around AI agents (Sales Qualification, Sales Close, Sales Research and Sales Opportunity), 40–50% of the exam together.",
+      note: "Two new domains built around AI agents (Sales Qualification, Sales Research, Sales Opportunity and Sales Development), 30–40% of the exam together.",
     },
   ],
 

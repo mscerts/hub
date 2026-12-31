@@ -304,6 +304,24 @@ test("describeTask says when a task has no candidates and when the whole exam is
   );
 });
 
+test("describeTask names an example only for a reason that has one", () => {
+  const lines = describeTask({
+    text: "Select and configure compute",
+    domain: "D",
+    foundation: true,
+    candidates: [],
+    dropped: {
+      retired: { count: 2, samples: [{ path: "/x/y" }] },
+      "concept-pass": { count: 4, samples: [] },
+      "sidebar-pass": { count: 1 },
+    },
+  });
+  assert.equal(
+    lines.at(-1),
+    "  dropped: retired 2 (e.g. /x/y); concept-pass 4; sidebar-pass 1",
+  );
+});
+
 test("parseDocsUrls keeps the paths of docs-urls.txt and ignores everything else", () => {
   const paths = parseDocsUrls(
     "/azure/a\t2026-10-01\n/azure/b\t-\n\nnot a path\n",

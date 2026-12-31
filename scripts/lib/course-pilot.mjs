@@ -16,7 +16,7 @@ import { flattenTasks } from "./course-status.mjs";
 
 export const PILOT_SCHEMA_VERSION = 1;
 
-/** The pass criteria the board item proposes; each can be changed on the command line. */
+/** The proposed pass criteria; each can be changed on the command line. */
 export const CRITERIA = Object.freeze({
   minCorrect: 0.95, // of the gates' own acceptances, on the reviewed sample
   maxQueueShare: 0.25, // of the judge's picks

@@ -2,10 +2,10 @@
 title: AB-330 Study Guide Course
 description: "Follow a structured AB-330 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-330 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-330?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-330 labs page](/certs/labs/aibusiness/ab-330/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-330 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-330?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-330 labs page](/certs/labs/aibusiness/ab-330/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AB-330 Study Materials](/certs/aibusiness/ab-330/) page.
 :::
@@ -14,14 +14,14 @@ The course follows the approach of [How to Prepare for Role-Based Exams](/certs/
 
 As a candidate for this Microsoft Certification, you have hands-on expertise in implementing and managing end-to-end supply chain processes in Dynamics 365 Supply Chain Management and AI-enabled capabilities. You translate customer requirements into practical configurations that align to the business process catalog for Dynamics 365 apps and services.
 
-You deliver effective solutions that meet or exceed the needs of your customers by partnering with solution architects, developers, consultants, business users, project managers, and other stakeholders.
-
 ### In this role, you also
 
 - Analyze business requirements across multiple areas.
 - Map requirements to system capabilities and design reliable, scalable solutions.
 - Identify and manage dependencies between processes.
 - Apply industry-recommended practices to implementations.
+
+You deliver effective solutions that meet or exceed the needs of your customers by partnering with solution architects, developers, consultants, business users, project managers, and other stakeholders.
 
 ## Implement the design to retire process (5–10%)
 
@@ -283,6 +283,10 @@ The Microsoft Learn module "Configure formulas for process manufacturing in Dyna
 
 #### Calculate and activate item cost prices
 
+:::note
+The Microsoft Learn documentation page "Update standard costs for a new manufactured item" also covers this task. It is listed once, under [Configure items with standard costs](#configure-items-with-standard-costs).
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
@@ -538,9 +542,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Configure work policies and work breaks
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Work policies - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/warehouse-work-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Implement location directives
 
@@ -664,18 +672,6 @@ No Learn module or documentation page covers this task yet.
 
 ### Maintain inventory levels
 
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Quality and nonconformance management overview" href="https://learn.microsoft.com/dynamics365/supply-chain/inventory/quality-management-processes?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
 #### Configure and process consignment inventory
 
 :::note
@@ -778,7 +774,7 @@ The Microsoft Learn module "Work with inventory management operations in Dynamic
       <LinkCard title="Cycle counting - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/cycle-counting?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Partial location cycle counting" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/partial-location-cycle-counting?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Define cycle counting - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/tasks/define-cycle-counting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Define partial location cycle counting process - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/tasks/define-partial-location-cycle-counting-process?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up work templates for partial location cycle counting - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/tasks/define-partial-location-cycle-counting-process?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Cycle counting example scenarios" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/cycle-counting-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -791,6 +787,8 @@ The Microsoft Learn module "Work with inventory management operations in Dynamic
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Product receipt against purchase orders" href="https://learn.microsoft.com/dynamics365/supply-chain/procurement/product-receipt-against-purchase-orders?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up a mobile device menu item to register received items - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-register-received-items?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Mandatory Warehouse Error When You Post a Product Receipt" href="https://learn.microsoft.com/troubleshoot/dynamics-365/supply-chain/procurement/grn-receiving-error-item-transactions-mandatory-warehouse?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -801,6 +799,8 @@ The Microsoft Learn module "Work with inventory management operations in Dynamic
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Create or modify an inbound load" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/create-or-modify-an-inbound-load?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Warehouse handling of inbound loads for purchase and inbound shipment orders - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/warehousing/inbound-load-handling?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Load building workbench" href="https://learn.microsoft.com/dynamics365/supply-chain/transportation/tasks/load-building-workbench?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -872,6 +872,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Sample management overview" href="https://learn.microsoft.com/dynamics365/supply-chain/inventory/quality-sample-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Quality and nonconformance management overview" href="https://learn.microsoft.com/dynamics365/supply-chain/inventory/quality-management-processes?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -996,18 +997,22 @@ The Microsoft Learn module "Set up and work with quality control and quality man
       <LinkCard title="Set up a company to use a single price structure" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-structure-single?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Turn on the Unified pricing management module for your system" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-enable?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Sales trade agreement prices" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-sales-trade-agreement-prices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Base price versions" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-base-price-versions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Calculate prices and discounts without creating sales orders" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-calculate-prices-without-sales-orders?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable non-attribute based rebate management deals in Unified pricing management" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-enable-standard-rebates?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage pricing rules using a generic base currency - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Price attributes overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Price component posting" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-component-posting?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Price groups overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Pricing data import and export entities" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-data-entities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Unified pricing management module overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Simulate prices based on sales order line attributes - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Vendor list prices and price adjustments" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-vendor-list-price?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (11)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Base price versions" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-base-price-versions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Calculate prices and discounts without creating sales orders" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-calculate-prices-without-sales-orders?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable non-attribute based rebate management deals in Unified pricing management" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-enable-standard-rebates?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage pricing rules using a generic base currency - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-generic-base-currency?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Price attributes overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-attributes-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Price component posting" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-component-posting?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Price groups overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-price-groups-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Pricing data import and export entities" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-data-entities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Unified pricing management module overview" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-pricing-management-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Simulate prices based on sales order line attributes - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-simulate-prices-line-attributes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Vendor list prices and price adjustments" href="https://learn.microsoft.com/dynamics365/supply-chain/unified-pricing-management/upm-vendor-list-price?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1121,7 +1126,7 @@ The Microsoft Learn module "Work with order to cash in Dynamics 365 Supply Chain
       <LinkCard title="Receive partial deliveries of returned items" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/receive-partial-deliveries-returned-items?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Register the receipt of returned items" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/register-the-receipt-of-returned-items?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Sales returns" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/sales-returns?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up disposition codes" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/set-up-disposition-codes?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Set up return disposition codes - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/set-up-disposition-codes?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Set up return reason codes" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/set-up-return-reason-code?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Take returned items through inspection" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/take-returned-items-through-inspection?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create an item replacement order" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/create-item-replacement-order?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1160,7 +1165,7 @@ The Microsoft Learn module "Set up order to cash in Dynamics 365 Supply Chain Ma
       <LinkCard title="Create an intercompany sales order for internal use" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/intercompany-sales-order-for-internal-use?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create and invoice an intercompany purchase order for internal use" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/intercompany-purchase-order-for-internal-use?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Set up charges on intercompany orders" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/intercompany-set-up-charges?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up parameters to post an intercompany order" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/intercompany-set-up-parameters-to-post-order?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Post intercompany orders - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/sales-marketing/intercompany-set-up-parameters-to-post-order?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1238,6 +1243,8 @@ The Microsoft Learn module "Set up intercompany trade in Dynamics 365 Supply Cha
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Operations resources" href="https://learn.microsoft.com/dynamics365/supply-chain/production-control/operations-resources?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Resource capabilities" href="https://learn.microsoft.com/dynamics365/supply-chain/production-control/resource-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Define discrete manufacturing resource group - Supply Chain Management | Dynamics 365" href="https://learn.microsoft.com/dynamics365/supply-chain/production-control/tasks/define-discrete-manufacturing-resource-group?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1425,9 +1432,13 @@ The Microsoft Learn module "Configure BOM costing and reporting in Dynamics 365 
 
 #### Execute explosion and validate results
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use tracing for explosion" href="https://learn.microsoft.com/dynamics365/supply-chain/master-planning/trace-explosion?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Manage production order lifecycle stages, including create, estimate, schedule, release, and start
 
@@ -1476,9 +1487,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Configure BOM and formula lines, resources, routes, and warehouses for subcontracting items
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage subcontracting work in production" href="https://learn.microsoft.com/dynamics365/supply-chain/production-control/manage-subcontract-work-production?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Process production and batch orders by using the production floor execution interface
 
@@ -1511,14 +1526,18 @@ The Microsoft Learn module "Use warehouse management for manufacturing in Dynami
 #### Create and process picking list journals
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Production order posting" also covers this task. It is listed once, under [Configure scrap and production error quantity posting parameters](#configure-scrap-and-production-error-quantity-posting-parameters) in the skill group Develop production strategies.
 :::
 
 #### Create and process job card and route card journals
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Production feedback" href="https://learn.microsoft.com/dynamics365/supply-chain/production-control/production-feedback?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Create and process reports as finished journals
 
@@ -1695,7 +1714,6 @@ The Microsoft Learn module "Configure and perform the procure-to-purchase proces
       <LinkCard title="Vendor collaboration with customers" href="https://learn.microsoft.com/dynamics365/supply-chain/procurement/vendor-collaboration-work-customers-dynamics-365-operations?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Vendor collaboration with external vendors" href="https://learn.microsoft.com/dynamics365/supply-chain/procurement/vendor-collaboration-work-external-vendors?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Vendors Can't Sign in to Vendor Collaboration Portal After Reonboarding" href="https://learn.microsoft.com/troubleshoot/dynamics-365/supply-chain/procurement/vendor-unable-to-access-vendor-collaboration-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Solve common problems when setting up supplier communications features (production-ready preview)" href="https://learn.microsoft.com/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-setup-faq?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Try out the updates from vendors feature without a complete email setup (production-ready preview)" href="https://learn.microsoft.com/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-try-out?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>

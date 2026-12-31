@@ -2,6 +2,7 @@ export { default as Aside } from "./Aside.astro";
 export { default as Button } from "./Button.astro";
 export { default as Card } from "./Card.astro";
 export { default as CardGrid } from "./CardGrid.astro";
+export { default as Dropdown } from "./Dropdown.astro";
 export { default as FileTree } from "./FileTree.astro";
 export { default as LinkButton } from "./LinkButton.astro";
 export { default as LinkCard } from "./LinkCard.astro";

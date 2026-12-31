@@ -10,7 +10,7 @@
       "asOf": "2026-10-21",
       "firstSeen": "2026-10-15"
     },
-    "scopeFingerprint": "dc8ca975d8fec5cec305778bf626cfdf169c262f",
+    "scopeFingerprint": "85b04590e4b33f19d354d7b0fc2440a7c005636a",
     "scope": {
       "courses": [
         [
@@ -147,7 +147,7 @@
         [
           "/training/modules/introduction-microsoft-365-threat-protection",
           "3d5fc3eb8d9a957d75b75a4ac46a99f5ee6f6de5",
-          "74d6a564e716"
+          "fb0b44783144"
         ],
         [
           "/training/modules/m365-security-threat-protect",
@@ -166,7 +166,7 @@
         ],
         [
           "/training/modules/manage-azure-active-directory-identity-protection",
-          "5976165ec2b3563f36facf46c41261ec94a56500",
+          "db625a93481bba01276d5b1cbcf3adc2544a20ce",
           "f9aebb8279d6"
         ],
         [
@@ -334,6 +334,10 @@
         "058e2d8f6750b7b462e885517f756a3378c8db61"
       ],
       [
+        "/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations",
+        "f3e9decc72cfe37cc19ec119e1fd8b3e9231249b"
+      ],
+      [
         "/training/modules/describe-identity-principles-concepts",
         "ee4f6625fd492608b15caef29b2f853608db0999"
       ],
@@ -450,10 +454,6 @@
         "423e591ee47c5177d084da7cd00176ee5cc93f6a"
       ],
       [
-        "/training/modules/transition-prepare-fundamentals-level-security-compliance-identity",
-        "6f9fcba28fcb813f0b328c8e8b377c3e68d6cdfe"
-      ],
-      [
         "/training/modules/understand-azure-active-directory",
         "fe06a8811fd6a74d7b1500c07465a3713f7b1ba5"
       ],
@@ -527,21 +527,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-microsoft-365-threat-protection"
-              },
-              "title": "Introduction to Microsoft Defender XDR threat protection",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces Defender XDR concepts and its role in a SOC, the base for the Defender XDR tasks.",
-              "evidence": "Understand Microsoft Defender XDR in a Security Operations Center (SOC)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/defender-xdr/microsoft-365-defender"
               },
@@ -551,6 +536,36 @@
               "via": "/training/modules/introduction-microsoft-365-threat-protection",
               "why": "Defines Microsoft Defender XDR as a coordinated threat protection solution, the core concept behind the group's Defender tasks.",
               "evidence": "Microsoft Defender XDR is a coordinated threat protection solution",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/defender-introduction"
+              },
+              "title": "Introduction to Microsoft Defender XDR",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces what Microsoft Defender XDR is and its threat information sources, the base for the group's Defender tasks.",
+              "evidence": "What is Microsoft Defender XDR?",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-microsoft-365-threat-protection"
+              },
+              "title": "Introduction to Microsoft Defender XDR threat protection",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces Defender XDR concepts and its role in a SOC, the base for the Defender XDR tasks.",
+              "evidence": "Understand Microsoft Defender XDR in a Security Operations Center (SOC)",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -581,21 +596,6 @@
               "source": "P3",
               "why": "Overview of the Defender XDR services and portal, the base for the Defender XDR tasks.",
               "evidence": "Describe Microsoft Defender XDR services",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/defender-introduction"
-              },
-              "title": "Introduction to Microsoft Defender XDR",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what Microsoft Defender XDR is and its threat information sources, the base for the group's Defender tasks.",
-              "evidence": "What is Microsoft Defender XDR?",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -651,7 +651,50 @@
             {
               "key": "manage-a-security-operations-environment/configure-automation-for-microsoft-defender-xdr-and-microsof/configure-email-notifications-in-microsoft-defender-xdr-incl",
               "text": "Configure email notifications in Microsoft Defender XDR, including incidents, actions, and threat analytics",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/m365d-notifications-incidents"
+                  },
+                  "title": "Get incident notifications by email",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up email notifications to get notified of new incidents or updates to incidents in the Microsoft Defender portal.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/m365d-response-actions-notifications"
+                  },
+                  "title": "Get email notifications for response actions",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up email notifications to get notified of manual and automated response actions in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/m365d-threat-analytics-notifications"
+                  },
+                  "title": "Get email notifications for Threat analytics updates",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Set up email notifications to get notified of new Threat analytics reports in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/configure-settings-for-alerts-detections-microsoft-defender-for-endpoint",
@@ -937,7 +980,36 @@
             {
               "key": "manage-a-security-operations-environment/configure-automation-for-microsoft-defender-xdr-and-microsof/configure-automatic-attack-disruption-in-microsoft-defender",
               "text": "Configure automatic attack disruption in Microsoft Defender XDR",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/configure-attack-disruption"
+                  },
+                  "title": "Configure automatic attack disruption in Microsoft Defender XDR - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure automatic attack disruption capabilities in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/automatic-attack-disruption"
+                  },
+                  "title": "Automatic attack disruption in Microsoft Defender - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes how attack disruption works.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/m365-threat-remediate",
@@ -949,7 +1021,50 @@
             {
               "key": "manage-a-security-operations-environment/configure-automation-for-microsoft-defender-xdr-and-microsof/configure-and-manage-device-groups-permissions-and-automatio",
               "text": "Configure and manage device groups, permissions, and automation levels in Microsoft Defender for Endpoint",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/machine-groups"
+                  },
+                  "title": "Create and manage device groups in Microsoft Defender for Endpoint",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In Microsoft Defender for Endpoint, you can create device groups and use them to:",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/user-roles"
+                  },
+                  "title": "Create and manage roles for role-based access control",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can define permissions for each role and assign the role to Microsoft Entra security groups to control user access to portal features.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/automation-levels"
+                  },
+                  "title": "Automation levels in automated investigation and remediation",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In Microsoft Defender for Endpoint, you can configure AIR to one of several levels of automation.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/configure-manage-automation-microsoft-defender-for-endpoint",
@@ -1492,6 +1607,37 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/sentinel/overview"
+              },
+              "title": "What is Microsoft Sentinel SIEM?",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/security-copilot-describe-core-features",
+              "why": "Explains what Microsoft Sentinel is as a SIEM, which this group configures.",
+              "evidence": "a scalable, cloud-native SIEM and SOAR",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/sentinel/sentinel-overview"
+              },
+              "title": "What is Microsoft Sentinel?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Microsoft Sentinel is, which this group configures.",
+              "evidence": "an AI-first, cloud-native security information and event management (SIEM)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/construct-kusto-query-language-statements"
               },
@@ -1503,6 +1649,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/integrate-microsoft-defender-xdr-with-microsoft-sentinel"
+              },
+              "title": "Integrate Microsoft Defender XDR with Microsoft Sentinel",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains how Microsoft Sentinel and Defender XDR come together in the Defender portal, the setting for the group's tasks.",
+              "evidence": "Understand the benefits of integrating Microsoft Sentinel with Defender XDR",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -1548,21 +1709,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/integrate-microsoft-defender-xdr-with-microsoft-sentinel"
-              },
-              "title": "Integrate Microsoft Defender XDR with Microsoft Sentinel",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains how Microsoft Sentinel and Defender XDR come together in the Defender portal, the setting for the group's tasks.",
-              "evidence": "Understand the benefits of integrating Microsoft Sentinel with Defender XDR",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
               }
             }
           ],
@@ -1764,21 +1910,6 @@
                 "by": "maintainer",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sentinel/sentinel-overview"
-              },
-              "title": "What is Microsoft Sentinel?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Defines Microsoft Sentinel as a cloud-native SIEM and security platform, the core concept of the product.",
-              "evidence": "an AI-first, cloud-native security information and event management (SIEM)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -1850,7 +1981,38 @@
             {
               "key": "manage-a-security-operations-environment/ingest-data-into-the-microsoft-sentinel-siem-and-platform/configure-collection-of-windows-security-events-by-using-win",
               "text": "Configure collection of Windows Security events by using Windows Security Events via AMA, including data collection rules",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/connect-services-windows-based"
+                  },
+                  "title": "Connect Microsoft Sentinel to other Microsoft services with a Windows agent-based data connector",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The Azure Monitor Agent uses Data collection rules (DCRs) to define the data to collect from each agent.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/windows-security-event-id-reference"
+                  },
+                  "title": "Windows security event sets that can be sent to Microsoft Sentinel",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P4",
+                  "why": "The connector asks which set of Windows security events to collect; this page lists what each set contains.",
+                  "evidence": "you can choose which events to collect from among the following sets:",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/connect-windows-hosts-to-azure-sentinel",
@@ -1862,7 +2024,22 @@
             {
               "key": "manage-a-security-operations-environment/ingest-data-into-the-microsoft-sentinel-siem-and-platform/plan-and-configure-collection-of-windows-security-events-by",
               "text": "Plan and configure collection of Windows Security events by using Windows Event Forwarding (WEF)",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection"
+                  },
+                  "title": "Use Windows Event Forwarding to help with intrusion detection",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Windows Event Forwarding (WEF) reads any operational or administrative event logged on a device in your organization and forwards the events you choose to a Windows Event Collector (WEC) server.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/connect-windows-hosts-to-azure-sentinel",
@@ -2080,7 +2257,22 @@
             {
               "key": "manage-a-security-operations-environment/ingest-data-into-the-microsoft-sentinel-siem-and-platform/create-custom-log-tables-in-the-workspace-to-store-ingested",
               "text": "Create custom log tables in the workspace to store ingested data",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/azure-monitor/logs/create-custom-table"
+                  },
+                  "title": "Add or Delete Tables and Columns in Azure Monitor Logs - Azure Monitor",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article explains how to create a custom table by using an example data collection rule (DCR) and how to manage table schemas with custom columns.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/manage-data-storage-audit-logs-sentinel",
@@ -2093,29 +2285,40 @@
         },
         {
           "title": "Configure detections",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/sentinel/overview"
-              },
-              "title": "What is Microsoft Sentinel SIEM?",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/security-copilot-describe-core-features",
-              "why": "Defines Microsoft Sentinel as a cloud-native SIEM and SOAR, the basic concept behind the Sentinel tasks.",
-              "evidence": "a scalable, cloud-native SIEM and SOAR",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "manage-a-security-operations-environment/configure-detections/create-custom-detection-rules-by-using-advanced-hunting-in-m",
               "text": "Create custom detection rules by using Advanced Hunting in Microsoft Defender XDR",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/custom-detection-rules"
+                  },
+                  "title": "Create custom detection rules in Microsoft Defender XDR - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Custom detection rules are advanced hunting queries you design and tweak to proactively monitor various events and system states",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/custom-detections-overview"
+                  },
+                  "title": "Overview of custom detections in Microsoft Defender XDR - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Custom detections are customizable detection rules that automatically trigger alerts and response actions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/m365-security-threat-protect",
@@ -2138,6 +2341,20 @@
               "key": "manage-a-security-operations-environment/configure-detections/manage-custom-detection-rules-in-microsoft-defender-xdr",
               "text": "Manage custom detection rules in Microsoft Defender XDR",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/custom-detection-manage"
+                  },
+                  "title": "Manage custom detection rules in Microsoft Defender XDR - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article explains how to view, edit, run, enable, disable, and delete custom detection rules built from advanced hunting queries in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -2351,6 +2568,21 @@
           "foundations": [
             {
               "target": {
+                "kind": "docs",
+                "path": "/azure/defender-for-cloud/alerts-overview"
+              },
+              "title": "Security Alerts and Incidents",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how Defender for Cloud generates security alerts and correlates them into incidents, the core concept for the group.",
+              "evidence": "Learn how Microsoft Defender for Cloud generates security alerts and correlates them into incidents",
+              "decision": {
+                "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
                 "kind": "module",
                 "path": "/training/modules/purview-data-loss-prevention-alerts"
               },
@@ -2562,21 +2794,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/defender-for-cloud/alerts-overview"
-              },
-              "title": "Security Alerts and Incidents",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains how Defender for Cloud generates security alerts and correlates them into incidents, the core concept for the group.",
-              "evidence": "Learn how Microsoft Defender for Cloud generates security alerts and correlates them into incidents",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/azure/defender-for-cloud/concept-integration-365"
               },
               "title": "Alerts and incidents in Microsoft Defender XDR for Microsoft Defender for Cloud",
@@ -2621,6 +2838,21 @@
             },
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/defender-office-365-introduction"
+              },
+              "title": "Introduction to Microsoft Defender for Office 365",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces the Defender for Office 365 protection stack, whose alerts the group's first task investigates.",
+              "evidence": "What is Microsoft Defender for Office 365?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-14"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/defender-for-cloud/defender-for-cloud-introduction"
               },
@@ -2632,6 +2864,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/fundamentals-generative-ai"
+              },
+              "title": "Introduction to generative AI and agents",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains large language models, prompts and AI agents, the ideas behind investigating incidents with Security Copilot.",
+              "evidence": "Large language models (LLMs)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-15"
               }
             },
             {
@@ -2738,43 +2985,42 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/defender-office-365-introduction"
-              },
-              "title": "Introduction to Microsoft Defender for Office 365",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Defender for Office 365 protection stack, whose alerts the group's first task investigates.",
-              "evidence": "What is Microsoft Defender for Office 365?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/fundamentals-generative-ai"
-              },
-              "title": "Introduction to generative AI and agents",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Explains large language models, prompts and AI agents, the ideas behind investigating incidents with Security Copilot.",
-              "evidence": "Large language models (LLMs)",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-15"
-              }
             }
           ],
           "tasks": [
             {
               "key": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/investigate-and-remediate-threats-by-using-microsoft-defende",
               "text": "Investigate and remediate threats by using Microsoft Defender for Office 365, including automatic attack disruption",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-office-365/threat-explorer-investigate-delivered-malicious-email"
+                  },
+                  "title": "Investigate malicious email delivered in Microsoft 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article explains how to use Threat Explorer and Real-time detections to find malicious email in recipient mailboxes.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-office-365/remediate-malicious-email-delivered-office-365"
+                  },
+                  "title": "Remediate malicious email that was delivered in Office 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Remediation means to take a prescribed action against a threat.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/m365-threat-remediate",
@@ -2793,15 +3039,26 @@
                     "path": "/defender-xdr/dlp-investigate-alerts-defender"
                   },
                   "title": "Investigate data loss alerts with Microsoft Defender XDR",
-                  "class": "supporting",
-                  "relation": "same-workflow",
+                  "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-data-loss-prevention-alerts",
-                  "why": "Investigating data loss prevention alerts in Defender XDR is how a threat that Microsoft Purview identified is followed up.",
-                  "evidence": "Investigate data loss alerts with Microsoft Defender XDR",
                   "decision": {
                     "by": "maintainer",
-                    "at": "2026-11-14"
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/irm-investigate-alerts-defender"
+                  },
+                  "title": "Investigate insider risk threats in the Microsoft Defender portal with insights from Microsoft Purview Insider Risk Management",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/purview-insider-risk-investigate-alerts",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
                   }
                 }
               ]
@@ -2869,6 +3126,38 @@
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-11-15"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/connect-azure-assets-to-azure-defender"
+                  },
+                  "title": "Connect Azure assets to Microsoft Defender for Cloud",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Defender for Cloud raises alerts only for resources that are connected to it.",
+                  "evidence": "Explore Azure assets",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/connect-non-azure-machines-to-azure-defender"
+                  },
+                  "title": "Connect non-Azure resources to Microsoft Defender for Cloud",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P1",
+                  "why": "Defender for Cloud raises alerts for servers outside Azure once they are connected.",
+                  "evidence": "Connect non-Azure machines to Microsoft Defender for Cloud",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
                   }
                 }
               ]
@@ -3027,26 +3316,43 @@
             {
               "key": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/investigate-complex-attacks-such-as-multi-stage-multi-domain",
               "text": "Investigate complex attacks, such as multi-stage, multi-domain, and lateral movement",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/investigate-incident-cases"
+                  },
+                  "title": "Investigate incident cases in the Microsoft Defender portal - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Incident cases bring together investigation context, related alerts, impacted assets, evidence, activities, and attachments so analysts can understand what happened and take response actions.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/alerts-incidents-correlation"
+                  },
+                  "title": "Alert correlation and incident merging in the Microsoft Defender portal - Microsoft Defender XDR",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P4",
+                  "why": "Explains how Defender joins the alerts of a multistage attack from several products into the one incident the analyst investigates.",
+                  "evidence": "Sequences of events that point to multistage attacks: for example, a malicious email click event that follows closely on a phishing email detection.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ]
             },
             {
               "key": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
               "text": "Manage security incidents by using case management",
               "picks": [
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/azure/sentinel/investigate-cases"
-                  },
-                  "title": "Investigate Incidents with Microsoft Sentinel (legacy)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "to review, assign, and investigate security incidents",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-04"
-                  }
-                },
                 {
                   "target": {
                     "kind": "docs",
@@ -3059,6 +3365,34 @@
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-04"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/investigate-incidents"
+                  },
+                  "title": "Investigate Microsoft Sentinel Incidents in Depth in the Azure Portal",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Microsoft Sentinel gives you a complete, full-featured case management platform in the Azure portal for investigating security incidents.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/manage-incident-cases"
+                  },
+                  "title": "Manage incident cases in the Microsoft Defender portal - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use incident cases to track incident ownership, severity, status, classification, tasks, comments, activity history, custom fields, and resolution details.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-27"
                   }
                 }
               ],
@@ -3134,7 +3468,36 @@
             {
               "key": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-for-en/perform-actions-on-the-device-including-live-response-and-co",
               "text": "Perform actions on the device, including live response and collecting investigation packages",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/respond-machine-alerts"
+                  },
+                  "title": "Take response actions on a device in Microsoft Defender for Endpoint - Microsoft Defender for Endpoint",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Quickly respond to detected attacks by isolating devices or collecting an investigation package.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-endpoint/live-response"
+                  },
+                  "title": "Investigate entities on devices using live response in Microsoft Defender for Endpoint",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Live response gives security operations teams instantaneous access to a device (also referred to as a machine) using a remote shell connection.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/perform-actions-device-microsoft-defender-for-endpoint",
@@ -3165,7 +3528,22 @@
             {
               "key": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-for-en/investigate-and-remediate-incidents-identified-by-automatic",
               "text": "Investigate and remediate incidents identified by automatic attack disruption",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/autoad-results"
+                  },
+                  "title": "Details and Results of an Automatic Attack Disruption Action - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "When automatic attack disruption triggers in Microsoft Defender XDR, you can view the risk details and containment status of compromised assets on the incident page.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/m365-threat-remediate",
@@ -3248,7 +3626,7 @@
                     "kind": "docs",
                     "path": "/purview/audit-log-investigate-accounts"
                   },
-                  "title": "Use Microsoft Purview Audit (Premium) to investigate compromised accounts",
+                  "title": "Use MailItemsAccessed to investigate compromised accounts",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-audit-search-investigate",
@@ -3371,7 +3749,7 @@
                     "kind": "docs",
                     "path": "/purview/edisc-search-query"
                   },
-                  "title": "Create a search query for a case in eDiscovery",
+                  "title": "Create a search for a case in eDiscovery",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-ediscovery-search",
@@ -3415,7 +3793,22 @@
             {
               "key": "respond-to-security-incidents/investigate-microsoft-365-activities-to-identify-threats/investigate-threats-by-using-microsoft-graph-activity-logs",
               "text": "Investigate threats by using Microsoft Graph activity logs",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/graph/microsoft-graph-activity-logs-overview"
+                  },
+                  "title": "Access Microsoft Graph activity logs for tenant monitoring - Microsoft Graph",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Microsoft Graph activity logs provide an audit trail of all HTTP requests that the Microsoft Graph service receives and processes for a tenant.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/investigate-threats-using-audit-in-microsoft-365-defender-microsoft-purview-standard",
@@ -3451,16 +3844,16 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/transition-prepare-fundamentals-level-security-compliance-identity"
+                "path": "/training/modules/describe-basic-cybersecurity-threats-attacks-mitigations"
               },
-              "title": "Transition to and prepare for fundamentals-level security, compliance, and identity course",
+              "title": "Describe basic cybersecurity threats, attacks, and mitigations",
               "class": "foundation",
-              "source": "P3",
+              "source": "P4",
               "why": "Teaches the basics of cyberattacks, attack vectors, malware and the threat landscape that threat hunting starts from.",
-              "evidence": "Understand types of attacks and threat landscape",
+              "evidence": "concepts like the threat landscape, attack vectors, security breaches",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
+                "by": "maintainer",
+                "at": "2026-12-22"
               }
             }
           ],
@@ -3469,6 +3862,20 @@
               "key": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/identify-the-appropriate-table-to-use-in-a-kql-query",
               "text": "Identify the appropriate table to use in a KQL query",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/advanced-hunting-schema-tables"
+                  },
+                  "title": "Data tables in the Microsoft Defender advanced hunting schema - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about the tables in the advanced hunting schema to understand the data you can run threat hunting queries on.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -3589,6 +3996,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/advanced-hunting-best-practices"
+                  },
+                  "title": "Advanced hunting query best practices in Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to construct fast, efficient, and error-free threat hunting queries with advanced hunting in Microsoft Defender XDR.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/advanced-hunting-query-language"
+                  },
+                  "title": "Learn the advanced hunting query language in Microsoft Defender",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Create your first threat hunting query and learn about common operators and other aspects of the advanced hunting query language",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/work-with-data-kusto-query-language"
                   },
@@ -3624,7 +4059,7 @@
                     "kind": "docs",
                     "path": "/azure/sentinel/normalization-about-parsers"
                   },
-                  "title": "Use Advanced Security Information Model (ASIM) parsers",
+                  "title": "Query normalized data with ASIM",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -3693,6 +4128,34 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/defender-xdr/threat-analytics"
+                  },
+                  "title": "Threat analytics in Microsoft Defender - Microsoft Defender XDR",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Threat analytics is an in-product threat intelligence solution from expert Microsoft security researchers.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/defender-xdr/threat-analytics-analyst-reports"
+                  },
+                  "title": "Understand the analyst report section in threat analytics in Microsoft Defender",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Understand how it provides information about threats, mitigations, detections, advanced hunting queries, and more.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/defender-xdr/defender-threat-intelligence"
                   },
                   "title": "Microsoft Threat Intelligence in Microsoft Defender XDR",
@@ -3743,6 +4206,20 @@
                 {
                   "target": {
                     "kind": "docs",
+                    "path": "/defender-xdr/advanced-hunting-graph"
+                  },
+                  "title": "Hunting graph in Microsoft Defender advanced hunting",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The hunting graph provides visualization capabilities in advanced hunting by rendering threat scenarios as interactive graphs.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
                     "path": "/defender-xdr/understand-graph-icons"
                   },
                   "title": "Graph icons and visualizations in Microsoft Defender",
@@ -3774,6 +4251,20 @@
               "key": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/analyze-relationships-between-entities-by-using-sentinel-gra",
               "text": "Analyze relationships between entities by using Sentinel Graph",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/sentinel/datalake/sentinel-graph-overview"
+                  },
+                  "title": "What is Microsoft Sentinel graph?",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "empowering security teams to model, analyze, and visualize complex relationships across their digital estate",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-22"
+                  }
+                },
                 {
                   "target": {
                     "kind": "docs",
@@ -4756,6 +5247,12 @@
     },
     {
       "taskKey": "manage-a-security-operations-environment/configure-the-microsoft-sentinel-siem-and-platform/create-and-configure-microsoft-sentinel-workbooks",
+      "path": "/azure/sentinel/migration-convert-dashboards",
+      "reason": "Specific to migrating dashboards from another SIEM, not to creating workbooks.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "manage-a-security-operations-environment/configure-the-microsoft-sentinel-siem-and-platform/create-and-configure-microsoft-sentinel-workbooks",
       "path": "/azure/sentinel/sap/sap-audit-controls-workbook",
       "reason": "A built-in workbook for the SAP solution, a different product area.",
       "at": "2026-11-04"
@@ -4936,6 +5433,12 @@
     },
     {
       "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
+      "path": "/training/modules/defender-office-365-introduction",
+      "reason": "Belongs under the fundamentals of \"Respond to alerts and incidents in Microsoft Defender XDR\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
       "path": "/training/modules/describe-security-management-capabilities-of-azure",
       "reason": "Covers Defender for Cloud posture management and DevOps security, a different product area from threat detection with Defender XDR.",
       "at": "2026-11-04"
@@ -5107,6 +5610,18 @@
       "path": "/defender-endpoint/web-protection-overview",
       "reason": "Web protection feature in Defender for Endpoint; hunting queries are only mentioned in passing.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-advanced-hunting-queries",
+      "path": "/training/modules/perform-threat-hunting-sentinel-with-notebooks",
+      "reason": "Belongs under \"Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-hunting-graphs-including-blast-radius",
+      "path": "/defender-xdr/investigate-incidents",
+      "reason": "Microsoft calls it legacy: incident cases are the recommended way to manage incidents in the Defender portal.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-hunting-graphs-including-blast-radius",
@@ -5950,6 +6465,12 @@
     },
     {
       "taskKey": "respond-to-security-incidents/investigate-microsoft-365-activities-to-identify-threats/investigate-threats-by-using-microsoft-purview-audit",
+      "path": "/defender-xdr/dlp-investigate-alerts-defender",
+      "reason": "Belongs under \"Investigate and remediate threats or compromised entities identified by Microsoft Purview\", not here.",
+      "at": "2026-11-14"
+    },
+    {
+      "taskKey": "respond-to-security-incidents/investigate-microsoft-365-activities-to-identify-threats/investigate-threats-by-using-microsoft-purview-audit",
       "path": "/defender-xdr/irm-investigate-alerts-defender",
       "reason": "Investigates insider risk threats in the Defender portal, which is outside the Purview Audit task.",
       "at": "2026-11-04"
@@ -6754,6 +7275,12 @@
     },
     {
       "taskKey": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
+      "path": "/azure/sentinel/investigate-cases",
+      "reason": "Microsoft calls it legacy: it describes the older incident page of Microsoft Sentinel.",
+      "at": "2026-12-27"
+    },
+    {
+      "taskKey": "respond-to-security-incidents/respond-to-alerts-and-incidents-in-microsoft-defender-xdr/manage-security-incidents-by-using-case-management",
       "path": "/defender-xdr/dlp-investigate-alerts-defender",
       "reason": "Investigates Purview data loss prevention alerts, a different product area from incident case management.",
       "at": "2026-11-04"
@@ -6793,30 +7320,6 @@
       "path": "/training/modules/secure-k-12-school-it-practices-systems-microsoft-tools",
       "reason": "Written for K-12 school IT administrators, a different specialty from the security operations analyst task.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "manage-a-security-operations-environment/configure-the-microsoft-sentinel-siem-and-platform/create-and-configure-microsoft-sentinel-workbooks",
-      "path": "/azure/sentinel/migration-convert-dashboards",
-      "reason": "Specific to migrating dashboards from another SIEM, not to creating workbooks.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/@foundations",
-      "path": "/training/modules/defender-office-365-introduction",
-      "reason": "Belongs under the fundamentals of \"Respond to alerts and incidents in Microsoft Defender XDR\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "perform-threat-hunting/detect-threats-by-using-microsoft-defender-xdr/create-advanced-hunting-queries",
-      "path": "/training/modules/perform-threat-hunting-sentinel-with-notebooks",
-      "reason": "Belongs under \"Hunt for threats by using Notebooks, including connection to the Sentinel MCP Server\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "respond-to-security-incidents/investigate-microsoft-365-activities-to-identify-threats/investigate-threats-by-using-microsoft-purview-audit",
-      "path": "/defender-xdr/dlp-investigate-alerts-defender",
-      "reason": "Belongs under \"Investigate and remediate threats or compromised entities identified by Microsoft Purview\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

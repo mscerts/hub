@@ -13,7 +13,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { RELATIONS } from "./course-format.mjs";
+import { OTHER_SITES, RELATIONS } from "./course-format.mjs";
 import { termCoverage } from "./course-lexical.mjs";
 
 export const JUDGE_SCHEMA_VERSION = 1;
@@ -87,7 +87,10 @@ export function quoteTermCoverage(taskText, quote) {
   return termCoverage(taskText, quote);
 }
 
-/** The text a judge may quote for a candidate: [{ where, text }]. */
+/**
+ * The text a judge may quote for a candidate: [{ where, text }]. What the catalogs say about the page, and what was
+ * read on the page itself (`excerpts`, course-search.mjs): the only text there is for a page the catalogs do not know.
+ */
 export function evidenceOf(candidate, pools) {
   const out = [];
   const { kind, path } = candidate.target;
@@ -120,13 +123,15 @@ export function evidenceOf(candidate, pools) {
       out.push({ where: "page title", text: d.title });
       if (d.description)
         out.push({ where: "page description", text: d.description });
-    }
+    } else out.push({ where: "page title", text: candidate.title });
     for (const text of [...(pools.linkTexts?.get(path) ?? [])].slice(
       0,
       MAX_LINK_TEXTS,
     ))
       out.push({ where: "link text of a module that lists the page", text });
-  }
+  } else out.push({ where: "page title", text: candidate.title });
+  for (const { where, text } of candidate.excerpts ?? [])
+    if (!out.some((e) => e.text === text)) out.push({ where, text });
   return out.filter((e) => present(e.text));
 }
 
@@ -181,6 +186,7 @@ export function buildBatches({
       ...(c.relaxed ? { relaxed: true } : {}),
       ...(c.concept ? { concept: true } : {}),
       ...(c.sidebar ? { sidebar: c.sidebar } : {}),
+      ...(c.searchRank ? { searchRank: c.searchRank } : {}),
       ...(c.recommendedBy
         ? {
             recommendedBy: c.recommendedBy.map(
@@ -293,7 +299,12 @@ export function rubricText() {
 - \`core\`: the candidate covers the task **as the study guide words it**. Someone who studies it learns what the task asks for.
 - \`supporting\`: **not in the guide, but part of the job the task belongs to**: something a working professional doing this task meets, although the guide does not name it. It needs a \`relation\`:
 ${relationLines()}
-- \`reject\`: everything else. Above all, **out of scope**: a different job role, product area, licensing tier or specialty, however close the keywords look. Model case: for AZ-104's task "Manage external users", a page on onboarding external users with *entitlement management* (identity governance) is not an Azure administrator's job: reject it, with the reason. Also reject a page that only mentions the keywords, a generic overview that does not help with the task, and a retired page. There is no limit to how many pages a task may have: if a page is relevant, it is a pick, however many others the task already has.
+- \`reject\`: everything else. Above all, **out of scope**: a different job role, product area, licensing tier or specialty, however close the keywords look. Model case: for AZ-104's task "Manage external users", a page on onboarding external users with *entitlement management* (identity governance) is not an Azure administrator's job: reject it, with the reason. Also reject:
+  - **single-member lookup stubs** when a parent overview or guide covers the topic (individual method overloads, 1-line property/attribute/trigger stubs, compiler error or code analyzer diagnostic pages, auto-generated object API schemas, single built-in report IDs, and narrow per-signal telemetry traces outside a telemetry analysis task);
+  - **FAQs, hub/landing pages, region/language availability matrices, country-specific localizations, and legacy product migrations** (such as Dynamics GP/SL/NAV/C5 or retired tooling);
+  - **a module that clearly belongs to another skill group** when it only touches this task tangentially (do not add a whole neighbouring domain's module as \`supporting/same-workflow\`);
+  - a page that only mentions the keywords, a generic overview that does not help with the task, and a retired page.
+  There is no limit to how many pages a task may have: if a page is genuinely relevant study material, it is a pick, however many others the task already has.
 
 Rules:
 
@@ -305,7 +316,7 @@ Rules:
 6. \`flags\` lists what is wrong with the candidate even when you pick it (none is fine):
 ${flagLines()}
 7. \`confidence\` is \`high\`, \`medium\` or \`low\`: how sure you are of the verdict. Say \`low\` whenever you would be guessing; a \`low\` is a question for the maintainer, not a failure.
-8. The candidate's \`signals\` and \`coverage\` come from a word search; they are hints about where it came from, not evidence. A candidate with \`sidebar\` sits in the same group of the documentation's left sidebar as the pages listed in \`sidebar.of\` (pages found for this skill group): Microsoft's writers put it next to them, which is a hint that it is about the same topic. \`source\` says which pool: P1 the exam's own course, P2 documentation its modules list, P3 another exam's course, P4 anything else a word search found, P5 a page a model named for this task from its own knowledge (a script confirmed that the page exists). That a page was found or named is no evidence that it belongs: judge it on its evidence like any other.
+8. The candidate's \`signals\` and \`coverage\` come from a word search; they are hints about where it came from, not evidence. A candidate with \`sidebar\` sits in the same group of the documentation's left sidebar as the pages listed in \`sidebar.of\` (pages found for this skill group): Microsoft's writers put it next to them, which is a hint that it is about the same topic. \`source\` says which pool: P1 the exam's own course, P2 documentation its modules list, P3 another exam's course, P4 anything else a search found (\`searchRank\` is the page's place among all pages that were ranked for this task), P5 a page a model named for this task from its own knowledge (a script confirmed that the page exists), P6 a page of GitHub Docs. That a page was found or named is no evidence that it belongs: judge it on its evidence like any other.
 9. You may use what you know about the exam and the product, but do not invent: if the evidence does not show it, you cannot quote it.`;
 }
 
@@ -320,7 +331,7 @@ export function foundationRubricText() {
 A task marked \`"foundation": true\` stands for the **fundamentals of the whole skill group**: the theory a learner should know **before** starting the group's tasks (listed in its \`groupTasks\`), as a learning path for a fundamentals exam would teach it, but scoped to this skill group. Be **liberal**: the aim is that someone who reads every fundamentals page has the complete conceptual base for the group, because the tasks are more advanced and assume it.
 
 - \`foundation\`: a page that teaches theory, concepts, terminology, architecture, models or the "what is it, how does it work, why does it exist" behind the group's tasks, at an introductory or conceptual level. Pick it even when it covers only one concept of several, when it overlaps with another page, and when it comes from a fundamentals course of another exam (AZ-900, SC-900 and so on), as long as the concept belongs to this skill group.
-- \`reject\`: a procedure (steps to do the task), anything hands-on, an advanced or specialised deep dive that assumes the basics, another job role or product area, a page that only mentions the words, a retired page.
+- \`reject\`: a procedure (steps to do the task), a procedural module that already covers specific tasks of this or another skill group rather than introductory theory, anything hands-on, an advanced or specialised deep dive that assumes the basics, a reference/property/API index or FAQ, another job role or product area, a page that only mentions the words, a retired page.
 
 For these tasks only \`foundation\` and \`reject\` are allowed (never \`core\`, \`supporting\` or a \`relation\`). The rest of the rules apply as written above: every pick needs a \`quote\`; \`why\` is one plain sentence naming the concept the page teaches; \`flags\` and \`confidence\` as before, and when you are not sure say so.`;
 }
@@ -355,7 +366,7 @@ Skill group: **${batch.group.domain} > ${batch.group.title}**${
       : ""
   }
 
-You are judging which Microsoft Learn modules and documentation pages belong in a study course for this exam. A module is judged as a whole and is placed once in the course, as a module, so a module that fits the task at least partly is a pick; a candidate that is a single hands-on unit (an exercise or a lab) is collected on the lab page, not in the course. Each task below comes from the exam's study guide; each candidate was found by a search and has not been looked at yet. Answer from the evidence shown.
+You are judging which Microsoft Learn modules and documentation pages${OTHER_SITES.github.allows(batch.exam) ? " (for a GitHub exam also the pages of GitHub Docs, which are its first-hand documentation)" : ""} belong in a study course for this exam. A module is judged as a whole and is placed once in the course, as a module, so a module that fits the task at least partly is a pick; a candidate that is a single hands-on unit (an exercise or a lab) is collected on the lab page, not in the course. Each task below comes from the exam's study guide; each candidate was found by a search and has not been looked at yet. Answer from the evidence shown.
 
 ${rubricText()}${batch.tasks.some((task) => task.foundation) ? `\n\n${foundationRubricText()}` : ""}
 

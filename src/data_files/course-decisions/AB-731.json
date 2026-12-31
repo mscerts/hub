@@ -11,24 +11,6 @@
       "at": "2026-11-05"
     },
     {
-      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
-      "target": "/training/modules/apply-responsible-ai-principles",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
-      "target": "/training/modules/understand-ai-literacy-framework",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
       "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/ensure-that-ai-solutions-meet-responsible-ai-standards-inclu",
       "target": "/training/modules/aaai-scale-responsible-ai-governance-multi-agent",
       "decision": "reject",
@@ -200,7 +182,7 @@
     },
     {
       "task": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-365-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-availability",
+      "target": "/microsoft-agent-365/admin/agent-details",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "by": "maintainer",
@@ -208,7 +190,7 @@
     },
     {
       "task": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-365-copilot/understand-capabilities-of-microsoft-copilot-studio",
-      "target": "/microsoft-365/copilot/extensibility/copy-agent-to-copilot-studio",
+      "target": "/plugins/copy-agent-to-copilot-studio",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "by": "maintainer",
@@ -402,7 +384,7 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Overview of Microsoft Copilot Chat"
+      "title": "What is Microsoft Copilot?"
     },
     {
       "task": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-365-copilot/understand-capabilities-of-the-copilot-experience-in-various",
@@ -494,7 +476,162 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "View costs for Microsoft 365 Copilot pay-as-you-go"
+      "title": "View Costs for Microsoft Copilot Pay-As-You-Go"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-the-foundational-concepts-of-generative-ai/describe-the-differences-between-ai-models-including-fine-tu",
+      "target": "/azure/foundry/fine-tuning/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Training in Microsoft Foundry adapts a pretrained model to your task with task-specific data.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Training in Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-365-copilot/understand-differences-in-capabilities-between-versions-of-c",
+      "target": "/copilot/plan/copilot-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Microsoft Copilot Chat, your AI assistant for work: Guidance on how to get started, use different prompts, and understand the differences between Copilot Chat and other Copilot offerings.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "What is Microsoft Copilot?"
+    },
+    {
+      "task": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-365-copilot/understand-capabilities-of-microsoft-graph",
+      "target": "/graph/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use Microsoft Graph to derive insights and analytics from Microsoft 365 and Microsoft Entra data, and build unique, intelligent apps. Start building today.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Microsoft Graph overview - Microsoft Graph"
+    },
+    {
+      "task": "identify-benefits-capabilities-and-opportunities-for-microso/identify-benefits-and-capabilities-of-microsoft-365-copilot/identify-benefits-and-capabilities-of-an-integrated-microsof",
+      "target": "/copilot/plan/security-microsoft-copilot",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Microsoft secures Microsoft Copilot and how Copilot inherits Microsoft 365 security, compliance, and privacy protections.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Security for Microsoft Copilot"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/establish-an-ai-council-to-guide-strategy-oversight-and-cros",
+      "target": "/azure/cloud-adoption-framework/ai/responsible-ai-policies",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Establish an AI Center of Excellence or ethics committee that includes representatives from legal, security, product, and engineering teams.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Responsible AI Policies - Cloud Adoption Framework"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/ensure-that-ai-solutions-meet-responsible-ai-standards-inclu",
+      "target": "/compliance/assurance/assurance-artificial-intelligence",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Responsible AI Policy: Microsoft's Responsible AI policy is grounded in six core principles: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Artificial Intelligence overview - Microsoft Service Assurance"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/ensure-that-ai-solutions-meet-responsible-ai-standards-inclu",
+      "target": "/microsoft-copilot-studio/guidance/responsible-ai",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to design, build, and operate agents that align with Microsoft's Responsible AI principles, ensuring safety, fairness, transparency, and accountability across every stage of the solution lifecycle.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Apply responsible AI principles - Microsoft Copilot Studio"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/@foundations",
+      "target": "/training/modules/introduction-development-operations-principles-for-machine-learn",
+      "decision": "reject",
+      "reason": "A module for machine learning engineers about DevOps for models. The exam is for business leaders, and the skill on the lifecycle has a page of its own.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
+      "target": "/training/modules/understand-ai-literacy-framework",
+      "decision": "reject",
+      "reason": "A module for schools about AI literacy, not for business leaders.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/align-an-ai-strategy-with-microsoft-responsible-ai-policies/@foundations",
+      "target": "/training/modules/apply-responsible-ai-principles",
+      "decision": "reject",
+      "reason": "A module for schools about responsible AI in classrooms, not for business leaders.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/describe-the-importance-of-secure-ai",
+      "target": "/azure/cloud-adoption-framework/ai/secure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "A secure AI environment supports business objectives and builds stakeholder confidence in AI solutions.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Secure AI - Guidance to set up your organization's AI security process - Cloud Adoption Framework"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/identify-scenarios-when-machine-learning-adds-value",
+      "target": "/azure/machine-learning/concept-deep-learning-vs-machine-learning",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about deep learning solutions you can build on Azure Machine Learning, such as fraud detection, voice and facial recognition, sentiment analysis, and time series forecasting.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Deep Learning vs. Machine Learning"
+    },
+    {
+      "task": "identify-the-business-value-of-generative-ai-solutions/identify-benefits-and-capabilities-of-generative-ai-solution/describe-the-lifecycle-of-a-machine-learning-solution",
+      "target": "/azure/databricks/machine-learning/concepts/ml-lifecycle",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This page describes the end-to-end journey for taking a machine learning (ML) project from initial scoping to production, and keeping it performing well over time.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Machine learning lifecycle - Azure Databricks"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/plan-for-ai-adoption-across-the-organization/understand-copilot-license-types-including-pay-as-you-go-mon",
+      "target": "/copilot/plan/copilot-license-options",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Discover Microsoft Copilot license plans and integration options for your existing Microsoft 365 subscription.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "What you need to use Microsoft Copilot"
+    },
+    {
+      "task": "identify-an-implementation-and-adoption-strategy-for-microso/plan-for-ai-adoption-across-the-organization/understand-copilot-license-types-including-pay-as-you-go-mon",
+      "target": "/copilot/plan/pay-as-you-go-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to set up Microsoft Copilot pay-as-you-go billing, allocate costs, and manage usage.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Copilot Pay-as-You-Go Service Overview"
     }
   ],
   "excludedFamilies": []

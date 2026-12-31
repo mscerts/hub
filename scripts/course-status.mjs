@@ -22,9 +22,14 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { currentFromVerdict, learnsyncVerdicts } from "./course-file.mjs";
-import { fetchCourses, loadLearnsync, readGuides } from "./course-source.mjs";
+import {
+  fetchCourses,
+  learnsyncDir,
+  loadLearnsync,
+  parsedGuide,
+  readGuides,
+} from "./course-source.mjs";
 import { eachPick } from "./lib/course-format.mjs";
-import { parseGuide } from "./lib/course-guide.mjs";
 import { buildScopeMap } from "./lib/course-scope.mjs";
 import { rebuildPlan } from "./lib/course-status.mjs";
 
@@ -161,7 +166,7 @@ export async function main(argv, deps = {}) {
   const files = options.all
     ? existsSync(dataDir)
       ? readdirSync(dataDir)
-          .filter((f) => /^[A-Z]{2,3}-\d{3}\.json$/.test(f))
+          .filter((f) => /^[A-Z]{2,3}-\d{3,4}\.json$/.test(f))
           .sort()
           .map((f) => join(dataDir, f))
       : []
@@ -190,11 +195,7 @@ export async function main(argv, deps = {}) {
       env.LEARN_EXAMS_FILE ||
         join(root, "src", "data_files", "learn-exams.json"),
     );
-    const dir =
-      env.LEARNSYNC_DIR ||
-      (existsSync(join(root, "..", "learnsync", "data"))
-        ? join(root, "..", "learnsync")
-        : null);
+    const dir = learnsyncDir({ root, env });
     learnsync = await loadLearnsync({ dir, fetchImpl });
     courseList = await fetchCourses(fetchImpl);
   } catch (e) {
@@ -207,7 +208,7 @@ export async function main(argv, deps = {}) {
       lookup =
         verdictsFor ??
         (await learnsyncVerdicts({
-          dir: env.LEARNSYNC_DIR || join(root, "..", "learnsync"),
+          dir: learnsyncDir({ root, env }) || join(root, "..", "learnsync"),
           live: options.live,
         }));
     } catch (e) {
@@ -225,7 +226,7 @@ export async function main(argv, deps = {}) {
       error(`No stored study guide text for ${course.code}.`);
       return 2;
     }
-    const guide = { ...parseGuide(stored.lines), hash: stored.hash };
+    const guide = parsedGuide(stored);
     if (!guide.ok) {
       error(
         `${course.code}: the study guide does not parse completely, so the course cannot be compared with it.`,

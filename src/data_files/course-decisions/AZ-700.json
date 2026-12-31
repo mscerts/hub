@@ -1031,6 +1031,207 @@
       "reason": "Also covers this task; the module is shown once, under \"Configure encryption over ExpressRoute\".",
       "by": "maintainer",
       "at": "2026-11-15"
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/design-and-implement-vnet-connectivity-and-routing/design-and-implement-azure-route-server",
+      "target": "/azure/route-server/multiregion",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to design multi-region network architectures using Azure Route Server for high availability and disaster recovery scenarios.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Multi-region networking with Azure Route Server"
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/design-and-implement-vnet-connectivity-and-routing/design-and-implement-azure-route-server",
+      "target": "/azure/route-server/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Azure Route Server simplifies dynamic routing between network virtual appliances and Azure virtual networks using BGP protocol for automated route management.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "What is Azure Route Server?"
+    },
+    {
+      "task": "design-implement-and-manage-connectivity-services/design-implement-and-manage-a-point-to-site-vpn-connection/specify-azure-requirements-for-azure-network-adapter",
+      "target": "/windows-server/manage/windows-admin-center/azure/use-azure-network-adapter",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article provides requirements and steps on how to use Azure Network Adapter to connect a server to an Azure Virtual Network.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Connect server to Azure Virtual Network - Azure Network Adapter"
+    },
+    {
+      "task": "design-implement-and-manage-connectivity-services/design-implement-and-manage-azure-expressroute/design-and-implement-expressroute-to-meet-requirements-inclu",
+      "target": "/azure/expressroute/design-architecture-for-resiliency",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to design and architect Azure ExpressRoute for resiliency to ensure high availability and reliability in your network connections between on-premises and Azure.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Design and architect Azure ExpressRoute for resiliency"
+    },
+    {
+      "task": "design-implement-and-manage-connectivity-services/design-implement-and-manage-azure-expressroute/design-and-implement-expressroute-to-meet-requirements-inclu",
+      "target": "/azure/expressroute/designing-for-disaster-recovery-with-expressroute-privatepeering",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This page provides architectural recommendations for disaster recovery while using Azure ExpressRoute.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Azure ExpressRoute: Designing for disaster recovery"
+    },
+    {
+      "task": "design-and-implement-application-delivery-services/design-and-implement-azure-load-balancer-and-azure-traffic-m/implement-gateway-load-balancer",
+      "target": "/azure/load-balancer/gateway-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Overview of gateway load balancer SKU for Azure Load Balancer.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Gateway load balancer"
+    },
+    {
+      "task": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-routing-rules",
+      "target": "/azure/application-gateway/configuration-request-routing-rules",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article describes how to configure the Azure Application Gateway request routing rules.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Azure Application Gateway request routing rules configuration"
+    },
+    {
+      "task": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-routing-rules",
+      "target": "/azure/application-gateway/url-route-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article provides an overview of the Azure Application Gateway URL-based content routing, UrlPathMap configuration and PathBasedRouting rule.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Azure Application Gateway URL-based content routing overview"
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/design-and-implement-name-resolution/design-private-dns-zones",
+      "target": "/azure/dns/private-dns-migration-guide",
+      "decision": "reject",
+      "reason": "Only about zones of the public preview, unsupported since the end of 2019.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "design-implement-and-manage-connectivity-services/design-implement-and-manage-a-site-to-site-vpn-connection/@foundations",
+      "target": "/training/modules/intro-to-azure-vpn-gateway",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure VPN Gateway, with which this group connects sites.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/monitor-networks/@foundations",
+      "target": "/training/modules/intro-to-azure-network-watcher",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Network Watcher, with which this group monitors networks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/implement-and-manage-network-security-groups/@foundations",
+      "target": "/azure/virtual-network/network-security-groups-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains network security groups, which this group manages.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure network security groups overview"
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/design-and-implement-ip-addressing-for-azure-resources/@foundations",
+      "target": "/azure/virtual-network/virtual-networks-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a virtual network is, the base of the IP addressing in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure Virtual Network?"
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/design-and-implement-azure-firewall-and-azure-firewall-manag/@foundations",
+      "target": "/training/modules/introduction-azure-firewall",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Firewall, which this group designs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/design-and-implement-azure-firewall-and-azure-firewall-manag/@foundations",
+      "target": "/training/modules/intro-to-azure-firewall-manager",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Azure Firewall Manager, which this group uses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-core-networking-infrastructure/monitor-networks/@foundations",
+      "target": "/azure/network-watcher/network-watcher-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of Azure Network Watcher, with which this group monitors networks.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure Network Watcher Overview"
+    },
+    {
+      "task": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-transport-layer-security-tls",
+      "target": "/azure/application-gateway/configure-key-vault-portal",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use an Azure portal to integrate your key vault with your application gateway for TLS/SSL termination certificates.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Configure TLS termination with Key Vault certificates - Portal"
+    },
+    {
+      "task": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-transport-layer-security-tls",
+      "target": "/azure/application-gateway/key-vault-certs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how you can integrate Azure Application Gateway with Key Vault for server certificates that are attached to HTTPS-enabled listeners.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "TLS termination with Azure Key Vault certificates"
+    },
+    {
+      "task": "design-and-implement-azure-network-security-services/implement-and-manage-network-security-groups/associate-an-asg-to-a-network-interface",
+      "target": "/azure/virtual-network/virtual-network-network-interface",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can add NICs only to application security groups in the same virtual network and location as the NIC.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create, Change, or Delete Azure Network Interfaces"
     }
   ],
   "excludedFamilies": []

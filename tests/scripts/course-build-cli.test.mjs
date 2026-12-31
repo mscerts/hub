@@ -11,7 +11,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { main } from "../../scripts/course-build.mjs";
-import { gateJudged } from "../../scripts/lib/course-gates.mjs";
+import { emptyDecisions, gateJudged } from "../../scripts/lib/course-gates.mjs";
+import { undecidedModules } from "../../scripts/lib/course-official.mjs";
 import { validateCourse } from "../../scripts/lib/course-format.mjs";
 import {
   candidateWorld,
@@ -217,6 +218,88 @@ test("--urls refuses a course with a pick that is not a current Learn page, and 
   assert.ok(existsSync(w.out));
 });
 
+test("--urls asks Learn's validator about Learn's pages only", async () => {
+  const w = world();
+  const path = "/docs/current/ddl-partitioning.html";
+  const gated = readJson(w.file);
+  gated.manual = [
+    {
+      task: "networking/configure/t1",
+      target: { kind: "postgresql", path },
+      class: "core",
+      reason: "Shows how partition bounds work.",
+      at: "2026-10-16",
+      title: "Table Partitioning - PostgreSQL documentation",
+    },
+  ];
+  writeFileSync(w.file, JSON.stringify(gated));
+  const asked = [];
+  const { code, io } = await run(
+    ["NET-100", "--out", w.out, "--urls"],
+    w,
+    capture(),
+    {
+      loadGuide: () => ({ guide: guide(), name: "Networks with PostgreSQL" }),
+      verdictsFor: async (paths) => {
+        asked.push(...paths);
+        return new Map(paths.map((p) => [p, { path: p, verdict: "valid" }]));
+      },
+    },
+  );
+  assert.equal(code, 0, io.err.join("\n"));
+  assert.ok(asked.length > 0 && !asked.includes(path));
+  assert.match(readFileSync(w.out, "utf8"), /ddl-partitioning/);
+});
+
+test("the summary names every skill that has no page, and the step that looks for one", async () => {
+  const w = world();
+  const more = Array.from({ length: 12 }, (_, n) => `Do something else ${n}`);
+  const { code, io } = await run(["NET-100", "--out", w.out], w, capture(), {
+    loadGuide: () => ({
+      guide: { ...guideOf([...TASKS, ...more]), ok: true },
+      name: "Network Administrator",
+    }),
+  });
+  assert.equal(code, 0, io.err.join("\n"));
+  const text = io.out.join("\n");
+  assert.match(
+    text,
+    /12 bare task\(s\): they have no page .* course-search\.mjs NET-100 --gaps/,
+  );
+  for (const task of more) assert.ok(text.includes(`> ${task} (`), task);
+});
+
+test("the summary names the modules of Microsoft's own course that no skill has, until the decision list says why", async () => {
+  const w = world();
+  const first = await run(["NET-100", "--out", w.out], w);
+  assert.equal(first.code, 0, first.io.err.join("\n"));
+  const shown = first.io.out.join("\n");
+  assert.match(
+    shown,
+    /NET-100: \d+ module\(s\) of Microsoft's own course are under no skill/,
+  );
+  const missing = undecidedModules(readJson(w.out), null);
+  assert.ok(missing.length > 0);
+  for (const path of missing) assert.ok(shown.includes(`  - ${path}`), path);
+
+  const lists = join(w.root, "src", "data_files", "course-decisions");
+  mkdirSync(lists, { recursive: true });
+  writeFileSync(
+    join(lists, "NET-100.json"),
+    JSON.stringify({
+      ...emptyDecisions("NET-100"),
+      leftOut: missing.map((target) => ({
+        target,
+        reason: "The study guide has no skill on it.",
+        at: "2026-10-17",
+      })),
+    }),
+  );
+  const second = await run(["NET-100", "--out", w.out], w);
+  assert.equal(second.code, 0, second.io.err.join("\n"));
+  assert.doesNotMatch(second.io.out.join("\n"), /under no skill/);
+});
+
 test("--urls without a learnsync checkout stops with a message", async () => {
   const w = world();
   const { code, io } = await run(["NET-100", "--out", w.out, "--urls"], w);
@@ -367,8 +450,16 @@ test("the gated file's manual list becomes picks: learnsync's catalog gives a mo
 
 test("the built course names the version of the guide it follows when the hub has the guide's history", async () => {
   const w = world();
+  // the version a course follows has the same keys and the same words. The example exam's keys are not slugs of its
+  // texts, so here its tasks are named with the key's own words, which are also the lines of the guide below
+  const named = guide();
+  for (const task of named.domains.flatMap((d) =>
+    d.groups.flatMap((g) => g.tasks),
+  ))
+    task.text = task.key.split("/")[2];
+  const loadGuide = () => ({ guide: named, name: "Network Administrator" });
   // the first build, without a history: nothing to name
-  const first = await run(["NET-100"], w);
+  const first = await run(["NET-100"], w, capture(), { loadGuide });
   assert.equal(first.code, 0, first.io.err.join(" | "));
   const file = join(w.tmp, "course-build", "NET-100.json");
   const built = readJson(file);
@@ -377,7 +468,6 @@ test("the built course names the version of the guide it follows when the hub ha
   // a history with a version that has the course's tasks, as the New Exam Monitor keeps it
   const historyDir = join(w.base, "history");
   mkdirSync(historyDir, { recursive: true });
-  // the example exam's keys are not slugs of its texts, so the guide is written with the key's own words
   const lines = guideLines({
     asOf: "2026-06-01",
     domains: built.domains.map((d) => ({
@@ -386,7 +476,7 @@ test("the built course names the version of the guide it follows when the hub ha
       max: 35,
       groups: d.groups.map((g) => ({
         title: g.tasks[0].key.split("/")[1],
-        tasks: g.tasks.map((t) => t.key.split("/")[2]),
+        tasks: g.tasks.map((t) => t.text),
       })),
     })),
   });
@@ -400,6 +490,7 @@ test("the built course names the version of the guide it follows when the hub ha
   );
   const second = await run(["NET-100"], w, capture(), {
     env: { HISTORY_DIR: historyDir },
+    loadGuide,
   });
   assert.equal(second.code, 0, second.io.err.join(" | "));
   assert.deepEqual(readJson(file).inputs.guideVersion, {

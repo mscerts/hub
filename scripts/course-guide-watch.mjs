@@ -19,6 +19,9 @@
  *   carried forward to the new version and only what is new is built; the issue lists what is left in the upcoming
  *   course and closes once it is complete ("next-ready"). When the day has come and the upcoming course is
  *   complete the issue only asks for it to take over the course file ("promote").
+ * - Microsoft's page went back to an older version of the guide ("waiting"): that has been a mistake on the page each
+ *   time so far, so nothing is said for STEP_BACK_DAYS days. If the older version is still there then, it is what
+ *   the exam measures, and the course is compared with it like with any other.
  * - The issue is still open and what it says changed (the day came, Microsoft changed the guide again, a part of
  *   the course was updated): its text is rewritten and a comment says so. A run that changes nothing is silent.
  *
@@ -48,14 +51,23 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { versionState } from "../src/utils/guide-changes/state.mjs";
+import {
+  STEP_BACK_DAYS,
+  daysBetween,
+  onDate,
+  prettyDate,
+  stepBackFrom,
+  versionState,
+} from "../src/utils/guide-changes/state.mjs";
 import { closeOpenIssues } from "./failure-issue.mjs";
 import { appendStepSummary, writeOutput } from "./lib/actions.mjs";
 import { parseGuide } from "./lib/course-guide.mjs";
 import { isComplete, planNext } from "./lib/course-next.mjs";
 import { flattenTasks, planGuideChanges } from "./lib/course-status.mjs";
+import { replacedBeforeItsDay } from "./lib/course-version.mjs";
 import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
+import { closedByHand } from "./lib/list-issue.mjs";
 
 export const ISSUE_LABEL = "courses";
 const LABEL_LOOK = {
@@ -70,25 +82,8 @@ export const MAX_NEW_ISSUES = 5;
 /** How many tasks of one kind an issue lists before it says "and N more". */
 const LIST_LIMIT = 40;
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-/** 2026-10-30 as "October 30, 2026", the way the rest of the repository writes a day. */
-export function prettyDay(iso) {
-  const [y, m, d] = String(iso).split("-").map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
-}
+/** 2026-10-30 as "October 30, 2026" and 2026-07 as "July 2026", the way the rest of the repository writes a date. */
+export const prettyDay = prettyDate;
 
 /** A version of a guide (a history version, or the tracker's stored text) as { n, asOf, firstSeen, guide }. */
 function readVersion(version) {
@@ -110,35 +105,33 @@ function readVersion(version) {
  *             version is dated ahead, the "Skills measured prior to" section Microsoft's page carried with it
  *   upcoming  the newest version, when its date is still ahead
  * `stored` is the guide's lines in the tracker (learn-exams.json), used when no history is recorded yet. Returns
- * { measured, upcoming, earlierThanPrevious }: either may be null, and a version that does not parse as a guide
- * has `readable: false`.
+ * { measured, upcoming, steppedBack }: either version may be null, and one that does not parse as a guide has
+ * `readable: false`. `steppedBack` says that `measured` is an older version than the one it took the place of
+ * (`stepBackFrom`).
  */
 export function versionsFor({ history, stored = null, now = new Date() }) {
   if (!history?.versions?.length)
     return {
       measured: stored ? readVersion({ lines: stored }) : null,
       upcoming: null,
-      earlierThanPrevious: false,
+      steppedBack: false,
     };
   const state = versionState(history, now);
   const measured = state.current ?? (state.upcoming ? state.previous : null);
-  // "The page wins, whatever the dates say": a version dated before the one it replaced took effect when it appeared
-  const earlierThanPrevious = Boolean(
-    state.current?.asOf &&
-    state.previousSource === "recorded" &&
-    state.previous?.asOf &&
-    state.current.asOf < state.previous.asOf,
-  );
   return {
     measured: readVersion(measured),
     upcoming: readVersion(state.upcoming),
-    earlierThanPrevious,
+    steppedBack: Boolean(
+      state.current &&
+      stepBackFrom(history.versions, history.versions.indexOf(state.current)),
+    ),
   };
 }
 
 /**
- * planGuideChanges lists a reworded task twice: as a removed and an added task, and as a rename hint that pairs
- * the two. Here each task is in one list only: added, removed, reworded (the hints) or moved.
+ * planGuideChanges lists a reworded task twice: as a removed and an added task (with the same key when only the
+ * end of a long task changed), and as a rename hint that pairs the two. Here each task is in one list only: added,
+ * removed, reworded (the hints) or moved.
  */
 function disjoint(plan) {
   const from = new Set(plan.renameHints.map((h) => h.from.key));
@@ -159,16 +152,20 @@ const picksByTask = (course) =>
     ),
   );
 
-/** Whether a result asks for an issue: the course is behind its guide, or the upcoming course is waiting for its day. */
+/**
+ * Whether a result asks for an issue: the course is behind its guide, the upcoming course is waiting to take over,
+ * or it is left over from a change that is off.
+ */
 export const needsIssue = (result) =>
-  ["upcoming", "changed", "promote"].includes(result.status);
+  ["upcoming", "changed", "promote", "leftover"].includes(result.status);
 
 /**
  * Where the upcoming course of an exam (`<CODE>.next.json`, docs/course-next.md) stands against a version of the
  * guide: { exists: false, major } without the file (`major` lists why the change is a rewrite that the whole
  * pipeline must build, or is null when the course can be carried forward), else { exists: true, state } with
  * "ready" (it has the tasks of the version and nothing is left to build or confirm), "pending" (it has them, but
- * `pending` lists what is left) or "stale" (the guide has other tasks than the file: `plan`).
+ * `pending` lists what is left), "moved" (it is complete, but it was made for an earlier version with another day:
+ * the page would switch on that one) or "stale" (the guide has other tasks than the file: `plan`).
  */
 export function nextStateFor({ next, version, course }) {
   if (!next)
@@ -183,6 +180,13 @@ export function nextStateFor({ next, version, course }) {
   if (plan.treeChanged) return { exists: true, state: "stale", plan, builtFor };
   if (!isComplete(next))
     return { exists: true, state: "pending", pending: next.pending, builtFor };
+  if (
+    builtFor &&
+    version.n !== null &&
+    builtFor.n !== version.n &&
+    (builtFor.asOf ?? null) !== version.asOf
+  )
+    return { exists: true, state: "moved", builtFor };
   return { exists: true, state: "ready", builtFor };
 }
 
@@ -198,6 +202,10 @@ export function nextStateFor({ next, version, course }) {
  *               only has to take over the course file
  *   "changed"   the version measured today has other tasks: `effective` is { day, basis: "stated" | "seen" }
  *               (the day the version states, else the day the monitor first saw it), or null when neither is known
+ *   "leftover"  the course has the tasks of the newest version, and an upcoming course is still beside it: Microsoft
+ *               took the announced change back, or went back to the old skills (`next.why`)
+ *   "waiting"   Microsoft's page went back to an older version less than STEP_BACK_DAYS days ago: nothing is said and
+ *               nothing is closed until `until`
  *   "unknown"   no version of the guide can be read: nothing is said, and nothing is closed
  * `plan` is planGuideChanges of the version to follow; `followsMeasured` says, for an upcoming change, whether the
  * course has the tasks of what is measured today (null when that version cannot be read); `ahead` is true when the
@@ -211,11 +219,17 @@ export function checkCourse({
   next = null,
 }) {
   const code = course.code;
-  const { measured, upcoming, earlierThanPrevious } = versionsFor({
+  const { measured, upcoming, steppedBack } = versionsFor({
     history,
     stored,
     now,
   });
+  // an older version on Microsoft's page is most likely a mistake: wait and see whether the newer one comes back
+  const waiting =
+    steppedBack &&
+    !upcoming &&
+    daysBetween(measured.firstSeen, now.toISOString().slice(0, 10)) <
+      STEP_BACK_DAYS;
   const tasks = flattenTasks(course).length;
   const planOf = (version) =>
     version?.readable
@@ -223,14 +237,50 @@ export function checkCourse({
       : null;
   const planNow = planOf(measured);
   const planNext = planOf(upcoming);
-  const result = (status, extra = {}) => ({ code, status, tasks, ...extra });
+  const result = (status, extra = {}) =>
+    waiting && status !== "unknown"
+      ? {
+          code,
+          status: "waiting",
+          tasks,
+          version: measured,
+          until: new Date(
+            Date.parse(`${measured.firstSeen}T00:00:00Z`) +
+              STEP_BACK_DAYS * 86400000,
+          )
+            .toISOString()
+            .slice(0, 10),
+        }
+      : { code, status, tasks, ...extra };
   const staying = (plan) =>
     tasks - plan.removed.length - plan.moved.length - plan.renameHints.length;
 
+  /** The course has the tasks of `version`, so an upcoming course beside it has nothing left to be for. */
+  const upToDate = (version, plan, extra = {}) => {
+    if (!next) return result("current", { version, ...extra });
+    const builtFor = next.inputs?.guideVersion ?? null;
+    const newest = history?.versions?.at(-1)?.n ?? null;
+    return result("leftover", {
+      version,
+      plan,
+      staying: staying(plan),
+      next: {
+        exists: true,
+        state: "leftover",
+        builtFor,
+        why: replacedBeforeItsDay(history, builtFor)
+          ? "replaced"
+          : builtFor && builtFor.n < newest
+            ? "superseded"
+            : "done",
+      },
+      ...extra,
+    });
+  };
+
   if (upcoming?.readable) {
     if (!planNext.treeChanged)
-      return result("current", {
-        version: upcoming,
+      return upToDate(upcoming, planNext, {
         ahead: Boolean(planNow?.treeChanged),
       });
     const upcomingCourse = nextStateFor({ next, version: upcoming, course });
@@ -247,14 +297,20 @@ export function checkCourse({
     );
   }
   if (!measured?.readable) return result("unknown");
-  if (!planNow.treeChanged) return result("current", { version: measured });
-  const stated = measured.asOf && !earlierThanPrevious;
+  if (!planNow.treeChanged)
+    // an announced version that cannot be read may be what the upcoming course is for
+    return upcoming
+      ? result("current", { version: measured })
+      : upToDate(measured, planNow);
+  // "the page wins, whatever the dates say": a version dated before the one it replaced took effect when it appeared
+  const stated = measured.asOf && !steppedBack;
   const day = stated ? measured.asOf : measured.firstSeen;
   // an upcoming course that has the tasks of what is measured now is ready to take over
   const takeover = next
     ? nextStateFor({ next, version: measured, course })
     : null;
-  return result(takeover?.state === "ready" ? "promote" : "changed", {
+  const ready = ["ready", "moved"].includes(takeover?.state);
+  return result(ready ? "promote" : "changed", {
     version: measured,
     effective: day ? { day, basis: stated ? "stated" : "seen" } : null,
     plan: planNow,
@@ -281,6 +337,7 @@ export function fingerprintOf(result) {
       ? {
           exists: result.next.exists,
           state: result.next.state ?? null,
+          ...(result.next.why ? { why: result.next.why } : {}),
           major: result.next.major ?? null,
           pending: result.next.pending ?? null,
           builtFor: result.next.builtFor?.n ?? null,
@@ -315,8 +372,10 @@ const listed = (rows, line) => {
 /** The sentence that says when the new skills count. */
 export function whenSentence(result) {
   const e = result.effective;
+  if (result.status === "leftover")
+    return "The course in force has the skills of the newest version, so the upcoming course is left over.";
   if (result.status === "upcoming")
-    return `The new skills are measured from **${prettyDay(e.day)}**. They are not in effect yet: until that day the exam measures the skills of the version before.`;
+    return `The new skills are measured from **${prettyDay(e.day)}**. They are not in effect yet: until then the exam measures the skills of the version before.`;
   if (!e) return "The new skills are **in effect now**.";
   return e.basis === "stated"
     ? `The new skills are **in effect since ${prettyDay(e.day)}**.`
@@ -336,6 +395,8 @@ function upcomingCourseSentence(result, nextFile) {
     : "";
   if (next.state === "ready")
     return `The upcoming course (\`${nextFile}\`)${built} is complete and has the tasks of this version.`;
+  if (next.state === "moved")
+    return `The upcoming course (\`${nextFile}\`) has the tasks of this version, but it was made for version ${next.builtFor.n} of the guide${next.builtFor.asOf ? `, which was to count from ${prettyDay(next.builtFor.asOf)}` : ""}. Microsoft moved the day, and the page would still switch on the old one.`;
   if (next.state === "pending")
     return `The upcoming course (\`${nextFile}\`)${built} has the tasks of this version, but it is not complete: the lists below say what is left. Until it is, the page shows the course in force only.`;
   return `The upcoming course (\`${nextFile}\`)${built} has other tasks than this version of the guide: it is out of date.`;
@@ -377,10 +438,17 @@ function stepsFor({ result }) {
     `Nothing is merged on ${day}. After it, the upcoming course takes over the course file (docs/course-next.md).`,
   ];
   const numbered = (lines) => lines.map((line, i) => `${i + 1}. ${line}`);
+  const follow = `\`node scripts/course-next.mjs follow ${code}\` points the upcoming course at the newest version of the guide. Its picks stay as they are.`;
 
+  if (result.status === "upcoming" && next?.state === "moved")
+    return numbered([
+      follow,
+      `\`node scripts/course-file.mjs validate ${code}.next --live\` and \`${render}\`: the page then switches on ${day}.`,
+    ]);
   if (result.status === "promote")
     return numbered([
-      `The page already shows only the upcoming course. What is left is the files: \`node scripts/course-promote.mjs ${code}\` says what it would do, and \`--write\` does it: the upcoming course (\`${nextFile}\`) becomes \`src/data_files/courses/${code}.json\` (the old course stays in the history of git), the decision list moves to the new task keys, and the page is rendered again with the new course alone.`,
+      ...(next?.state === "moved" ? [follow] : []),
+      `The page already shows only the upcoming course. What is left is the files: \`node scripts/course-promote.mjs ${code}\` says what it would do, and \`--write\` does it: the upcoming course (\`${nextFile}\`) becomes \`src/data_files/courses/${code}.json\` (the old course is kept as \`${code}.previous.json\`), the decision list moves to the new task keys, and the page is rendered again with a tab for each.`,
       `Check the diff, then \`node scripts/course-file.mjs validate ${code} --live\` and commit. The issue closes at the first run after the course file has the tasks of the newest version.`,
     ]);
   if (result.status === "upcoming" && next && !next.exists && !next.major)
@@ -410,7 +478,7 @@ function stepsFor({ result }) {
   const steps = [
     `\`node scripts/course-status.mjs ${code}\` prints this plan again, with what Learn changed for the picks since the course was built.`,
     `Run ${playbook} for the exam. The remembered decisions (\`src/data_files/course-decisions/${code}.json\`) are applied by themselves to every task whose key is unchanged, the hand-placed picks and pointer notes included (\`docs/course-gates.md\`).`,
-    "A decision is remembered per task key, and a reworded or moved task has a new key: for each one listed above, copy the decisions that should carry over to the new key in the decisions file, and leave out what no longer fits.",
+    "A decision is remembered per task key, and a reworded or moved task has a new key (a long task whose end was reworded keeps it): for each one listed above whose key changed, copy the decisions that should carry over to the new key in the decisions file, and leave out what no longer fits.",
     `\`node scripts/course-build.mjs ${code}\`, move the result to \`src/data_files/courses/${code}.json\`, then \`node scripts/course-file.mjs validate ${code} --live\` and \`${render}\`.`,
     "Merge it as soon as it is ready: the page is behind the exam.",
   ];
@@ -421,9 +489,44 @@ function stepsFor({ result }) {
   return numbered(steps);
 }
 
+/** The text of the issue about an upcoming course that is left over: the course in force has the skills measured. */
+function leftoverReport({ result, siteUrl, runUrl }) {
+  const { code } = result;
+  const slug = code.toLowerCase();
+  const { builtFor, why } = result.next;
+  const nextFile = `src/data_files/courses/${code}.next.json`;
+  const version = builtFor
+    ? `version ${builtFor.n} of the guide${builtFor.asOf ? `, dated **${prettyDay(builtFor.asOf)}**` : ""}`
+    : "a version of the guide it does not name";
+  const reason = {
+    replaced:
+      "Microsoft replaced that version before its day came, so it never counted.",
+    superseded: "Microsoft has replaced that version since.",
+    done: "The course in force already has the tasks of that version.",
+  }[why];
+  return [
+    `<!-- course-guide-watch:${fingerprintOf(result)} -->`,
+    `The upcoming course of **${code}** is left over: the course in force has the skills of the newest version of the study guide, and no other skills are announced.`,
+    "",
+    `- The upcoming course (\`${nextFile}\`) was made for ${version}. ${reason}`,
+    `- While the file is there, the course page ([${siteUrl}/certs/courses/${slug}/](${siteUrl}/certs/courses/${slug}/)) can announce those skills or, from the day it was rendered with, show only them.`,
+    `- Every version of the guide: [${code} Study Guide Changes](${siteUrl}/certs/changelog/${slug}/), on the History tab.`,
+    "",
+    "### What to do",
+    "",
+    "1. Look at Microsoft's study guide once: does it have the skills of the course in force?",
+    `2. Delete \`${nextFile}\` (it stays in the history of git) and run \`node scripts/course-file.mjs render ${code} --out src/content/docs/courses/${slug}.mdx\`.`,
+    "",
+    "This issue closes itself at the first run after the file is gone.",
+    runUrl ? `\nRun: ${runUrl}` : "",
+  ]
+    .join("\n")
+    .trimEnd();
+}
+
 /**
  * The text of an exam's issue: when the new skills count, what changes for the course task by task, and what to do.
- * `result` is a checkCourse result with the status "upcoming" or "changed"; `course` is the course file.
+ * `result` is a checkCourse result that needs an issue (`needsIssue`); `course` is the course file.
  */
 export function buildReport({
   result,
@@ -431,6 +534,8 @@ export function buildReport({
   siteUrl = "https://msfthub.com",
   runUrl = null,
 }) {
+  if (result.status === "leftover")
+    return leftoverReport({ result, siteUrl, runUrl });
   const { code, plan } = result;
   const slug = code.toLowerCase();
   const picks = picksByTask(course);
@@ -524,10 +629,11 @@ export function buildReport({
 
 /**
  * What a run has to do with the issue of one exam, read-only:
- *   { action: "create" | "update" | "keep" | "close" | "none", number?, body? }
- * "keep" is an open issue that already says what the report says; "none" is nothing to say and nothing open.
+ *   { action: "create" | "update" | "keep" | "left closed for now" | "close" | "none", number?, body? }
+ * "keep" is an open issue that already says what the report says, "left closed for now" one that a person closed
+ * lately (closedByHand); "none" is nothing to say and nothing open.
  */
-export function planIssue({ gh, result, report }) {
+export function planIssue({ gh, result, report, today }) {
   const title = issueTitle(result.code);
   const wanted = needsIssue(result);
   const open = listOpenIssues(gh, {
@@ -536,7 +642,12 @@ export function planIssue({ gh, result, report }) {
     body: wanted,
   });
   if (!wanted) return { action: open.length ? "close" : "none" };
-  if (open.length === 0) return { action: "create", body: report };
+  if (open.length === 0) {
+    const closed = closedByHand(gh, { title, label: ISSUE_LABEL, today });
+    return closed && fingerprintIn(closed.body) === fingerprintIn(report)
+      ? { action: "left closed for now", number: closed.number }
+      : { action: "create", body: report };
+  }
   const same = fingerprintIn(open[0].body) === fingerprintIn(report);
   return {
     action: same ? "keep" : "update",
@@ -602,18 +713,22 @@ const STATUS_TEXT = {
   "next-ready": "the skills change",
   changed: "the skills changed",
   promote: "the skills changed, the upcoming course can take over",
+  leftover: "the upcoming course is left over",
+  waiting: "Microsoft's page went back to an older version",
   unknown: "no version of the guide can be read",
 };
 
 /** One line of the run's report for a course. */
 export function describe(result) {
   const when = ["upcoming", "next-ready"].includes(result.status)
-    ? ` on ${prettyDay(result.effective.day)}`
+    ? ` ${onDate(result.effective.day)}`
     : ["changed", "promote"].includes(result.status) && result.effective
       ? ` (${result.effective.basis === "stated" ? "in effect since" : "first seen on"} ${prettyDay(result.effective.day)})`
-      : "";
+      : result.status === "waiting"
+        ? ` on ${prettyDay(result.version.firstSeen)}, most likely by mistake: the course stays as it is, and it is compared with that version from ${prettyDay(result.until)}`
+        : "";
   const p = result.plan;
-  const what = p
+  const what = p?.treeChanged
     ? `: ${p.added.length} new, ${p.removed.length} gone, ${p.renameHints.length} reworded, ${p.moved.length} moved`
     : result.ahead
       ? " (it already has the tasks of a version that is not in effect yet)"
@@ -645,7 +760,7 @@ export function readCourses({ coursesDir, historyDir, examsFile }) {
   }
   if (!existsSync(coursesDir)) return { rows, problems };
   for (const name of readdirSync(coursesDir).sort()) {
-    if (!/^[A-Z]{2,3}-\d{3}\.json$/.test(name)) continue;
+    if (!/^[A-Z]{2,3}-\d{3,4}\.json$/.test(name)) continue;
     const file = join(coursesDir, name);
     let course;
     try {
@@ -659,6 +774,8 @@ export function readCourses({ coursesDir, historyDir, examsFile }) {
       problems.push(`${file} cannot be read: ${error.message}`);
       continue;
     }
+    // a course that follows a blueprint survey: the exam has no study guide, so there is nothing to compare it with
+    if (course.inputs?.survey) continue;
     let history;
     try {
       history = readHistory(historyDir, course.code);
@@ -758,7 +875,7 @@ export function main(env = process.env) {
   let steps;
   try {
     steps = results
-      .filter(({ result }) => result.status !== "unknown")
+      .filter(({ result }) => !["unknown", "waiting"].includes(result.status))
       .map(({ course, result }) => ({
         result,
         step: planIssue({
@@ -767,6 +884,7 @@ export function main(env = process.env) {
           report: result.plan
             ? buildReport({ result, course, siteUrl, runUrl })
             : null,
+          today,
         }),
       }));
   } catch (error) {

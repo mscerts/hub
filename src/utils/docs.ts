@@ -29,11 +29,14 @@ export function docsSectionLabel(id: string): string {
       return "Discounted Exam Vouchers";
     case "courses":
       return "Training Courses";
+    case "studyguides":
+      return "Study Guides";
     case "azure":
     case "aibusiness":
     case "dynamics":
     case "github":
     case "microsoft365":
+    case "office":
     case "power":
     case "security":
       return "Exam Study Materials";

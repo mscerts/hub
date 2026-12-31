@@ -1,5 +1,15 @@
 {
   "sources": [
+    {"url":"https://learn.microsoft.com/credentials/support/frequently-asked-questions-about-online-proctored-exams","kind":"html","label":"Online proctored exams FAQ","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/exam-item-challenge-process","kind":"html","label":"Exam item challenge process","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/credential-program-agreement","kind":"html","label":"Credential program agreement","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/certification-exam-candidate-agreement","kind":"html","label":"Certification exam candidate agreement","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/appliedskills-candidate-agreement","kind":"html","label":"Applied Skills candidate agreement","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/applied-skills-faq","kind":"html","label":"Applied Skills FAQ","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/assessment-scoring-reports","kind":"html","label":"Assessment scoring and reports","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/assessment-duration-lab-experience","kind":"html","label":"Assessment duration and lab experience","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/prepare-assessment-lab","kind":"html","label":"Assessment lab preparation","policyReview":true},
+    {"url":"https://learn.microsoft.com/credentials/support/appliedskills-assessment-lab-accommodations","kind":"html","label":"Applied Skills assessment lab accommodations","policyReview":true},
     {
       "url": "https://learn.microsoft.com/credentials/support/retake-policy",
       "kind": "html",
@@ -24,7 +34,7 @@
       "url": "https://learn.microsoft.com/credentials/support/about-beta-exams",
       "kind": "html",
       "label": "About beta Certification exams",
-      "note": "AGENTS.md takes the beta timeline numbers (10-12 weeks to go live, scores about 10 days later) from this page."
+      "note": "docs/pages/beta-exams.md takes the beta timeline numbers (10-12 weeks to go live, scores about 10 days later) from this page, and the standard beta text the four countries that are excluded."
     },
     {
       "url": "https://learn.microsoft.com/credentials/certifications/prepare-exam",
@@ -44,7 +54,13 @@
         "src/content/docs/guide/schedulingexam.mdx",
         "src/content/docs/guide/certificationdashboard.mdx"
       ],
-      "note": "Both pages restate the limit of two scheduled exams. The scheduling guide also links this source for the 90-day advance scheduling limit (checked 2026-10-26)."
+      "note": "Both pages restate the limit of two scheduled exams and the advice to use a personal Microsoft account. The scheduling guide also links this source for the 90-day advance scheduling limit (checked 2026-10-26)."
+    },
+    {
+      "url": "https://learn.microsoft.com/credentials/certifications/exam-scoring-reports",
+      "kind": "html",
+      "label": "Exam scoring and score reports",
+      "note": "The Overview and the Exam Experience page restate the passing score (700 of 1000, scaled) from this page."
     },
     {
       "url": "https://learn.microsoft.com/credentials/certifications/online-exams",
@@ -62,6 +78,11 @@
       "label": "Available exam accommodations and documentation requirements"
     },
     {
+      "url": "https://learn.microsoft.com/credentials/certifications/accommodations-faqs",
+      "kind": "html",
+      "label": "Exam accommodations FAQ"
+    },
+    {
       "url": "https://learn.microsoft.com/credentials/support/redeem-discounts",
       "kind": "html",
       "label": "Vouchers and redeeming discounts",
@@ -75,6 +96,12 @@
       "note": "The hub states 30% off Fundamentals and 45% off role-based exams. This page lists no percentages (checked 2026-10-14), only that India and China are excluded, so a change here is about the conditions."
     },
     {
+      "url": "https://learn.microsoft.com/credentials/certifications/frequently-asked-questions",
+      "kind": "html",
+      "label": "Certification frequently asked questions",
+      "note": "The student discount page takes the rules of academic pricing from it: verify before paying, no refund, valid for 12 months, teachers too (checked 2026-12-25)."
+    },
+    {
       "url": "https://learn.microsoft.com/credentials/certifications/college-credit",
       "kind": "html",
       "label": "College credit for certification exams"
@@ -83,10 +110,7 @@
       "url": "https://learn.microsoft.com/credentials/certifications/deals",
       "kind": "html",
       "label": "Offers (Exam Replay)",
-      "alsoFeeds": [
-        "src/content/docs/vouchers/mindhubreplayvoucherbundles.mdx"
-      ],
-      "note": "Not linked from the hub; it is Microsoft's own description of the Exam Replay offer that the MindHub replay voucher page is about (checked 2026-10-14)."
+      "note": "The MindHub replay voucher page takes the conditions from it: both attempts within 12 months of the purchase, and the retake can only be booked after a failed first attempt (checked 2026-12-25)."
     },
     {
       "url": "https://learn.microsoft.com/credentials/certifications/renew-your-microsoft-certification",
@@ -200,7 +224,15 @@
       "kind": "html",
       "label": "Microsoft Titan Skilling Academy (journey overview)",
       "root": "body",
-      "note": "The partner guide quotes the task and hour counts of each journey. This overview lists nine of the fourteen with those counts (journeys 13, 14, 15, 16, 35, 36, 40, 41 and 46, checked 2026-11-26; journey 16 was removed from LevelUp on 2026-11-19 and is listed again), so a change to one of them is caught here; the other five have their own entries below."
+      "note": "The partner guide quotes the task and hour counts of each journey. This overview lists eight of the fourteen with those counts (journeys 13, 14, 15, 16, 36, 40, 41 and 46, checked 2026-12-25; journey 16 was removed from LevelUp on 2026-11-19 and is listed again), so a change to one of them is caught here; the other six have their own entries below. For the Frontier Transformation Engineer journey (35) the overview still shows old numbers (22 tasks, 99 hours), so its own page counts."
+    },
+    {
+      "url": "https://skillupwithlevelup.com/frontier",
+      "kind": "html",
+      "label": "Titan journey: Frontier Transformation Engineer",
+      "root": "body",
+      "aliases": ["https://skillupwithlevelup.com/journeys/35"],
+      "note": "The partner guide takes the number of courses and hours from the top of this page (11 courses, about 86 hours, checked 2026-12-25). The old address of the journey (35) leads here."
     },
     {
       "url": "https://skillupwithlevelup.com/journeys/47",
@@ -233,23 +265,16 @@
       "root": "body"
     },
     {
-      "url": "https://yes-aiskills.co.za/",
+      "url": "https://yes-academy.org/",
       "kind": "html",
-      "label": "YES x Microsoft AI Skills Initiative (home)",
+      "label": "YES Future Talent Academy (home)",
       "root": "body",
-      "note": "No <main> element on this site, so the page body is read. Carries the voucher cap and the lucky-draw deadline."
-    },
-    {
-      "url": "https://yes-aiskills.co.za/register",
-      "kind": "html",
-      "label": "YES x Microsoft AI Skills Initiative (register)",
-      "root": "body"
-    },
-    {
-      "url": "https://yes-aiskills.co.za/claim-certificate",
-      "kind": "html",
-      "label": "YES x Microsoft AI Skills Initiative (claim voucher)",
-      "root": "body"
+      "aliases": [
+        "https://yes-aiskills.co.za/",
+        "https://yes-aiskills.co.za/register",
+        "https://yes-aiskills.co.za/claim-certificate"
+      ],
+      "note": "Since December 2026 the three pages of the YES x Microsoft AI Skills Initiative (home, register, claim voucher) all redirect here, so they are aliases of this one page. No <main> element on this site, so the page body is read. The page does not mention the AI Skills Initiative or its vouchers yet; a change that does is the programme coming back."
     },
     {
       "url": "https://eu2.mindhub.com/exam-replay",
@@ -257,7 +282,7 @@
       "label": "MindHub Exam Replay",
       "root": "body",
       "aliases": ["https://tatrck.com/h/0Hu30_OD0tBE"],
-      "note": "The hub links this page through a tracking redirect (the alias); the monitor only ever reads the direct address."
+      "note": "The hub links this page through a tracking redirect (the alias); the monitor only ever reads the direct address. The voucher page takes from its FAQ that the bundles are not valid for beta exams and Microsoft Office Specialist exams (checked 2026-12-25)."
     },
     {
       "url": "https://azure.microsoft.com/free/students",
@@ -275,6 +300,60 @@
       "url": "https://www.mongodb.com/students",
       "kind": "html",
       "label": "MongoDB student benefits"
+    },
+    {
+      "url": "https://support.datacamp.com/en-us/articles/17598914-microsoft-s-az-900-certification-through-datacamp",
+      "kind": "html",
+      "label": "DataCamp: discount for the AZ-900 exam",
+      "note": "The DataCamp voucher page takes the conditions from it: paying subscribers only, up to 3 days, valid for 3 to 6 months (checked 2026-12-25)."
+    },
+    {
+      "url": "https://learn.microsoft.com/training/support/faq",
+      "kind": "html",
+      "label": "Microsoft Learn training FAQ (sandboxes)",
+      "note": "The notes on the lab pages and the practice page take two facts from it: the free Learn sandboxes are gone, and the free 30-day Azure trial replaces them. If Microsoft brings sandboxes back or changes the trial, change the notes in src/content/docs/labs (checked 2026-12-26)."
+    },
+    {
+      "url": "https://education.github.com/experiences/foundations_certificate",
+      "kind": "html",
+      "label": "GitHub Education: free GitHub Foundations exam",
+      "note": "The free GH-900 exam for verified students, while supplies last: src/content/docs/guide/studentopportunities.mdx and the card on src/content/docs/github/GH-900.mdx. If the offer ends or the voucher is requested in another way, change both (checked 2026-12-29)."
+    },
+    {
+      "url": "https://learn.microsoft.com/training/educator-center/programs/msle/overview",
+      "kind": "html",
+      "label": "Microsoft Learn for Educators: overview",
+      "note": "Who can join and the exam vouchers for teachers: src/content/docs/vouchers/educators.mdx (checked 2026-12-29)."
+    },
+    {
+      "url": "https://learn.microsoft.com/credentials/certifications/mct-certification",
+      "kind": "html",
+      "label": "Microsoft Certified Trainer program",
+      "note": "The exam discount for trainers and MCT Alumni: src/content/docs/vouchers/educators.mdx (checked 2026-12-29)."
+    },
+    {
+      "url": "https://learn.microsoft.com/credentials/certifications/mct-enrollment",
+      "kind": "html",
+      "label": "Microsoft Certified Trainer program: requirements",
+      "note": "What a trainer needs, AB-730 or AB-731 included: src/content/docs/vouchers/educators.mdx (checked 2026-12-29)."
+    },
+    {
+      "url": "https://learn.microsoft.com/credentials/support/help",
+      "kind": "html",
+      "label": "Credentials support",
+      "note": "How to open a support request: src/content/docs/guide/examproblems.mdx (checked 2026-12-29)."
+    },
+    {
+      "url": "https://learn.microsoft.com/credentials/certifications/missing-certifications",
+      "kind": "html",
+      "label": "Missing exams or certifications",
+      "note": "Why a result is not in the Learn profile, the Certiport exams included: src/content/docs/guide/examproblems.mdx (checked 2026-12-29)."
+    },
+    {
+      "url": "https://learn.microsoft.com/training/support/learn-profile-manage",
+      "kind": "html",
+      "label": "Learn profile settings",
+      "note": "The legal name, the display name and what a change does: src/content/docs/guide/examproblems.mdx (checked 2026-12-29)."
     }
   ]
 }

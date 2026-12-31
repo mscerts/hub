@@ -5,7 +5,7 @@ description: "Follow a structured AI-500 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AI-500 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-500?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AI-500 labs page](/certs/labs/azure/ai-500/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AI-500 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-500?WT.mc_id=studentamb_165290). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AI-500 labs page](/certs/labs/azure/ai-500/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AI-500 Study Materials](/certs/azure/ai-500/) page.
 :::
@@ -36,7 +36,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Describe the authentication capabilities of Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-authentication-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the function and identity types of Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-basic-services-identity-types?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to generative AI and agents" href="https://learn.microsoft.com/training/modules/fundamentals-generative-ai?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to agentic DevOps using Microsoft tools on Azure" href="https://learn.microsoft.com/training/modules/introduction-agentic-devops-microsoft-tools-azure?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft Entra Agent ID" href="https://learn.microsoft.com/training/modules/introduction-entra-agent-id?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe identity concepts" href="https://learn.microsoft.com/training/modules/describe-identity-principles-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -127,6 +126,12 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Select, deploy, and evaluate Microsoft Foundry models" href="https://learn.microsoft.com/training/modules/model-catalog-evaluate?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="GPT-5 vs GPT-4.1 - choosing the right model for your use case" href="https://learn.microsoft.com/azure/foundry/foundry-models/how-to/model-choice-guide?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Compare models using the model leaderboard" href="https://learn.microsoft.com/azure/foundry/how-to/benchmark-model-in-catalog?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
 </Tabs>
 
 ### Specify technology components to include in a multi-agent solution
@@ -143,9 +148,9 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="What is Microsoft Foundry Agent Service? - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Agent identity concepts in Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is Memory?" href="https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-memory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -174,9 +179,14 @@ The Microsoft Learn module "Secure multi-agent systems with Azure zero-trust arc
 
 #### Specify compute components for multi-agent solutions that meet scalability, reliability, operational efficiency, security, and cost requirements
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Choose an Azure Compute Service - Azure Architecture Center" href="https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Hosted agents in Foundry Agent Service - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Specify observability components, including cross-service trace correlation, structured logging of agent reasoning paths, and agent replay capture for reproducible debugging
 
@@ -200,9 +210,15 @@ No Learn module or documentation page covers this task yet.
 
 #### Specify developer tools and environment to support the Software Development Lifecycle (SDLC), including dev containers, Visual Studio Code extensions, command-line interface (CLI), dependency management, and AI instructions
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Microsoft Foundry agent extension overview" href="https://learn.microsoft.com/azure/developer/azure-developer-cli/extensions/azure-ai-foundry-extension?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Prepare your development environment - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/how-to/develop/install-cli-sdk?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Install Microsoft Foundry Toolkit for Visual Studio Code" href="https://learn.microsoft.com/azure/foundry/how-to/develop/install-foundry-toolkit-visual-studio-code?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## Develop multi-agent solutions in Azure (30–35%)
 
@@ -216,10 +232,19 @@ The Microsoft Learn module "Design advanced prompting strategies for production 
 
 #### Design and implement context-aware multi-agent behaviors
 
+:::note
+The Microsoft Learn module "Design multi-agent memory architectures with Azure Cosmos DB" also covers this task. It is listed once, under [Design short-term and long-term memory architectures, including context sharing](#design-short-term-and-long-term-memory-architectures-including-context-sharing) in the skill group Design logical architecture for multi-agent solutions.
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Optimize multi-agent performance and cost in Microsoft Foundry" href="https://learn.microsoft.com/training/modules/aaai-optimize-multi-agent-performance-cost-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Context Providers" href="https://learn.microsoft.com/agent-framework/concepts/agents/conversations/context-providers?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -229,7 +254,7 @@ The Microsoft Learn module "Design advanced prompting strategies for production 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Optimize and fine-tune AI agents for production" href="https://learn.microsoft.com/training/modules/optimize-finetune-agents?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Fine-tune models for AI agents with managed training in Microsoft Foundry" href="https://learn.microsoft.com/training/modules/optimize-finetune-agents?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -318,23 +343,15 @@ The Microsoft Learn module "Build enterprise-grade tool ecosystems with MCP and 
 
 #### Implement tool result validation and quality checks
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
-
-### Implement multi-agent orchestration
-
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="What is Microsoft Foundry Agent Service? - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Tool best practices for Microsoft Foundry Agent Service - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/concepts/tool-best-practice?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
+
+### Implement multi-agent orchestration
 
 #### Implement multi-agent orchestration patterns, including hub-and-spoke, sequential, parallel, peer-to-peer, and orchestrator-subagent
 
@@ -378,9 +395,13 @@ The Microsoft Learn module "Implement advanced multi-agent orchestration pattern
 
 #### Implement advanced multi-agent capabilities by using Hugging Face Transformers
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Hugging Face models in Microsoft Foundry (preview)" href="https://learn.microsoft.com/azure/foundry/foundry-models/how-to/hugging-face-models?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Design middleware for reusable capabilities across the solution, including logging, authorization, and exception handling
 
@@ -447,6 +468,12 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Govern the enterprise agent lifecycle in Microsoft Foundry" href="https://learn.microsoft.com/training/modules/aaai-govern-enterprise-agent-lifecycle-azure?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Microsoft Agent Framework Workflows Orchestrations - Concurrent" href="https://learn.microsoft.com/agent-framework/workflows/orchestrations/concurrent?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Foundry Models quotas and limits - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/foundry-models/quotas-limits?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -557,7 +584,7 @@ The Microsoft Learn module "Secure multi-agent systems with Azure zero-trust arc
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Agent's user account impersonation protocol" href="https://learn.microsoft.com/entra/agent-id/agent-user-oauth-flow?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use an agent's user account with Microsoft 365 - Microsoft Entra Agent ID" href="https://learn.microsoft.com/entra/agent-id/agent-user-oauth-flow?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Agent OAuth flows - On-behalf-of flow" href="https://learn.microsoft.com/entra/agent-id/agent-on-behalf-of-oauth-flow?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Authorize Agent Access with On-Behalf-Of Flow" href="https://learn.microsoft.com/azure/logic-apps/set-up-on-behalf-of-user-flow?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -576,9 +603,14 @@ The Microsoft Learn module "Secure multi-agent systems with Azure zero-trust arc
 
 #### Implement shift-left security principles, including the AI Red Teaming Agent in Foundry
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="AI Red Teaming Agent" href="https://learn.microsoft.com/azure/foundry/concepts/ai-red-teaming-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Secure autonomous agentic AI systems" href="https://learn.microsoft.com/security/zero-trust/sfi/secure-agentic-systems?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Design and implement guardrails for multi-agent solutions
 
@@ -591,6 +623,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Hosted agent content safety overview - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agent-guardrails?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Intervention points concepts" href="https://learn.microsoft.com/azure/foundry/guardrails/intervention-points?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/guardrails/guardrails-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -601,6 +634,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Configure and manage guardrails in Microsoft Foundry" href="https://learn.microsoft.com/training/modules/azure-ai-foundry-configure-manage-guardrails?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="How to configure guardrails and controls in Microsoft Foundry - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/guardrails/how-to-create-guardrails?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -636,6 +674,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Introduction to deployment patterns" href="https://learn.microsoft.com/training/modules/introduction-to-deployment-patterns?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to GitHub Actions" href="https://learn.microsoft.com/training/modules/introduction-to-github-actions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to DevOps principles for machine learning" href="https://learn.microsoft.com/training/modules/introduction-development-operations-principles-for-machine-learn?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to agentic DevOps using Microsoft tools on Azure" href="https://learn.microsoft.com/training/modules/introduction-agentic-devops-microsoft-tools-azure?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -664,6 +703,10 @@ The Microsoft Learn module "Design evaluation frameworks for multi-agent solutio
 
 #### Specify continuous integration and continuous deployment (CI/CD) requirements for integration and release, including infrastructure-as-code deployments and testing
 
+:::note
+The Microsoft Learn module "Implement CI/CD pipelines for multi-agent systems with GitHub Actions" also covers this task. It is listed once, under [Choose a release methodology, including Development-Test-Acceptance-Production (DTAP), blue/green, and canary](#choose-a-release-methodology-including-development-test-acceptance-production-dtap-bluegreen-and-canary).
+:::
+
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
@@ -672,6 +715,7 @@ The Microsoft Learn module "Design evaluation frameworks for multi-agent solutio
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Set up CI/CD for hosted agents with the Azure Developer CLI - Microsoft Foundry" href="https://learn.microsoft.com/azure/foundry/agents/how-to/set-up-ci-cd-cli?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Pipelines baseline architecture - Azure Pipelines" href="https://learn.microsoft.com/azure/devops/pipelines/architectures/devops-pipelines-baseline-architecture?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>

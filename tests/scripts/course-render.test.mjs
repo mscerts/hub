@@ -63,6 +63,109 @@ test("a github pick is shown in the Documentation tab with its own address and n
   assert.ok(!/docs\.github\.com[^"]*WT\.mc_id/.test(page));
 });
 
+const manualPick = (extra = {}) => ({
+  target: { kind: "postgresql", path: "/docs/current/ddl-partitioning.html" },
+  title: "Table Partitioning - PostgreSQL documentation",
+  class: "core",
+  source: "P6",
+  evidence: "Shows how partition bounds and pruning work.",
+  decision: { by: "maintainer", at: "2026-12-23" },
+  ...extra,
+});
+
+test("a page of the PostgreSQL manual is shown in the Documentation tab with its own address and no tracking parameter", () => {
+  assert.equal(
+    hrefOf(manualPick().target),
+    "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+  );
+  const { course } = exampleCourse();
+  course.domains[0].groups[0].tasks[0].picks = [manualPick()];
+  const page = renderCourse(course);
+  assert.match(
+    page,
+    /<TabItem label="Documentation">\s*<CardGrid>\s*<LinkCard title="Table Partitioning - PostgreSQL documentation" href="https:\/\/www\.postgresql\.org\/docs\/current\/ddl-partitioning\.html" target="_blank"\/>/,
+  );
+  assert.ok(!/postgresql\.org[^"]*WT\.mc_id/.test(page));
+});
+
+/** The example course as the course of an exam that has only a blueprint survey. */
+function surveyCourse() {
+  const { course } = exampleCourse();
+  course.code = "DP-9999";
+  course.name = "Developing AI applications with PostgreSQL on Azure";
+  course.inputs.survey = {
+    source:
+      "https://techcommunity.microsoft.com/discussions/skills-hub-discussions/an-exam/1",
+    posted: "2026-12-22",
+  };
+  return course;
+}
+
+test("a course that follows a blueprint survey opens with a caution, and its texts name the survey, not a study guide", () => {
+  const course = surveyCourse();
+  const page = renderCourse(course, {
+    examPage: "/certs/azure/dp-9999/",
+    prepare: {
+      title: "How to Prepare for Role-Based Exams",
+      href: "/certs/prepare/role-based/",
+    },
+  });
+  const [, caution, note] = page.match(
+    /^:::caution\n([^\n]*)\n:::\n\n:::note\n([\s\S]*?)\n:::$/m,
+  );
+  assert.match(
+    caution,
+    /^Microsoft has not confirmed this exam and has not published a study guide for it\./,
+  );
+  assert.ok(
+    caution.includes(
+      "[blueprint survey](https://techcommunity.microsoft.com/discussions/skills-hub-discussions/an-exam/1?WT.mc_id=studentamb_165290) that Microsoft published on December 22, 2026",
+    ),
+    caution,
+  );
+  assert.match(note, /arranged by the skills in the survey\./);
+  assert.match(
+    note,
+    /The course follows the approach of \[How to Prepare for Role-Based Exams\]\(\/certs\/prepare\/role-based\/\): work through it task by task/,
+  );
+  assert.match(
+    note,
+    /Videos and the other resources for the exam are on the \[DP-9999 Study Materials\]\(\/certs\/azure\/dp-9999\/\) page\./,
+  );
+  assert.match(
+    page,
+    /^description: "Follow a structured DP-9999 course organized by the skills of Microsoft's blueprint survey, with Microsoft Learn training and documentation\."$/m,
+  );
+  // nothing sends the reader to a study guide that does not exist
+  assert.doesNotMatch(page, /study-guides\//);
+  assert.doesNotMatch(page, /practice tests/);
+  // a course that follows a study guide has no such caution
+  assert.doesNotMatch(renderCourse(exampleCourse().course), /:::caution/);
+});
+
+test("the course of a blueprint survey links the hub's own study guide when there is one; no other course does", () => {
+  const studyGuide = "/certs/studyguides/dp-9999/";
+  assert.match(
+    renderCourse(surveyCourse(), { studyGuide }),
+    /arranged by the skills in the survey \(see our \[unofficial DP-9999 study guide\]\(\/certs\/studyguides\/dp-9999\/\)\)\./,
+  );
+  assert.doesNotMatch(renderCourse(surveyCourse()), /studyguides/);
+  assert.doesNotMatch(
+    renderCourse(exampleCourse().course, { studyGuide }),
+    /studyguides/,
+  );
+});
+
+test("the opening note names the PostgreSQL manual only when the course links pages of it", () => {
+  const course = surveyCourse();
+  assert.doesNotMatch(renderCourse(course), /PostgreSQL manual/);
+  course.domains[0].groups[0].tasks[0].picks.push(manualPick());
+  assert.match(
+    renderCourse(course),
+    /a collection of Microsoft Learn modules and documentation pages, and of pages of the PostgreSQL manual, arranged by/,
+  );
+});
+
 test("a rendered page is an ordinary page: there are no draft pages", () => {
   const { course } = exampleCourse();
   assert.ok(!/draft:/.test(renderCourse(course)));
@@ -325,7 +428,7 @@ test("a task with no pick says so instead of showing empty tabs; no tab is rende
   const page = renderCourse(course);
   assert.match(
     page,
-    /#### Explain the GitHub Flow for collaboration\n\n:::note\nNo Learn module or documentation page covers this task yet\.\n:::/,
+    /#### Explain the GitHub Flow for collaboration\n\n:::note\nWe have not picked a page for this task yet\.\n:::/,
   );
   assert.ok(!/<CardGrid>\s*<\/CardGrid>/.test(page));
   assert.ok(!/<TabItem label="[^"]+">\s*<\/TabItem>/.test(page));
@@ -408,6 +511,145 @@ test("in a tab the core picks come before the supporting ones, whatever the orde
   assert.ok(page.indexOf("Core page") < page.indexOf("Supporting page"));
 });
 
+/** The first task of the example course with `core` core and `supporting` supporting pages of the documentation. */
+function longTask(core, supporting) {
+  const { course } = exampleCourse();
+  const page = (kind, n, extra = {}) =>
+    pick({
+      target: { kind: "docs", path: `/azure/long/${kind}-${n}` },
+      title: `${kind} page ${n}`,
+      source: "P2",
+      via: "/training/modules/intro-to-github",
+      ...extra,
+    });
+  const task = course.domains[0].groups[0].tasks[0];
+  task.picks = [
+    ...Array.from({ length: core }, (_, i) => page("Core", i + 1)),
+    ...Array.from({ length: supporting }, (_, i) =>
+      page("Supporting", i + 1, {
+        class: "supporting",
+        relation: "operate",
+        why: "Runs what the task sets up.",
+        evidence: "q",
+      }),
+    ),
+  ];
+  return { course, task };
+}
+/** The titles of the cards of the long task: those in view, those behind "More pages", and what the button says. */
+function cardsOf(page) {
+  const [, before, button = "", after = ""] = page.match(
+    /((?:Core|Supporting) page 1"[\s\S]*?)(?:<Dropdown title="([^"]+)"([\s\S]*?)<\/Dropdown>[\s\S]*?)?<\/TabItem>/,
+  );
+  const titles = (text) => text.match(/(?:Core|Supporting) page \d+(?=")/g);
+  return { seen: titles(before) ?? [], button, folded: titles(after) ?? [] };
+}
+
+test("a task with more than 20 pages shows its core ones and keeps the supporting ones behind a button that counts them", () => {
+  const page = renderCourse(longTask(6, 15).course);
+  const { seen, button, folded } = cardsOf(page);
+  assert.deepEqual(
+    seen,
+    [1, 2, 3, 4, 5, 6].map((n) => `Core page ${n}`),
+  );
+  assert.equal(button, "More pages (15)");
+  assert.equal(folded.length, 15);
+  assert.equal(folded[0], "Supporting page 1");
+  assert.match(
+    page,
+    /^import \{ LinkCard, CardGrid, Dropdown, Tabs, TabItem \} from '@components\/docs';$/m,
+  );
+  // the button is in the tab of the pages it holds, after them, and the tab ends there
+  assert.match(
+    page,
+    / {4}<\/CardGrid>\n {4}<Dropdown title="More pages \(15\)" description="Related steps and deeper details\. Read the pages above first\." icon="ph:books">\n {6}<CardGrid>\n {8}<LinkCard title="Supporting page 1"/,
+  );
+  assert.match(
+    page,
+    / {6}<\/CardGrid>\n {4}<\/Dropdown>\n {2}<\/TabItem>\n<\/Tabs>/,
+  );
+});
+
+test("a task with 20 pages, or with only three supporting ones, shows them all", () => {
+  for (const [core, supporting] of [
+    [5, 15],
+    [30, 3],
+  ]) {
+    const page = renderCourse(longTask(core, supporting).course);
+    assert.equal(cardsOf(page).seen.length, core + supporting);
+    assert.doesNotMatch(page, /Dropdown/);
+  }
+});
+
+test("a long tab without a core page shows its first four pages", () => {
+  const { seen, button } = cardsOf(renderCourse(longTask(0, 25).course));
+  assert.deepEqual(
+    seen,
+    [1, 2, 3, 4].map((n) => `Supporting page ${n}`),
+  );
+  assert.equal(button, "More pages (21)");
+});
+
+test("what the page points to or counts is never behind the button: the page of another task's note, a marked card", () => {
+  const { course, task } = longTask(6, 20);
+  course.domains[0].groups[0].tasks[1].docOverlaps = [
+    {
+      path: "/azure/long/Supporting-9",
+      title: "Supporting page 9",
+      shownUnder: task.key,
+    },
+  ];
+  const review = {
+    picks: [
+      {
+        task: task.key,
+        path: "/azure/long/Supporting-12",
+        reasons: ["not sure"],
+        why: "It may be too much.",
+      },
+    ],
+  };
+  const { seen, button, folded } = cardsOf(renderCourse(course, { review }));
+  assert.deepEqual(seen.slice(6), ["Supporting page 9", "Supporting page 12"]);
+  assert.equal(button, "More pages (18)");
+  assert.equal(folded.length, 18);
+});
+
+test("the opening note says truthfully how many skill groups open with fundamentals", () => {
+  const note = (share) => {
+    const { course } = exampleCourse();
+    const groups = course.domains.flatMap((d) => d.groups);
+    const count = share(groups.length);
+    for (const [i, group] of groups.entries())
+      if (i < count)
+        group.foundations = [
+          pick({
+            target: { kind: "docs", path: `/azure/idea-${i}` },
+            class: "foundation",
+            why: "It explains the idea.",
+            evidence: "q",
+          }),
+        ];
+    return renderCourse(course).match(/^:::note\n([^\n]*)$/m)[1];
+  };
+  assert.match(
+    note((all) => all),
+    / Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks\./,
+  );
+  assert.match(
+    note((all) => all - 1),
+    / Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks\./,
+  );
+  assert.match(
+    note(() => 1),
+    / Some skill groups open with their fundamentals, /,
+  );
+  assert.doesNotMatch(
+    note(() => 0),
+    /fundamentals/,
+  );
+});
+
 test("a preview renders only the skill groups whose title contains the text, numbers its marks from 1 and says so", () => {
   const { course } = exampleCourse();
   const groups = course.domains.flatMap((d) => d.groups.map((g) => g.title));
@@ -476,7 +718,7 @@ test("a task without a module of its own gets a note naming the module and linki
     /#### Explain the GitHub Flow for collaboration\n\n:::note\nThe Microsoft Learn module "[^"]+" also covers this task\. It is listed once, under \[Describe GitHub accounts, organizations, and enterprise options\]\(#describe-github-accounts-organizations-and-enterprise-options\)\.\n:::\n/,
   );
   assert.ok(
-    !/Explain the GitHub Flow for collaboration\n\n:::note\nNo Learn module/.test(
+    !/Explain the GitHub Flow for collaboration\n\n:::note\nWe have not picked/.test(
       page,
     ),
     "the overlap note replaces the empty-task note",
@@ -555,5 +797,42 @@ test("a task whose documentation was deduplicated onto a sibling task renders a 
   assert.match(
     page,
     /The Microsoft Learn documentation page "About version control" also covers this task\. It is listed once, under \[Describe the purpose and benefits of version control\]\(#describe-the-purpose-and-benefits-of-version-control\)\./,
+  );
+});
+
+test("the note of a task whose documentation is listed elsewhere says whose pages they are", () => {
+  const noteWith = (...pages) => {
+    const { course } = exampleCourse();
+    const target = taskOf(
+      course,
+      "Describe the purpose and benefits of version control",
+    );
+    const task = taskOf(
+      course,
+      "Explain the difference between Git and GitHub",
+    );
+    task.picks = [];
+    task.docOverlaps = pages.map(([path, title]) => ({
+      path,
+      title,
+      shownUnder: target.key,
+    }));
+    return renderCourse(course);
+  };
+  const learn = ["/azure/github/version-control", "About version control"];
+  const manual = ["/docs/current/ddl-partitioning.html", "Table Partitioning"];
+  const github = ["/en/get-started/git", "About Git"];
+  assert.match(
+    noteWith(manual),
+    /The PostgreSQL manual page "Table Partitioning" also covers this task\. It is listed once,/,
+  );
+  assert.match(noteWith(github), /The GitHub page "About Git" also covers/);
+  assert.match(
+    noteWith(learn, [learn[0] + "-2", "More about it"]),
+    /These Microsoft Learn documentation pages also cover this task\./,
+  );
+  assert.match(
+    noteWith(learn, manual),
+    /These documentation pages also cover this task\./,
   );
 });

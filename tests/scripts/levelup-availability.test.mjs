@@ -11,7 +11,7 @@ import {
   collectResults,
 } from "../../scripts/link-failures.mjs";
 import {
-  addGoneCourses,
+  addCourses,
   checkCourses,
   checkReport,
   collectLevelupLinks,
@@ -22,7 +22,7 @@ import {
   textLines,
 } from "../../scripts/levelup-availability.mjs";
 import {
-  addDeadEntries,
+  addFailedEntries,
   looksLikeAChange,
 } from "../../scripts/lib/report-dead-links.mjs";
 
@@ -220,6 +220,30 @@ test("a gone course page becomes a dead link of the report, judged by the link f
   );
 });
 
+test("a course page without a clear answer reaches the link failure check as a warning", async () => {
+  const link = (id) => `https://skillupwithlevelup.com/course-detail/${id}`;
+  const rep = report({ "dist/v/index.html": [GOOD, link(1), link(2)].map(ok) });
+  const result = await checkReport(rep, {
+    intervalMs: 0,
+    fetchImpl: fakeFetch({
+      1: [503, ""],
+      2: [200, "<html><body>Just a moment</body></html>"],
+    }),
+  });
+  assert.deepEqual(
+    { added: result.added, silent: result.silent, errors: rep.errors },
+    { added: 0, silent: 2, errors: 2 },
+  );
+  const { results } = collectResults(parseLycheeReport(JSON.stringify(rep)));
+  assert.deepEqual(
+    [...results.values()].map(({ url, kind, reason }) => [url, kind, reason]),
+    [
+      [link(1), "warning", "LevelUp: HTTP 503"],
+      [link(2), "warning", "LevelUp: a page of another layout"],
+    ],
+  );
+});
+
 test("a redesign that drops the breadcrumb everywhere is not read as that many removals", async () => {
   const links = Array.from({ length: 12 }, (_, i) =>
     ok(`https://skillupwithlevelup.com/course-detail/${1000 + i}`),
@@ -257,13 +281,13 @@ test("the shared report helpers: dead entries per page with the counters, and th
   });
   const links = collectLevelupLinks(rep);
   assert.deepEqual(
-    addDeadEntries(rep, [
+    addFailedEntries(rep, [
       { url: GOOD, pages: links.get(GOOD).pages, code: 404, text: "gone" },
     ]),
     { added: 2, links: [GOOD] },
   );
   assert.equal(rep.errors, 2);
-  assert.equal(addDeadEntries(rep, []).added, 0);
+  assert.equal(addFailedEntries(rep, []).added, 0);
   const rules = { maxGone: 10, maxGoneShare: 0.25 };
   assert.equal(looksLikeAChange({ asked: 5, gone: 2 }, rules), false);
   assert.equal(looksLikeAChange({ asked: 30, gone: 11 }, rules), true);
@@ -275,7 +299,7 @@ test("the shared report helpers: dead entries per page with the counters, and th
     "dist/a/index.html": [{ url: GOOD, status: { text: "x", code: 404 } }],
   };
   assert.equal(collectLevelupLinks(dead).size, 0);
-  assert.equal(addGoneCourses(rep, new Map(), new Map()).added, 0);
+  assert.equal(addCourses(rep, new Map(), new Map(), "gone").added, 0);
 });
 
 // --- the command line, against a local stand-in for the site -------------------------------------------
@@ -385,7 +409,7 @@ test("the command writes nothing in a dry run, switched off, without a report or
     );
     const none = await run(base);
     assert.match(none.stdout, /No LevelUp course page link/);
-    // a site that is down: nothing is added and the job is not failed
+    // a site that is down: no link is called dead and the job is not failed
     writeFileSync(file, text);
     const down = await run({
       ...base,
@@ -394,7 +418,13 @@ test("the command writes nothing in a dry run, switched off, without a report or
     });
     assert.equal(down.status, 0, down.stderr);
     assert.match(down.stdout, /2 gave no clear answer/);
-    assert.equal(readFileSync(file, "utf8"), text);
+    const { results } = collectResults(
+      parseLycheeReport(readFileSync(file, "utf8")),
+    );
+    assert.deepEqual(
+      [...results.values()].map(({ kind }) => kind),
+      ["warning", "warning"],
+    );
   } finally {
     await server.close();
   }

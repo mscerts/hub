@@ -21,7 +21,6 @@ import {
 import { describeSuggestion } from "../../scripts/lib/course-placement.mjs";
 import {
   EDUCATION_ROLES,
-  REMOVED_AFTER_RUNS,
   buildReport,
   catalogFields,
   checkHub,
@@ -39,6 +38,7 @@ import {
   summarize,
   syncCourses,
 } from "../../scripts/lib/learn-courses.mjs";
+import { fakeIssues } from "./helpers/issues.mjs";
 
 const dirs = [];
 after(() => {
@@ -373,32 +373,48 @@ test("a proposal names at most four pages, the hub's own, and never an archived 
 // Removal, changes, ghosts
 // ---------------------------------------------------------------------------
 
-test("a course is removed only after it is missing two runs in a row, and is back when listed again", () => {
-  assert.equal(REMOVED_AFTER_RUNS, 2);
+test("a course is removed only when its page is gone too, and is back when listed again", () => {
   const courses = [course("AZ-104T00"), course("AI-3026")];
-  let file = sync(emptyFile(), courses).file;
-  const without = [course("AZ-104T00")];
-  const once = sync(file, without);
-  assert.equal(byKey(once.file).get("ai-3026").missingRuns, 1);
-  assert.equal(
-    byKey(once.file).get("ai-3026").state,
-    "new",
-    "one miss proves nothing",
-  );
-  assert.deepEqual(once.changes.removed, []);
-  const twice = sync(once.file, without);
-  assert.equal(byKey(twice.file).get("ai-3026").state, "removed");
-  assert.equal(byKey(twice.file).get("ai-3026").goneSince, "2026-10-21");
-  assert.deepEqual(twice.changes.removed, ["ai-3026"]);
+  const file = sync(emptyFile(), courses).file;
+  const without = (previous, page) =>
+    sync(previous, [course("AZ-104T00")], {
+      coursePages: new Map(page ? [["ai-3026", page]] : []),
+    });
+  let waiting = file;
+  for (const page of ["there", "unknown", null]) {
+    waiting = without(waiting, page).file;
+    const entry = byKey(waiting).get("ai-3026");
+    assert.equal(entry.missingSince, "2026-10-21");
+    assert.equal(entry.state, "new", "the list alone proves nothing");
+  }
+  const gone = without(waiting, "gone");
+  assert.equal(byKey(gone.file).get("ai-3026").state, "removed");
+  assert.equal(byKey(gone.file).get("ai-3026").goneSince, "2026-10-21");
+  assert.equal(byKey(gone.file).get("ai-3026").missingSince, undefined);
+  assert.deepEqual(gone.changes.removed, ["ai-3026"]);
   // listed again
-  const back = sync(twice.file, courses);
+  const back = sync(gone.file, courses);
   assert.deepEqual(back.changes.back, ["ai-3026"]);
   assert.notEqual(byKey(back.file).get("ai-3026").state, "removed");
   assert.equal(byKey(back.file).get("ai-3026").goneSince, undefined);
-  // one miss and then listed again: no trace
-  const blink = sync(sync(file, without).file, courses);
-  assert.equal(byKey(blink.file).get("ai-3026").missingRuns, undefined);
-  void file;
+  // missing for a while and then listed again: no trace
+  const blink = sync(waiting, courses);
+  assert.equal(byKey(blink.file).get("ai-3026").missingSince, undefined);
+});
+
+test("nobody is asked for a decision or a card while the catalog does not list the course", () => {
+  const hubPages = new Map([
+    ["AZ-104", { file: "src/content/docs/azure/AZ-104.mdx", archived: false }],
+  ]);
+  const listed = sync(emptyFile(), [course("AZ-104T00"), course("AI-3026")], {
+    hubPages,
+  }).file;
+  const ask = (file) => {
+    const view = checkHub({ file, hubPages, cards: [], today: "2026-10-28" });
+    return [view.fresh.length, view.missing.length, view.gone.length];
+  };
+  assert.deepEqual(ask(listed), [1, 1, 0]);
+  assert.deepEqual(ask(sync(listed, [], { hubPages }).file), [0, 0, 0]);
 });
 
 test("a changed learning path list is noted, and a course with a confirmed page is flagged for a look", () => {
@@ -770,6 +786,73 @@ test("a temporary assignment is reported when the retirement date has passed or 
   assert.match(view.temporary[0].why, /AZ-401 has its own course now/);
 });
 
+test("the decision about a temporary assignment holds in the runs after it", () => {
+  const courses = [course("AZ-400T00")];
+  const pagesOf = (file) => byKey(file).get("az-400t00").pages;
+  const replacement = (file) => pagesOf(file).find((p) => p.page === "AZ-401");
+  const review = (file, today) => {
+    const { replacements, temporary } = checkHub({
+      file,
+      hubPages,
+      cards: [],
+      retiring,
+      today,
+    });
+    return [replacements.length, temporary.length];
+  };
+  const confirmed = () => {
+    const { file } = sync(emptyFile(), courses);
+    replacement(file).state = "confirmed";
+    return file;
+  };
+  const late = { today: "2027-02-03" };
+
+  // kept as it is until the maintainer decides, reported every week
+  const due = sync(confirmed(), courses, late).file;
+  assert.deepEqual(replacement(due), {
+    page: "AZ-401",
+    state: "confirmed",
+    origin: "replacement",
+    temporary: { for: "AZ-400" },
+  });
+  assert.deepEqual(review(due, "2027-02-03"), [0, 1]);
+
+  // removed after the old exam retired: it does not come back
+  const removed = structuredClone(due);
+  byKey(removed).get("az-400t00").pages = pagesOf(removed).filter(
+    (p) => p.page !== "AZ-401",
+  );
+  const after = sync(removed, courses, { today: "2027-02-10" }).file;
+  assert.equal(replacement(after), undefined);
+  assert.deepEqual(review(after, "2027-02-10"), [0, 0]);
+
+  // removed because the new exam has a course of its own: the same, also while the old exam can be taken
+  const both = [...courses, course("AZ-401T00")];
+  const gone = sync(emptyFile(), both).file;
+  assert.equal(replacement(gone), undefined);
+  assert.deepEqual(review(gone, "2026-12-01"), [0, 0]);
+
+  // kept for good: `temporary` stays away, and nothing is reported
+  const good = structuredClone(due);
+  delete replacement(good).temporary;
+  replacement(good).note = "still the best course";
+  const later = sync(good, both, { today: "2027-02-10" }).file;
+  assert.deepEqual(replacement(later), {
+    page: "AZ-401",
+    state: "confirmed",
+    origin: "replacement",
+    note: "still the best course",
+  });
+  assert.deepEqual(review(later, "2027-02-10"), [0, 0]);
+
+  // rejected: it stays rejected
+  const never = structuredClone(due);
+  replacement(never).state = "rejected";
+  const still = sync(never, courses, { today: "2026-12-01" }).file;
+  assert.equal(replacement(still).state, "rejected");
+  assert.deepEqual(review(still, "2026-12-01"), [0, 0]);
+});
+
 test("a retiring Applied Skill built on a tracked course is reported", () => {
   const modulesOf = () => new Set(["/m/1"]);
   const { file } = sync(emptyFile(), [course("MS-4018")], {
@@ -969,6 +1052,15 @@ test("the cards a person would add: the Learn page, and the recording when there
     ],
   );
   // a four-digit course's code says nothing about its topic: the Learn card carries the course title
+  // the short link leads to a playlist that is gone, or to another course: no card for it
+  for (const wrong of [{ missing: true }, { other: "AI-901: AI" }])
+    assert.equal(
+      suggestedCards(
+        other,
+        new Map([["AI-3026", { playlist: "PL", ...wrong }]]),
+      ).length,
+      1,
+    );
   assert.deepEqual(
     suggestedCards({ ...other, title: 'Build "agents" with Foundry' }),
     [
@@ -1100,42 +1192,6 @@ const learnsync = {
 };
 const worldOf = (propose) => ({ learnsync, propose });
 
-function memoryGh() {
-  const issues = [];
-  const calls = [];
-  const flag = (args, name) => args[args.indexOf(name) + 1];
-  const gh = (args, input) => {
-    const command = args.slice(0, 2).join(" ");
-    calls.push(command);
-    if (command === "issue list")
-      return JSON.stringify(
-        issues
-          .filter(
-            (i) => i.state === "open" && i.label === flag(args, "--label"),
-          )
-          .map((i) => ({ number: i.number, title: i.title })),
-      );
-    if (command === "label create") return "";
-    if (command === "issue create") {
-      issues.push({
-        number: issues.length + 1,
-        title: flag(args, "--title"),
-        label: flag(args, "--label"),
-        body: input,
-        state: "open",
-        comments: [],
-      });
-      return `https://github.com/mscerts/hub/issues/${issues.length}`;
-    }
-    if (command === "issue comment")
-      issues.find((i) => i.number === Number(args[2])).comments.push(input);
-    if (command === "issue close")
-      issues.find((i) => i.number === Number(args[2])).state = "closed";
-    return "";
-  };
-  return { gh, issues, calls };
-}
-
 const COURSES = [
   course("AZ-104T00"),
   course("AZ-400T00"),
@@ -1205,7 +1261,7 @@ test("the hub scan reads exam pages and course cards of the docs and the archive
 
 test("the first run builds the file, opens ONE issue and writes the file after it", async () => {
   const w = world({ courses: COURSES, skills: SKILLS });
-  const github = memoryGh();
+  const github = fakeIssues();
   const result = await run(loadConfig(w.env), {
     fetchImpl: async () => {
       throw new Error("no network in this test");
@@ -1242,7 +1298,46 @@ test("the first run builds the file, opens ONE issue and writes the file after i
   assert.match(w.read("output"), /baseline_updated=true/);
 });
 
-test("a second run with nothing new changes nothing and calls gh not at all", async () => {
+test("a course that the catalog does not list is looked up on its own page before it counts as removed", async () => {
+  const w = world({ courses: COURSES, skills: SKILLS, minCourses: 3 });
+  const asked = [];
+  let page = () => ({ status: 503 });
+  const deps = {
+    fetchImpl: async (url) => {
+      asked.push(url);
+      return { url, headers: new Headers(), ...page(url) };
+    },
+    world: worldOf(() => []),
+  };
+  await run(loadConfig(w.env), { ...deps, gh: fakeIssues().gh });
+  assert.deepEqual(asked, [], "nothing is missing yet");
+  writeFileSync(
+    w.env.COURSES_FILE,
+    JSON.stringify({
+      courses: COURSES.filter((c) => c.course_number !== "AZ-104T00"),
+    }),
+  );
+  const entry = async () => {
+    await run(loadConfig({ ...w.env, FETCH_ATTEMPTS: "1" }), {
+      ...deps,
+      gh: fakeIssues().gh,
+    });
+    return byKey(parseFile(w.read("learn-courses.json"))).get("az-104t00");
+  };
+  assert.equal((await entry()).missingSince, "2026-10-21", "no answer");
+  assert.deepEqual(asked, [
+    "https://learn.microsoft.com/en-us/training/courses/az-104t00",
+  ]);
+  page = () => ({ status: 200 });
+  assert.equal((await entry()).state, "active", "the page still answers");
+  page = () => ({
+    status: 200,
+    url: "https://learn.microsoft.com/en-us/training/browse/?resource_type=course",
+  });
+  assert.equal((await entry()).state, "removed");
+});
+
+test("a second run with nothing new changes nothing; an issue that a person closed comes back after a week", async () => {
   const w = world({ courses: COURSES, skills: SKILLS });
   const deps = {
     fetchImpl: async () => {
@@ -1250,14 +1345,22 @@ test("a second run with nothing new changes nothing and calls gh not at all", as
     },
     world: worldOf(() => [suggestion("AI-103")]),
   };
-  await run(loadConfig(w.env), { ...deps, gh: memoryGh().gh });
+  const github = fakeIssues();
+  const on = (TODAY) =>
+    run(loadConfig({ ...w.env, TODAY }), { ...deps, gh: github.gh });
+  await on("2026-10-21");
   const before = w.read("learn-courses.json");
-  const github = memoryGh();
-  const result = await run(loadConfig(w.env), { ...deps, gh: github.gh });
-  assert.equal(result.baselineUpdated, false);
-  assert.equal(result.changesFound, false);
-  assert.deepEqual(github.calls, []);
+  github.calls.length = 0;
+  const second = await on("2026-10-22");
+  assert.equal(second.baselineUpdated, false, "a new day is no news");
+  assert.equal(second.changesFound, false);
+  assert.deepEqual(github.calls, ["issue list"], "it only looks");
   assert.equal(w.read("learn-courses.json"), before);
+  github.closeByHand("2026-10-29");
+  assert.equal((await on("2026-11-04")).changesFound, false);
+  assert.equal(github.issues.length, 1);
+  assert.equal((await on("2026-11-11")).changesFound, true);
+  assert.equal(github.issues.length, 2);
 });
 
 test("the maintainer's decisions flow through: a confirmed page without a card is reported, the card closes it, and an empty list closes the issue", async () => {
@@ -1270,7 +1373,7 @@ test("the maintainer's decisions flow through: a confirmed page without a card i
       c.course_number === "AI-3026" ? [suggestion("AI-103")] : [],
     ),
   };
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { ...deps, gh: github.gh });
   // decide: AI-3026 on AI-103 (confirmed), MS-4018 belongs to no page, AZ-400T00's replacement page rejected, AZ-400 gets its card
   const file = parseFile(w.read("learn-courses.json"));
@@ -1332,14 +1435,14 @@ test("a local run without CREATE_ISSUES does not mark the list as reported, so t
     parseFile(w.read("learn-courses.json")).reported.signature,
     null,
   );
-  const github = memoryGh();
+  const github = fakeIssues();
   await run(loadConfig(w.env), { ...deps, gh: github.gh });
   assert.equal(github.issues.length, 1);
 });
 
 test("--check writes no file and touches no issue", async () => {
   const w = world({ courses: COURSES });
-  const github = memoryGh();
+  const github = fakeIssues();
   const result = await run(loadConfig(w.env), {
     fetchImpl: async () => {
       throw new Error("offline");
@@ -1359,7 +1462,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("offline");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
     courses,
   });
@@ -1379,7 +1482,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("x");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   });
   const before = w.read("learn-courses.json");
@@ -1388,7 +1491,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("x");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   });
   assert.equal(r2.extractionFailed, true);
@@ -1398,7 +1501,7 @@ test("failsafes: a catalog that is too small, a mass disappearance, a corrupt fi
     fetchImpl: async () => {
       throw new Error("x");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   });
   assert.equal(forced.extractionFailed, false);
@@ -1424,7 +1527,7 @@ test("when the Applied Skills list cannot be read the run goes on and the skills
     fetchImpl: async () => {
       throw new Error("offline");
     },
-    gh: memoryGh().gh,
+    gh: fakeIssues().gh,
     world: worldOf(() => []),
   };
   await run(loadConfig(w.env), deps);
@@ -1438,17 +1541,9 @@ test("when the Applied Skills list cannot be read the run goes on and the skills
   assert.match(w.read("report.md"), /Applied Skills list could not be read/);
 });
 
-test("the issue helper stays quiet with the same list and closes the issue only if one was reported", () => {
+test("the issue helper closes the issue only if one was reported, and touches none without CREATE_ISSUES", () => {
   const cfg = loadConfig({ CREATE_ISSUES: "1" });
-  const github = memoryGh();
-  assert.equal(
-    syncIssue(
-      cfg,
-      { report: "x", signature: "s", previous: { signature: "s" } },
-      github.gh,
-    ).action,
-    "none",
-  );
+  const github = fakeIssues();
   assert.equal(
     syncIssue(
       cfg,

@@ -37,7 +37,8 @@ interface Props {
 <html
   lang={lang}
   data-layout={wide ? "wide" : "default"}
-  class:list={["scroll-pt-16", !wide && "scrollbar-hide"]}
+  data-theme="dark"
+  class:list={["dark scroll-pt-16", !wide && "scrollbar-hide"]}
 >
   <head>
     {/* Adding metadata to the HTML document */}
@@ -51,6 +52,7 @@ interface Props {
     />
     {/* Define the title of the page */}
     <title>{title}</title>
+    {wide && <link rel="expect" href="#docs-content-parsed" blocking="render" />}
     <meta name="mitgo-verification" content={VERIFICATIONS.mitgo} />
     <script is:inline data-cfasync="false">
       (() => {
@@ -88,7 +90,7 @@ interface Props {
         document.documentElement.dataset.theme = theme;
         document
           .querySelector('meta[name="theme-color"]')
-          ?.setAttribute("content", theme === "dark" ? "#222222" : "#e5e5e5");
+          ?.setAttribute("content", theme === "dark" ? "#222222" : "#cbd6df");
       })();
     </script>
     <style is:inline>
@@ -99,16 +101,16 @@ interface Props {
       }
 
       html[data-layout="wide"] {
-        background: #222222;
+        background: #171717;
       }
 
       html[data-theme="light"] {
         color-scheme: light;
-        background: #e5e5e5;
+        background: #cbd6df;
       }
 
       html[data-layout="wide"][data-theme="light"] {
-        background: #f9fafb;
+        background: #cbd6df;
       }
 
       html[data-theme="dark"] {
@@ -117,7 +119,7 @@ interface Props {
       }
 
       html[data-layout="wide"][data-theme="dark"] {
-        background: #222222;
+        background: #171717;
       }
 
       body {
@@ -129,13 +131,17 @@ interface Props {
     class:list={[
       "flex min-h-screen flex-col selection:bg-blue-400 selection:text-neutral-900",
       wide
-        ? "bg-neutral-50 dark:bg-neutral-900"
-        : "bg-neutral-200 dark:bg-neutral-800",
+        ? "bg-background dark:bg-neutral-900"
+        : "bg-background dark:bg-neutral-800",
     ]}
   >
-    <a class="skip-to-main" href="#main-content">
+    <a class="skip-to-main" href={wide ? "#docs-main" : "#main-content"}>
       Skip to main content
     </a>
+    {/*
+    The banner covers the lower part of the screen, so it comes early for the keyboard too: right after the skip link.
+    */}
+    <CookieConsentBanner />
     {ANNOUNCEMENT.enabled && <AnnouncementBanner {...ANNOUNCEMENT} />}
     {/*
     Setting up the main structure of the page.
@@ -150,14 +156,12 @@ interface Props {
       ]}
     >
       <Navbar />
-      <main id="main-content" tabindex="-1">
+      <main id="main-content" tabindex="-1" class="outline-hidden">
         <slot />
       </main>
     </div>
     <FooterSection />
 
-    <!-- Cookie Consent Components -->
-    <CookieConsentBanner />
     <CookieConsentModal />
 
     <script>
@@ -234,19 +238,6 @@ interface Props {
       };
 
       cookieConsentManager.subscribe(loadAnalytics);
-    </script>
-    <script>
-      // https://preline.co
-      import "preline";
-    </script>
-    <script is:inline>
-      // Initialize Preline for both full loads and Astro page swaps.
-      const initPreline = () => {
-        if (window.HSStaticMethods) {
-          window.HSStaticMethods.autoInit();
-        }
-      };
-      window.addEventListener("load", initPreline, { once: true });
     </script>
     <style>
       .skip-to-main {

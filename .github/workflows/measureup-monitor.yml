@@ -2,7 +2,7 @@ name: MeasureUp Monitor
 
 on:
   schedule:
-    - cron: "0 6 * * 1" # Monday 06:00 UTC
+    - cron: "0 7 * * *" # Daily 07:00 UTC
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -50,11 +50,17 @@ jobs:
       - name: Create issue if MeasureUp products or exam page links changed
         id: issue
         if: steps.check.outputs.changes_found == 'true'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+        uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d # v6
         with:
           title: "${{ steps.check.outputs.issue_title }}"
           content-filepath: /tmp/measureup-report.md
           labels: enhancement
+
+      # The list of missing resources counts the products of the baseline, and a
+      # test compares the committed list with the pages: both change together.
+      - name: Refresh the list of missing resources
+        if: steps.check.outputs.baseline_updated == 'true'
+        run: node scripts/audit-missing-resources.mjs
 
       # Also runs when only products were retired or renamed: that refreshes the
       # baseline without an issue, so it can never go stale.
@@ -63,7 +69,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data_files/measureup-products.json
+          git add src/data_files/measureup-products.json src/data_files/missing-resources.json
           git diff --cached --quiet && exit 0
           git commit -m "Update MeasureUp product baseline"
           # A push can land on main between the checkout and here: retry on top of it.

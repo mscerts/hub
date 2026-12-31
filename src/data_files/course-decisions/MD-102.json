@@ -1373,6 +1373,277 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/perform-bulk-remote-actions",
+      "target": "/intune/device-management/actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Microsoft Intune supports bulk device actions, so IT admins can perform tasks on up to 100 devices at the same time.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Device Actions - Wipe, Lock, Locate, and More - Microsoft Intune"
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/sync-restart-retire-or-wipe-devices",
+      "target": "/intune/device-management/actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "remotely manage, wipe, lock, restart, and secure",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Device Actions - Wipe, Lock, Locate, and More - Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/plan-and-implement-groups-for-devices-in-microsoft-entra-id",
+      "target": "/entra/identity/users/groups-dynamic-rule-member-of",
+      "decision": "reject",
+      "reason": "The memberOf preview ended on November 3, 2026.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/join-devices-to-microsoft-entra-id",
+      "target": "/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy",
+      "decision": "reject",
+      "reason": "Only about Windows versions that are out of support.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/plan-and-implement-groups-for-devices-in-microsoft-entra-id",
+      "target": "/entra/identity/users/groups-dynamic-rule-advanced",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose.",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "pinned": true,
+      "title": "Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID"
+    },
+    {
+      "task": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/provision-and-configure-windows-365-cloud-pcs-by-using-intun",
+      "target": "/training/modules/explore-azure-virtual-desktop",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "prerequisite",
+      "reason": "Compare Azure Virtual Desktop with Windows 365 to match each option to the right scenario",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/configure-enrollment-settings-in-microsoft-intune",
+      "target": "/training/modules/integrate-azure-virtual-desktop-intune",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "deeper",
+      "reason": "Enroll Azure Virtual Desktop session hosts in Microsoft Intune",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/@foundations",
+      "target": "/intune/device-enrollment/guide",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the ways to enroll devices in Intune, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Device enrollment guide for Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/@foundations",
+      "target": "/intune/fundamentals/what-is-intune",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Intune is, in which this group enrolls devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Intune?"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/add-devices-to-microsoft-entra-id/@foundations",
+      "target": "/entra/identity/devices/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a device identity in Microsoft Entra ID is, before this group registers and joins devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is device identity in Microsoft Entra ID?"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/@foundations",
+      "target": "/intune/fundamentals/core-concepts",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the main ideas of Microsoft Intune, in which this group enrolls devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Intune core concepts"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/training/modules/plan-implement-administer-conditional-access",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how Conditional Access is planned, before this group requires compliant devices with it.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/training/modules/policy-security-management-using-microsoft-endpoint-manager",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains Conditional Access with Intune, before this group requires compliant devices with it.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/intune/device-security/conditional-access-integration/scenarios",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Conditional Access and Intune do together, before this group requires compliant devices.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Scenarios for using Conditional Access with Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/concept-conditional-access-conditions",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the conditions of a Conditional Access policy, before this group requires compliant devices with one.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "How to Use Conditions in Conditional Access Policies"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/concept-conditional-access-grant",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the controls of a Conditional Access policy, before this group requires compliant devices with one.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "How to Configure Grant Controls in Microsoft Entra"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/concept-conditional-access-policies",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the parts of a Conditional Access policy, before this group requires compliant devices with one.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Build Conditional Access policies in Microsoft Entra"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/implement-identity-and-compliance/@foundations",
+      "target": "/entra/identity/conditional-access/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Conditional Access is, before this group requires compliant devices with it.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Microsoft Entra Conditional Access: Zero Trust Policy Engine"
+    },
+    {
+      "task": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/implement-windows-client-deployment-by-using-windows-autopil",
+      "target": "/autopilot/troubleshooting-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "protect-devices/manage-device-updates/plan-for-device-updates-by-using-intune",
+      "target": "/intune/device-updates/windows/driver-updates-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/implement-windows-client-deployment-by-using-windows-autopil",
+      "target": "/autopilot/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "When new Windows devices are initially deployed, Windows Autopilot uses the OEM-optimized version of Windows client.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Overview of Windows Autopilot"
+    },
+    {
+      "task": "manage-and-maintain-devices/deploy-and-upgrade-windows-clients-by-using-cloud-based-tool/create-an-enrollment-status-page-esp",
+      "target": "/intune/device-enrollment/windows/setup-status-page",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up a greeting page for users signing in and enrolling Windows devices",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Set up the Enrollment Status Page in the admin center copy - Microsoft Intune"
+    },
+    {
+      "task": "prepare-infrastructure-for-devices/enroll-devices-to-microsoft-intune/configure-enrollment-settings-in-microsoft-intune",
+      "target": "/intune/device-enrollment/windows/setup-status-page",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up the Enrollment Status Page in the admin center",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Set up the Enrollment Status Page in the admin center copy"
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/update-microsoft-defender-antivirus-security-intelligence",
+      "target": "/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Manage the fallback order for how Microsoft Defender Antivirus receives protection updates.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Manage how and where Microsoft Defender Antivirus receives updates"
+    },
+    {
+      "task": "manage-and-maintain-devices/perform-remote-actions-on-devices/update-microsoft-defender-antivirus-security-intelligence",
+      "target": "/defender-endpoint/microsoft-defender-antivirus-updates",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about security intelligence updates, platform updates, and engine updates for Microsoft Defender Antivirus, including rollback and support options.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Defender Antivirus security intelligence and product updates and support"
+    },
+    {
+      "task": "optimize-endpoint-operations-by-using-automation-monitoring/automate-management-tasks/analyze-device-performance-by-using-security-copilot-agents",
+      "target": "/intune/copilot/agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Discover how Microsoft Security Copilot enhances Microsoft Intune through AI-powered security agents.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Security Copilot Agents in Intune - Microsoft Intune"
     }
   ],
   "excludedFamilies": []

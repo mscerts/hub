@@ -19,12 +19,21 @@ interface Props {
   next?: string | boolean;
   archiveNotice?: "retired-exam" | "expired-offer" | "historical";
   guideChange?: {
-    href: string;
+    href?: string;
     state: Record<string, any> | null;
     courseHref?: string;
+    courseLabel?: string;
+    note?: string;
+    noteAfter?: string;
   };
   /** Replaces the last breadcrumb item with a trail (for example exam page, then the change page). */
   trail?: { label: string; href?: string }[];
+  /** The names the site's search knows an exam page by (src/utils/search-names.mjs). */
+  searchNames?: import("@utils/search-names.mjs").SearchNames;
+  /** An offer that is paused or over: the search lists it after the pages that still count, like the archive. */
+  past?: boolean;
+  /** The certification of an exam page, its level, exam time and validity (src/utils/exam-facts.mjs). */
+  facts?: import("@utils/exam-facts.mjs").ExamFact[];
 }
 
 import DocsSidebar from "./DocsSidebar.astro";
@@ -51,6 +60,9 @@ const {
   archiveNotice,
   guideChange,
   trail,
+  searchNames,
+  past = archiveNotice !== undefined,
+  facts = [],
 } = Astro.props;
 const currentPath = Astro.url.pathname;
 const { previous, next } = docsPagination(sidebarItems, currentPath, {
@@ -63,12 +75,12 @@ const visibleHeadings = (tableOfContents ? headings : []).filter(
 const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 ---
 
-<div data-docs class="w-full bg-neutral-50 dark:bg-neutral-900">
+<div data-docs class="w-full bg-background dark:bg-neutral-900">
   <CodeBlocks />
   <div class="docs-layout relative flex min-h-[calc(100vh-4rem)] w-full" data-docs-layout>
     <aside
       id="docs-desktop-sidebar"
-      class="docs-sidebar hidden min-h-[calc(100vh-4rem)] w-80 shrink-0 border-r border-neutral-200 bg-neutral-100/70 lg:block dark:border-neutral-700 dark:bg-neutral-900"
+      class="docs-sidebar hidden min-h-[calc(100vh-4rem)] w-80 shrink-0 border-r border-border bg-chrome lg:block dark:border-neutral-700 dark:bg-neutral-900"
       aria-label={`${sectionLabel} navigation`}
     >
       <div
@@ -83,12 +95,39 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
             idPrefix="desktop"
           />
         </nav>
+        <script is:inline data-cfasync="false">
+          (() => {
+            const scroller = document.currentScript.parentElement;
+            if (!scroller.clientHeight) return;
+            try {
+              const saved = JSON.parse(
+                sessionStorage.getItem("docs-sidebar:scroll:v1:desktop") ?? "null",
+              );
+              if (!Number.isFinite(saved?.top)) return;
+              const groups = JSON.parse(
+                sessionStorage.getItem("docs-sidebar:groups:v1") ?? "null",
+              );
+              for (const group of scroller.querySelectorAll("[data-docs-group-key]")) {
+                const stored = groups?.[group.dataset.docsGroupKey];
+                group.open = Boolean(group.querySelector('[aria-current="page"]')) ||
+                  (typeof stored === "boolean" ? stored : group.open);
+                group.classList.toggle("active", group.open);
+                group.querySelector(":scope > summary")
+                  ?.setAttribute("aria-expanded", String(group.open));
+              }
+              scroller.scrollTop = Math.max(0, saved.top);
+              scroller.dataset.sidebarScrollRestored = "true";
+            } catch {
+              // The regular sidebar initializer also works without storage.
+            }
+          })();
+        </script>
       </div>
     </aside>
 
     <button
       type="button"
-      class="docs-sidebar-toggle fixed left-80 top-20 z-40 hidden size-8 -translate-x-1/2 place-items-center rounded-full border border-neutral-300 bg-white text-neutral-700 shadow-md hover:border-blue-400 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 lg:grid dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-blue-500 dark:hover:text-blue-300"
+      class="docs-sidebar-toggle fixed left-80 top-20 z-40 hidden size-8 -translate-x-1/2 place-items-center rounded-full border border-border-strong bg-card text-neutral-700 shadow-md hover:border-blue-400 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 lg:grid dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-blue-500 dark:hover:text-blue-300"
       data-docs-sidebar-toggle
       aria-controls="docs-desktop-sidebar"
       aria-expanded="true"
@@ -110,11 +149,13 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
     <div class="min-w-0 flex-1">
       <div
+        id="docs-main"
+        tabindex="-1"
         data-docs-main
-        class="mx-auto max-w-4xl px-5 py-8 sm:px-8 sm:py-12 lg:px-10"
+        class="mx-auto max-w-4xl px-5 py-8 outline-hidden sm:px-8 sm:py-12 lg:px-10"
       >
         <nav
-          class="text-xs font-medium text-neutral-500 dark:text-[#9aa7b5]"
+          class="text-xs font-medium text-neutral-600 dark:text-[#9aa7b5]"
           aria-label="Breadcrumb"
         >
           <a
@@ -151,17 +192,58 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
           )}
         </nav>
 
-        <header class="mt-6 border-b border-neutral-200 pb-8 dark:border-neutral-700">
+        <header
+          data-pagefind-meta={searchNames && `exam:${searchNames.code}`}
+          class="mt-6 border-b border-border pb-8 dark:border-neutral-700"
+        >
           <h1
             data-docs-title
-            class="text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl dark:text-[#f4f4f4]"
+            data-pagefind-meta={searchNames && `title:${searchNames.title}`}
+            class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl dark:text-[#f4f4f4]"
           >
             {hero?.title ?? title}
           </h1>
           <DocsPageActions title={title} />
-          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600 dark:text-[#b8b8b8]">
+          <p
+            data-pagefind-meta={searchNames?.certification && `certification:${searchNames.certification}`}
+            class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground dark:text-[#b8b8b8]"
+          >
             {hero?.tagline ?? description}
           </p>
+          {facts.length > 0 && (
+            <dl
+              class="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm"
+              data-exam-facts
+            >
+              {facts.map(({ label, values }, index) => (
+                <div class:list={[index === 0 && "basis-full"]}>
+                  <dt class="text-xs font-medium text-neutral-600 dark:text-neutral-400">
+                    {label}
+                  </dt>
+                  {values.map(({ text, href }) => (
+                    <dd class="mt-0.5 font-medium text-foreground">
+                      {href ? (
+                        <a
+                          href={href}
+                          target={href.startsWith("/") ? undefined : "_blank"}
+                          rel={
+                            href.startsWith("/")
+                              ? undefined
+                              : "noopener noreferrer"
+                          }
+                          class="underline decoration-1 underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300"
+                        >
+                          {text}
+                        </a>
+                      ) : (
+                        text
+                      )}
+                    </dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+          )}
           {guideChange?.state && (
             <GuideChangeBanner
               kind={guideChange.state.kind}
@@ -171,8 +253,13 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
               basis={guideChange.state.basis}
               dateNote={guideChange.state.dateNote}
               summary={guideChange.state.summary}
+              reworded={guideChange.state.reworded}
+              size={guideChange.state.size}
               href={guideChange.href}
+              note={guideChange.note}
+              noteAfter={guideChange.noteAfter}
               courseHref={guideChange.courseHref}
+              courseLabel={guideChange.courseLabel}
             />
           )}
           {archiveNotice && (
@@ -234,7 +321,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         </header>
 
         {visibleHeadings.length > 0 && (
-          <details class="docs-mobile-toc sticky top-16 z-30 mt-4 rounded-xl border border-neutral-200/80 bg-white shadow-sm transition-colors hover:border-blue-300 xl:hidden dark:border-neutral-700/80 dark:bg-neutral-900 dark:hover:border-blue-700">
+          <details class="docs-mobile-toc sticky top-16 z-30 mt-4 rounded-xl border border-border bg-card shadow-sm transition-colors hover:border-blue-300 xl:hidden dark:border-neutral-700/80 dark:bg-neutral-900 dark:hover:border-blue-700">
             <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-neutral-800 transition-colors outline-none marker:hidden hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-[#f4f4f4] dark:hover:bg-neutral-800">
               <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300">
                 <Icon
@@ -244,7 +331,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
                 />
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                <span class="block text-xs font-medium text-neutral-600 dark:text-neutral-400">
                   On this page
                 </span>
                 <span data-docs-toc-current class="block truncate">
@@ -253,11 +340,14 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
               </span>
               <Icon
                 name="ph:caret-down"
-                class="docs-mobile-toc-chevron size-4 text-neutral-500 transition-transform duration-200 dark:text-neutral-400"
+                class="docs-mobile-toc-chevron size-4 text-neutral-600 transition-transform duration-200 dark:text-neutral-400"
                 aria-hidden="true"
               />
             </summary>
-            <div class="max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain border-t border-neutral-200/80 px-4 pb-4 dark:border-neutral-700/80">
+            <div
+              class="max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain border-t border-neutral-200/80 px-4 pb-4 dark:border-neutral-700/80"
+              data-docs-toc-scroll
+            >
               <DocsTableOfContents
                 headings={visibleHeadings}
                 variant="mobile"
@@ -266,7 +356,13 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
           </details>
         )}
 
-        <article class="docs-content mt-10 max-w-none" data-pagefind-body>
+        {/* The browser shows the page from here on (MainLayout.astro): a long text must not keep the heading back. */}
+        <span id="docs-content-parsed" hidden></span>
+        <article
+          class="docs-content mt-10 max-w-none"
+          data-pagefind-body
+          data-pagefind-filter={past ? "past:yes" : undefined}
+        >
           <slot />
         </article>
         {pagination && (previous || next) && (
@@ -280,7 +376,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
                 rel="prev"
                 class="min-w-0 rounded-xl border border-neutral-200 p-4 text-neutral-700 transition hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-blue-500"
               >
-                <span class="block text-xs text-neutral-500 dark:text-neutral-400">
+                <span class="block text-xs text-neutral-600 dark:text-neutral-400">
                   <span aria-hidden="true">← </span>Previous
                 </span>
                 <span class="mt-1 block break-words text-sm font-semibold">
@@ -294,7 +390,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
                 rel="next"
                 class="min-w-0 rounded-xl border border-neutral-200 p-4 text-right text-neutral-700 transition hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:col-start-2 dark:border-neutral-700 dark:text-neutral-200 dark:hover:border-blue-500"
               >
-                <span class="block text-xs text-neutral-500 dark:text-neutral-400">
+                <span class="block text-xs text-neutral-600 dark:text-neutral-400">
                   Next<span aria-hidden="true"> →</span>
                 </span>
                 <span class="mt-1 block break-words text-sm font-semibold">
@@ -328,6 +424,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         <div
           class="subtle-scrollbar sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto px-6 py-12"
           data-subtle-scrollbar
+          data-docs-toc-scroll
         >
           <DocsTableOfContents headings={visibleHeadings} />
           <div class="mt-8">
@@ -351,7 +448,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
 <style>
   :global([data-docs]) {
-    font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+    font-family: var(--site-font);
   }
 
   :global([data-docs] h1),
@@ -447,6 +544,8 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
     color: var(--nb-foreground);
     font-size: 1rem;
     line-height: 1.75;
+    /* a file path that is longer than a line of a phone made the whole page wider than the screen */
+    overflow-wrap: break-word;
   }
 
   .docs-content :global(:is(h2, h3, h4)[id]) {
@@ -528,7 +627,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
   .docs-content
     :global(
-      a:not([data-docs-link-button]):not(.docs-link-card):not(.heading-anchor)
+      a:not([data-docs-link-button]):not(.docs-link-card)
     ) {
     color: var(--nb-info);
     text-decoration: underline;
@@ -538,7 +637,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
 
   .docs-content
     :global(
-      a:not([data-docs-link-button]):not(.docs-link-card):not(.heading-anchor)
+      a:not([data-docs-link-button]):not(.docs-link-card)
     ):hover {
     color: var(--nb-primary-hover);
   }
@@ -574,15 +673,56 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
     background: var(--nb-card);
   }
 
-  /* A table of up to three columns wraps its text to fit the page; a wider one keeps its natural width and scrolls sideways. */
-  .docs-content :global(table:has(th:nth-child(4), td:nth-child(4))) {
-    width: max-content;
-    min-width: 100%;
+  /* Every table wraps its text to the width of the page, so that all columns show. One with four or more columns has less
+     padding (and smaller text from five on); on a small screen it keeps a readable width and scrolls sideways. */
+  .docs-content :global(table:has(th:nth-child(4), td:nth-child(4)) th),
+  .docs-content :global(table:has(th:nth-child(4), td:nth-child(4)) td) {
+    padding-inline: 0.75rem;
   }
 
-  @media (max-width: 63.999rem) {
+  .docs-content :global(table:has(th:nth-child(5), td:nth-child(5)) td) {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 47.999rem) {
     .docs-content :global(table:has(th:nth-child(4), td:nth-child(4))) {
-      min-width: 42rem;
+      min-width: 40rem;
+    }
+  }
+
+  /* The right edge of a table fades out while there is more to scroll to, because the scroll bar only shows during
+     scrolling. A table that fits can't be scrolled, so it has no fade. */
+  @property --docs-table-fade {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @keyframes docs-table-fade {
+    from,
+    85% {
+      --docs-table-fade: 3rem;
+    }
+    to {
+      --docs-table-fade: 0px;
+    }
+  }
+
+  @media screen {
+    @supports (animation-timeline: scroll()) {
+      .docs-content :global(.docs-table-wrapper) {
+        mask-image: linear-gradient(
+          to right,
+          #000 calc(100% - var(--docs-table-fade)),
+          transparent
+        );
+        /* Not the "animation" shorthand: the build's minifier puts the timeline into it, which no browser accepts. */
+        animation-name: docs-table-fade;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(self inline);
+      }
     }
   }
 
@@ -624,45 +764,72 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
     border-bottom: 0;
   }
 
+  /* The button takes no width of its own (the negative margin), so it never stands alone on a line. */
   .docs-content :global(.heading-anchor) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .docs-content :global(.heading-anchor-label) {
-    min-width: 0;
-  }
-
-  .docs-content :global(.heading-anchor-icon) {
-    flex: 0 0 auto;
+    position: relative;
+    display: inline-grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.25rem -2.125rem -0.25rem 0.375rem;
+    place-items: center;
+    border-radius: 0.375rem;
     color: var(--nb-muted-foreground);
-    font-family: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
-    font-size: 0.82em;
-    font-weight: 600;
+    font-family: var(--site-font);
+    letter-spacing: normal;
+    vertical-align: middle;
+    cursor: pointer;
     opacity: 0;
-    transform: translateX(-0.35rem);
     transition:
       opacity 160ms ease,
-      transform 160ms ease,
       color 160ms ease;
   }
 
-  .docs-content :global(.heading-anchor-icon svg) {
-    display: block;
-    width: 1em;
-    height: 1em;
+  .docs-content :global(.heading-anchor svg) {
+    width: 1.125rem;
+    height: 1.125rem;
   }
 
-  .docs-content :global(.heading-anchor:hover .heading-anchor-icon),
-  .docs-content :global(.heading-anchor:focus-visible .heading-anchor-icon) {
-    color: var(--nb-primary);
+  .docs-content :global(:is(h2, h3, h4):hover > .heading-anchor),
+  .docs-content :global(.heading-anchor:focus-visible),
+  .docs-content :global(.heading-anchor[data-note]) {
     opacity: 1;
-    transform: translateX(0);
+  }
+
+  .docs-content :global(.heading-anchor:is(:hover, :focus-visible, [data-note])) {
+    color: var(--nb-primary);
+  }
+
+  .docs-content :global(.heading-anchor:focus-visible) {
+    outline: 2px solid var(--nb-primary);
+  }
+
+  .docs-content :global(.heading-anchor[data-note]::after) {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.375rem;
+    background: var(--nb-foreground);
+    color: var(--nb-background);
+    content: attr(data-note);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* the page's own margin is narrower than the button there */
+  @media (width < 64rem) {
+    .docs-content :global(:is(h2, h3, h4)[id]) {
+      padding-right: 2.125rem;
+    }
+  }
+
+  /* no pointer that could hover over the heading */
+  @media (hover: none) {
+    .docs-content :global(.heading-anchor) {
+      opacity: 1;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -678,7 +845,7 @@ const breadcrumbLabel = sectionLabel.replace(/^Certification Program /, "");
         background-color 160ms ease;
     }
 
-    .docs-content :global(.heading-anchor-icon) {
+    .docs-content :global(.heading-anchor) {
       transition: none;
     }
   }

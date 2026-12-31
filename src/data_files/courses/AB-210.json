@@ -3,11 +3,11 @@
   "code": "AB-210",
   "name": "Accelerating Sales Pipelines with AI in Dynamics 365",
   "inputs": {
-    "guideHash": "3b35a8d33dabbec7a8bd0fe8e28878675ff5d35918023dead6ea4e81aeee66b9",
+    "guideAsOf": "December 18, 2026",
     "guideVersion": {
-      "n": 1,
-      "asOf": null,
-      "firstSeen": "2026-10-15"
+      "n": 2,
+      "asOf": "2026-12-18",
+      "firstSeen": "2026-11-19"
     },
     "scopeFingerprint": "d8053eb785f3c7c00251c0a56ca2182d85facf74",
     "scope": {
@@ -191,7 +191,7 @@
         "25fb003276012dbc953a9f11930c9077361a86c3"
       ]
     ],
-    "builtAt": "2026-11-05"
+    "builtAt": "2026-11-19"
   },
   "audience": {
     "intro": [
@@ -250,36 +250,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/overview-d365-sales-professional"
-              },
-              "title": "Overview of Dynamics 365 Sales Professional",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A basic overview of Sales that introduces the basics of managing customers and sales from lead to cash.",
-              "evidence": "Learn the basics",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/sales-accelerator-intro"
-              },
-              "title": "Understand what is sales accelerator",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces the Sales accelerator concept, which the Sales setup in the group relates to.",
-              "evidence": "Accelerate your sales process with the Sales accelerator",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/sales/user-guide-learn-basics"
               },
@@ -305,6 +275,21 @@
               "evidence": "Describe Dynamics 365 Sales business process flows",
               "decision": {
                 "by": "auto",
+                "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/overview-d365-sales-professional"
+              },
+              "title": "Overview of Dynamics 365 Sales Professional",
+              "class": "foundation",
+              "source": "P4",
+              "why": "A basic overview of Sales that introduces the basics of managing customers and sales from lead to cash.",
+              "evidence": "Learn the basics",
+              "decision": {
+                "by": "maintainer",
                 "at": "2026-11-05"
               }
             },
@@ -389,7 +374,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/customize-business-process-flows"
                   },
-                  "title": "Create or customize a business process flow",
+                  "title": "Create or Customize a Business Process Flow for Data Entry",
                   "class": "core",
                   "source": "P4",
                   "evidence": "customize business process flows in Sales",
@@ -438,6 +423,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/power-apps/maker/model-driven-apps/set-up-timeline-control"
+                  },
+                  "title": "Add and configure the timeline control in Power Apps - Power Apps",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add and configure the timeline control in model-driven apps to display activities, notes, posts, and other records on a form.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/describe-foundations-customer-engagement-apps"
                   },
@@ -473,7 +472,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/timeline-activities"
                   },
-                  "title": "Track activities in timeline",
+                  "title": "Track Activities with the Timeline Control",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -527,7 +526,7 @@
             },
             {
               "key": "configure-dynamics-365-sales-core-features-for-ai/configure-sales/configure-microsoft-365-functionality-including-microsoft-te",
-              "text": "Configure Microsoft 365 functionality, including Microsoft Teams, SharePoint, Outlook, and OneDrive",
+              "text": "Configure Microsoft 365 functionality, including Microsoft Teams, SharePoint, OneNote, Outlook, and OneDrive",
               "picks": [
                 {
                   "target": {
@@ -670,7 +669,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/create-price-lists-price-list-items-define-pricing-products"
                   },
-                  "title": "Define product pricing",
+                  "title": "Define Product Pricing with Price Lists",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/manage-organize-product-catalog-dynamics-365-sales",
@@ -695,8 +694,8 @@
     {
       "title": "Optimize AI-driven sales",
       "weight": {
-        "min": 20,
-        "max": 25
+        "min": 25,
+        "max": 30
       },
       "groups": [
         {
@@ -749,21 +748,6 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-lead-qualification-dynamics-365"
-              },
-              "title": "Explore lead qualification in Dynamics 365",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains the lead-to-opportunity process and the use of AI in sales prospecting, concepts the group's strategy tasks assume.",
-              "evidence": "Describe using AI in sales prospecting",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/guidance/business-processes/prospect-to-quote-define-sales-strategy-overview"
               },
@@ -795,21 +779,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/describe-close-customer-deals"
-              },
-              "title": "Describe how to close customer deals in Dynamics 365",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Describes how the Sales Close Agent and other AI tools support closing deals, a concept behind the agent-based seller workflows.",
-              "evidence": "Describe the use of the Sales Close Agent in Engage mode",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/create-powerful-customer-experiences-organizations"
               },
               "title": "Transform customer experiences with AI in Dynamics 365 apps",
@@ -820,6 +789,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-15"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/describe-close-customer-deals"
+              },
+              "title": "Describe how to close customer deals in Dynamics 365",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Describes how the Sales Close Agent and other AI tools support closing deals, a concept behind the agent-based seller workflows.",
+              "evidence": "Describe the use of the Sales Close Agent in Engage mode",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-05"
               }
             }
           ],
@@ -899,7 +883,22 @@
             {
               "key": "optimize-ai-driven-sales/design-an-ai-first-sales-strategy/differentiate-features-in-sales-plans",
               "text": "Differentiate features in Sales plans",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/sales/overview"
+                  },
+                  "title": "Welcome to Dynamics 365 Sales",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Transform your sales organization with Dynamics 365 Sales to build strong relationships with customers, take actions based on insights, and close deals faster.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1006,21 +1005,6 @@
               "source": "P4",
               "why": "Introduces Power Platform environments, data loss prevention and governance, the base for deploying agents.",
               "evidence": "Identify Microsoft Power Platform environments",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/sales-research-agent-business-function-builder"
-              },
-              "title": "Business function overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Business Function Builder is, a building block of the Sales Research Agent.",
-              "evidence": "Learn what Business Function Builder is and how it helps you create business functions for Sales Research Agent",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -1145,6 +1129,37 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/dynamics365/sales/copilot-overview"
+              },
+              "title": "Copilot in Dynamics 365 Sales overview",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/manage-opportunities-dynamics-365-sales",
+              "why": "Overview of the Copilot features in Dynamics 365 Sales, such as record summaries, which this group configures.",
+              "evidence": "Learn how to use Copilot in Dynamics 365 Sales to get quick summaries of opportunities and leads",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/sales-accelerator-intro"
+              },
+              "title": "Understand what is sales accelerator",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces the Sales accelerator before this group configures it.",
+              "evidence": "Accelerate your sales process with the Sales accelerator",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/dynamics365/sales/conversation-intelligence-team-overview"
               },
               "title": "Understand team overview feature in conversation intelligence",
@@ -1211,7 +1226,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/connect-a-sequence-to-records"
                   },
-                  "title": "Connect a sequence to records",
+                  "title": "Connect a Sequence to Records and Track Activities",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Connect a sequence to records",
@@ -1225,7 +1240,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/create-and-activate-a-sequence"
                   },
-                  "title": "Sequence creation and activation in the sales accelerator",
+                  "title": "Create and Activate a Sequence in the Sales Accelerator",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Create and activate a sequence",
@@ -1267,7 +1282,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/enable-configure-sales-accelerator"
                   },
-                  "title": "Configure the sales accelerator",
+                  "title": "Configure the Sales Accelerator for Daily Work Lists",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Configure the sales accelerator",
@@ -1357,7 +1372,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/customize-sales-accelerator-sellers"
                   },
-                  "title": "Configure sales accelerator settings for sellers to personalize",
+                  "title": "Configure Sales Accelerator Settings for Sellers",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P4",
@@ -1531,8 +1546,8 @@
               ]
             },
             {
-              "key": "optimize-ai-driven-sales/configure-ai-powered-intelligence-and-insights-features/configure-work-assignment-and-distribution",
-              "text": "Configure work assignment and distribution",
+              "key": "optimize-ai-driven-sales/configure-ai-powered-intelligence-and-insights-features/configure-work-assignment",
+              "text": "Configure work assignment",
               "picks": [
                 {
                   "target": {
@@ -1551,8 +1566,8 @@
               ]
             },
             {
-              "key": "optimize-ai-driven-sales/configure-ai-powered-intelligence-and-insights-features/set-up-conversational-intelligence",
-              "text": "Set up conversational intelligence",
+              "key": "optimize-ai-driven-sales/configure-ai-powered-intelligence-and-insights-features/set-up-conversation-intelligence",
+              "text": "Set up Conversation Intelligence",
               "picks": [],
               "overlaps": [
                 {
@@ -1584,7 +1599,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/configure-predictive-lead-scoring"
                   },
-                  "title": "Configure predictive lead scoring",
+                  "title": "Configure Predictive Lead Scoring to Prioritize Leads",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Configure predictive lead scoring",
@@ -1668,7 +1683,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/work-predictive-lead-scoring"
                   },
-                  "title": "Prioritize leads through predictive scores",
+                  "title": "Prioritize Leads with Predictive Lead Scoring",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Prioritize leads through predictive scores",
@@ -1682,7 +1697,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/work-predictive-opportunity-scoring"
                   },
-                  "title": "Prioritize opportunities through predictive scores",
+                  "title": "Prioritize Opportunities with Predictive Opportunity Scoring",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Prioritize opportunities through predictive scores",
@@ -1985,18 +2000,47 @@
             },
             {
               "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/copilot-overview"
+                "kind": "module",
+                "path": "/training/modules/explore-lead-qualification-dynamics-365"
               },
-              "title": "Copilot in Dynamics 365 Sales overview",
+              "title": "Explore lead qualification in Dynamics 365",
               "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/manage-opportunities-dynamics-365-sales",
-              "why": "Introduces Copilot summaries of leads and opportunities, one AI concept behind the lead experience.",
-              "evidence": "Learn how to use Copilot in Dynamics 365 Sales to get quick summaries of opportunities and leads",
+              "source": "P3",
+              "why": "Explains how a lead is qualified and becomes an opportunity, the process behind the lead and opportunity experience.",
+              "evidence": "Describe using AI in sales prospecting",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-05"
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/lead-management-overview"
+              },
+              "title": "Manage leads",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains how leads are created and managed, the base of the lead experience.",
+              "evidence": "Learn about how the lead management process works in Dynamics 365 Sales.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/dynamics365/sales/nurture-sales-from-lead-order-sales"
+              },
+              "title": "Understand the Sales Process from Lead to Sale",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains the sales process from lead to sale, the frame of the lead and opportunity experience.",
+              "evidence": "Explore the sales process, from lead generation to closing a sale.",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -2066,36 +2110,6 @@
               "via": "/training/modules/sales-qualification-agent-dynamics-365-sales",
               "why": "The overview introduces what the agent does, the concept the group's tasks build on.",
               "evidence": "Learn how the Sales Qualification Agent in Dynamics 365 Sales automates lead research and engagement",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/lead-management-overview"
-              },
-              "title": "Manage leads",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The page explains how the lead management process works, the process that the agent's lead qualification sits in.",
-              "evidence": "Learn about how the lead management process works in Dynamics 365 Sales.",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/nurture-sales-from-lead-order-sales"
-              },
-              "title": "Understand the sales process",
-              "class": "foundation",
-              "source": "P4",
-              "why": "The page explains the sales process from lead generation to closing, the context in which leads are qualified.",
-              "evidence": "Explore the sales process, from lead generation to closing a sale.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -2442,8 +2456,8 @@
     {
       "title": "Develop deals by using intelligent opportunity research",
       "weight": {
-        "min": 25,
-        "max": 30
+        "min": 15,
+        "max": 20
       },
       "groups": [
         {
@@ -2469,7 +2483,7 @@
                 "kind": "docs",
                 "path": "/dynamics365/sales/opportunity-management-overview"
               },
-              "title": "Manage opportunities",
+              "title": "Manage Opportunities Across the Sales Pipeline",
               "class": "foundation",
               "source": "P2",
               "via": "/training/modules/manage-opportunities-dynamics-365-sales",
@@ -2498,40 +2512,44 @@
           ],
           "tasks": [
             {
-              "key": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/coordinate-opportunity-management-with-the-sales-close-agent",
-              "text": "Coordinate opportunity management with the Sales Close Agent",
+              "key": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/coordinate-sales-outreach-and-prospect-management-with-the-s",
+              "text": "Coordinate sales outreach and prospect management with the Sales Development Agent",
               "picks": [
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/sales/sales-close-agent"
+                    "path": "/dynamics365/sales/sales-dev-agent/launch-live"
                   },
-                  "title": "Sales Close Agent overview (preview)",
+                  "title": "Launch live outreach with the Sales Development agent (preview)",
                   "class": "core",
-                  "source": "P2",
-                  "via": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
+                  "source": "P4",
+                  "evidence": "automate sales outreach and prospect management",
                   "decision": {
                     "by": "auto",
-                    "at": "2026-11-05"
+                    "at": "2026-11-19"
                   }
-                }
-              ],
-              "overlaps": [
-                {
-                  "path": "/training/modules/manage-opportunities-dynamics-365-sales",
-                  "title": "Manage opportunities and process sales orders in Dynamics 365 Sales",
-                  "shownUnder": "configure-dynamics-365-sales-core-features-for-ai/configure-sales/set-up-and-configure-business-process-flows"
                 },
                 {
-                  "path": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
-                  "title": "Close deals using AI agents in Dynamics 365 Sales",
-                  "shownUnder": "optimize-ai-driven-sales/prepare-to-deploy-agents/configure-prerequisites-for-deploying-agents"
+                  "target": {
+                    "kind": "docs",
+                    "path": "/dynamics365/sales/sales-dev-agent/activate-agent"
+                  },
+                  "title": "Activate Sales Development agent (preview)",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P4",
+                  "why": "The agent has to be activated before outreach and prospect management can be coordinated with it.",
+                  "evidence": "activate the Sales Development agent",
+                  "decision": {
+                    "by": "auto",
+                    "at": "2026-11-19"
+                  }
                 }
               ]
             },
             {
               "key": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/add-opportunity-products-and-configure-pricing",
-              "text": "Add Opportunity Products, and configure pricing",
+              "text": "Add Opportunity Products and configure pricing",
               "picks": [
                 {
                   "target": {
@@ -2552,7 +2570,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/add-products-opportunity"
                   },
-                  "title": "Add products to an opportunity | MicrosoftDocs",
+                  "title": "Add Products to an Opportunity for Upselling",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Add products to an opportunity",
@@ -2691,7 +2709,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/use-opportunity-pipeline-view"
                   },
-                  "title": "Manage opportunities using pipeline view",
+                  "title": "Manage Opportunities in the Opportunity Pipeline View",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -2831,20 +2849,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/sales/edit-sales-opportunity-agent-settings"
-                  },
-                  "title": "Edit settings of Sales Opportunity Agent",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Edit settings of Sales Opportunity Agent",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/sales/open-sales-opportunity-agent-settings"
                   },
                   "title": "Open the Sales Opportunity Agent settings page",
@@ -2904,38 +2908,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/dynamics365/sales/faq-sales-opportunity-agent"
-                  },
-                  "title": "Sales Opportunity Agent FAQs",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "Covers data storage, deletion and privacy for the agent, which a professional setting it up needs to know.",
-                  "evidence": "Sales Opportunity Agent FAQs",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/faqs-about-sales-opportunity-agent"
-                  },
-                  "title": "FAQs about Sales Opportunity Agent",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "FAQs about the agent give more depth on its configuration than the task asks, which a professional setting it up would consult.",
-                  "evidence": "FAQs about Sales Opportunity Agent",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/dynamics365/sales/view-sales-opportunity-agent-insights-metrics"
                   },
                   "title": "View Sales Opportunity Agent insights and metrics",
@@ -2966,300 +2938,24 @@
           ]
         },
         {
-          "title": "Automate deal closing by using the Sales Close Agent",
+          "title": "Gather intelligence on sales deals by using the Sales Research Agent",
           "foundations": [
             {
               "target": {
                 "kind": "docs",
-                "path": "/dynamics365/sales/ai-agent-overview"
+                "path": "/dynamics365/sales/sales-research-agent-business-function-builder"
               },
-              "title": "AI agents in Dynamics 365 Sales",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
-              "why": "Concept overview of the out-of-the-box AI agents, including the ones that close deals.",
-              "evidence": "Learn about the out-of-the-box AI agents in Dynamics 365 Sales",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/dynamics365/sales/how-sales-close-agent-engage-mode-works"
-              },
-              "title": "How the Sales Close Agent works",
+              "title": "Business function overview (preview)",
               "class": "foundation",
               "source": "P4",
-              "why": "Explains how the Close Agent operates, the central concept before its tasks.",
-              "evidence": "Learn how the Sales Close Agent operates to autonomously manage customer interactions",
+              "why": "Explains Business Function Builder, a building block of the Sales Research Agent that this group configures.",
+              "evidence": "Learn what Business Function Builder is and how it helps you create business functions for Sales Research Agent",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
-          "tasks": [
-            {
-              "key": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-              "text": "Set up and configure the Sales Close Agent",
-              "picks": [
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/configure-sales-close-agent"
-                  },
-                  "title": "Set up and configure the Sales Close Agent (preview)",
-                  "class": "core",
-                  "source": "P2",
-                  "via": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/configure-sales-close-agent-email-content"
-                  },
-                  "title": "Configure email content for Sales Close Agent (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Configure the email content that the Sales Close Agent uses for outreach and follow-up emails to customers.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/configure-sales-close-agent-email-delivery"
-                  },
-                  "title": "Configure email delivery settings for Sales Close Agent (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Configure the compliance profile that the Sales Close Agent uses to send outreach and follow-up emails to customers.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/configure-sales-close-agent-knowledge-sources"
-                  },
-                  "title": "Configure knowledge sources for Sales Close Agent (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Configure the knowledge sources that the Sales Close Agent uses to provide relevant information and context during customer interactions.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/configure-sales-close-agent-product-details"
-                  },
-                  "title": "Configure product details for Sales Close Agent (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Define the products and value propositions that the Sales Close Agent uses to engage with customers.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/configure-sales-close-agent-profile"
-                  },
-                  "title": "Configure the agent profile for Sales Close Agent (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Define the agent information, email signature, disclaimer, and other terms",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/configure-sales-close-agent-target-customers"
-                  },
-                  "title": "Configure target customers for Sales Close Agent (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Define target customer segments for the Sales Close Agent to effectively engage with during outreach and follow-up activities.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/open-sales-close-agent-settings"
-                  },
-                  "title": "Open the Sales Close Agent settings page (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Open the Sales Close Agent settings to configure or manage the Sales Close Agent.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/sales-close-agent-engage-setup-assistant"
-                  },
-                  "title": "Set up Sales Close Agent through the Setup Assistant (preview)",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to set up the Sales Close Agent using the AI Setup Assistant in Dynamics 365 Sales.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/start-sales-close-agent"
-                  },
-                  "title": "Start the Sales Close Agent",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to start the Sales Close Agent in Dynamics 365 Sales.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/sales-close-agent-engage-test"
-                  },
-                  "title": "Test the Sales Close Agent (preview)",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P4",
-                  "why": "Testing the configured agent is the neighbouring step before it goes live.",
-                  "evidence": "Learn how to test the Sales Close Agent in a simulated environment",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                }
-              ],
-              "overlaps": [
-                {
-                  "path": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
-                  "title": "Close deals using AI agents in Dynamics 365 Sales",
-                  "shownUnder": "optimize-ai-driven-sales/prepare-to-deploy-agents/configure-prerequisites-for-deploying-agents"
-                },
-                {
-                  "path": "/training/modules/configure-dynamics-365-sales",
-                  "title": "Set up and configure Dynamics 365 Sales",
-                  "shownUnder": "configure-dynamics-365-sales-core-features-for-ai/configure-sales/examine-the-sales-security-model"
-                }
-              ]
-            },
-            {
-              "key": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/interpret-the-actions-of-the-sales-close-agent",
-              "text": "Interpret the actions of the Sales Close Agent",
-              "picks": [],
-              "overlaps": [
-                {
-                  "path": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
-                  "title": "Close deals using AI agents in Dynamics 365 Sales",
-                  "shownUnder": "optimize-ai-driven-sales/prepare-to-deploy-agents/configure-prerequisites-for-deploying-agents"
-                }
-              ]
-            },
-            {
-              "key": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/monitor-the-sales-close-agent",
-              "text": "Monitor the Sales Close Agent",
-              "picks": [
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/view-sales-close-agent-engage-insights-metrics"
-                  },
-                  "title": "View Sales Close Agent insights and metrics",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to view insights and metrics for the Sales Close Agent's Engage type",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/view-sales-close-agent-engage-processed-records"
-                  },
-                  "title": "View records processed by agent",
-                  "class": "core",
-                  "source": "P4",
-                  "evidence": "Learn how to view the records processed by the Sales Close Agent type in Dynamics 365 Sales.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/manage-sales-close-agent"
-                  },
-                  "title": "Manage the Sales Close Agent",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Stopping and editing the running agent is part of operating what gets monitored.",
-                  "evidence": "Learn how to manage such as stop or edit the sales close agent settings in Dynamics 365 Sales.",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                }
-              ],
-              "overlaps": [
-                {
-                  "path": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
-                  "title": "Close deals using AI agents in Dynamics 365 Sales",
-                  "shownUnder": "optimize-ai-driven-sales/prepare-to-deploy-agents/configure-prerequisites-for-deploying-agents"
-                }
-              ]
-            },
-            {
-              "key": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-              "text": "Collaborate with the Sales Close Agent",
-              "picks": [],
-              "overlaps": [
-                {
-                  "path": "/training/modules/close-deals-using-ai-agents-dynamics-365-sales",
-                  "title": "Close deals using AI agents in Dynamics 365 Sales",
-                  "shownUnder": "optimize-ai-driven-sales/prepare-to-deploy-agents/configure-prerequisites-for-deploying-agents"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Gather intelligence on sales deals by using the Sales Research Agent",
           "tasks": [
             {
               "key": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
@@ -3274,38 +2970,6 @@
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/analyze-forecast-sales-performance-dynamics-365-sales",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/faqs-about-sales-research-agent"
-                  },
-                  "title": "Responsible AI FAQ about the Sales Research Agent",
-                  "class": "supporting",
-                  "relation": "prerequisite",
-                  "source": "P4",
-                  "why": "Responsible AI limits of the agent must be known before a use case can be judged.",
-                  "evidence": "Learn about the responsible AI practices and limitations of the Sales Research Agent",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/dynamics365/sales/faqs-sales-research-agent"
-                  },
-                  "title": "FAQ about Sales Research Agent",
-                  "class": "supporting",
-                  "relation": "deeper",
-                  "source": "P4",
-                  "why": "The FAQ answers the questions a seller or admin asks about the agent before judging a use case.",
-                  "evidence": "Get answers to frequently asked questions about sales research agent in Dynamics 365 Sales.",
                   "decision": {
                     "by": "auto",
                     "at": "2026-11-05"
@@ -3477,8 +3141,8 @@
     {
       "title": "Extend and enhance Sales",
       "weight": {
-        "min": 10,
-        "max": 15
+        "min": 15,
+        "max": 20
       },
       "groups": [
         {
@@ -3501,25 +3165,10 @@
             },
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-power-platform-extend"
-              },
-              "title": "Introduction to extending Power Platform",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Concepts of when to configure and when to code in Power Platform and Dataverse, the choice behind the mobile app and channel settings.",
-              "evidence": "Determine when to configure or when to code",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/dynamics365/sales/sales-mobile/dynamics-365-sales-mobile-app"
               },
-              "title": "Overview of the Dynamics 365 Sales mobile app",
+              "title": "Dynamics 365 Sales Mobile App for Field Sellers",
               "class": "foundation",
               "source": "P4",
               "why": "Overview of what the Sales mobile app is, the core concept before deploying or configuring it.",
@@ -3534,7 +3183,7 @@
                 "kind": "docs",
                 "path": "/dynamics365/sales/sales-mobile/learn-basics-mobile-app"
               },
-              "title": "Learn the basics of the Dynamics 365 Sales mobile app",
+              "title": "Explore the Dynamics 365 Sales mobile app",
               "class": "foundation",
               "source": "P4",
               "why": "Basic functions of the Sales mobile app that a deployer needs to know first.",
@@ -3570,7 +3219,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/sales-mobile/app-settings"
                   },
-                  "title": "Modify settings for the Dynamics 365 Sales mobile app",
+                  "title": "Manage Dynamics 365 Sales Mobile App Settings",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Modify settings for the Dynamics 365 Sales mobile app",
@@ -3584,7 +3233,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/sales-mobile/configure-app-intune"
                   },
-                  "title": "Configure mobile apps with Microsoft Intune",
+                  "title": "Configure Dynamics 365 Sales mobile with Intune",
                   "class": "core",
                   "source": "P4",
                   "evidence": "How to configure the Dynamics 365 Sales mobile app with Microsoft Intune.",
@@ -3598,7 +3247,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/sales-mobile/create-push-notification"
                   },
-                  "title": "Create custom push notifications for the Dynamics 365 Sales mobile app",
+                  "title": "Custom Push Notifications for the Dynamics 365 Sales Mobile App",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn to create custom push notifications for the Dynamics 365 Sales mobile app.",
@@ -3626,7 +3275,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/sales-mobile/modify-quick-view-form"
                   },
-                  "title": "Manage forms",
+                  "title": "Manage quick view forms in Dynamics 365 Sales mobile",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Manage quick view forms or use Unified Interface forms in the Microsoft Dynamics 365 Sales mobile app.",
@@ -3640,7 +3289,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/sales-mobile/prereq-sales-mobile"
                   },
-                  "title": "Set up the mobile experience for Dynamics 365 Sales",
+                  "title": "Set up the Dynamics 365 Sales mobile app",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Set up the mobile experience for Dynamics 365 Sales",
@@ -3733,7 +3382,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/add-custom-sms-provider-intro"
                   },
-                  "title": "Add custom SMS channel",
+                  "title": "Add a Custom SMS Channel Not Supported Natively",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Learn how to add a custom SMS channel to Dynamics 365 Sales.",
@@ -3804,6 +3453,23 @@
         },
         {
           "title": "Expand the sales footprint by using Microsoft Power Platform",
+          "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-power-platform-extend"
+              },
+              "title": "Introduction to extending Power Platform",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains when to configure and when to write code in Power Platform, the choice behind the flows, apps and reports of this group.",
+              "evidence": "Determine when to configure or when to code",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            }
+          ],
           "tasks": [
             {
               "key": "extend-and-enhance-sales/expand-the-sales-footprint-by-using-microsoft-power-platform/create-power-automate-flows",
@@ -3814,7 +3480,7 @@
                     "kind": "docs",
                     "path": "/dynamics365/sales/create-insight-cards-flow"
                   },
-                  "title": "Create insight cards",
+                  "title": "Create Custom Insight Cards for Sales Workflows",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Create your own suggested actions through custom insight cards using Microsoft Power Automate in Assistant in Dynamics 365 Sales.",
@@ -4496,318 +4162,6 @@
       "at": "2026-11-05"
     },
     {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/configure-sales-opportunity-agent",
-      "reason": "Setup procedure for another agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/configure-sales-opportunity-agent-risk-criteria",
-      "reason": "Configuration procedure for the Sales Opportunity Agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/configure-sales-qualification-agent",
-      "reason": "Setup procedure for another agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/consent-management-overview",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/sales-dev-agent/multi-users",
-      "reason": "Sales Development agent in Teams, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/sales-dev-agent/sales-development-agent-overview",
-      "reason": "Overview of the Sales Development agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/sales-opportunity-agent",
-      "reason": "Concept of the Sales Opportunity Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/sales-qualification-agent",
-      "reason": "Overview of the Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/sales-qualification-agent-concepts",
-      "reason": "Concepts of the Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/sales-research-agent",
-      "reason": "Overview of the Sales Research Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/dynamics365/sales/sales-research-agent-business-function-builder",
-      "reason": "Building business functions for the Sales Research Agent, a different agent and a procedure.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/training/modules/analyze-forecast-sales-performance-dynamics-365-sales",
-      "reason": "Sales Research Agent, forecasting and dashboards; not a concept behind closing deals.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/training/modules/analyze-monitor-tune-ai-powered-business-solutions",
-      "reason": "Architect-level monitoring and tuning of AI agents across products, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/training/modules/explore-architecture-project-operations",
-      "reason": "Project Operations architecture, a different product area.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/training/modules/identify-customer-needs-explore-relationships",
-      "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/training/modules/integrate-sales-business-central",
-      "reason": "Integration set-up with Business Central, a different product area and a procedure.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/training/modules/sales-insights-lab",
-      "reason": "Developer tutorials for building custom Sales Insights cards, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/@foundations",
-      "path": "/training/modules/sales-qualification-agent-dynamics-365-sales",
-      "reason": "Teaches the Sales Qualification Agent, a different agent from the Close Agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/dynamics365/sales/configure-sales-opportunity-agent",
-      "reason": "Setup of the Sales Opportunity Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/dynamics365/sales/faqs-about-sales-close-agent-engage",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/dynamics365/sales/sales-dev-agent/multi-users",
-      "reason": "Collaboration with the Sales Development agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/dynamics365/sales/view-sales-close-agent-engage-insights-metrics",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/dynamics365/sales/view-sales-close-agent-engage-processed-records",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/training/modules/analyze-forecast-sales-performance-dynamics-365-sales",
-      "reason": "Forecasting and the Sales Research Agent, not collaboration with the Close Agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/training/modules/identify-customer-needs-explore-relationships",
-      "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/collaborate-with-the-sales-close-agent",
-      "path": "/training/modules/sales-qualification-agent-dynamics-365-sales",
-      "reason": "Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/interpret-the-actions-of-the-sales-close-agent",
-      "path": "/dynamics365/sales/configure-sales-opportunity-agent",
-      "reason": "Setup of the Sales Opportunity Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/interpret-the-actions-of-the-sales-close-agent",
-      "path": "/training/modules/identify-customer-needs-explore-relationships",
-      "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/interpret-the-actions-of-the-sales-close-agent",
-      "path": "/training/modules/sales-insights-lab",
-      "reason": "Developer tutorials for building custom Sales Insights cards, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/interpret-the-actions-of-the-sales-close-agent",
-      "path": "/training/modules/sales-qualification-agent-dynamics-365-sales",
-      "reason": "Its interpret unit covers the Sales Qualification Agent's actions on leads, not the Sales Close Agent's.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/monitor-the-sales-close-agent",
-      "path": "/dynamics365/sales/configure-sales-opportunity-agent",
-      "reason": "Setup of the Sales Opportunity Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/monitor-the-sales-close-agent",
-      "path": "/dynamics365/sales/faqs-about-sales-close-agent-engage",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/monitor-the-sales-close-agent",
-      "path": "/dynamics365/sales/monitor-leads-by-sales-qualification-agent",
-      "reason": "Monitors the Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/monitor-the-sales-close-agent",
-      "path": "/training/modules/analyze-forecast-sales-performance-dynamics-365-sales",
-      "reason": "Forecasting and the Sales Research Agent; not the Close Agent's monitoring.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/monitor-the-sales-close-agent",
-      "path": "/training/modules/sales-insights-lab",
-      "reason": "Developer tutorials for building custom Sales Insights cards, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/monitor-the-sales-close-agent",
-      "path": "/training/modules/sales-qualification-agent-dynamics-365-sales",
-      "reason": "Its monitoring unit is for the Sales Qualification Agent, not the Close Agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/configure-sales-opportunity-agent",
-      "reason": "Configures the Sales Opportunity Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/configure-sales-qualification-agent",
-      "reason": "Configures the Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/configure-sales-research-agent",
-      "reason": "Configures the Sales Research Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/developer/sample-fulfill-sales-order",
-      "reason": "Developer sample code for sales orders, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/developer/sample-override-goal-total-count-close-goal",
-      "reason": "Developer sample code, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/faqs-about-sales-close-agent-engage",
-      "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/sales-qualification-agent",
-      "reason": "Overview of the Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/sales-qualification-agent-faq",
-      "reason": "FAQ of the Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/sales-research-agent",
-      "reason": "Overview of the Sales Research Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/use-sales-opportunity-agent",
-      "reason": "Day-to-day use of the Sales Opportunity Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/dynamics365/sales/use-sales-qualification-agent",
-      "reason": "Day-to-day work on leads from the Sales Qualification Agent, a different agent.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/training/modules/analyze-forecast-sales-performance-dynamics-365-sales",
-      "reason": "Covers the Sales Research Agent, forecasting and dashboards, not the Sales Close Agent set-up.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/training/modules/manage-organize-product-catalog-dynamics-365-sales",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/training/modules/orchestrate-configuration-prebuilt-agents-apps",
-      "reason": "Architect-level design of agents across products, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/training/modules/sales-insights-lab",
-      "reason": "Developer tutorials for building custom Sales Insights cards, a different job role.",
-      "at": "2026-11-05"
-    },
-    {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/automate-deal-closing-by-using-the-sales-close-agent/set-up-and-configure-the-sales-close-agent",
-      "path": "/training/modules/sales-qualification-agent-dynamics-365-sales",
-      "reason": "Teaches the Sales Qualification Agent, a different agent from the Sales Close Agent.",
-      "at": "2026-11-05"
-    },
-    {
       "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/@foundations",
       "path": "/dynamics365/sales/configure-sales-opportunity-agent",
       "reason": "Configuration of the Sales Opportunity Agent, a different agent and a procedure.",
@@ -5055,6 +4409,12 @@
     },
     {
       "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
+      "path": "/dynamics365/sales/faqs-about-sales-research-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
       "path": "/dynamics365/sales/faqs-sales-qualification-agent",
       "reason": "FAQ of the Sales Qualification Agent, a different agent.",
       "at": "2026-11-05"
@@ -5064,6 +4424,12 @@
       "path": "/dynamics365/sales/faqs-sales-qualification-agent-engage",
       "reason": "FAQ of the Sales Qualification Agent engage mode, a different agent.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
+      "path": "/dynamics365/sales/faqs-sales-research-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "develop-deals-by-using-intelligent-opportunity-research/gather-intelligence-on-sales-deals-by-using-the-sales-resear/evaluate-use-cases-for-the-sales-research-agent",
@@ -5168,7 +4534,7 @@
       "at": "2026-11-05"
     },
     {
-      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/coordinate-opportunity-management-with-the-sales-close-agent",
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/coordinate-sales-outreach-and-prospect-management-with-the-s",
       "path": "/training/modules/identify-customer-needs-explore-relationships",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "at": "2026-11-05"
@@ -5268,6 +4634,18 @@
       "path": "/dynamics365/sales/developer/use-custom-pricing-products",
       "reason": "A developer guide to custom pricing with a message, a different role.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/set-up-and-configure-the-sales-opportunity-agent",
+      "path": "/dynamics365/sales/faq-sales-opportunity-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
+    },
+    {
+      "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/set-up-and-configure-the-sales-opportunity-agent",
+      "path": "/dynamics365/sales/faqs-about-sales-opportunity-agent",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "at": "2026-12-30"
     },
     {
       "taskKey": "develop-deals-by-using-intelligent-opportunity-research/optimize-opportunity-management/set-up-and-configure-the-sales-opportunity-agent",
@@ -5894,7 +5272,7 @@
       "at": "2026-11-05"
     },
     {
-      "taskKey": "optimize-ai-driven-sales/configure-ai-powered-intelligence-and-insights-features/configure-work-assignment-and-distribution",
+      "taskKey": "optimize-ai-driven-sales/configure-ai-powered-intelligence-and-insights-features/configure-work-assignment",
       "path": "/dynamics365/business-central/localfunctionality/india/charge-assignment-functionality",
       "reason": "Charge assignment for purchase orders in Business Central India, a different product and job.",
       "at": "2026-11-05"

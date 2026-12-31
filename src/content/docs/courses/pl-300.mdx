@@ -5,26 +5,26 @@ description: "Follow a structured PL-300 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official PL-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/pl-300?WT.mc_id=studentamb_165290) (April 20, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [PL-300 labs page](/certs/labs/power/pl-300/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official PL-300 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/pl-300?WT.mc_id=studentamb_165290) (April 20, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Some skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [PL-300 labs page](/certs/labs/power/pl-300/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [PL-300 Study Materials](/certs/power/pl-300/) page.
 :::
 
 ## Audience profile
 
-You should be proficient at using Power Query and Data Analysis Expressions (DAX).
-
-### As a candidate for this exam, you should deliver actionable insights by working with available data and applying domain expertise. You should
+As a candidate for this exam, you should deliver actionable insights by working with available data and applying domain expertise. You should:
 
 - Provide meaningful business value through easy-to-comprehend data visualizations.
 - Enable others to perform self-service analytics.
 
-### As a Power BI data analyst, you work closely with business stakeholders to identify business requirements. You collaborate with analytics engineers and data engineers to identify and acquire data. You use Power BI to
+As a Power BI data analyst, you work closely with business stakeholders to identify business requirements. You collaborate with analytics engineers and data engineers to identify and acquire data. You use Power BI to:
 
 - Prepare the data
 - Model the data
 - Visualize and analyze data
 - Manage and secure Power BI
+
+You should be proficient at using Power Query and Data Analysis Expressions (DAX).
 
 ## Prepare the data (25–30%)
 
@@ -39,9 +39,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Explore fundamentals of large-scale analytics" href="https://learn.microsoft.com/training/modules/examine-components-of-modern-data-warehouse?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore core data concepts" href="https://learn.microsoft.com/training/modules/explore-core-data-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore fundamentals of data visualization" href="https://learn.microsoft.com/training/modules/explore-fundamentals-data-visualization?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to end-to-end analytics using Microsoft Fabric" href="https://learn.microsoft.com/training/modules/introduction-end-analytics-use-microsoft-fabric?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Get started building with Power BI" href="https://learn.microsoft.com/training/modules/get-started-with-power-bi?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to end-to-end analytics using Microsoft Fabric" href="https://learn.microsoft.com/training/modules/introduction-end-analytics-use-microsoft-fabric?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -137,9 +136,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Group and aggregate rows
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="How to GROUP BY or Summarize Rows - Power Query" href="https://learn.microsoft.com/power-query/group-by?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Pivot, unpivot, and transpose data
 
@@ -165,15 +168,24 @@ The Microsoft Learn module "Clean, transform, and load data in Power BI" also co
 
 #### Identify when to use reference or duplicate queries and the resulting impact
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Referencing Power Query queries - Power BI" href="https://learn.microsoft.com/power-bi/guidance/power-query-referenced-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Merge and append queries
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Append Queries - Power Query" href="https://learn.microsoft.com/power-query/append-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Merge Queries Overview - Power Query" href="https://learn.microsoft.com/power-query/merge-queries-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Identify and create appropriate keys for relationships
 
@@ -217,6 +229,12 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Modify DAX filter context in semantic models" href="https://learn.microsoft.com/training/modules/dax-power-bi-modify-filter?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Understand star schema and the importance for Power BI - Power BI" href="https://learn.microsoft.com/power-bi/guidance/star-schema?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Active vs inactive relationship guidance - Power BI" href="https://learn.microsoft.com/power-bi/guidance/relationships-active-inactive?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -340,21 +358,34 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Improve performance by identifying and removing unnecessary rows and columns
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Data reduction techniques for Import modeling - Power BI" href="https://learn.microsoft.com/power-bi/guidance/import-modeling-data-reduction?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Identify poorly performing measures, relationships, and visuals by using Performance Analyzer and DAX query view
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use Performance Analyzer to Examine Report Performance - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/performance-analyzer?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="DAX Query View - Power BI" href="https://learn.microsoft.com/power-bi/transform-model/dax-query-view?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Improve performance by reducing granularity
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="User-defined aggregations - Power BI" href="https://learn.microsoft.com/power-bi/transform-model/aggregations-advanced?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## Visualize and analyze the data (25–30%)
 
@@ -368,13 +399,14 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Explore the analytics process that turns data into insights" href="https://learn.microsoft.com/training/modules/data-analytics-microsoft?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore fundamentals of data visualization" href="https://learn.microsoft.com/training/modules/explore-fundamentals-data-visualization?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Copilot in Microsoft Fabric" href="https://learn.microsoft.com/training/modules/introduction-to-copilot-fabric?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview of Copilot in Fabric" href="https://learn.microsoft.com/fabric/fundamentals/copilot-fabric-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of Copilot in Power BI" href="https://learn.microsoft.com/power-bi/create-reports/copilot-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Copilot for Power BI overview - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/copilot-introduction?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -401,9 +433,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Create a narrative visual with Copilot
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Create a Narrative Visual With Copilot for Power BI - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/copilot-create-narrative?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Apply and customize a theme
 
@@ -441,7 +477,7 @@ The Microsoft Learn module "Design Power BI reports" also covers this task. It i
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Prepare your data for AI in Power BI" href="https://learn.microsoft.com/power-bi/create-reports/copilot-prepare-data-ai?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Prepare Your Data for AI to Improve Copilot Results (Preview) - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/copilot-prepare-data-ai?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -460,13 +496,22 @@ The Microsoft Learn module "Create dashboards in Power BI" also covers this task
       <LinkCard title="Scope report design requirements" href="https://learn.microsoft.com/training/modules/power-bi-effective-requirements?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Apply page size and settings in a Power BI report - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/power-bi-report-display-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
 </Tabs>
 
 #### Choose when to use a paginated report
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="When to use paginated reports in Power BI - Power BI" href="https://learn.microsoft.com/power-bi/guidance/report-paginated-or-power-bi?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Create visual calculations by using DAX
 
@@ -488,13 +533,22 @@ No Learn module or documentation page covers this task yet.
       <LinkCard title="Interact, share, and collaborate Power BI dashboards - Online workshop" href="https://learn.microsoft.com/training/modules/interact-share-power-bi?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Create report bookmarks in Power BI - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/desktop-bookmarks?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
 </Tabs>
 
 #### Create custom tooltips
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Create Report Tooltips in Power BI - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/desktop-tooltips?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Edit and configure interactions between visuals
 
@@ -513,9 +567,14 @@ The Microsoft Learn module "Enhance Power BI report designs for the user experie
 
 #### Apply sorting to visuals
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Sort One Column by Another Column in Power BI - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/desktop-sort-by-column?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Change How a Chart Is Sorted in a Report - Power BI" href="https://learn.microsoft.com/power-bi/explore-reports/end-user-change-sort?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure sync slicers
 
@@ -525,21 +584,34 @@ The Microsoft Learn module "Design Power BI reports" also covers this task. It i
 
 #### Group and layer visuals by using the Selection pane
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Group Visuals in Power BI Desktop Reports - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/desktop-grouping-visuals?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure drillthrough navigation, including pages, filters, and buttons
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Drillthrough in Power BI Reports: Navigate to Detailed Insights - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/desktop-drillthrough?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure export settings
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Change settings for Power BI reports - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/power-bi-report-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Export Data From a Power BI Visualization - Power BI" href="https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-export-data?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Design reports for mobile devices
 
@@ -553,21 +625,33 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Enable personalization in a report, including personalized visuals
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Let Users Personalize Visuals in a Report - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/power-bi-personalize-visuals?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Design and configure Power BI reports for accessibility
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Design Power BI Reports for Accessibility - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/desktop-accessibility-creating-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Configure automatic page refresh
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Automatic Page Refresh in Power BI Desktop - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/desktop-automatic-page-refresh?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Identify patterns and trends
 
@@ -591,9 +675,13 @@ The Microsoft Learn module "Perform analytics in Power BI" also covers this task
 
 #### Use reference lines, error bars, and forecasting
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use the Analytics pane in Power BI - Power BI" href="https://learn.microsoft.com/power-bi/transform-model/desktop-analytics-pane?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Detect outliers and anomalies
 
@@ -606,7 +694,7 @@ The Microsoft Learn module "Perform analytics in Power BI" also covers this task
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Use Copilot with semantic models" href="https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use Copilot with Semantic Models in Power BI - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/copilot-semantic-models?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Privacy, security, and responsible use for Copilot in Power BI" href="https://learn.microsoft.com/fabric/fundamentals/copilot-power-bi-privacy-security?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -630,7 +718,7 @@ The Microsoft Learn module "Perform analytics in Power BI" also covers this task
       <LinkCard title="Create a workspace" href="https://learn.microsoft.com/fabric/fundamentals/create-workspaces?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Workspaces in Microsoft Fabric and Power BI" href="https://learn.microsoft.com/fabric/fundamentals/workspaces?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create folders in workspaces" href="https://learn.microsoft.com/fabric/fundamentals/workspaces-folders?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Monitor usage metrics in the workspaces" href="https://learn.microsoft.com/power-bi/collaborate-share/service-modern-usage-metrics?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor Usage Metrics in Power BI Workspaces (preview) - Power BI" href="https://learn.microsoft.com/power-bi/collaborate-share/service-modern-usage-metrics?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Give Users Access to Workspaces" href="https://learn.microsoft.com/fabric/fundamentals/give-access-workspaces?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -664,7 +752,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Introduction to dashboards" href="https://learn.microsoft.com/power-bi/create-reports/service-dashboards?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Intro to dashboards for Power BI designers - Power BI" href="https://learn.microsoft.com/power-bi/create-reports/service-dashboards?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Email subscriptions for reports and dashboards in the Power BI service" href="https://learn.microsoft.com/power-bi/collaborate-share/end-user-subscribe?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -691,7 +779,7 @@ The Microsoft Learn module "Manage semantic models in Power BI" also covers this
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Endorsement - Promoting and certifying Power BI content" href="https://learn.microsoft.com/power-bi/collaborate-share/service-endorsement-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Promote and Certify Power BI Content with Endorsement - Power BI" href="https://learn.microsoft.com/power-bi/collaborate-share/service-endorsement-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Endorse Fabric and Power BI items" href="https://learn.microsoft.com/fabric/fundamentals/endorsement-promote-certify?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>

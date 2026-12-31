@@ -8,11 +8,25 @@ import {
   audienceLines,
   diffVersions,
   changeKind,
+  compareVersions,
   entryKind,
 } from "./diff.mjs";
-import { dayBefore, prettyDate, summarise, versionState } from "./state.mjs";
+import {
+  announcedSentence,
+  detourSentence,
+  detours,
+  neverCounted,
+  onDate,
+  prettyDate,
+  stepBackFrom,
+  summarise,
+  untilDate,
+  versionBefore,
+  versionState,
+} from "./state.mjs";
+import { isMonth } from "../guide-change-date.mjs";
 import { applyTaskReview } from "./task-review.mjs";
-import { guideChangeNoteFor } from "./notes.mjs";
+import { guideChangeNoteFor, keptElsewhereFor } from "./notes.mjs";
 
 export const esc = (text) =>
   String(text)
@@ -23,8 +37,8 @@ export const esc = (text) =>
 
 // Additions are green AND underlined, removals red and struck through: colour is never the only cue.
 const INS_CLASS =
-  "underline decoration-1 underline-offset-2 text-green-700 dark:text-green-400";
-const DEL_CLASS = "line-through text-red-600 dark:text-red-400";
+  "underline decoration-1 underline-offset-2 text-green-800 dark:text-green-400";
+const DEL_CLASS = "line-through text-red-800 dark:text-red-400";
 export const ins = (text) => `<ins class="${INS_CLASS}">${esc(text)}</ins>`;
 export const del = (text) => `<del class="${DEL_CLASS}">${esc(text)}</del>`;
 
@@ -144,13 +158,14 @@ function reviewedEntryHtml(entry, links) {
  */
 function entryHtml(entry, strip = (s) => s, links = plainLinks) {
   if (entry.review) return reviewedEntryHtml(entry, links);
-  // A skill that moved to another domain (a comparison of two exams): in place, with where it went or came from.
+  // A skill that moved to another domain (a comparison of two exams) or to another group (two versions of one guide,
+  // which name the `place`): in place, with where it went or came from.
   if (entry.kind === "moved-in")
-    return `${wordDiff(strip(entry.old), strip(entry.new))} <span class="${MOVED_TAG}">← from ${links.old(entry.from.domain)}${entry.alsoFrom ? ` and ${entry.alsoFrom} more skill${entry.alsoFrom === 1 ? "" : "s"} of the old guide` : ""}</span>`;
+    return `${wordDiff(strip(entry.old), strip(entry.new))} <span class="${MOVED_TAG}">← from ${entry.from.place ? esc(entry.from.place) : links.old(entry.from.domain)}${entry.alsoFrom ? ` and ${entry.alsoFrom} more skill${entry.alsoFrom === 1 ? "" : "s"} of the old guide` : ""}</span>`;
   if (entry.kind === "covered")
     return `<span class="text-muted-foreground">${esc(strip(entry.old))}</span> <span class="${MOVED_TAG}">→ covered at a higher level by ${links.group(entry.to.group)}</span>`;
   if (entry.kind === "moved-out")
-    return `${del(strip(entry.old))} <span class="${MOVED_TAG}">→ now in ${links.new(entry.to.domain)}</span>`;
+    return `${del(strip(entry.old))} <span class="${MOVED_TAG}">→ now in ${entry.to.place ? esc(entry.to.place) : links.new(entry.to.domain)}</span>`;
   const kind = entryKind(entry);
   if (kind === "same") return esc(strip(entry.new));
   if (kind === "reworded") return wordDiff(strip(entry.old), strip(entry.new));
@@ -207,8 +222,10 @@ const titleOfLines = (lines) =>
     "## Skills measured"
   ).replace(/^## /, "");
 
+// The headings of a change page stand in a tab, right under the title of the page. They look like headings of the third
+// to fifth level; `aria-level` tells a screen reader the level they have, so that none is missing in between.
 function guideDoc({ title, audience, glance, body, audienceOpen = false }) {
-  return `<h3>${esc(title)}</h3>${dropdown("Audience profile", audience, { open: audienceOpen })}<h4>Skills at a glance</h4>${glance}${body}`;
+  return `<h3 aria-level="2">${esc(title)}</h3>${dropdown("Audience profile", audience, { open: audienceOpen })}<h4 aria-level="3">Skills at a glance</h4>${glance}${body}`;
 }
 
 /** One version of the guide, laid out like Microsoft's page. */
@@ -217,16 +234,16 @@ function plainDoc(lines) {
   const audience = linesHtml(plainEntries(audienceLines(lines)));
   if (!tree.ok) {
     const rest = lines.filter((line) => !/^## Skills measured/.test(line));
-    return `<h3>${esc(titleOfLines(lines))}</h3>${linesHtml(plainEntries(rest))}`;
+    return `<h3 aria-level="2">${esc(titleOfLines(lines))}</h3>${linesHtml(plainEntries(rest))}`;
   }
   const glance = `<ul>${tree.domains.map((d) => `<li>${esc(d.title)} (${range(d.weight)})</li>`).join("")}</ul>`;
   const body = tree.domains
     .map(
       (d) =>
-        `<h4>${esc(d.title)} (${range(d.weight)})</h4>${d.groups
+        `<h4 aria-level="3">${esc(d.title)} (${range(d.weight)})</h4>${d.groups
           .map(
             (g) =>
-              `<h5>${esc(g.title)}</h5><ul>${g.tasks.map((t) => `<li>${esc(t.text)}</li>`).join("")}</ul>`,
+              `<h5 aria-level="4">${esc(g.title)}</h5><ul>${g.tasks.map((t) => `<li>${esc(t.text)}</li>`).join("")}</ul>`,
           )
           .join("")}`,
     )
@@ -264,7 +281,7 @@ function diffSkills(diff, compare = null) {
   const body = diff.domains
     .map(
       (d) =>
-        `<h4${compare ? ` id="${compare.id(d)}" class="scroll-mt-24"` : ""}>${domainHead(d)}</h4>${d.groups
+        `<h4 aria-level="3"${compare ? ` id="${compare.id(d)}" class="scroll-mt-24"` : ""}>${domainHead(d)}</h4>${d.groups
           .map((g) => {
             const head =
               g.status === "added"
@@ -272,7 +289,7 @@ function diffSkills(diff, compare = null) {
                 : g.status === "removed"
                   ? del(g.title)
                   : titleHtml(g);
-            return `<h5${compare ? ` id="${compare.groupId(d, g)}" class="scroll-mt-24"` : ""}>${head}</h5><ul>${g.items.map((item) => `<li>${entryHtml(item, undefined, compare?.links)}</li>`).join("")}</ul>`;
+            return `<h5 aria-level="4"${compare ? ` id="${compare.groupId(d, g)}" class="scroll-mt-24"` : ""}>${head}</h5><ul>${g.items.map((item) => `<li>${entryHtml(item, undefined, compare?.links)}</li>`).join("")}</ul>`;
           })
           .join("")}`,
     )
@@ -280,7 +297,8 @@ function diffSkills(diff, compare = null) {
   return { glance, body };
 }
 
-const LEGEND = `${ins("Green underlined")} text was added or reworded. ${del("Red strikethrough")} text was removed or replaced. Everything else is unchanged. This is the whole study guide, so you can see each change in place.`;
+const legend = ({ moved }) =>
+  `${ins("Green underlined")} text was added or reworded. ${del("Red strikethrough")} text was removed or replaced.${moved ? " A skill that moved to another group is struck through in its old place, which says where it is now." : ""} Everything else is unchanged. This is the whole study guide, so you can see each change in place.`;
 
 function diffDoc(diff, titleLines, { audienceOpen, title, compare = null }) {
   const { glance, body } = diffSkills(diff, compare);
@@ -293,7 +311,7 @@ function diffDoc(diff, titleLines, { audienceOpen, title, compare = null }) {
   });
 }
 
-function weightsTable(diff, newLabel) {
+function weightsTable(diff, [before, after]) {
   const rows = diff.domains
     .filter((d) => d.status === "same")
     .map((d) => {
@@ -309,7 +327,7 @@ function weightsTable(diff, newLabel) {
       ];
     });
   // Three columns at most: the site's CSS wraps those to fit a phone, four or more scroll sideways.
-  return table(["Domain", "Now", esc(newLabel)], rows);
+  return table(["Domain", esc(before), esc(after)], rows);
 }
 
 /**
@@ -400,7 +418,12 @@ function countsTable(diff, { matching = false, to = "" } = {}) {
         ],
         ["Skills reworded", strong(stats.reworded)],
         ...(stats.moved
-          ? [["Skills moved to another domain", strong(stats.moved)]]
+          ? [
+              [
+                `Skills moved to another ${matching ? "domain" : "group"}`,
+                strong(stats.moved),
+              ],
+            ]
           : []),
       ];
   return table(
@@ -435,7 +458,7 @@ function countsTable(diff, { matching = false, to = "" } = {}) {
   );
 }
 
-const heading = (id, text) => `<h3 id="${id}">${esc(text)}</h3>`;
+const heading = (id, text) => `<h3 aria-level="2" id="${id}">${esc(text)}</h3>`;
 
 /** The body of a comparison, by how big the change is. Returns `{ html, headings }`. */
 function changeBody(diff, kind, { upcomingOn = null } = {}) {
@@ -462,10 +485,13 @@ function changeBody(diff, kind, { upcomingOn = null } = {}) {
       html: `${h("domain-weights", "Domain weights")}${weightsTable(
         diff,
         upcomingOn
-          ? `From ${prettyDate(upcomingOn)
-              .replace(/^(\w{3})\w*/, "$1")
-              .replace(/, \d{4}$/, "")}`
-          : "Now",
+          ? [
+              "Now",
+              `From ${prettyDate(upcomingOn)
+                .replace(/^(\w{3})\w*/, "$1")
+                .replace(/, \d{4}$/, "")}`,
+            ]
+          : ["Before", "Now"],
       )}${h("skills", "Skills")}<p>No skills were added, removed or reworded. All ${diff.stats.totalNow} skill statements are worded exactly the same in both versions: only the weight of each domain changed.</p>${hint}`,
       headings,
     };
@@ -473,12 +499,12 @@ function changeBody(diff, kind, { upcomingOn = null } = {}) {
   if (kind === "rewritten") {
     const { stats } = diff;
     return {
-      html: `<p><strong>This guide was largely rewritten:</strong> ${stats.added + stats.reworded} of ${stats.totalNow} skills are new or reworded (${stats.added} added, ${stats.reworded} reworded, ${stats.removed} removed). Start with the domains below. The <strong>Current</strong> and <strong>Previous</strong> tabs hold the full versions.</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("domains", "Domains")}${domainSummary(diff)}${dropdown("Show every change", `<p>${LEGEND}</p>${diffDoc(diff, diff.curLines, { audienceOpen: false })}`)}`,
+      html: `<p><strong>This guide was largely rewritten:</strong> ${stats.added + stats.reworded} of ${stats.totalNow} skills are new or reworded (${stats.added} added, ${stats.reworded} reworded, ${stats.removed} removed${stats.moved ? `, ${stats.moved} moved` : ""}). Start with the domains below. The <strong>Current</strong> and <strong>Previous</strong> tabs hold the full versions.</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("domains", "Domains")}${domainSummary(diff)}${dropdown("Show every change", `<p>${legend(stats)}</p>${diffDoc(diff, diff.curLines, { audienceOpen: false })}`)}`,
       headings,
     };
   }
   return {
-    html: `<p>${LEGEND}</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("skills-measured", "Skills measured")}${diffDoc(diff, diff.curLines, { audienceOpen: diff.audience.changed })}`,
+    html: `<p>${legend(diff.stats)}</p>${h("what-changed-at-a-glance", "What changed at a glance")}${countsTable(diff)}${h("skills-measured", "Skills measured")}${diffDoc(diff, diff.curLines, { audienceOpen: diff.audience.changed })}`,
     headings,
   };
 }
@@ -487,17 +513,40 @@ function changeBody(diff, kind, { upcomingOn = null } = {}) {
 // History
 // ---------------------------------------------------------------------------
 
+/**
+ * What Microsoft's page of the exam `code` went back to when `v` took the place of the newer version `from`, while
+ * nothing newer has followed yet: `title` for the bold part of a note ("Microsoft's page went back to ..."), `text`
+ * for the rest.
+ */
+function stepBackText(code, versions, v, from) {
+  const same = versions.find(
+    (x) =>
+      x !== v &&
+      x.firstSeen < v.firstSeen &&
+      x.lines.length === v.lines.length &&
+      x.lines.every((line, i) => line === v.lines[i]),
+  );
+  const kept = keptElsewhereFor(code, from.asOf);
+  return {
+    title: v.asOf
+      ? `an older version, dated ${prettyDate(v.asOf)}`
+      : "a version without a date",
+    text: `It took the place of the version dated ${prettyDate(from.asOf)}.${same ? ` It is the version we first saw on ${prettyDate(same.firstSeen)}.` : ""}${kept ? ` On ${prettyDate(kept.checked)} Microsoft still had the version of ${prettyDate(from.asOf)} at <a href="${esc(kept.url)}" target="_blank" rel="noopener noreferrer">another address</a>.` : ""} Microsoft's page has shown an older study guide by mistake before and later had the newer one again, so we do not announce this as a change of the exam. As long as Microsoft's page shows it, it is the version on the <strong>Current</strong> tab.`,
+  };
+}
+
 function historyEntries(history) {
   const entries = [];
   const versions = history.versions;
+  const mistakes = detours(versions);
   const describe = (before, after) => {
-    const diff = diffVersions(before, after);
+    const diff = compareVersions(before, after);
     const kind = changeKind(diff);
     return { diff, kind, summary: summarise(diff, kind) };
   };
   const detail = ({ diff, kind }) => {
     if (kind === "weights")
-      return `${weightsTable(diff, "Now")}<p>No skills were added, removed or reworded.</p>`;
+      return `${weightsTable(diff, ["Before", "After"])}<p>No skills were added, removed or reworded.</p>`;
     if (kind === "none")
       return "<p>No skills were added, removed or reworded, and the domain weights did not change.</p>";
     if (kind === "unreadable") return linesHtml(diff.lineEntries);
@@ -507,14 +556,52 @@ function historyEntries(history) {
           open: true,
         })
       : "";
-    return `${kind === "rewritten" ? domainSummary(diff) : ""}${audience}${body}`;
+    return `${kind === "rewritten" ? domainSummary(diff, ["Before", "After"]) : ""}${audience}${body}`;
   };
 
   versions.forEach((v, index) => {
     const label = v.asOf
       ? `skills measured as of ${prettyDate(v.asOf)}`
       : "no date stated";
-    if (index === 0) {
+    // what a version is compared with: the one before it, but never one that Microsoft's page showed by mistake
+    const before = versions[versionBefore(versions, index, mistakes)];
+    if (mistakes.has(index)) {
+      const d = describe(before.lines, v.lines);
+      const next = versions[index + 1];
+      const about = next
+        ? `The page showed it until ${prettyDate(next.firstSeen)}, and what came after it continues the newer version.`
+        : "It says nothing about the change that the page announced before, which still stands.";
+      entries.push({
+        day: v.firstSeen,
+        order: v.n * 10,
+        summary: `<strong>${prettyDate(v.firstSeen)}</strong>: Microsoft's page went back to an older version (${label}), by the look of it a mistake.`,
+        body: `<p>${about} It is not counted as a change. This is how it differed from the version before it:</p>${detail(d)}`,
+      });
+    } else if (v.archived) {
+      // A version read from a copy of Microsoft's page that the Internet Archive saved: its day is the day the
+      // copy was saved, not the day Microsoft published it.
+      const copy = `<p>From a <a href="${esc(v.archived)}" target="_blank" rel="noopener">copy of Microsoft's page</a> that the Internet Archive saved on ${prettyDate(v.firstSeen)}.</p>`;
+      if (index === 0) {
+        const tree = parseGuide(v.lines);
+        const counts = tree.ok
+          ? `<p>${tree.stats.domains} domains, ${tree.stats.groups} skill groups, ${tree.stats.tasks} skills.</p>`
+          : "";
+        entries.push({
+          day: v.firstSeen,
+          order: v.n * 10,
+          summary: `<strong>${prettyDate(v.firstSeen)}</strong>: oldest version we have (${label}).`,
+          body: `${copy}${counts}`,
+        });
+      } else {
+        const d = describe(before.lines, v.lines);
+        entries.push({
+          day: v.firstSeen,
+          order: v.n * 10,
+          summary: `<strong>${prettyDate(v.firstSeen)}</strong>: a new version (${label}) was on Microsoft's page.${d.summary ? ` ${esc(d.summary)}` : ""}`,
+          body: `${copy}${detail(d)}`,
+        });
+      }
+    } else if (index === 0) {
       const tree = parseGuide(v.lines);
       const counts = tree.ok
         ? `${tree.stats.domains} domains, ${tree.stats.groups} skill groups, ${tree.stats.tasks} skills.`
@@ -535,19 +622,34 @@ function historyEntries(history) {
         });
       }
     } else {
-      const d = describe(versions[index - 1].lines, v.lines);
-      const when = v.asOf
-        ? v.asOf > v.firstSeen
-          ? `new version published, effective ${prettyDate(v.asOf)}`
-          : `new version published, dated ${prettyDate(v.asOf)}`
-        : "new version published, no date stated";
-      const earlier =
-        v.asOf && versions[index - 1].asOf && v.asOf < versions[index - 1].asOf;
+      const d = describe(before.lines, v.lines);
+      const from = stepBackFrom(versions, index, mistakes);
+      const back = from && stepBackText(history.code, versions, v, from);
+      const afterMistake = mistakes.has(index - 1);
+      const again = afterMistake && v.asOf === before.asOf && d.kind === "none";
+      const when = back
+        ? `Microsoft's page went back to ${back.title}`
+        : again
+          ? `Microsoft's page showed the ${v.asOf ? `version dated ${prettyDate(v.asOf)}` : "newer version"} again`
+          : v.asOf
+            ? v.asOf > v.firstSeen
+              ? `new version published, effective ${prettyDate(v.asOf)}${neverCounted(versions, index, mistakes) ? " (replaced before that day, so it never took effect)" : ""}`
+              : `new version published, dated ${prettyDate(v.asOf)}`
+            : "new version published, no date stated";
+      // The first version we recorded ourselves after versions from the Internet Archive: we only know it was
+      // published between the last saved copy and the day we first saw it.
+      const afterArchive = before.archived
+        ? `<p>The version before it comes from a copy of Microsoft's page saved on ${prettyDate(before.firstSeen)}, and we first saw this one on ${prettyDate(v.firstSeen)}, so Microsoft published it at some point between the two.</p>`
+        : "";
+      const comparedWith =
+        afterMistake && !again
+          ? `<p>Compared with the version ${versionLabel(before)}, not with the older one that Microsoft's page showed in between.</p>`
+          : "";
       entries.push({
         day: v.firstSeen,
         order: v.n * 10,
-        summary: `<strong>${prettyDate(v.firstSeen)}</strong>: ${when}.${d.summary ? ` ${esc(d.summary)}` : ""}`,
-        body: `${earlier ? "<p>Microsoft's page now shows a version whose date is earlier than the one we had recorded. We treat the page as the source of truth, so the version on it is the current one.</p>" : ""}${detail(d)}`,
+        summary: `<strong>${prettyDate(v.firstSeen)}</strong>: ${when}.${d.summary && !back ? ` ${esc(d.summary)}` : ""}`,
+        body: `${afterArchive}${back ? `<p>${back.text}</p>` : ""}${comparedWith}${detail(d)}`,
       });
     }
     (v.corrections ?? []).forEach((c, i) => {
@@ -568,7 +670,10 @@ function historyEntries(history) {
 
 function historyTab(history) {
   const first = history.versions[0];
-  const intro = `<p>Every recorded change to this study guide, newest first. We started recording on ${prettyDate(first.firstSeen)}; earlier history is not available yet.</p>`;
+  const ownFirst = history.versions.find((v) => !v.archived) ?? first;
+  const intro = first.archived
+    ? `<p>Every recorded change to this study guide, newest first. We started recording on ${prettyDate(ownFirst.firstSeen)}. The versions before that come from copies of Microsoft's page that the Internet Archive saved, dated by the day a copy was saved; earlier history is not available.</p>`
+    : `<p>Every recorded change to this study guide, newest first. We started recording on ${prettyDate(first.firstSeen)}; earlier history is not available yet.</p>`;
   const entries = historyEntries(history);
   const list = entries
     .map(
@@ -590,32 +695,57 @@ const versionLabel = (v) =>
 
 function changesTab(history, st) {
   const first = history.versions[0];
+  // an older guide that Microsoft's page showed for a while is named, so nobody wonders where it went
+  const mistakes = detourSentence(st.mistakes);
   if (!st.pair) {
     const announced =
       st.upcoming && !st.current
         ? `<p>A new version is dated ${prettyDate(st.upcoming.asOf)}, and we have not recorded the version before it. It is on the <strong>Upcoming</strong> tab.</p>`
         : "";
     return {
-      note: `<p><strong>No changes recorded.</strong> We have recorded this study guide since ${prettyDate(first.firstSeen)} and its skills measured have not changed since. If they do, the change will appear here first.</p>`,
+      note: `<p><strong>No changes recorded.</strong> We have recorded this study guide since ${prettyDate(first.firstSeen)} and its skills measured have not changed since. If they do, the change will appear here first.${mistakes ? ` ${mistakes}` : ""}</p>`,
       html: `${announced}<p>The <strong>Current</strong> tab shows the guide as it is today, and <strong>History</strong> will list every change we record.</p>`,
       headings: [],
     };
   }
   const { pair, change } = st;
   const { effective } = change;
+  // an announced version that Microsoft replaced before its day came: nobody was ever tested on it
+  const announced = announcedSentence(st.announced, pair.to);
+  const sentence = (text) => (text ? ` ${text}` : "");
+  const also = `${sentence(announced)}${sentence(mistakes)}`;
   let note;
   if (pair.to === st.upcoming) {
-    note = `<p><strong>A new version takes effect on ${prettyDate(effective.date)}.</strong> Until then the version ${versionLabel(st.current ?? pair.from)} is the one you are tested on. The changes below are from that version to the new one.</p>`;
+    const until = versionLabel(st.current ?? pair.from);
+    const noDay = isMonth(effective.date)
+      ? " Microsoft names the month, not the day."
+      : "";
+    note =
+      change.kind === "none"
+        ? `<p><strong>A new version takes effect ${onDate(effective.date)}, but its skills stay the same.</strong>${noDay}${sentence(announced)} They are worded exactly as in the version ${until}, the one you are tested on until then.${sentence(mistakes)}</p>`
+        : `<p><strong>A new version takes effect ${onDate(effective.date)}.</strong>${noDay}${sentence(announced)} Until then the version ${until} is the one you are tested on. The changes below are from that version to the new one.${sentence(mistakes)}</p>`;
   } else if (pair.fromSource === "onPage") {
     note = effective
-      ? `<p><strong>Microsoft's page itself lists the version before this one.</strong> The change took effect on ${prettyDate(effective.date)}, which is before we started recording. The differences are below for reference.</p>`
+      ? `<p><strong>Microsoft's page itself lists the version before this one.</strong> The change took effect ${onDate(effective.date)}, which is before we started recording. The differences are below for reference.</p>`
       : "<p><strong>Microsoft's page itself lists the version before this one</strong>, but states no date for the change. The differences are below for reference.</p>";
+  } else if (
+    effective.basis === "seen" &&
+    (pair.from.archived || pair.to.archived)
+  ) {
+    note = pair.to.archived
+      ? `<p><strong>A copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.to.firstSeen)} shows the new version.</strong> Microsoft states no effective date for it, and the copy before it was saved on ${prettyDate(pair.from.firstSeen)}.</p>`
+      : `<p><strong>The study guide changed between ${prettyDate(pair.from.firstSeen)} and ${prettyDate(pair.to.firstSeen)}.</strong> The older version comes from a copy of Microsoft's page that the Internet Archive saved on ${prettyDate(pair.from.firstSeen)}, and we first saw the new one on ${prettyDate(pair.to.firstSeen)}.${pair.to.asOf ? "" : " Microsoft states no effective date for the new version."}</p>`;
+  } else if (change.regressed) {
+    const back = stepBackText(history.code, st.versions, pair.to, pair.from);
+    note = `<p><strong>On ${prettyDate(pair.to.firstSeen)} Microsoft's page went back to ${back.title}.</strong> ${back.text}${also} The differences between the two are below.</p>`;
   } else if (effective.basis === "seen") {
-    note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}${change.regressed ? ` Microsoft's page now shows a version dated ${prettyDate(pair.to.asOf)}, earlier than the ${prettyDate(pair.from.asOf)} version it replaced. We treat the page as the source of truth, so the new version is the current one.` : ""}</p>`;
+    note = `<p><strong>We saw the study guide change on ${prettyDate(effective.date)}.</strong>${also}${pair.to.asOf ? "" : " Microsoft states no effective date for the new version, and it is already on Microsoft's page."}</p>`;
   } else {
-    note = `<p><strong>The new version took effect on ${prettyDate(effective.date)}.</strong></p>`;
+    note = `<p><strong>The new version took effect ${onDate(effective.date)}.</strong>${also}</p>`;
   }
-  if (change.kind === "none" && pair.to !== st.upcoming)
+  if (change.kind === "none" && st.announced?.change === "withdrawn")
+    note = `<p><strong>${announced}</strong> We saw it on ${prettyDate(pair.to.firstSeen)}. The skills measured are the same as before the announcement.</p>`;
+  else if (change.kind === "none" && pair.to !== st.upcoming)
     note = `<p><strong>The guide's date changed${pair.from.asOf ? ` from ${prettyDate(pair.from.asOf)}` : ""}${pair.to.asOf ? ` to ${prettyDate(pair.to.asOf)}` : ""}, but its skills did not.</strong> We saw it on ${prettyDate(pair.to.firstSeen)}.</p>`;
   const body = changeBody(change.diff, change.kind, {
     upcomingOn: pair.to === st.upcoming ? pair.to.asOf : null,
@@ -1069,7 +1199,7 @@ export function buildChangePage(
 
   if (st.current) {
     const until = st.upcoming
-      ? `Applies to exams taken until ${prettyDate(dayBefore(st.upcoming.asOf))}.`
+      ? `Applies to exams taken ${untilDate(st.upcoming.asOf)}.`
       : st.current.asOf
         ? `Microsoft's page labels this version "as of ${prettyDate(st.current.asOf)}".`
         : `The version we first saw on ${prettyDate(st.current.firstSeen)}. Microsoft states no effective date for it.`;
@@ -1081,13 +1211,16 @@ export function buildChangePage(
   if (st.upcoming)
     tabs.push({
       label: "Upcoming",
-      html: `<p>Applies to exams taken from ${prettyDate(st.upcoming.asOf)}. First seen on ${prettyDate(st.upcoming.firstSeen)}. This is the version on Microsoft's page today.</p>${plainDoc(st.upcoming.lines)}`,
+      html: `<p>Applies to exams taken from ${prettyDate(st.upcoming.asOf)}. First seen on ${prettyDate(st.upcoming.firstSeen)}.${st.upcoming === st.versions.at(-1) ? " This is the version on Microsoft's page today." : ""}</p>${plainDoc(st.upcoming.lines)}`,
     });
   if (st.previous) {
+    const next = st.current ?? st.upcoming;
     const intro =
       st.previousSource === "onPage"
         ? `The version Microsoft's page lists as "prior to ${st.previous.asOf ? prettyDate(st.previous.asOf) : "the current version"}".`
-        : `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}First recorded on ${prettyDate(st.previous.firstSeen)}; replaced on ${prettyDate((st.current ?? st.upcoming).firstSeen)}.`;
+        : st.previous.archived
+          ? `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}From a <a href="${esc(st.previous.archived)}" target="_blank" rel="noopener">copy of Microsoft's page</a> that the Internet Archive saved on ${prettyDate(st.previous.firstSeen)}; ${next.archived ? "a copy saved" : "we first saw the next version"} on ${prettyDate(next.firstSeen)}${next.archived ? " shows the next version" : ""}.`
+          : `${st.previous.asOf ? `Dated ${prettyDate(st.previous.asOf)}. ` : ""}First recorded on ${prettyDate(st.previous.firstSeen)}; ${st.mistakes.length ? `we first saw the next version on ${prettyDate(next.firstSeen)}` : `replaced on ${prettyDate(next.firstSeen)}`}.`;
     tabs.push({
       label: "Previous",
       html: `<p>${intro}</p>${plainDoc(st.previous.lines)}`,

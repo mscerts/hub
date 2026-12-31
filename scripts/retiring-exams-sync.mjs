@@ -41,8 +41,8 @@ const OUTPUT_FILE =
   process.env.OUTPUT_FILE ??
   join(root, "src", "data_files", "retiring-exams.json");
 const DOCS_DIR = join(root, "src", "content", "docs");
-// Retired exams are archived out of the live docs tree (see AGENTS.md, "Docs
-// Rendering"), so the page lookup falls back to the sibling archive collection.
+// Retired exams are archived out of the live docs tree ("Docs Rendering"
+// in docs/site.md), so the page lookup falls back to the sibling archive collection.
 const ARCHIVE_DIR = join(dirname(DOCS_DIR), "archive");
 
 // The two badges of a retirement: RETIRING until the date has passed, RETIRED

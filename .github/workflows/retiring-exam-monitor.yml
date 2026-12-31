@@ -2,7 +2,7 @@ name: Retiring Exam Monitor
 
 on:
   schedule:
-    - cron: "0 5 * * *" # Daily 05:00 UTC
+    - cron: "12 */4 * * *" # Every 4 hours
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -39,7 +39,7 @@ jobs:
       # committed below: the findings (one running issue, a comment for every
       # later report, closed when Learn and the hub agree), the notification on the
       # retirement day and its follow-up after the date, and ONE issue per kind of failure (a Learn page unreadable for 3 days, the
-      # check itself failing) that gets a comment per further failed day instead of
+      # check itself failing) that gets at most one comment a day instead of
       # a new issue per run id. The script writes the trackers only after the
       # issues succeeded, so when an issue step fails this step fails, the commit
       # below is skipped (it has no status-check function in its condition), main

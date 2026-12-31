@@ -1,29 +1,34 @@
 #!/usr/bin/env node
 /**
- * Weekly sync of the Microsoft Applied Skills cache.
+ * Daily sync of the Microsoft Applied Skills cache.
  *
  * Usage:
  *   node scripts/applied-skills-sync.mjs
  *
  * Fetches the Applied Skills listing from Microsoft Learn, cross-references
- * it against the lab pages in this repo, and writes
+ * it against the pages in this repo that link a skill, and writes
  * src/data_files/applied-skills-cache.json grouped into three categories:
- *   - active   — listed on Microsoft Learn AND linked from a lab page.
- *   - new      — listed on Microsoft Learn but not linked from any lab page
- *                yet; needs to be added to the matching lab page(s).
- *   - retiring — no longer listed on Microsoft Learn but still linked from a
- *                lab page; needs to be removed from the matching lab page(s).
+ *   - active   — on Microsoft Learn AND linked from a lab page.
+ *   - new      — on Microsoft Learn but not linked from any lab page yet;
+ *                needs to be added to the matching lab page(s).
+ *   - retiring — retired, or its page on Microsoft Learn is gone, but still linked
+ *                from a page; needs to be removed from the page(s).
+ * The skill's own page decides whether it is retired or gone (lib/page-gone.mjs).
+ * The listing only names the skills there are: one that it leaves out while its
+ * page works stays where it is.
+ * `labPages` are the lab pages that link the skill, and the optional `otherPages`
+ * the other live pages that do (some exam pages link one).
  * Entries carry an optional `retirementDate` (YYYY-MM-DD) when the Learn page
  * exposes one — a future date is an announced retirement, a past date means the
- * assessment is already retired.
+ * assessment is already retired. An announced date is reported when it appears,
+ * moves or goes away, so that the pages that link the skill can say it.
  *
  * Promotion/drop rules applied each run:
  *   - "new" is promoted to "active" once a lab page links to it.
- *   - "active" or "new" becomes "retiring" once it disappears from the
- *     listing.
- *   - "retiring" becomes "active" again if it re-appears in the listing.
- *   - "retiring" is dropped from the cache once no lab page links to it
- *     anymore (nothing left to process).
+ *   - "active" or "new" becomes "retiring" once its page says so or is gone.
+ *   - "retiring" becomes "active" again if its page works again.
+ *   - "retiring" is dropped from the cache once no page links to it anymore
+ *     (nothing left to process).
  *
  * Env overrides (defaults shown):
  *   LISTING_URL           Applied Skills credential-browse API endpoint
@@ -44,6 +49,9 @@ import { isAbsolute, join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { writeOutput } from "./lib/actions.mjs";
+import { formatLongDate } from "./lib/beta-note.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
+import { pageState } from "./lib/page-gone.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -75,7 +83,6 @@ const FETCH_DELAY_MS = Number(process.env.FETCH_DELAY_MS ?? 500);
 
 const PAGE_BASE = "https://learn.microsoft.com/credentials/applied-skills/";
 const TRACKING = "?WT.mc_id=studentamb_165290";
-const LABS_DIR = join(root, "src", "content", "docs", "labs");
 const DOCS_DIR = join(root, "src", "content", "docs");
 const USER_AGENT =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
@@ -122,6 +129,7 @@ async function fetchText(url, { attempts = 3, retryOn404 = false } = {}) {
         return {
           ok: true,
           status: response.status,
+          url: response.url,
           text: await response.text(),
         };
       }
@@ -145,22 +153,6 @@ async function fetchText(url, { attempts = 3, retryOn404 = false } = {}) {
   }
 
   return { ok: false, status: lastStatus, error: lastError };
-}
-
-function decodeEntities(str) {
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-      String.fromCharCode(parseInt(code, 16)),
-    )
-    .replace(/&amp;/g, "&");
 }
 
 function stripTags(html) {
@@ -257,6 +249,14 @@ async function fetchListing() {
     results.push(...page.results);
   } while (results.length < count && pagesFetched < 20);
 
+  if (!(results.length >= count)) {
+    fail(
+      `The Applied Skills listing is incomplete: ${results.length} of ${count} skills arrived. ` +
+        "The cache was not modified.",
+    );
+    return null;
+  }
+
   const map = new Map();
   for (const result of results) {
     if (result.hidden === true) continue;
@@ -352,9 +352,9 @@ function walk(dir) {
   return out;
 }
 
-function scanLabPages() {
+function scanPages() {
   const bySlug = new Map();
-  const files = existsSync(LABS_DIR) ? walk(LABS_DIR) : [];
+  const files = existsSync(DOCS_DIR) ? walk(DOCS_DIR) : [];
 
   for (const file of files) {
     const raw = normalize(readFileSync(file, "utf8"));
@@ -364,27 +364,32 @@ function scanLabPages() {
     const pageId = relative(DOCS_DIR, file)
       .replace(/\\/g, "/")
       .replace(/\.mdx?$/, "");
+    const kind = pageId.startsWith("labs/") ? "labPages" : "otherPages";
 
     // `/applied-skills/resources/study-guides/...` is a study-guide path, not a skill slug.
     for (const match of content.matchAll(
       /credentials\/applied-skills\/(?!resources\b)([a-z0-9][a-z0-9-]*)/gi,
     )) {
       const slug = match[1].toLowerCase();
-      if (!bySlug.has(slug)) bySlug.set(slug, new Set());
-      bySlug.get(slug).add(pageId);
+      if (!bySlug.has(slug)) {
+        bySlug.set(slug, { labPages: new Set(), otherPages: new Set() });
+      }
+      bySlug.get(slug)[kind].add(pageId);
     }
   }
 
+  const sorted = (pages) =>
+    [...pages].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   const result = new Map();
-  for (const [slug, pages] of bySlug) {
-    result.set(
-      slug,
-      [...pages].sort((a, b) => a.localeCompare(b, "en", { numeric: true })),
-    );
+  for (const [slug, { labPages, otherPages }] of bySlug) {
+    result.set(slug, {
+      labPages: sorted(labPages),
+      otherPages: sorted(otherPages),
+    });
   }
 
   console.log(
-    `Scanned ${files.length} lab pages; ${result.size} distinct Applied Skills linked.`,
+    `Scanned ${files.length} pages; ${result.size} distinct Applied Skills linked.`,
   );
   return result;
 }
@@ -411,13 +416,11 @@ function parseSkillPage(html) {
   const retirementDate = dateMatch ? dateMatch[1] : null;
   const retired =
     /<div class="WARNING">[\s\S]*?has been retired/i.test(html) ||
-    (retirementDate !== null && Date.parse(retirementDate) <= Date.now());
+    // like an exam, a skill can still be taken on its retirement day
+    (retirementDate !== null &&
+      retirementDate < new Date().toISOString().slice(0, 10));
 
   return { name, products, retired, retirementDate };
-}
-
-function isLive(slug, listing, details) {
-  return listing.has(slug) && details.get(slug)?.retired !== true;
 }
 
 async function fetchSkillDetails(universe, listing, baseline) {
@@ -431,33 +434,36 @@ async function fetchSkillDetails(universe, listing, baseline) {
     const slug = slugs[i];
     if (i > 0) await sleep(FETCH_DELAY_MS);
 
-    const response = await fetchText(`${PAGE_BASE}${slug}/`);
+    const address = `${PAGE_BASE}${slug}/`;
+    const response = await fetchText(address);
     const listed = listing.get(slug);
     const prev = baseline.get(slug);
-    const parsed = response.ok ? parseSkillPage(response.text) : null;
+    const state = pageState(response, address);
+    const parsed = state === "there" ? parseSkillPage(response.text) : null;
 
-    if (response.ok && parsed?.name) {
+    if (parsed?.name) {
+      if (!listed && !parsed.retired) {
+        console.log(`"${parsed.name}" is not listed, but its page works.`);
+      }
       details.set(slug, parsed);
       continue;
     }
 
-    if (response.status !== 404) pageFailures++;
-
-    const fallbackName = listed ? listed.title : prev ? prev.entry.name : slug;
-    const fallbackProducts = prev
-      ? prev.entry.products
-      : listed
-        ? listed.displayProducts
-        : [];
-    console.error(
-      `WARNING: could not read Applied Skills page for "${slug}" (status ${
-        response.status ?? "network error"
-      }); using fallback data.`,
-    );
+    const gone = state === "gone";
+    if (!gone) {
+      pageFailures++;
+      console.error(
+        `WARNING: could not read Applied Skills page for "${slug}" (status ${
+          response.status ?? "network error"
+        }); it stays as it was.`,
+      );
+      // only a page of ours names it: nothing to go by before its page can be read
+      if (!listed && !prev) continue;
+    }
     details.set(slug, {
-      name: fallbackName,
-      products: fallbackProducts,
-      retired: false,
+      name: listed ? listed.title : prev ? prev.entry.name : slug,
+      products: prev ? prev.entry.products : (listed?.displayProducts ?? []),
+      retired: gone || prev?.category === "retiring",
       retirementDate: prev?.entry.retirementDate ?? null,
     });
   }
@@ -481,37 +487,43 @@ async function fetchSkillDetails(universe, listing, baseline) {
 // ---------------------------------------------------------------------------
 // Step 5: Categorize
 // ---------------------------------------------------------------------------
-function categorize(universe, listing, baseline, labScan, details) {
+function categorize(baseline, pageScan, details) {
   const active = [];
   const newArr = [];
   const retiring = [];
   const newlyNew = [];
   const newlyRetiring = [];
+  const newlyDated = [];
 
-  const slugs = [...universe].sort((a, b) =>
-    a.localeCompare(b, "en", { numeric: true }),
-  );
-
-  for (const slug of slugs) {
-    const detail = details.get(slug);
+  for (const [slug, detail] of details) {
     const prev = baseline.get(slug)?.category;
-    const labPages = labScan.get(slug) ?? [];
+    const { labPages, otherPages } = pageScan.get(slug) ?? {
+      labPages: [],
+      otherPages: [],
+    };
+    const linked = labPages.length + otherPages.length > 0;
     const entry = {
       name: detail.name,
       url: skillUrl(slug),
       products: detail.products,
       labPages,
+      ...(otherPages.length > 0 ? { otherPages } : {}),
       ...(detail.retirementDate
         ? { retirementDate: detail.retirementDate }
         : {}),
     };
 
-    if (isLive(slug, listing, details)) {
+    if (!detail.retired) {
+      const dateBefore = baseline.get(slug)?.entry.retirementDate ?? null;
+      if (linked && detail.retirementDate !== dateBefore) {
+        newlyDated.push({ ...entry, dateBefore });
+      }
+
       if (prev === "active") {
         active.push(entry);
       } else if (prev === "retiring") {
         console.log(
-          `"${entry.name}" re-appeared in the listing; moved from retiring back to active.`,
+          `"${entry.name}" works again; moved from retiring back to active.`,
         );
         active.push(entry);
       } else if (prev === "new") {
@@ -532,15 +544,15 @@ function categorize(universe, listing, baseline, labScan, details) {
       continue;
     }
 
-    if (prev === undefined && labPages.length === 0) continue;
+    if (prev === undefined && !linked) continue;
 
     const isNewlyRetiring =
       prev === undefined || prev === "active" || prev === "new";
     if (isNewlyRetiring) newlyRetiring.push(entry);
 
-    if (labPages.length === 0) {
+    if (!linked) {
       console.log(
-        `Dropped "${entry.name}" from the cache (no longer listed, no lab-page references left).`,
+        `Dropped "${entry.name}" from the cache (retired, no page links it any more).`,
       );
       continue;
     }
@@ -548,15 +560,26 @@ function categorize(universe, listing, baseline, labScan, details) {
     retiring.push(entry);
   }
 
-  return { active, new: newArr, retiring, newlyNew, newlyRetiring };
+  return {
+    active,
+    new: newArr,
+    retiring,
+    newlyNew,
+    newlyRetiring,
+    newlyDated,
+  };
 }
 
 // ---------------------------------------------------------------------------
 // Step 6: Write cache + outputs
 // ---------------------------------------------------------------------------
+const pagesOf = ({ labPages, otherPages = [] }) =>
+  [...labPages, ...otherPages].join(", ") || "—";
+
 function buildReport({
   newlyNew,
   newlyRetiring,
+  newlyDated,
   listedCount,
   active,
   newArr,
@@ -579,18 +602,59 @@ function buildReport({
     );
   }
 
-  if (newlyRetiring.length > 0) {
-    const rows = sortByName(newlyRetiring)
+  const dated = sortByName(newlyDated.filter((entry) => entry.retirementDate));
+  if (dated.length > 0) {
+    const rows = dated
       .map(
         (entry) =>
-          `| ${entry.name} | ${entry.retirementDate ?? "—"} | ${entry.labPages.join(", ") || "—"} | ` +
+          `| ${entry.name} | ${formatLongDate(entry.retirementDate)}` +
+          `${entry.dateBefore ? ` (was ${formatLongDate(entry.dateBefore)})` : ""} | ` +
+          `${pagesOf(entry)} | [Link](${entry.url}) |`,
+      )
+      .join("\n");
+    sections.push(
+      `### Applied Skills that will retire (${dated.length}) — say it on the pages\n` +
+        "| Applied Skill | Retires on | Pages | URL |\n" +
+        "|---------------|------------|-------|-----|\n" +
+        `${rows}\n\n` +
+        "Put the day into the skill's card on each page, for example " +
+        `\`description="Retires on ${formatLongDate(dated[0].retirementDate)}."\` (in front of the ` +
+        "description that a card already has). The card stays until then: this monitor reports " +
+        "the skill again once it is retired.",
+    );
+  }
+
+  const undated = sortByName(
+    newlyDated.filter((entry) => !entry.retirementDate),
+  );
+  if (undated.length > 0) {
+    const rows = undated
+      .map(
+        (entry) =>
+          `| ${entry.name} | ${formatLongDate(entry.dateBefore)} | ${pagesOf(entry)} | ` +
           `[Link](${entry.url}) |`,
       )
       .join("\n");
     sections.push(
-      `### Retired Applied Skills (${newlyRetiring.length}) — remove from lab pages\n` +
-        "| Applied Skill | Retired on | Lab pages | URL |\n" +
-        "|---------------|------------|-----------|-----|\n" +
+      `### Retirement date withdrawn (${undated.length}) — take the date off the pages\n` +
+        "| Applied Skill | Date until now | Pages | URL |\n" +
+        "|---------------|----------------|-------|-----|\n" +
+        rows,
+    );
+  }
+
+  if (newlyRetiring.length > 0) {
+    const rows = sortByName(newlyRetiring)
+      .map(
+        (entry) =>
+          `| ${entry.name} | ${entry.retirementDate ?? "—"} | ${pagesOf(entry)} | ` +
+          `[Link](${entry.url}) |`,
+      )
+      .join("\n");
+    sections.push(
+      `### Retired Applied Skills (${newlyRetiring.length}) — remove from the pages\n` +
+        "| Applied Skill | Retired on | Pages | URL |\n" +
+        "|---------------|------------|-------|-----|\n" +
         rows,
     );
   }
@@ -623,13 +687,13 @@ async function main() {
   const rawBaseline = loadBaseline();
   const baseline = indexBaseline(rawBaseline);
 
-  console.log("Scanning lab pages...");
-  const labScan = scanLabPages();
+  console.log("Scanning the pages...");
+  const pageScan = scanPages();
 
   const universe = new Set([
     ...listing.keys(),
     ...baseline.keys(),
-    ...labScan.keys(),
+    ...pageScan.keys(),
   ]);
   console.log(`Universe: ${universe.size} distinct Applied Skills slugs.`);
 
@@ -642,16 +706,17 @@ async function main() {
     retiring,
     newlyNew,
     newlyRetiring,
-  } = categorize(universe, listing, baseline, labScan, details);
+    newlyDated,
+  } = categorize(baseline, pageScan, details);
 
   const baselineKnownCount = baseline.size;
   if (baselineKnownCount >= 1) {
     const pct = (newlyRetiring.length * 100) / baselineKnownCount;
     if (pct > MAX_RETIRED_PCT) {
       fail(
-        `${newlyRetiring.length} of ${baselineKnownCount} previously known Applied Skills disappeared ` +
-          `from the listing at once (${pct.toFixed(1)}%), exceeding MAX_RETIRED_PCT — the listing API ` +
-          "probably changed; the cache was not modified.",
+        `${newlyRetiring.length} of ${baselineKnownCount} previously known Applied Skills are retired or ` +
+          `gone at once (${pct.toFixed(1)}%), exceeding MAX_RETIRED_PCT — the pages of Learn probably ` +
+          "changed; the cache was not modified.",
       );
       return;
     }
@@ -681,7 +746,8 @@ async function main() {
     writeFileSync(BASELINE_FILE, JSON.stringify(next, null, 2) + "\n", "utf8");
   }
 
-  const changesFound = newlyNew.length > 0 || newlyRetiring.length > 0;
+  const changesFound =
+    newlyNew.length > 0 || newlyRetiring.length > 0 || newlyDated.length > 0;
 
   if (changesFound) {
     writeFileSync(
@@ -689,6 +755,7 @@ async function main() {
       buildReport({
         newlyNew,
         newlyRetiring,
+        newlyDated,
         listedCount: listing.size,
         active,
         newArr,
@@ -712,6 +779,9 @@ async function main() {
   );
   console.log(
     `Retired this run: ${newlyRetiring.length > 0 ? newlyRetiring.map((e) => e.name).join(", ") : "—"}`,
+  );
+  console.log(
+    `Retirement date new, moved or withdrawn: ${newlyDated.length > 0 ? newlyDated.map((e) => e.name).join(", ") : "—"}`,
   );
   console.log(changed ? "Cache updated" : "Cache unchanged");
   console.log("=== Done ===");

@@ -2,26 +2,26 @@
 title: MD-102 Study Guide Course
 description: "Follow a structured MD-102 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MD-102 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/md-102?WT.mc_id=studentamb_165290) (October 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MD-102 labs page](/certs/labs/microsoft365/md-102/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official MD-102 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/md-102?WT.mc_id=studentamb_165290) (October 27, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [MD-102 labs page](/certs/labs/microsoft365/md-102/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [MD-102 Study Materials](/certs/microsoft365/md-102/) page.
 :::
 
 ## Audience profile
 
-As an endpoint administrator, you collaborate with architects, Microsoft 365 administrators, security administrators, and other workload administrators to plan and implement a modern workplace strategy that meets the business needs of an organization.
-
-You must have experience with Microsoft Entra ID and Microsoft 365 technologies, including Intune, as well as strong skills and experience in deploying, configuring, and maintaining Windows client and non-Windows devices. You should also have an understanding of Microsoft Security Copilot, Intune agents, and Microsoft Defender XDR.
-
-### As a candidate for this exam, you have subject matter expertise managing devices and client applications in a Microsoft 365 tenant by using Microsoft Intune and agentic tools and workflows. You're responsible for
+As a candidate for this exam, you have subject matter expertise managing devices and client applications in a Microsoft 365 tenant by using Microsoft Intune and agentic tools and workflows. You're responsible for:
 
 - Implementing solutions for efficient deployment and management of endpoints on various platforms and device types
 - Implementing and managing endpoints at scale by using Microsoft Intune, Microsoft Intune Suite, Windows Autopilot, Microsoft Defender for Endpoint, Microsoft Entra ID, PowerShell, Microsoft Graph, and Windows 365
 - Implementing identity, security, access, policies, updates, and apps for endpoints
 - Optimizing endpoint operations through automation, monitoring, and reporting
+
+As an endpoint administrator, you collaborate with architects, Microsoft 365 administrators, security administrators, and other workload administrators to plan and implement a modern workplace strategy that meets the business needs of an organization.
+
+You must have experience with Microsoft Entra ID and Microsoft 365 technologies, including Intune, as well as strong skills and experience in deploying, configuring, and maintaining Windows client and non-Windows devices. You should also have an understanding of Microsoft Security Copilot, Intune agents, and Microsoft Defender XDR.
 
 ## Prepare infrastructure for devices (20–25%)
 
@@ -34,16 +34,17 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Understand Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/understand-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/introduction-to-entra-id-2026?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand endpoint management strategies and Microsoft Intune" href="https://learn.microsoft.com/training/modules/understand-intune-strategies?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe identity concepts" href="https://learn.microsoft.com/training/modules/describe-identity-principles-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the function and identity types of Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-basic-services-identity-types?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore identity in Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/explore-identity-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/understand-azure-active-directory?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Microsoft Entra ID" href="https://learn.microsoft.com/training/modules/introduction-to-entra-id-2026?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="What is device identity in Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/devices/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understanding Primary Refresh Token (PRT) in Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/devices/concept-primary-refresh-token?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -83,7 +84,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Microsoft Entra hybrid join using Microsoft Entra Kerberos (preview)" href="https://learn.microsoft.com/entra/identity/devices/how-to-hybrid-join-using-microsoft-entra-kerberos?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Targeted deployments of Microsoft Entra hybrid join" href="https://learn.microsoft.com/entra/identity/devices/hybrid-join-control?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Troubleshoot Microsoft Entra hybrid joined devices" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-hybrid-join-windows-current?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot legacy Microsoft Entra hybrid joined devices" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-hybrid-join-windows-legacy?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Troubleshoot primary refresh token issues on Windows devices" href="https://learn.microsoft.com/entra/identity/devices/troubleshoot-primary-refresh-token?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Domain join profile settings for Windows devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-domain-join-windows?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -129,10 +129,10 @@ The Microsoft Learn module "Configure Microsoft Entra ID for device and policy m
       <LinkCard title="How to manage groups" href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-groups?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create or Edit a Dynamic Membership Group and Get Its Processing Status" href="https://learn.microsoft.com/entra/identity/users/groups-create-rule?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Validate rules for dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-validation?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure dynamic membership groups with the memberOf operator in the Entra Admin Center (preview)" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-member-of?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="PowerShell samples for dynamic membership processing" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership-powershell-samples?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create simpler and faster rules for dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-more-efficient?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Fix problems with dynamic membership groups" href="https://learn.microsoft.com/entra/identity/users/groups-troubleshooting?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use MemberOf Next and Transitive Reports To in dynamic membership groups (preview) - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/users/groups-dynamic-rule-advanced?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -146,7 +146,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="What is Microsoft Intune?" href="https://learn.microsoft.com/intune/fundamentals/what-is-intune?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Android work profile management in Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/android/enterprise-work-profile?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Intune core concepts" href="https://learn.microsoft.com/intune/fundamentals/core-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Device enrollment guide for Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/guide?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Device staging overview" href="https://learn.microsoft.com/intune/device-enrollment/android/device-staging?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand Intune and Microsoft Entra device limit restrictions" href="https://learn.microsoft.com/intune/device-enrollment/limits-intune-entra?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -160,6 +163,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Plan and implement device enrollment using Microsoft Intune" href="https://learn.microsoft.com/training/modules/plan-implement-device-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Troubleshoot device and policy issues using Microsoft Intune" href="https://learn.microsoft.com/training/modules/troubleshoot-intune-devices?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Integrate Azure Virtual Desktop with Microsoft Intune" href="https://learn.microsoft.com/training/modules/integrate-azure-virtual-desktop-intune?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
@@ -171,35 +175,39 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Set up enrollment time grouping - Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/setup-time-grouping?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Set up enrollment notifications in Intune" href="https://learn.microsoft.com/intune/device-enrollment/setup-notifications?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Set up the Enrollment Status Page in the admin center copy" href="https://learn.microsoft.com/intune/device-enrollment/windows/setup-status-page?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot device enrollment in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/troubleshoot-device-enrollment-in-intune?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up Intune enrollment for Android Enterprise dedicated devices" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-dedicated?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to configure Android enterprise devices in Microsoft Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/configure-android-enterprise-devices-intune?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add corporate identifiers to Intune" href="https://learn.microsoft.com/intune/device-enrollment/add-corporate-identifiers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="macOS device enrollment guide for Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/guide-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage macOS ADE devices and tokens in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/manage-devices-tokens-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of Apple Automated Device Enrollment for macOS in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authentication methods for Apple automated device enrollment | Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/ref-automated-authentication-methods?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up account driven Apple User Enrollment" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-account-driven-user?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up an iOS/iPadOS ADE token in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-apple-token?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use direct enrollment for macOS devices" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-direct-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up a macOS ADE token in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-macos-token?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up user enrollment with Company Portal for iOS" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-user-company-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set terms and conditions in Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/create-terms-and-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Bulk enrollment for Windows devices" href="https://learn.microsoft.com/intune/device-enrollment/windows/create-bulk-package?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Apple ADE devices don't start auto-enrollment in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/apple-dep-device-fails-auto-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Apple Automated Device Enrollment (ADE) Intune enrollment error XPC_TYPE_ERROR" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/dep-enrollment-xpc-type-error?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot error 806 or 808 when importing Windows Autopilot CSV files" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/import-windows-autopilot-device-csv-files-errors?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Keychain error -25244 when enrolling macOS devices in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/keychain-error-enrolling-macos-devices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Android Enterprise device enrollment in Microsoft Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/troubleshoot-android-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Connect Intune account to managed Google Play account" href="https://learn.microsoft.com/intune/device-enrollment/android/connect-managed-google-play?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up enrollment for Android Enterprise fully managed devices" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-fully-managed?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up enrollment for macOS devices" href="https://learn.microsoft.com/intune/device-enrollment/apple/methods-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up Apple device management in Intune for corporate-owned userless devices" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up just-in-time registration" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-just-in-time-registration?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View enrollment reports" href="https://learn.microsoft.com/intune/device-enrollment/monitor-reports?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enroll devices using a device enrollment manager account" href="https://learn.microsoft.com/intune/device-enrollment/setup-enrollment-manager?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Can't update enrollment when enrolling devices in the Intune Company Portal" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/cannot-update-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (28)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Troubleshoot device enrollment in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/troubleshoot-device-enrollment-in-intune?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up Intune enrollment for Android Enterprise dedicated devices" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-dedicated?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="How to configure Android enterprise devices in Microsoft Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/configure-android-enterprise-devices-intune?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add corporate identifiers to Intune" href="https://learn.microsoft.com/intune/device-enrollment/add-corporate-identifiers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="macOS device enrollment guide for Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/guide-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage macOS ADE devices and tokens in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/manage-devices-tokens-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Overview of Apple Automated Device Enrollment for macOS in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/overview-automated-enrollment-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authentication methods for Apple automated device enrollment | Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/ref-automated-authentication-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up account driven Apple User Enrollment" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-account-driven-user?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up an iOS/iPadOS ADE token in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-apple-token?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use direct enrollment for macOS devices" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-direct-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up a macOS ADE token in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-macos-token?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up user enrollment with Company Portal for iOS" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-user-company-portal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set terms and conditions in Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/create-terms-and-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Bulk enrollment for Windows devices" href="https://learn.microsoft.com/intune/device-enrollment/windows/create-bulk-package?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Apple ADE devices don't start auto-enrollment in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/apple-dep-device-fails-auto-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Apple Automated Device Enrollment (ADE) Intune enrollment error XPC_TYPE_ERROR" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/dep-enrollment-xpc-type-error?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot error 806 or 808 when importing Windows Autopilot CSV files" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/import-windows-autopilot-device-csv-files-errors?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Keychain error -25244 when enrolling macOS devices in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/keychain-error-enrolling-macos-devices?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Android Enterprise device enrollment in Microsoft Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/troubleshoot-android-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Connect Intune account to managed Google Play account" href="https://learn.microsoft.com/intune/device-enrollment/android/connect-managed-google-play?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up enrollment for Android Enterprise fully managed devices" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-fully-managed?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up enrollment for macOS devices" href="https://learn.microsoft.com/intune/device-enrollment/apple/methods-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up Apple device management in Intune for corporate-owned userless devices" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-corporate-userless?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up just-in-time registration" href="https://learn.microsoft.com/intune/device-enrollment/apple/setup-just-in-time-registration?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View enrollment reports" href="https://learn.microsoft.com/intune/device-enrollment/monitor-reports?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enroll devices using a device enrollment manager account" href="https://learn.microsoft.com/intune/device-enrollment/setup-enrollment-manager?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Can't update enrollment when enrolling devices in the Intune Company Portal" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/cannot-update-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -298,12 +306,23 @@ The Microsoft Learn module "Plan and implement device enrollment using Microsoft
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Plan, implement, and administer Conditional Access" href="https://learn.microsoft.com/training/modules/plan-implement-administer-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand Conditional Access policies using Microsoft Intune" href="https://learn.microsoft.com/training/modules/policy-security-management-using-microsoft-endpoint-manager?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Understand Microsoft's SSO model" href="https://learn.microsoft.com/entra/identity/enterprise-apps/understand-microsoft-sso-model?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is hybrid identity with Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/hybrid/whatis-hybrid-identity?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use Conditional Access with Microsoft Intune compliance policies" href="https://learn.microsoft.com/intune/device-security/conditional-access-integration/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage authentication methods" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Scenarios for using Conditional Access with Microsoft Intune" href="https://learn.microsoft.com/intune/device-security/conditional-access-integration/scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to Use Conditions in Conditional Access Policies" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="How to Configure Grant Controls in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-grant?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Build Conditional Access policies in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Entra Conditional Access: Zero Trust Policy Engine" href="https://learn.microsoft.com/entra/identity/conditional-access/overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Authentication methods policy - Microsoft Entra ID" href="https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -504,17 +523,21 @@ The Microsoft Learn module "Deploy Windows devices using Windows Autopilot" also
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Windows Autopilot Troubleshooting FAQ" href="https://learn.microsoft.com/autopilot/troubleshooting-faq?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of Windows Autopilot" href="https://learn.microsoft.com/autopilot/overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
 #### Create an Enrollment Status Page (ESP)
 
+:::note
+The Microsoft Learn documentation page "Set up the Enrollment Status Page in the admin center copy" also covers this task. It is listed once, under [Configure enrollment settings in Microsoft Intune](#configure-enrollment-settings-in-microsoft-intune) in the skill group Enroll devices to Microsoft Intune.
+:::
+
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Troubleshoot the Enrollment Status Page (ESP)" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Troubleshoot the Enrollment Status Page (ESP) - Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -542,6 +565,7 @@ The Microsoft Learn module "Deploy Windows devices using Windows Autopilot" also
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Configure and manage Windows 365 with Microsoft Intune" href="https://learn.microsoft.com/training/modules/configure-manage-windows-365-intune?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore Azure Virtual Desktop" href="https://learn.microsoft.com/training/modules/explore-azure-virtual-desktop?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -567,11 +591,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Introduction to mixed reality" href="https://learn.microsoft.com/training/modules/intro-to-mixed-reality?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Device enrollment guide for Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/guide?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -608,28 +627,32 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Custom per-app VPN profile for Android DA in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-per-app-vpn-android?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use Zebra Mobility Extensions on Android devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-zebra-mx-android?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create Wi-Fi profile with preshared key in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/create-wifi-preshared-key?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Deploy OEMConfig profiles to Zebra devices using Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/deploy-oemconfig-zebra-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Allow or block apps for Samsung Knox Standard devices" href="https://learn.microsoft.com/intune/device-configuration/templates/manage-apps-samsung-knox?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android DA email settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-email-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android Enterprise email settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-email-settings-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Wi-Fi settings for Android DA devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wifi-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add Wi-Fi settings for Android devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wifi-settings-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android Enterprise security configurations for corporate-owned fully managed profiles" href="https://learn.microsoft.com/intune/device-security/security-configurations/android-fully-managed?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android Enterprise security configurations for personally-owned work profiles" href="https://learn.microsoft.com/intune/device-security/security-configurations/android-personally-owned?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Tips for assigning device password settings to Android Enterprise fully managed devices in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/assign-password-setting-android-fully-managed?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot common issues with email profiles in Microsoft Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-email-profiles-in-microsoft-intune?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android device enrollment guide for Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/android/guide?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enroll Android Enterprise dedicated, fully managed, or corporate-owned work profile devices in Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/android/ref-corporate-methods?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up Android Enterprise work profile for corporate owned devices" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-corporate-work-profile?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enroll personal devices in Intune with Android Enterprise work profile management" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-personal-work-profile?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android device ownership changed from Personal to Corporate" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/device-ownership-changed-to-corporate?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use VPN settings for Android DA devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-vpn-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use VPN settings for Android Enterprise in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-vpn-settings-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android settings catalog in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/ref-android-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Device restriction settings for Android DA in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Device restriction settings for Android in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Password expiration setting for Android devices in Intune doesn't work" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/password-expiration-setting-not-working?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (21)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Deploy OEMConfig profiles to Zebra devices using Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/deploy-oemconfig-zebra-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Allow or block apps for Samsung Knox Standard devices" href="https://learn.microsoft.com/intune/device-configuration/templates/manage-apps-samsung-knox?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android DA email settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-email-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android Enterprise email settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-email-settings-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Wi-Fi settings for Android DA devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wifi-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add Wi-Fi settings for Android devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wifi-settings-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android Enterprise security configurations for corporate-owned fully managed profiles" href="https://learn.microsoft.com/intune/device-security/security-configurations/android-fully-managed?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android Enterprise security configurations for personally-owned work profiles" href="https://learn.microsoft.com/intune/device-security/security-configurations/android-personally-owned?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Tips for assigning device password settings to Android Enterprise fully managed devices in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/assign-password-setting-android-fully-managed?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot common issues with email profiles in Microsoft Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-email-profiles-in-microsoft-intune?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android device enrollment guide for Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/android/guide?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enroll Android Enterprise dedicated, fully managed, or corporate-owned work profile devices in Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-enrollment/android/ref-corporate-methods?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up Android Enterprise work profile for corporate owned devices" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-corporate-work-profile?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enroll personal devices in Intune with Android Enterprise work profile management" href="https://learn.microsoft.com/intune/device-enrollment/android/setup-personal-work-profile?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android device ownership changed from Personal to Corporate" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/device-ownership-changed-to-corporate?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use VPN settings for Android DA devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-vpn-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use VPN settings for Android Enterprise in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-vpn-settings-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android settings catalog in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/ref-android-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Device restriction settings for Android DA in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Device restriction settings for Android in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-android-enterprise?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Password expiration setting for Android devices in Intune doesn't work" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/password-expiration-setting-not-working?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -647,28 +670,32 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Create iOS/iPadOS or macOS device profile with Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-device-features-apple?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure iOS/iPadOS Enterprise SSO app extension with MDMs" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-enterprise-sso-plugin-ios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use custom device settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-custom-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add custom settings to Apple devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-custom-settings-apple?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Restrict devices features using policy in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-device-restrictions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure email settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-email?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set up per-app VPN for iOS/iPadOS devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-per-app-vpn-ios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure 802.1x wired network settings for Apple and Windows devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-wired-networks?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Apple device feature settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-device-features-apple?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Email settings for iOS/iPadOS devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-email-settings-ios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure VPN settings for Apple devices in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-vpn-settings-apple?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Wi-Fi Settings for Apple Devices in Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wifi-settings-apple?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot and review Wi-Fi device configuration profiles in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-wi-fi-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Intune Profile installation failed on iOS/iPadOS device in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/profile-installation-failed?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Single sign-on (SSO) for iOS/iPadOS and macOS" href="https://learn.microsoft.com/intune/device-configuration/enterprise-sso-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add VPN settings to devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-vpn?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="iOS/iPadOS personal device security configurations" href="https://learn.microsoft.com/intune/device-security/security-configurations/ios-ipados-personal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="iOS/iPadOS supervised device security configurations" href="https://learn.microsoft.com/intune/device-security/security-configurations/ios-ipados-supervised?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="iOS device is currently busy error when deploying a profile with Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/2016341112-ios-device-is-currently-busy?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="No password prompt after iOS email profile change in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/no-password-prompt-after-password-change?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot VPN profile issues" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-vpn-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Apple mobile devices and tokens in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/manage-devices-tokens-apple?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (21)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Configure iOS/iPadOS Enterprise SSO app extension with MDMs" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-enterprise-sso-plugin-ios?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use custom device settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-custom-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add custom settings to Apple devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-custom-settings-apple?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Restrict devices features using policy in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-device-restrictions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure email settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-email?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Set up per-app VPN for iOS/iPadOS devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-per-app-vpn-ios?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure 802.1x wired network settings for Apple and Windows devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-wired-networks?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Apple device feature settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-device-features-apple?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Email settings for iOS/iPadOS devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-email-settings-ios?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure VPN settings for Apple devices in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-vpn-settings-apple?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Wi-Fi Settings for Apple Devices in Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wifi-settings-apple?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot and review Wi-Fi device configuration profiles in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-wi-fi-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Intune Profile installation failed on iOS/iPadOS device in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-enrollment/profile-installation-failed?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Single sign-on (SSO) for iOS/iPadOS and macOS" href="https://learn.microsoft.com/intune/device-configuration/enterprise-sso-plugin?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add VPN settings to devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-vpn?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="iOS/iPadOS personal device security configurations" href="https://learn.microsoft.com/intune/device-security/security-configurations/ios-ipados-personal?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="iOS/iPadOS supervised device security configurations" href="https://learn.microsoft.com/intune/device-security/security-configurations/ios-ipados-supervised?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="iOS device is currently busy error when deploying a profile with Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/2016341112-ios-device-is-currently-busy?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="No password prompt after iOS email profile change in Intune" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/no-password-prompt-after-password-change?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot VPN profile issues" href="https://learn.microsoft.com/troubleshoot/mem/intune/device-configuration/troubleshoot-vpn-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Apple mobile devices and tokens in Intune" href="https://learn.microsoft.com/intune/device-enrollment/apple/manage-devices-tokens-apple?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -690,26 +717,30 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Add preference file settings to macOS devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-preference-file-macos?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Apple device restriction settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-device-restrictions-apple?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure device configuration profiles in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/create-device-profile?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use SCEP certificate profiles with Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/scep-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Endpoint protection settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/endpoint-security/configure-endpoint-protection?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add Platform SSO policy to ADE Profile on macOS devices" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-during-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure macOS Enterprise SSO app extension with MDMs" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-enterprise-sso-plugin-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create a Wi-Fi profile for devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-wifi?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure wired network settings for Apple devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wired-network-settings-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Common tasks and features in the settings catalog" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/common-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Deploy Microsoft Edge policy using settings catalog in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Platform SSO for macOS devices" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure Recovery Lock using the settings catalog" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create macOS system and kernel extensions with Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-kernel-extensions-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="macOS extension settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-kernel-extensions-settings-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Encrypt macOS devices with FileVault using Intune" href="https://learn.microsoft.com/intune/device-configuration/endpoint-security/encrypt-filevault-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Platform SSO scenarios for macOS devices" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-scenarios-macos?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="App Settings Configuration for Apple Devices - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/apple-ddm-app-settings?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use imported PFX certificates in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/imported-pfx-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create trusted certificate profiles in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/trusted-root-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure security, email, VPN, and Wi-Fi device configuration profiles" href="https://learn.microsoft.com/intune/fundamentals/deploy-configuration-step-4?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use a PKCS certificate profile to provision devices with certificates in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/pkcs-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (19)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Use SCEP certificate profiles with Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/scep-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Endpoint protection settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/endpoint-security/configure-endpoint-protection?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add Platform SSO policy to ADE Profile on macOS devices" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-during-enrollment?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure macOS Enterprise SSO app extension with MDMs" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-enterprise-sso-plugin-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create a Wi-Fi profile for devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-wifi?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure wired network settings for Apple devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-wired-network-settings-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Common tasks and features in the settings catalog" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/common-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Deploy Microsoft Edge policy using settings catalog in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-edge?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Platform SSO for macOS devices" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure Recovery Lock using the settings catalog" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-recovery-lock-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create macOS system and kernel extensions with Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-kernel-extensions-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="macOS extension settings in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-kernel-extensions-settings-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Encrypt macOS devices with FileVault using Intune" href="https://learn.microsoft.com/intune/device-configuration/endpoint-security/encrypt-filevault-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Platform SSO scenarios for macOS devices" href="https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-scenarios-macos?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="App Settings Configuration for Apple Devices - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/apple-ddm-app-settings?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use imported PFX certificates in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/imported-pfx-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create trusted certificate profiles in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/trusted-root-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure security, email, VPN, and Wi-Fi device configuration profiles" href="https://learn.microsoft.com/intune/fundamentals/deploy-configuration-step-4?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use a PKCS certificate profile to provision devices with certificates in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/certificates/pkcs-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -751,10 +782,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Fundamentals - Microsoft Intune" href="https://learn.microsoft.com/intune/fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Endpoint analytics overview" href="https://learn.microsoft.com/intune/endpoint-analytics?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Learn about using Endpoint Privilege Management with Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/epm/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Intune cloud PKI fundamentals" href="https://learn.microsoft.com/intune/cloud-pki/fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Fundamentals - Microsoft Intune" href="https://learn.microsoft.com/intune/fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Learn about using Microsoft Tunnel with Mobile Application Management" href="https://learn.microsoft.com/intune/device-security/microsoft-tunnel/mam?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -875,7 +906,7 @@ The Microsoft Learn module "Manage Windows updates and lifecycle using Microsoft
 #### Perform bulk remote actions
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Device Actions - Wipe, Lock, Locate, and More - Microsoft Intune" also covers this task. It is listed once, under [Sync, restart, retire, or wipe devices](#sync-restart-retire-or-wipe-devices).
 :::
 
 #### Update Microsoft Defender Antivirus security intelligence
@@ -884,6 +915,12 @@ No Learn module or documentation page covers this task yet.
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Implement endpoint security with Microsoft Defender and Microsoft Intune" href="https://learn.microsoft.com/training/modules/implement-defender-endpoint-intune?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Manage how and where Microsoft Defender Antivirus receives updates" href="https://learn.microsoft.com/defender-endpoint/manage-protection-updates-microsoft-defender-antivirus?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Microsoft Defender Antivirus security intelligence and product updates and support" href="https://learn.microsoft.com/defender-endpoint/microsoft-defender-antivirus-updates?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -952,7 +989,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="What is Microsoft Intune?" href="https://learn.microsoft.com/intune/fundamentals/what-is-intune?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Protect data and devices with Microsoft Intune" href="https://learn.microsoft.com/intune/device-security/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Integrate Microsoft Defender for Endpoint with Intune for Device Compliance" href="https://learn.microsoft.com/intune/device-security/microsoft-defender/overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1088,18 +1124,6 @@ The Microsoft Learn module "Configure device profiles and policy management usin
 
 ### Manage device updates
 
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="What is device identity in Microsoft Entra ID?" href="https://learn.microsoft.com/entra/identity/devices/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
 #### Plan for device updates by using Intune
 
 <Tabs>
@@ -1120,7 +1144,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Configure Windows Driver Update Policies" href="https://learn.microsoft.com/intune/device-updates/windows/configure-driver-update-policy?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure Windows Feature Update Policies" href="https://learn.microsoft.com/intune/device-updates/windows/configure-feature-update-policy?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure Rollout Options for Feature Update Policies" href="https://learn.microsoft.com/intune/device-updates/windows/configure-rollout-options?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Frequently Asked Questions About Windows Driver Update Policies - Microsoft Intune" href="https://learn.microsoft.com/intune/device-updates/windows/driver-updates-faq?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage Windows Driver Updates" href="https://learn.microsoft.com/intune/device-updates/windows/manage-driver-updates?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage Windows Feature Updates" href="https://learn.microsoft.com/intune/device-updates/windows/manage-feature-updates?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create a deployment plan in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-management/deployments/create-deployment-plan?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1242,7 +1265,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Overview of the App Lifecycle for Microsoft Intune" href="https://learn.microsoft.com/intune/app-management/lifecycle?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What Is App Management in Microsoft Intune?" href="https://learn.microsoft.com/intune/app-management/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Deployment plans and deployments overview in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/device-management/deployments/overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Intune core concepts" href="https://learn.microsoft.com/intune/fundamentals/core-concepts?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1403,21 +1425,14 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Device management with Microsoft Intune" href="https://learn.microsoft.com/training/modules/microsoft-intune-2026?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Plan, implement, and administer Conditional Access" href="https://learn.microsoft.com/training/modules/plan-implement-administer-conditional-access?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Understand Conditional Access policies using Microsoft Intune" href="https://learn.microsoft.com/training/modules/policy-security-management-using-microsoft-endpoint-manager?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Zero Trust deployment approach with Microsoft Intune" href="https://learn.microsoft.com/intune/fundamentals/zero-trust-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="App Protection Policies Overview" href="https://learn.microsoft.com/intune/app-management/protection/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="App protection - Microsoft Intune" href="https://learn.microsoft.com/intune/app-management/protection?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Zero Trust deployment approach with Microsoft Intune" href="https://learn.microsoft.com/intune/fundamentals/zero-trust-deployment?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Protection and configuration levels overview in Microsoft Intune" href="https://learn.microsoft.com/intune/fundamentals/protection-configuration-levels?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Scenarios for using Conditional Access with Microsoft Intune" href="https://learn.microsoft.com/intune/device-security/conditional-access-integration/scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to Use Conditions in Conditional Access Policies" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-conditions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="How to Configure Grant Controls in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-grant?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Build Conditional Access policies in Microsoft Entra" href="https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Microsoft Entra Conditional Access: Zero Trust Policy Engine" href="https://learn.microsoft.com/entra/identity/conditional-access/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Data Protection Framework Using App Protection Policies" href="https://learn.microsoft.com/intune/app-management/protection/data-protection-framework?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand App Protection Policy Delivery and Timing" href="https://learn.microsoft.com/intune/app-management/protection/policy-delivery-timing?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1495,19 +1510,23 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
       <LinkCard title="Manage Outlook for iOS and Android With Intune" href="https://learn.microsoft.com/intune/app-management/configuration/configure-outlook?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage Teams for iOS and Android With Intune" href="https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use OEMConfig on Android Enterprise devices in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-oemconfig-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="See device configuration policies with Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/monitor-device-profile?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get App Bundle ID" href="https://learn.microsoft.com/intune/app-management/collect-bundle-ids?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="iOS/iPadOS bundle IDs for built-in apps in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-bundle-ids-ios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add and assign MTD apps to Microsoft Intune" href="https://learn.microsoft.com/intune/device-security/mobile-threat-defense/assign-apps?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage AOSP Referenced Apps in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/app-management/configuration/manage-referenced-apps-aosp?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Set permissions to Managed Home Screen using Android Enterprise OEMConfig" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-managed-home-screen-permissions-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Only one Intune app policy applied to Edge or Managed Browser" href="https://learn.microsoft.com/troubleshoot/mem/intune/app-management/only-one-app-policy-applied-edge-managed-browser?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Assign device profiles in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/assign-device-profile?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Questions with policies and profiles in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/troubleshoot-device-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Android App Protection Policy Settings" href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="iOS/iPadOS App Protection Policy Settings" href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create Mobile Threat Defense (MTD) app protection policy with Intune" href="https://learn.microsoft.com/intune/device-security/mobile-threat-defense/create-app-protection-policy?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (12)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="See device configuration policies with Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/monitor-device-profile?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get App Bundle ID" href="https://learn.microsoft.com/intune/app-management/collect-bundle-ids?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="iOS/iPadOS bundle IDs for built-in apps in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/ref-bundle-ids-ios?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add and assign MTD apps to Microsoft Intune" href="https://learn.microsoft.com/intune/device-security/mobile-threat-defense/assign-apps?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage AOSP Referenced Apps in Microsoft Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/app-management/configuration/manage-referenced-apps-aosp?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Grant Android app permissions by using Android Enterprise OEMConfig - Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/templates/configure-managed-home-screen-permissions-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Only one Intune app policy applied to Edge or Managed Browser" href="https://learn.microsoft.com/troubleshoot/mem/intune/app-management/only-one-app-policy-applied-edge-managed-browser?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Assign device profiles in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/assign-device-profile?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Questions with policies and profiles in Microsoft Intune" href="https://learn.microsoft.com/intune/device-configuration/troubleshoot-device-profiles?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Android App Protection Policy Settings" href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-android?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="iOS/iPadOS App Protection Policy Settings" href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create Mobile Threat Defense (MTD) app protection policy with Intune" href="https://learn.microsoft.com/intune/device-security/mobile-threat-defense/create-app-protection-policy?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1563,6 +1582,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Security Copilot Agents in Intune - Microsoft Intune" href="https://learn.microsoft.com/intune/copilot/agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Application Reliability Report in Endpoint Analytics" href="https://learn.microsoft.com/intune/endpoint-analytics/app-reliability?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Startup Performance Report in Endpoint Analytics" href="https://learn.microsoft.com/intune/endpoint-analytics/startup-performance?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>

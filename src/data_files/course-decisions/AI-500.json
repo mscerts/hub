@@ -564,6 +564,252 @@
       "reason": "Also covers this task; the module is shown once, under \"Design and implement a multi-intervention guardrail strategy covering user inputs, tool calls, tool responses, and outputs\".",
       "by": "maintainer",
       "at": "2026-11-15"
+    },
+    {
+      "task": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-compute-components-for-multi-agent-solutions-that-me",
+      "target": "/azure/architecture/guide/technology-choices/compute-decision-tree",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use this chart and other information to decide which compute service, or hosting model for computing resources, best suits your application.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Choose an Azure Compute Service - Azure Architecture Center"
+    },
+    {
+      "task": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-compute-components-for-multi-agent-solutions-that-me",
+      "target": "/azure/foundry/agents/concepts/hosted-agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "By using this managed platform, you can deploy and operate AI agents securely and at scale.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Hosted agents in Foundry Agent Service - Microsoft Foundry"
+    },
+    {
+      "task": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-developer-tools-and-environment-to-support-the-softw",
+      "target": "/azure/developer/azure-developer-cli/extensions/azure-ai-foundry-extension",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the Microsoft Foundry agent extension, which lets you scaffold, provision, and deploy agents to Microsoft Foundry from your terminal.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Microsoft Foundry agent extension overview"
+    },
+    {
+      "task": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-developer-tools-and-environment-to-support-the-softw",
+      "target": "/azure/foundry/how-to/develop/install-cli-sdk",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up your development environment with Foundry DevPack, language runtimes, and Git.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Prepare your development environment - Microsoft Foundry"
+    },
+    {
+      "task": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/specify-developer-tools-and-environment-to-support-the-softw",
+      "target": "/azure/foundry/how-to/develop/install-foundry-toolkit-visual-studio-code",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Install and verify Microsoft Foundry Toolkit for Visual Studio Code from the Visual Studio Marketplace or the Extensions view.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Install Microsoft Foundry Toolkit for Visual Studio Code"
+    },
+    {
+      "task": "develop-multi-agent-solutions-in-azure/build-and-integrate-tool-ecosystems/implement-tool-result-validation-and-quality-checks",
+      "target": "/azure/foundry/agents/concepts/tool-best-practice",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn tool best practices for Foundry Agent Service: configure tool_choice, secure tool usage, and troubleshoot tool-calling issues.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Tool best practices for Microsoft Foundry Agent Service - Microsoft Foundry"
+    },
+    {
+      "task": "develop-multi-agent-solutions-in-azure/implement-multi-agent-orchestration/implement-advanced-multi-agent-capabilities-by-using-hugging",
+      "target": "/azure/foundry/foundry-models/how-to/hugging-face-models",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to discover and deploy Hugging Face models in Microsoft Foundry with Foundry Managed Compute, including project availability filtering and classic fallback for unavailable models.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Hugging Face models in Microsoft Foundry (preview)"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/design-and-implement-security-for-multi-agent-solutions/implement-shift-left-security-principles-including-the-ai-re",
+      "target": "/azure/foundry/concepts/ai-red-teaming-agent",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article provides conceptual overview of the AI Red Teaming Agent.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "AI Red Teaming Agent"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/design-and-implement-security-for-multi-agent-solutions/implement-shift-left-security-principles-including-the-ai-re",
+      "target": "/security/zero-trust/sfi/secure-agentic-systems",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This pattern shifts from risk identification to risk reduction, focusing on the controls and design decisions that mitigate those risks in practice.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Secure autonomous agentic AI systems"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/@foundations",
+      "target": "/training/modules/introduction-agentic-devops-microsoft-tools-azure",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces agentic DevOps with Microsoft's tools, the base of the releases in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/design-and-implement-guardrails-for-multi-agent-solutions/@foundations",
+      "target": "/azure/foundry/guardrails/guardrails-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of guardrails and controls in Microsoft Foundry, which this group designs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Guardrails and controls overview in Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "architect-multi-agent-solutions/specify-technology-components-to-include-in-a-multi-agent-so/@foundations",
+      "target": "/azure/foundry/agents/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Foundry Agent Service is, one of the components this group chooses from.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Microsoft Foundry Agent Service? - Microsoft Foundry"
+    },
+    {
+      "task": "architect-multi-agent-solutions/design-logical-architecture-for-multi-agent-solutions/match-task-demands-to-model-family-capacities",
+      "target": "/azure/foundry/foundry-models/how-to/model-choice-guide",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Compare GPT-5 and GPT-4.1 to choose the best Azure OpenAI model for your use case, covering reasoning depth, latency, cost, and ideal scenarios for each",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "GPT-5 vs GPT-4.1 - choosing the right model for your use case"
+    },
+    {
+      "task": "architect-multi-agent-solutions/design-logical-architecture-for-multi-agent-solutions/match-task-demands-to-model-family-capacities",
+      "target": "/azure/foundry/how-to/benchmark-model-in-catalog",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Compare model benchmarks across quality, safety, cost, and throughput using the model leaderboard and side-by-side comparison features in Foundry portal.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Compare models using the model leaderboard"
+    },
+    {
+      "task": "develop-multi-agent-solutions-in-azure/design-and-implement-advanced-prompt-engineering-strategies/design-and-implement-context-aware-multi-agent-behaviors",
+      "target": "/agent-framework/concepts/agents/conversations/context-providers",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Context providers run around each invocation to add context before execution and process data after execution.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Context Providers"
+    },
+    {
+      "task": "develop-multi-agent-solutions-in-azure/design-and-implement-advanced-prompt-engineering-strategies/design-and-implement-context-aware-multi-agent-behaviors",
+      "target": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db",
+      "decision": "accept",
+      "class": "core",
+      "reason": "build context-aware agent behaviors based on recalled history",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "architect-multi-agent-solutions/design-logical-architecture-for-multi-agent-solutions/design-short-term-and-long-term-memory-architectures-includi",
+      "target": "/training/modules/aaai-design-multi-agent-memory-azure-cosmos-db",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "evaluate-optimize-and-monitor-multi-agent-solutions/optimize-prompt-and-model-performance-for-multi-agent-soluti/optimize-task-duration-including-parallelism-and-rate-limits",
+      "target": "/agent-framework/workflows/orchestrations/concurrent",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Concurrent orchestration enables multiple agents to work on the same task in parallel.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Agent Framework Workflows Orchestrations - Concurrent"
+    },
+    {
+      "task": "evaluate-optimize-and-monitor-multi-agent-solutions/optimize-prompt-and-model-performance-for-multi-agent-soluti/optimize-task-duration-including-parallelism-and-rate-limits",
+      "target": "/azure/foundry/foundry-models/quotas-limits",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about quotas, rate limits, and best practices for Foundry Models, including per-model token and request limits, client timeouts, and how to request increases.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Microsoft Foundry Models quotas and limits - Microsoft Foundry"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/design-and-implement-guardrails-for-multi-agent-solutions/design-and-implement-a-multi-intervention-guardrail-strategy",
+      "target": "/azure/foundry/guardrails/how-to-create-guardrails",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Select one or many intervention points and one action to configure your control.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "How to configure guardrails and controls in Microsoft Foundry - Microsoft Foundry"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/specify-continuous-integration-and-continuous-deployment-ci",
+      "target": "/azure/foundry/agents/how-to/set-up-ci-cd-cli",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Configure hosted-agent CI/CD with azd, choose Terraform or Bicep infrastructure, and manage remote state, deployment checks, and production version selection.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Set up CI/CD for hosted agents with the Azure Developer CLI - Microsoft Foundry"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/specify-continuous-integration-and-continuous-deployment-ci",
+      "target": "/training/modules/aaai-implement-cicd-multi-agent-systems-github-actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "configure multi-environment agent deployments with infrastructure as code",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "secure-govern-and-deploy-multi-agent-solutions/deploy-multi-agent-solutions-to-azure/choose-a-release-methodology-including-development-test-acce",
+      "target": "/training/modules/aaai-implement-cicd-multi-agent-systems-github-actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

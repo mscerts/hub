@@ -20,6 +20,7 @@ import {
   readHistory,
   recordGuides,
   recordVersion,
+  rereadVersion,
   serializeHistory,
   skillsSections,
   validateHistory,
@@ -36,7 +37,7 @@ const record = (history, lines, today) => recordVersion(history, lines, today);
 const start = (lines, today = "2026-10-01") =>
   record(emptyHistory("DP-700"), lines, today);
 
-test("a heading's date is read as a day, and a heading without one has none", () => {
+test("a heading's date is read as a day or as a month, and a heading without one has none", () => {
   assert.equal(
     asOfOfHeading("## Skills measured as of October 14, 2026"),
     "2026-10-14",
@@ -44,6 +45,11 @@ test("a heading's date is read as a day, and a heading without one has none", ()
   assert.equal(
     asOfOfHeading("## Skills measured as of March 2, 2026"),
     "2026-03-02",
+  );
+  assert.equal(
+    asOfOfHeading("## Skills measured as of July 2026"),
+    "2026-07",
+    "GH-100, GH-200 and GH-500 name only the month",
   );
   assert.equal(asOfOfHeading("## Skills measured"), null);
   // "prior to <date>" is not an "as of" date: a prior section has none of its own.
@@ -64,6 +70,48 @@ test("the first section is the live version and Microsoft's own 'prior to' secti
   assert.match(sections[0].heading, /as of November 16, 2026/);
   assert.match(sections[1].heading, /prior to November 16, 2026/);
   assert.deepEqual(skillsSections(["## Updates", "- x"]), []);
+});
+
+test("a guide whose skills part is named Domains (GH-900) is recorded as its skills measured", () => {
+  const lines = [
+    "## Updates to the exam",
+    "Some text.",
+    "## Domains",
+    "### Audience profile",
+    "Candidates know GitHub.",
+    "### Skills at a glance as of January 2026",
+    "- Understand Git and GitHub basics (25–30%)",
+    "### Understand Git and GitHub basics (25–30%)",
+    "#### Version control fundamentals",
+    "- Describe the purpose and benefits of version control",
+  ];
+  const sections = skillsSections(lines);
+  assert.equal(sections.length, 1);
+  assert.equal(sections[0].heading, "Skills measured");
+  // the updates part is not in the version, and the heading is the usual one
+  assert.deepEqual(sections[0].lines.slice(0, 2), [
+    "## Skills measured",
+    "### Audience profile",
+  ]);
+  const { history, event } = record(
+    emptyHistory("GH-900"),
+    lines,
+    "2026-12-19",
+  );
+  assert.equal(event.kind, "first");
+  // the date is in the "Skills at a glance" heading of this guide
+  assert.equal(history.versions[0].asOf, "2026-01");
+  assert.doesNotThrow(() => validateHistory(history));
+  // the same text again is nothing, other text with the same date is a correction, and another date a new version
+  assert.equal(record(history, lines, "2026-12-20").event, null);
+  const edited = lines.map((l) => l.replace("benefits of", "value of"));
+  assert.equal(record(history, edited, "2026-12-20").event.kind, "corrected");
+  const dated = edited.map((l) => l.replace("January 2026", "March 2027"));
+  const { history: after, event: next } = record(history, dated, "2026-12-20");
+  assert.equal(next.kind, "new");
+  assert.equal(after.versions[1].asOf, "2027-03");
+  // an empty Domains section is not a guide
+  assert.deepEqual(skillsSections(["## Domains"]), []);
 });
 
 test("the first sight of a guide is version 1, seen that day", () => {
@@ -308,6 +356,49 @@ test("recordGuides writes only the exams that changed and ignores unusable recor
       readHistory(dir, "DP-700").versions[1].firstSeen,
       "2026-10-22",
     );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("a guide that is only read differently now has no new version: the newest one takes over its lines", () => {
+  const text = guide({ asOf: "2026-10-01", domains: domains() });
+  const lines = text.slice(0, -1);
+  const { history } = start(text);
+  const before = structuredClone(history);
+  const { history: after, event } = rereadVersion(history, lines);
+  assert.deepEqual(event, { kind: "reread", n: 1 });
+  assert.deepEqual(history, before, "the input is not modified");
+  // Neither a version nor a correction: nothing that a change page would show.
+  assert.equal(after.versions.length, 1);
+  assert.equal(after.versions[0].corrections, undefined);
+  assert.equal(after.versions[0].firstSeen, "2026-10-01");
+  assert.equal(
+    after.versions[0].lines.length,
+    before.versions[0].lines.length - 1,
+  );
+  assert.doesNotThrow(() => validateHistory(after));
+  assert.equal(rereadVersion(after, lines).event, null);
+
+  // In recordGuides only the exams it is asked for, and only those with a history.
+  const dir = mkdtempSync(join(tmpdir(), "reread-"));
+  try {
+    const guides = (of) =>
+      ["DP-700", "DP-600"].map((code) => ({ code, hash: "h", lines: of }));
+    recordGuides({ dir, guides: guides(text), today: "2026-10-01" });
+    const recorded = recordGuides({
+      dir,
+      guides: [...guides(lines), { code: "AZ-900", hash: "h", lines }],
+      today: "2026-10-05",
+      reread: ["DP-700", "AZ-900"],
+    });
+    assert.deepEqual(recorded.map(({ code, kind }) => [code, kind]).sort(), [
+      ["AZ-900", "first"],
+      ["DP-600", "corrected"],
+      ["DP-700", "reread"],
+    ]);
+    assert.equal(readHistory(dir, "DP-700").versions[0].corrections, undefined);
+    assert.equal(readHistory(dir, "DP-600").versions[0].corrections.length, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

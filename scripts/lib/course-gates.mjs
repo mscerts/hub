@@ -14,8 +14,9 @@
  *            maintainer to look at there. What else could be said against a pick (a level, a preview, a weak quote,
  *            another sub-product than the anchor, an old page) is kept in the decision's `warnings`. Hands-on
  *            pages the judge picked are accepted the same way (the builder sends them to the lab page)
- *   reject   remembered before, in an excluded sub-product, not a current Learn page, classic material, a hands-on
- *            page the judge did not pick, or rejected by the judge
+ *   reject   remembered before, in an excluded sub-product, not a current Learn page, a page no course shows
+ *            (classic material, a FAQ page, a page for one country), a hands-on page the judge did not pick, or
+ *            rejected by the judge
  *   queue    everything else (a quote that is not in the evidence, a reject the judge is not sure of), with the
  *            reasons, for the maintainer
  *
@@ -27,10 +28,17 @@
  */
 
 import { docFamily } from "./course-candidates.mjs";
-import { isClassic } from "./course-classic.mjs";
-import { CLASSES, RELATIONS } from "./course-format.mjs";
+import {
+  CLASSES,
+  RELATIONS,
+  coversTask,
+  isLearnKind,
+  kindOfPath,
+} from "./course-format.mjs";
 import { FOUNDATION_CLASS, isFoundationKey } from "./course-foundations.mjs";
 import { handsOnReason } from "./course-handson.mjs";
+import { notShown } from "./course-not-shown.mjs";
+import { takenIn } from "./course-official.mjs";
 
 export const GATES_SCHEMA_VERSION = 1;
 
@@ -90,6 +98,7 @@ export const emptyDecisions = (code) => ({
  * reason, by: "maintainer", at }; an excluded family is { family, reason, at }. An accept may also carry
  * `pinned: true` (the page is shown under this task; one pinned accept per page) and `title` (the card title of a
  * page the generator does not propose, when learnsync's module catalog cannot supply it: a documentation page).
+ * `leftOut` (optional) lists the modules of Microsoft's own course that the course does without: { target, reason, at }.
  * Returns a list of problems.
  */
 export function validateDecisions(store, code = null) {
@@ -159,6 +168,26 @@ export function validateDecisions(store, code = null) {
     if (!present(f?.reason)) errors.push(`${f?.family}: reason is required`);
     if (!isDay(f?.at)) errors.push(`${f?.family}: at must be a YYYY-MM-DD day`);
   }
+  if (store.leftOut !== undefined && !Array.isArray(store.leftOut))
+    errors.push("leftOut must be a list when given");
+  const left = new Set();
+  for (const m of Array.isArray(store.leftOut) ? store.leftOut : []) {
+    if (kindOfPath(String(m?.target)) !== "module") {
+      errors.push(
+        `a module left out needs a target like /training/modules/intro-to-git: ${JSON.stringify(m)}`,
+      );
+      continue;
+    }
+    if (left.has(m.target)) errors.push(`${m.target}: left out twice`);
+    left.add(m.target);
+    const shown = (store.decisions ?? []).find(
+      (d) => d?.target === m.target && d.decision === "accept",
+    );
+    if (shown)
+      errors.push(`${m.target}: left out, but accepted for ${shown.task}`);
+    if (!present(m.reason)) errors.push(`${m.target}: reason is required`);
+    if (!isDay(m.at)) errors.push(`${m.target}: at must be a YYYY-MM-DD day`);
+  }
   return errors;
 }
 
@@ -183,7 +212,9 @@ const daysBetween = (from, to) =>
  * "current" (not a current page), "judge" (the judge rejected it), "gates" (the rules below).
  */
 export function gateItem(task, item, ctx) {
-  const { decisions, isCurrent, ageOf } = ctx;
+  const { decisions, ageOf } = ctx;
+  // Learn's validator knows nothing of a page of another site: the search or the lookup that found it has read it
+  const isCurrent = isLearnKind(item.target.kind) ? ctx.isCurrent : undefined;
   const options = { ...GATE_DEFAULTS, ...(ctx.options ?? {}) };
   const path = item.target.path;
   const flags = item.flags ?? [];
@@ -249,13 +280,18 @@ export function gateItem(task, item, ctx) {
 
   const j = item.judge;
 
-  // Classic material is not learned (course-classic.mjs): rejected, nobody is asked.
-  if (isClassic({ title: item.title, path }))
+  // Classic material, FAQ pages and pages for one country (course-not-shown.mjs): rejected, nobody is asked.
+  const unwanted = notShown({
+    kind: item.target.kind,
+    title: item.title,
+    path,
+  });
+  if (unwanted)
     return {
       decision: "reject",
       by: "gates",
-      via: "classic",
-      reasons: ["classic material: a course leaves it out"],
+      via: unwanted.reason,
+      reasons: [`${unwanted.what}: a course leaves it out`],
     };
 
   // A pick is the class the judge gave.
@@ -412,16 +448,6 @@ export function indexDecisions(store) {
   };
 }
 
-/** The kind of a Learn path: a training module, one of its units, or a documentation page. */
-export const kindOfPath = (path) =>
-  /^\/(en|well-architected)\//.test(path)
-    ? "github"
-    : /^\/training\/modules\/[^/]+$/.test(path)
-      ? "module"
-      : /^\/training\/modules\/[^/]+\/[^/]+$/.test(path)
-        ? "unit"
-        : "docs";
-
 /**
  * The maintainer's accepts that no judged candidate answers: a page added by hand, or one the generator stopped
  * proposing for that task. They stand (a decision is remembered), so they are listed for the builder, which turns
@@ -436,7 +462,7 @@ export function manualAccepts(store, candidates, { isCurrent } = {}) {
     if (d.decision !== "accept" || candidates.has(pairKey(d.task, d.target)))
       continue;
     const kind = kindOfPath(d.target);
-    const current = kind === "github" ? undefined : isCurrent?.(d.target, kind);
+    const current = isLearnKind(kind) ? isCurrent?.(d.target, kind) : undefined;
     if (current && current.ok === false) {
       notCurrent++;
       continue;
@@ -715,9 +741,10 @@ export function applyAnswers(store, queue, { today, replace = false }) {
     applied.push(entry);
   }
   if (problems.length) return { store, applied: [], pending, problems };
+  const accepted = applied.filter((d) => d.decision === "accept");
   return {
     store: {
-      ...store,
+      ...takenIn(store, new Set(accepted.map((d) => d.target))),
       decisions: [...decisions.values()].sort(
         (a, b) => byText(a.task, b.task) || byText(a.target, b.target),
       ),
@@ -780,6 +807,283 @@ export function answersFromReview(code, numbered, drop, { note = "" } = {}) {
         : "",
     })),
   };
+}
+
+/** Count how many numbered review picks carry an out-of-scope flag (other-role, other-sub-product, licensing-tier). */
+export function countOutOfScopeReviewMarks(numbered) {
+  let count = 0;
+  for (const m of numbered ?? []) {
+    const hasFlag = (m.flags ?? []).some((f) => OUT_OF_SCOPE_FLAGS.includes(f));
+    const hasReason = (m.reasons ?? []).some((r) =>
+      OUT_OF_SCOPE_FLAGS.some((f) => r.includes(f)),
+    );
+    if (hasFlag || hasReason) count++;
+  }
+  return count;
+}
+
+/**
+ * Build a queue file that rejects one or more target paths across EVERY task where the gated file accepted or
+ * queued them (so dropping an unsuitable page cannot bounce back onto a sibling task at the next build).
+ * Already-rejected pairs in `existing` are skipped unless `replace` is true.
+ */
+export function answersForTargetDrop(
+  code,
+  gated,
+  targets,
+  { note = "", existing = null, replace = false } = {},
+) {
+  const wanted = new Set(Array.isArray(targets) ? targets : [targets]);
+  const existingMap = new Map(
+    (existing?.decisions ?? []).map((d) => [pairKey(d.task, d.target), d]),
+  );
+  const items = [];
+  const seen = new Set();
+  let skippedExisting = 0;
+  for (const item of gated?.items ?? []) {
+    const path = item.target?.path;
+    if (!wanted.has(path)) continue;
+    if (!["accept", "queue"].includes(item.gate?.decision)) continue;
+    const key = pairKey(item.task.key, path);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const prev = existingMap.get(key);
+    if (prev && prev.decision === "reject" && !replace) {
+      skippedExisting++;
+      continue;
+    }
+    items.push({
+      id: `d${String(items.length + 1).padStart(3, "0")}`,
+      task: item.task.key,
+      target: { kind: item.target.kind, path },
+      proposal: { verdict: "reject" },
+      decision: "reject",
+      class: null,
+      relation: null,
+      excludeFamily: false,
+      note: present(note)
+        ? note.trim()
+        : "rejected across all tasks by the maintainer",
+    });
+  }
+  return {
+    queue: {
+      schemaVersion: GATES_SCHEMA_VERSION,
+      kind: "queue",
+      code,
+      items,
+    },
+    matchedTasks: items.length,
+    skippedExisting,
+  };
+}
+
+/**
+ * Render a compact, domain-grouped Markdown audit sheet of every accepted non-hands-on pick and every queued item
+ * in a gated file, enriched with optional built-course placement (`SHOWN` vs `dedup->...`), bare/heavy task
+ * warnings, and batch evidence snippets (`evidenceByPair`: Map<"<task>|<path>", evidence[]>).
+ */
+export function formatAuditSheet({
+  code,
+  gated,
+  course = null,
+  evidenceByPair = null,
+  heavyTaskThreshold = 20,
+}) {
+  const targetTasks = new Map();
+  const byTaskAcc = new Map();
+  const byTaskQ = new Map();
+  let totalAcc = 0;
+  let totalQ = 0;
+  for (const item of gated?.items ?? []) {
+    if (item.gate?.decision === "accept" && item.gate.via !== "hands-on") {
+      totalAcc++;
+      const p = item.target.path;
+      if (!targetTasks.has(p)) targetTasks.set(p, []);
+      targetTasks.get(p).push(item.task.key);
+      const list = byTaskAcc.get(item.task.key) ?? [];
+      list.push(item);
+      byTaskAcc.set(item.task.key, list);
+    } else if (item.gate?.decision === "queue") {
+      totalQ++;
+      const list = byTaskQ.get(item.task.key) ?? [];
+      list.push(item);
+      byTaskQ.set(item.task.key, list);
+    }
+  }
+
+  const shownAt = new Map();
+  const bareTasks = [];
+  const looseTasks = [];
+  const heavyTasks = [];
+  const sections = [];
+  if (course?.domains?.length) {
+    for (const dom of course.domains) {
+      const domEntry = { title: dom.title, groups: [] };
+      for (const grp of dom.groups ?? []) {
+        const groupKey = grp.tasks?.[0]?.key
+          ? grp.tasks[0].key.split("/").slice(0, 2).join("/")
+          : grp.title;
+        const fKey = `${groupKey}/@foundations`;
+        for (const f of grp.foundations ?? []) shownAt.set(f.target.path, fKey);
+        const tasks = [
+          { key: fKey, text: "@foundations (Fundamentals)" },
+          ...(grp.tasks ?? []).map((t) => ({ key: t.key, text: t.text })),
+        ];
+        for (const t of grp.tasks ?? []) {
+          for (const p of t.picks ?? []) shownAt.set(p.target.path, t.key);
+          const count = (t.picks ?? []).length;
+          const hasOverlap =
+            (t.overlaps ?? []).length > 0 || (t.docOverlaps ?? []).length > 0;
+          const row = { group: grp.title, text: t.text, key: t.key };
+          if (!hasOverlap && !coversTask(t.picks))
+            (count === 0 ? bareTasks : looseTasks).push(row);
+          if (count > heavyTaskThreshold) heavyTasks.push({ ...row, count });
+        }
+        domEntry.groups.push({ title: grp.title, groupKey, tasks });
+      }
+      sections.push(domEntry);
+    }
+  } else {
+    const groups = new Map();
+    for (const item of gated?.items ?? []) {
+      if (
+        !(item.gate?.decision === "accept" && item.gate.via !== "hands-on") &&
+        item.gate?.decision !== "queue"
+      )
+        continue;
+      const gKey = item.task.key.split("/").slice(0, 2).join("/");
+      if (!groups.has(gKey))
+        groups.set(gKey, {
+          title: item.task.group || gKey,
+          groupKey: gKey,
+          tasks: new Map(),
+        });
+      groups.get(gKey).tasks.set(item.task.key, item.task.text);
+    }
+    sections.push({
+      title: code,
+      groups: [...groups.values()].map((g) => ({
+        title: g.title,
+        groupKey: g.groupKey,
+        tasks: [...g.tasks.entries()]
+          .sort((a, b) => byText(a[0], b[0]))
+          .map(([key, text]) => ({ key, text })),
+      })),
+    });
+  }
+
+  const lines = [
+    `# ${code} Course Audit Sheet`,
+    "",
+    `- Accepted non-hands-on pairs: **${totalAcc}** (${targetTasks.size} unique targets)`,
+    `- Unresolved queue items: **${totalQ}**`,
+  ];
+  if (course) {
+    lines.push(
+      `- Bare tasks (0 picks, 0 overlaps): **${bareTasks.length}**`,
+      `- Tasks with supporting picks only: **${looseTasks.length}**`,
+      `- Heavy tasks (>${heavyTaskThreshold} picks): **${heavyTasks.length}**`,
+    );
+    if (bareTasks.length) {
+      lines.push("", "## Bare tasks");
+      for (const t of bareTasks)
+        lines.push(`- ${t.group} > ${t.text} (\`${t.key}\`)`);
+    }
+    if (looseTasks.length) {
+      lines.push("", "## Tasks with supporting picks only");
+      for (const t of looseTasks)
+        lines.push(`- ${t.group} > ${t.text} (\`${t.key}\`)`);
+    }
+    if (heavyTasks.length) {
+      lines.push("", `## Heavy tasks (>${heavyTaskThreshold} picks)`);
+      for (const t of heavyTasks.sort((a, b) => b.count - a.count))
+        lines.push(
+          `- **${t.count} picks**: ${t.group} > ${t.text} (\`${t.key}\`)`,
+        );
+    }
+  }
+
+  let seq = 0;
+  for (const dom of sections) {
+    lines.push("", `## Domain: ${dom.title}`);
+    for (const grp of dom.groups) {
+      lines.push("", `### Group: ${grp.title} (${grp.groupKey})`);
+      for (const task of grp.tasks) {
+        const acc = (byTaskAcc.get(task.key) ?? []).sort((a, b) =>
+          byText(a.target.path, b.target.path),
+        );
+        const qs = (byTaskQ.get(task.key) ?? []).sort((a, b) =>
+          byText(a.target.path, b.target.path),
+        );
+        if (acc.length === 0 && qs.length === 0) continue;
+        lines.push(
+          "",
+          `#### ${task.text} [${task.key}] (acc=${acc.length}, queue=${qs.length})`,
+        );
+        for (const item of acc) {
+          seq++;
+          const ev =
+            evidenceByPair?.get(pairKey(task.key, item.target.path)) ?? [];
+          const desc =
+            ev.find((e) => e.where === "page description")?.text ??
+            ev
+              .filter((e) => e.where === "unit title")
+              .slice(0, 6)
+              .map((e) => e.text)
+              .join(" | ");
+          const where = course
+            ? shownAt.get(item.target.path) === task.key
+              ? "SHOWN"
+              : `dedup->${shownAt.get(item.target.path)?.split("/").pop() ?? "none"}`
+            : "ACCEPTED";
+          const multi =
+            (targetTasks.get(item.target.path)?.length ?? 0) > 1
+              ? ` [x${targetTasks.get(item.target.path).length} tasks]`
+              : "";
+          const reviewTag =
+            item.judge?.confidence === "low" ||
+            (item.flags ?? []).some((f) => OUT_OF_SCOPE_FLAGS.includes(f))
+              ? " *WAS_REVIEW*"
+              : "";
+          const cls =
+            item.gate.class +
+            (item.gate.relation ? `/${item.gate.relation}` : "");
+          const flagsStr = (item.flags ?? []).length
+            ? ` flags=${item.flags.join(",")}`
+            : "";
+          lines.push(
+            `- [A${seq}] (${where}${multi}${reviewTag}) [${cls}|${item.source}|${item.judge?.confidence ?? "?"}${flagsStr}] ${item.target.path}`,
+            `  Title: ${item.title}`,
+            `  Why: ${item.judge?.why ?? ""}`,
+          );
+          if (desc) lines.push(`  Desc/Units: ${desc.slice(0, 260)}`);
+        }
+        for (const item of qs) {
+          seq++;
+          const ev =
+            evidenceByPair?.get(pairKey(task.key, item.target.path)) ?? [];
+          const desc =
+            ev.find((e) => e.where === "page description")?.text ??
+            ev
+              .filter((e) => e.where === "unit title")
+              .slice(0, 6)
+              .map((e) => e.text)
+              .join(" | ");
+          const flagsStr = (item.flags ?? []).length
+            ? ` flags=${item.flags.join(",")}`
+            : "";
+          lines.push(
+            `- [Q${seq}] (QUEUE low-reject) [${item.source}|${item.judge?.confidence ?? "?"}${flagsStr}] ${item.target.path}`,
+            `  Title: ${item.title}`,
+            `  JudgeRejWhy: ${item.judge?.why ?? ""}`,
+          );
+          if (desc) lines.push(`  Desc/Units: ${desc.slice(0, 260)}`);
+        }
+      }
+    }
+  }
+  return `${lines.join("\n")}\n`;
 }
 
 /** Days since an ISO timestamp or day, or null when it is not one. */

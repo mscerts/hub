@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import test from "node:test";
 import * as prettier from "prettier";
+import { bashSkipReason, findBash, runBash } from "./helpers/git-remote.mjs";
 import {
   codeOf,
   commitStepsOf,
@@ -16,8 +17,11 @@ import {
   pushesToMain,
   readText as read,
   root,
+  scalar,
   workflowDir,
 } from "./helpers/workflows.mjs";
+
+const bash = findBash();
 
 /** Every workflow file (.yml and .yaml) with its text, and whether it pushes to main. */
 const workflows = loadWorkflows();
@@ -92,8 +96,12 @@ test("every workflow file is valid YAML", async () => {
 
 const KNOWN_PUSHERS = [
   "applied-skills-monitor.yml",
+  "archive-retired-exams.yml",
   "beta-exam-monitor.yml",
+  "channel-watch.yml",
+  "course-ended-pages.yml",
   "course-videos-monitor.yml",
+  "data-days-watch.yml",
   "lab-registry-monitor.yml",
   "lab-repos-check.yml",
   "learn-content-watch.yml",
@@ -104,6 +112,7 @@ const KNOWN_PUSHERS = [
   "new-exam-monitor.yml",
   "partner-designations-monitor.yml",
   "retiring-exam-monitor.yml",
+  "rss-publish.yml",
   "skills-hub-watch.yml",
   "source-watch.yml",
   "voucher-challenge-monitor.yml",
@@ -434,6 +443,66 @@ function permissionProblems(workflow) {
   return problems;
 }
 
+// Everything on main is live a few minutes later, so the job token of a job that may push is worth
+// more than anything else in a workflow. A job that also runs code from outside the repository (the
+// npm packages of the site, a program that an action downloads) must not hand it to that code:
+//   1. every checkout has persist-credentials: false (by default the token stays in .git/config,
+//      where every later step can read it),
+//   2. neither the job's env nor the step that runs the outside code names the token, and
+//   3. an action that passes the job token on by default gets token: "".
+// The steps that need it (the commit step, a step that opens an issue) name it in their own env and
+// run git or a script of this repository.
+const JOB_TOKEN = /github\.token|secrets\.GITHUB_TOKEN/;
+/** A command of a package manager: at the start of a line, or after `&&`, `||`, `;`, `|` or `$(`. */
+const PACKAGE_COMMAND =
+  /(?:^|&&|[;|]|\$\()[ \t]*(?:(?:corepack|sudo)[ \t]+)?(?:pnpm|npm|npx|yarn|bunx?|pip3?|pipx|uvx?)[ \t]/m;
+/** Actions that download a program and give it the job token unless the step sets `token`. */
+const DOWNLOADING_ACTION = /^lycheeverse\/lychee-action@/;
+
+const runsOutsideCode = (step) =>
+  (step.run !== null && PACKAGE_COMMAND.test(codeOf(step.run))) ||
+  DOWNLOADING_ACTION.test(step.uses?.ref ?? "");
+
+function tokenProblems(workflow) {
+  const problems = [];
+  for (const job of jobsOf(workflow.source)) {
+    if (job.permissions.contents !== "write") continue;
+    const outside = job.steps.filter(runsOutsideCode);
+    if (outside.length === 0) continue;
+    const where = `${workflow.name}: job "${job.id}" may push to main and runs code from outside the repository`;
+    for (const step of job.steps) {
+      if (
+        step.uses?.ref.startsWith("actions/checkout@") &&
+        step.with["persist-credentials"] !== "false"
+      ) {
+        problems.push(
+          `${where}, so its checkout needs persist-credentials: false (the default leaves the job token in .git/config)`,
+        );
+      }
+    }
+    if (Object.values(job.env).some((value) => JOB_TOKEN.test(value))) {
+      problems.push(
+        `${where}, so the env of the job must not hold the job token: name it in the env of the step that needs it`,
+      );
+    }
+    for (const step of outside) {
+      const name = step.name || step.uses?.ref || step.run;
+      if (JOB_TOKEN.test(step.text)) {
+        problems.push(`${where}: "${name}" must not get the job token`);
+      }
+      if (
+        DOWNLOADING_ACTION.test(step.uses?.ref ?? "") &&
+        step.with.token !== ""
+      ) {
+        problems.push(
+          `${where}: "${name}" needs token: "" (the action passes the job token to the program by default)`,
+        );
+      }
+    }
+  }
+  return problems;
+}
+
 function cancelProblems(workflow) {
   return workflow.pushes &&
     /^\s*cancel-in-progress:\s*true\b/m.test(workflow.code)
@@ -553,6 +622,24 @@ test("every action is pinned to a full commit SHA with a # vN comment", () => {
 
 test("contents: write is only for the jobs that push", () => {
   assert.deepEqual(workflows.flatMap(permissionProblems), []);
+});
+
+test("a job that may push keeps its token away from the packages and programs it runs", () => {
+  assert.deepEqual(workflows.flatMap(tokenProblems), []);
+  // The rule looked at something: these jobs may push and run outside code.
+  const watched = workflows.flatMap((workflow) =>
+    jobsOf(workflow.source)
+      .filter(
+        (job) =>
+          job.permissions.contents === "write" &&
+          job.steps.some(runsOutsideCode),
+      )
+      .map((job) => `${workflow.name} ${job.id}`),
+  );
+  assert.deepEqual(watched, [
+    "archive-retired-exams.yml archive",
+    "link-checker.yml external",
+  ]);
 });
 
 test("a workflow that pushes to main is never cancelled half way", () => {
@@ -793,6 +880,95 @@ test("the rules find the mistakes they exist for", () => {
     /runs git push without contents: write/,
   );
 
+  // The token of a job that may push, and code from outside the repository.
+  const checkout = (...lines) => [
+    `      - uses: actions/checkout@${"a".repeat(40)} # v7`,
+    ...lines,
+  ];
+  const clean = checkout(
+    "        with:",
+    "          persist-credentials: false",
+  );
+  const install = (...lines) => [
+    "      - name: Install",
+    ...lines,
+    "        run: pnpm install --frozen-lockfile",
+  ];
+  const lychee = (...lines) => [
+    "      - name: Links",
+    `        uses: lycheeverse/lychee-action@${"b".repeat(40)} # v2`,
+    "        with:",
+    "          fail: false",
+    ...lines,
+  ];
+  const push = [
+    "      - name: Commit",
+    "        env:",
+    "          GH_TOKEN: ${{ github.token }}",
+    "        run: |",
+    "          git push",
+  ];
+  const tokens = (steps, header = writer) =>
+    problemsOf(tokenProblems, sample([...steps, ...push], header));
+  assert.equal(tokens([...clean, ...install()]), "");
+  assert.equal(tokens([...clean, ...lychee('          token: ""')]), "");
+  // a job that runs only code of this repository may keep the default checkout, and so may a job
+  // that cannot push
+  assert.equal(tokens([...checkout(), ...CHECK]), "");
+  assert.equal(
+    tokens(
+      [...checkout(), ...install(), ...lychee()],
+      ["    timeout-minutes: 10", "    permissions:", "      contents: read"],
+    ),
+    "",
+  );
+  // a package manager that is only mentioned is not run
+  assert.equal(
+    tokens([
+      ...checkout(),
+      "      - name: Explain",
+      "        run: |",
+      "          # pnpm install would do it",
+      '          echo "Locally, \\`pnpm build\\` shows what is wrong"',
+    ]),
+    "",
+  );
+  assert.match(
+    tokens([...checkout(), ...install()]),
+    /its checkout needs persist-credentials: false/,
+  );
+  assert.match(
+    tokens([
+      ...checkout("        with:", "          persist-credentials: true"),
+      "      - run: node scripts/x.mjs && npx tool",
+    ]),
+    /its checkout needs persist-credentials: false/,
+  );
+  assert.match(
+    tokens([
+      ...clean,
+      ...install("        env:", "          GH_TOKEN: ${{ github.token }}"),
+    ]),
+    /"Install" must not get the job token/,
+  );
+  assert.match(
+    tokens(
+      [...clean, ...install()],
+      [
+        ...writer,
+        "    env:",
+        "      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}",
+      ],
+    ),
+    /the env of the job must not hold the job token/,
+  );
+  for (const token of [[], ["          token: ${{ github.token }}"]]) {
+    assert.match(
+      tokens([...clean, ...lychee(...token)]),
+      /"Links" needs token: ""/,
+    );
+  }
+
   // A workflow that pushes and cancels the run in progress.
   const concurrency = (value) => ({
     ...sample([...CHECK, ...commit()]),
@@ -940,6 +1116,201 @@ test("CI runs on pull requests, on pushes to main and by hand", () => {
   assert.match(ci.code, /^ {2}workflow_dispatch:$/m);
 });
 
+test("CI runs the script tests in a job of their own, which a formatting mistake cannot stop", () => {
+  const ci = workflows.find((workflow) => workflow.name === "ci.yml");
+  const jobs = ci.code.split(/^ {2}(?=[\w-]+:\n {4}name: )/m).slice(1);
+  const having = (command) =>
+    jobs.filter((job) => job.includes(`- run: ${command}\n`));
+  assert.equal(having("pnpm format:check").length, 1);
+  const [tests, ...more] = having("pnpm test:scripts");
+  assert.ok(tests, "no job runs pnpm test:scripts");
+  assert.deepEqual(more, []);
+  assert.doesNotMatch(tests, /format:check|pnpm lint|^ {4}needs:/m);
+});
+
+test("RSS Publish runs after the video check and daily at 20:50 UTC, and cannot publish to staging", () => {
+  const rss = workflows.find((workflow) => workflow.name === "rss-publish.yml");
+  assert.ok(rss, "no rss-publish.yml");
+  assert.match(
+    rss.code,
+    /^\s*- cron: "50 20 \* \* \*"$/m,
+    "RSS Publish must run every day at 20:50 UTC (no other pusher starts at that slot)",
+  );
+  // An exam video is published the day it was found, however late GitHub starts the check.
+  const videos = workflows.find(({ name }) => name === "channel-watch.yml");
+  const [, name] = videos.code.match(/^name: (.+)$/m);
+  assert.ok(
+    rss.code.includes(
+      `  workflow_run:\n    workflows:\n      - ${name}\n    types: [completed]\n    branches: [main]\n`,
+    ),
+    `RSS Publish must also run after ${name}`,
+  );
+  // A manual workflow_dispatch from a branch (staging) must not commit and push
+  // the tracker from code main has not seen: the job itself is guarded.
+  const [job] = jobsOf(rss.source);
+  assert.match(
+    job.text,
+    /^ {4}if: github\.ref == 'refs\/heads\/main'$/m,
+    "the publish job of RSS Publish must be guarded by if: github.ref == 'refs/heads/main' so a manual dispatch from another ref cannot publish",
+  );
+});
+
+const deployMcp = () => read(join(workflowDir, "deploy-mcp.yml"));
+
+/** Whether a push that changes this file deploys the MCP server again. */
+function deployFilter() {
+  const paths = deployMcp()
+    .match(/^    paths:\n((?:      - .*\n)+)/m)[1]
+    .trim()
+    .split("\n")
+    .map((line) => scalar(line.replace(/^\s*- /, "")));
+  return (file) =>
+    paths.some((path) =>
+      new RegExp(
+        `^${path
+          .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+          .replace(/\*\*|\*/g, (star) => (star === "**" ? ".*" : "[^/]*"))}$`,
+      ).test(file),
+    );
+}
+
+test("the MCP server is deployed again when a file changes that its content is made from", () => {
+  // the program that writes the server's content, everything it imports, and the data files they read by name
+  const files = new Set();
+  const follow = (file) => {
+    if (files.has(file)) return;
+    files.add(file);
+    if (!/\.(?:mjs|ts)$/.test(file)) return;
+    const source = read(join(root, file));
+    for (const [, path] of source.matchAll(/\bfrom\s+"(\.[^"]+)"/g))
+      follow(relative(root, join(root, dirname(file), path)));
+    for (const [, name] of source.matchAll(
+      /(?:"data_files",\s*|\breadDataFile\()"([\w.-]+)"/g,
+    ))
+      files.add(`src/data_files/${name}`);
+    for (const [, name] of source.matchAll(/\(REPO_ROOT, "([\w.-]+\.\w+)"\)/g))
+      files.add(name);
+  };
+  const posix = (file) => file.replaceAll("\\", "/");
+  follow("mcp-worker/scripts/bundle.ts");
+  const matches = deployFilter();
+  const made = [...files].map(posix);
+  for (const name of [
+    "astro.config.mjs",
+    "src/data_files/learn-exams.json",
+    "src/data_files/measureup-products.json",
+    "src/data_files/related-certs.ts",
+    "src/data_files/retirement-schedule.json",
+    "src/data_files/retiring-exams.json",
+    "src/utils/guide-changes/state.mjs",
+    "src/utils/markdown/serializeMdx.ts",
+    "scripts/lib/course-next.mjs",
+  ])
+    assert.ok(made.includes(name), `the walk no longer finds ${name}`);
+  assert.deepEqual(
+    made.filter((file) => !matches(file)),
+    [],
+    "add these files to the paths of deploy-mcp.yml",
+  );
+  for (const folder of [
+    "src/content/docs/azure/AZ-104.mdx",
+    "src/content/archive/azure/AZ-800.mdx",
+    "src/data_files/study-guide-history/AZ-104.json",
+    "src/data_files/courses/AZ-104.json",
+  ])
+    assert.ok(matches(folder), folder);
+});
+
+test("the MCP server is deployed again after every bot that commits a file its content is made from, and once a day", () => {
+  // A push made with GITHUB_TOKEN starts no workflow, so the path filter never
+  // sees a bot's commit: a paused voucher stayed on the server for 30 hours once.
+  const matches = deployFilter();
+  // A folder that a bot adds ("git add src/content") counts through one file in it.
+  const inside = (path) =>
+    /\.\w+$/.test(path)
+      ? [path]
+      : readdirSync(join(root, path), { recursive: true }).map(
+          (file) => `${path}/${String(file).replaceAll("\\", "/")}`,
+        );
+  const bots = pushing
+    .filter((workflow) =>
+      [...workflow.code.matchAll(/^\s*git add (.+)$/gm)]
+        .flatMap(([, files]) => files.trim().split(/\s+/))
+        .flatMap(inside)
+        .some(matches),
+    )
+    .map((workflow) => scalar(workflow.code.match(/^name: (.+)$/m)[1]));
+  assert.ok(bots.includes("Data Days Watch"), bots.join(", "));
+  const code = codeOf(deployMcp());
+  const [, named] = code.match(
+    /^ {2}workflow_run:\n {4}workflows:\n((?: {6}- .*\n)+)/m,
+  );
+  assert.deepEqual(
+    named
+      .trim()
+      .split("\n")
+      .map((line) => scalar(line.replace(/^\s*- /, ""))),
+    bots.sort(),
+    "name exactly these bots under workflow_run in deploy-mcp.yml",
+  );
+  assert.match(
+    code,
+    /^ {4}types: \[completed\]\n {4}branches: \[main\]$/m,
+    "after a run on main, whatever its result: a bot commits before a later step can fail",
+  );
+  assert.match(code, /^ {4}- cron: "15 0 \* \* \*"$/m);
+  // whatever started the run, it deploys the newest main
+  assert.match(code, /uses: actions\/checkout@.*\n {8}with:\n {10}ref: main$/m);
+});
+
+test(
+  "after a bot, the MCP server is not deployed again when main is live since earlier the same day",
+  { skip: bashSkipReason(bash) },
+  async (t) => {
+    const jobs = jobsOf(deployMcp());
+    assert.match(
+      jobs.find((job) => job.id === "deploy").text,
+      /^ {4}needs: needed\n {4}if: needs\.needed\.outputs\.deploy == 'true'$/m,
+    );
+    const [step] = jobs.find((job) => job.id === "needed").steps;
+    const dir = await mkdtemp(join(tmpdir(), "deploy-mcp-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const today = new Date().toISOString().slice(0, 10);
+    // `gh` answers with the commit of main and with the last good deployment
+    const decide = async (event, main, live) => {
+      const output = join(dir, "output");
+      await writeFile(output, "");
+      const fake = `gh() { case "$2" in */commits/main) ${main};; *) ${live};; esac; }\n`;
+      const run = await runBash(bash, fake + step.run, {
+        cwd: dir,
+        env: {
+          GITHUB_EVENT_NAME: event,
+          GITHUB_REPOSITORY: "mscerts/hub",
+          GITHUB_OUTPUT: output,
+          GITHUB_STEP_SUMMARY: join(dir, "summary"),
+        },
+      });
+      assert.equal(run.code, 0, run.stderr);
+      return read(output).trim();
+    };
+    const same = `echo "aaa ${today}"`;
+    assert.equal(
+      await decide("workflow_run", "echo aaa", same),
+      "deploy=false",
+    );
+    for (const [why, event, main, live] of [
+      ["main moved", "workflow_run", "echo bbb", same],
+      ["a new day", "workflow_run", "echo aaa", 'echo "aaa 2026-12-01"'],
+      ["never deployed", "workflow_run", "echo aaa", 'echo " "'],
+      ["GitHub does not answer", "workflow_run", "return 1", "return 1"],
+      ["a push", "push", "echo aaa", same],
+      ["the daily run", "schedule", "echo aaa", same],
+      ["by hand", "workflow_dispatch", "echo aaa", same],
+    ])
+      assert.equal(await decide(event, main, live), "deploy=true", why);
+  },
+);
+
 test("Dependabot keeps the pinned actions current, in one pull request", async () => {
   const text = read(join(root, ".github", "dependabot.yml"));
   await assert.doesNotReject(prettier.format(text, { parser: "yaml" }));
@@ -1021,6 +1392,22 @@ test("the format scripts quote their globs so that cmd.exe, PowerShell and sh pa
   ]) {
     assert.ok(covered.includes(pattern), `${pattern} is not formatted`);
   }
+});
+
+test("saving a content page in the contributor workspace does not reformat it", () => {
+  // Prettier rewrites most of a page and turns the `{/*` of a commented-out tab into `{/\*`, so
+  // that the build fails.
+  assert.match(
+    read(join(root, ".prettierignore")),
+    /^src\/content\/\*\*\/\*\.mdx$/m,
+  );
+  const settings = JSON.parse(
+    read(join(root, ".devcontainer/devcontainer.json")).replace(
+      /^\s*\/\/.*$/gm,
+      "",
+    ),
+  ).customizations.vscode.settings;
+  assert.equal(settings["[mdx]"]["editor.formatOnSave"], false);
 });
 
 test("nothing uses linkinator any more, so it is not a dependency", () => {

@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test, { after } from "node:test";
 import {
+  addShortLinks,
   asnAddress,
   availabilityDate,
   availabilityNote,
@@ -166,6 +167,31 @@ function defaultHub() {
   };
 }
 
+const LIST_PAGE =
+  "/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications";
+
+/** The href of the practice assessment card that mdx() writes for an exam. */
+const practiceHref = (code) =>
+  `/en-us/credentials/certifications/exams/${code.toLowerCase()}/practice/assessment?assessment-type=practice&amp;assessmentId=11`;
+
+/** Microsoft's list of the practice assessments: one row per [code, href]. */
+function listPage(rows) {
+  const row = ([code, href]) =>
+    `<tr>\n<td>1</td>\n<td><a href="${href}" data-linktype="external">${code}: Test Exam</a></td>\n</tr>`;
+  return `<html><body><table><tbody>\n${rows.map(row).join("\n")}\n</tbody></table></body></html>`;
+}
+
+/** A list that agrees with the pages of a hub (and names an exam it lacks). */
+function agreeingList(hub) {
+  const covered = Object.values(hub)
+    .flatMap((pages) => Object.entries(pages))
+    .filter(([, options]) => options.practice)
+    .map(([code]) => code);
+  return listPage(
+    ["ZZ-999", ...covered].map((code) => [code, practiceHref(code)]),
+  );
+}
+
 function writeHub(docsDir, hub) {
   for (const [area, pages] of Object.entries(hub)) {
     mkdirSync(join(docsDir, area), { recursive: true });
@@ -272,7 +298,12 @@ async function fakeLearn(init = {}) {
     }
     const page = state.pages[url.pathname];
     if (!page) return send(404, "not found");
-    return send(page.status, page.body ?? "");
+    return send(
+      page.status,
+      page.body ?? "",
+      "text/html",
+      page.location ? { location: page.location } : {},
+    );
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   state.origin = `http://127.0.0.1:${server.address().port}`;
@@ -286,6 +317,42 @@ async function fakeAsn(status = 200) {
     state.requests.push(request.url);
     response.writeHead(state.status, { "content-type": "text/html" });
     response.end('<html><body><div id="app"></div></body></html>');
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  state.origin = `http://127.0.0.1:${server.address().port}`;
+  state.close = () => new Promise((done) => server.close(done));
+  return state;
+}
+
+/**
+ * Microsoft's short links: `links` is name -> address (or { status, location }); an unknown name goes to a Bing page,
+ * as on aka.ms.
+ */
+async function fakeAkams(links = {}) {
+  const state = { requests: [], links, status: 0 };
+  const server = createServer((request, response) => {
+    const name = request.url.slice(1);
+    state.requests.push({
+      name,
+      at: Date.now(),
+      agent: request.headers["user-agent"],
+    });
+    if (state.status) {
+      response.writeHead(state.status);
+      return response.end();
+    }
+    const link = state.links[name];
+    if (link?.status) {
+      response.writeHead(
+        link.status,
+        link.location ? { location: link.location } : {},
+      );
+    } else {
+      response.writeHead(link ? 301 : 302, {
+        location: link ?? `https://www.bing.com?ref=aka&shorturl=${name}`,
+      });
+    }
+    response.end();
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   state.origin = `http://127.0.0.1:${server.address().port}`;
@@ -323,10 +390,13 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
     summary: join(dir, "summary.md"),
   };
   const learnServer = learn ?? (await fakeLearn());
+  learnServer.pages[LIST_PAGE] ??= { status: 200, body: agreeingList(hub) };
   const asnServer = asn ?? (await fakeAsn());
+  const akams = await fakeAkams();
   const baseEnv = {
     LEARN_BASE_URL: learnServer.origin,
     ASN_BASE_URL: asnServer.origin,
+    AKAMS_ORIGIN: akams.origin,
     TRACKER_FILE: files.trackerFile,
     DOCS_DIR: docs,
     REPORT_FILE: files.report,
@@ -337,12 +407,14 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
     RETRY_BASE_MS: "1",
     FETCH_ATTEMPTS: "2",
     MIN_COURSES: "3",
+    MIN_LISTED: "1",
     TODAY,
   };
   const api = {
     ...files,
     learn: learnServer,
     asn: asnServer,
+    akams,
     env: baseEnv,
     async run(extra = {}) {
       writeFileSync(files.output, "");
@@ -367,6 +439,7 @@ async function world({ hub = defaultHub(), learn, asn } = {}) {
     async close() {
       if (!learn) await learnServer.close();
       if (!asn) await asnServer.close();
+      await akams.close();
     },
   };
   return api;
@@ -445,7 +518,7 @@ test("a hub page has the practice card only for a title that starts with the can
   }
 });
 
-test("a draft page is skipped and the scan covers only the seven areas", async () => {
+test("a draft page is skipped and the scan covers only the exam areas", async () => {
   const dir = await mkdtemp(join(tmpdir(), "learn-content-watch-scan-"));
   tempDirs.push(dir);
   writeHub(join(dir, "docs"), {
@@ -918,6 +991,74 @@ test("a demoted exam is recorded quietly: no alert on first sight, none later", 
   assert.equal(step(first.record, demoted).alert, null);
 });
 
+test("the short link gives an address to an exam whose Learn page has none, unless another exam uses it", () => {
+  const entries = [
+    { code: "AB-650", observation: obs("unavailable") },
+    { code: "AI-500", observation: { failed: true, reason: "status 503" } },
+    { code: "AZ-802", observation: LINK_OBS },
+    { code: "GH-600", observation: obs("unknown", { detail: "no-mention" }) },
+    { code: "GH-700", observation: obs("unavailable") },
+  ];
+  const links = new Map([
+    ["AB-650", ASN_A],
+    ["AI-500", LINK_OBS.url],
+    ["AZ-802", ASN_A],
+    ["GH-600", ASN_B],
+  ]);
+  const { entries: next, shared } = addShortLinks(entries, {
+    links,
+    hubPages: [{ code: "MB-230", asnUrls: [ASN_B] }],
+  });
+  assert.deepEqual(shared, [
+    { code: "AB-650", address: ASN_A, sharedWith: ["AZ-802"] },
+    { code: "GH-600", address: ASN_B, sharedWith: ["MB-230"] },
+  ]);
+  const kept = ["AB-650", "AZ-802", "GH-600", "GH-700"];
+  assert.deepEqual(
+    next.filter((entry) => kept.includes(entry.code)),
+    entries.filter((entry) => kept.includes(entry.code)),
+    "shared, already on the Learn page, or without a short link",
+  );
+  const found = next[1].observation;
+  assert.deepEqual(
+    [found.state, found.kind, found.url, found.shortLink, found.spaHost],
+    ["link", "learn", LINK_OBS.url, true, false],
+  );
+  assert.match(found.assessmentId, /^\d+$/);
+  assert.equal(entries[1].observation.failed, true, "the input is untouched");
+});
+
+test("an address from a short link stays while the short link cannot be read, and is missed when it is gone", () => {
+  const entries = [{ code: "AB-650", observation: obs("unavailable") }];
+  const see = (previous, extra) => {
+    const { entries: next } = addShortLinks(entries, {
+      records: new Map(previous ? [["AB-650", previous]] : []),
+      hubPages: [],
+      ...extra,
+    });
+    return step(previous, next[0].observation);
+  };
+  const first = see(undefined, { links: new Map([["AB-650", ASN_A]]) });
+  assert.equal(first.alert.kind, "available");
+  assert.equal(first.alert.shortLink, true);
+  assert.equal(first.record.shortLink, true);
+  for (const extra of [
+    { links: null },
+    { links: new Map(), unread: new Set(["AB-650"]) },
+  ]) {
+    const unread = see(first.record, extra);
+    assert.equal(unread.alert, null);
+    assert.equal(unread.record.url, ASN_A);
+  }
+  const moved = see(first.record, { links: new Map([["AB-650", ASN_B]]) });
+  assert.match(moved.alert.reasons[0], /that Microsoft's short link opens/);
+  const gone = see(first.record, { links: new Map() });
+  assert.deepEqual(gone.alert.reasons, [
+    "Microsoft's short link used to open a practice assessment and no longer does",
+  ]);
+  assert.equal(gone.record.shortLink, undefined);
+});
+
 test("the practice route answering 200 is an early signal, reported when it turns on", () => {
   const unavailable = step(undefined, obs("unavailable")).record;
   const live = step(unavailable, obs("unavailable", { routeLive: true }));
@@ -1336,12 +1477,7 @@ test("a course whose address has no suffix is linked, reported and tracked by th
   );
   const courseMap = mapOf(["AZ-104", [suffixed]]);
   const evaluate = (hub, previous = [], overrides = {}, today = TODAY) =>
-    evaluateCourses({
-      previous,
-      courseMap: overrides.courseMap ?? courseMap,
-      hub,
-      today,
-    });
+    evaluateCourses({ previous, courseMap, hub, today, ...overrides });
 
   // The page links the address Learn serves: linked, nothing to report. (The
   // number in lower case, az-104t00-a, is not what it links.)
@@ -1399,13 +1535,10 @@ test("a course whose address has no suffix is linked, reported and tracked by th
   );
   assert.equal(moved.availability[0].slug, "az-104t00");
   // A course that left the catalog is known by its uid only.
-  const gone = evaluate(linkedHub, linked.records, { courseMap: new Map() });
-  const removed = evaluate(
-    linkedHub,
-    gone.records,
-    { courseMap: new Map() },
-    "2026-10-15",
-  );
+  const removed = evaluate(linkedHub, linked.records, {
+    courseMap: new Map(),
+    coursePages: new Map([["AZ-104T00-A", "gone"]]),
+  });
   assert.equal(removed.removed[0].number, "AZ-104T00-A");
   assert.equal(removed.removed[0].slug, "az-104t00");
 });
@@ -1550,7 +1683,7 @@ test("a renamed course or a moved last_modified is not an alert, and the order o
   assert.equal(result.records[0].title, "New title");
 });
 
-test("a course that disappears is reported only when it is still missing on a later day", () => {
+test("a course that disappears is reported when its own page is gone, not before", () => {
   const hub = hubOf({ "AB-650": { courses: ["ab-650t00"] } });
   const base = {
     code: "AB-650",
@@ -1561,65 +1694,52 @@ test("a course that disappears is reported only when it is still missing on a la
     firstSeen: "2026-10-01",
     lastSeen: "2026-10-13",
   };
+  const without = (previous, today, page) =>
+    evaluateCourses({
+      previous,
+      courseMap: empty,
+      hub,
+      today,
+      coursePages: new Map(page ? [["AB-650T00", page]] : []),
+    });
   const empty = new Map();
-  const day1 = evaluateCourses({
-    previous: [base],
-    courseMap: empty,
-    hub,
-    today: "2026-10-14",
-  });
-  assert.deepEqual(day1.removed, []);
+  // Its page has to be asked first.
+  const first = without([base], "2026-10-14");
+  assert.deepEqual(first.needPages, [base]);
+  assert.deepEqual(first.removed, []);
+  // The page answers, or gives no usable answer: the course stays, however long it takes.
+  const day1 = without([base], "2026-10-14", "there");
+  assert.deepEqual([day1.removed, day1.needPages], [[], []]);
   assert.equal(day1.records[0].missingSince, "2026-10-14");
-  assert.match(day1.warnings[0], /not in the catalog today/);
-  // Same day again: still not reported.
-  const sameDay = evaluateCourses({
-    previous: day1.records,
-    courseMap: empty,
-    hub,
-    today: "2026-10-14",
-  });
-  assert.deepEqual(sameDay.removed, []);
-  const day2 = evaluateCourses({
-    previous: day1.records,
-    courseMap: empty,
-    hub,
-    today: "2026-10-15",
-  });
-  assert.equal(day2.removed.length, 1);
-  assert.deepEqual(day2.removed[0], {
-    code: "AB-650",
-    number: "AB-650T00",
-    slug: "ab-650t00",
-    title: "T",
-    missingSince: "2026-10-14",
-  });
-  assert.equal(day2.records[0].removedAt, "2026-10-15");
-  const day3 = evaluateCourses({
-    previous: day2.records,
-    courseMap: empty,
-    hub,
-    today: "2026-10-16",
-  });
-  assert.deepEqual(day3.removed, [], "reported once");
+  assert.match(
+    day1.warnings[0],
+    /AB-650T00 is not in the catalog \(since 2026-10-14\), but its page still answers/,
+  );
+  const day9 = without(day1.records, "2026-10-22", "unknown");
+  assert.deepEqual(day9.removed, []);
+  assert.equal(day9.records[0].missingSince, "2026-10-14");
+  assert.match(day9.warnings[0], /its page could not be read/);
+  // The page is gone: reported at once, and once.
+  const gone = without(day1.records, "2026-10-15", "gone");
+  assert.deepEqual(gone.removed, [
+    { code: "AB-650", number: "AB-650T00", slug: "ab-650t00", title: "T" },
+  ]);
+  assert.equal(gone.records[0].removedAt, "2026-10-15");
+  assert.equal(gone.records[0].missingSince, undefined);
+  const later = without(gone.records, "2026-10-16");
+  assert.deepEqual([later.removed, later.needPages], [[], []]);
   // It comes back: silently tracked again, the marks are gone.
-  const back = evaluateCourses({
-    previous: day2.records,
-    courseMap: mapOf(["AB-650", [course("AB-650T00", [])]]),
-    hub,
-    today: "2026-10-17",
-  });
-  assert.deepEqual([back.removed, back.unlinked], [[], []]);
-  assert.equal(back.records[0].removedAt, undefined);
-  assert.equal(back.records[0].missingSince, undefined);
-  // A single odd response (back on the next day) never counts.
-  const blip = evaluateCourses({
-    previous: day1.records,
-    courseMap: mapOf(["AB-650", [course("AB-650T00", [])]]),
-    hub,
-    today: "2026-10-15",
-  });
-  assert.deepEqual(blip.removed, []);
-  assert.equal(blip.records[0].missingSince, undefined);
+  for (const { records } of [gone, day1]) {
+    const back = evaluateCourses({
+      previous: records,
+      courseMap: mapOf(["AB-650", [course("AB-650T00", [])]]),
+      hub,
+      today: "2026-10-17",
+    });
+    assert.deepEqual([back.removed, back.unlinked], [[], []]);
+    assert.equal(back.records[0].removedAt, undefined);
+    assert.equal(back.records[0].missingSince, undefined);
+  }
   // When the exam page is gone the course is forgotten.
   const forgotten = evaluateCourses({
     previous: [base],
@@ -1952,7 +2072,6 @@ function reportAlerts(extra = {}) {
         code: "MB-230",
         number: "MB-230T01",
         title: "Gone",
-        missingSince: "2026-10-13",
       },
     ],
     ...extra,
@@ -2230,7 +2349,24 @@ test("requests are one at a time, spaced out, with a browser user agent and the 
       !paths.some((p) => /d365-functional-consultant/.test(p)),
       "an exam with the card is not requested",
     );
-    assert.ok(res.stdout.includes(`HTTP requests: ${requests.length}.`));
+    // The short links: a name that cannot exist first, then one for every exam page.
+    const names = w.akams.requests.map((r) => r.name);
+    assert.equal(names[0], "ZZ000-PA");
+    assert.deepEqual(names.slice(1).sort(), [
+      "AB650-PA",
+      "AI500-PA",
+      "AZ802-PA",
+      "GH700-PA",
+      "MB230-PA",
+    ]);
+    assert.ok(w.akams.requests.every((r) => /Mozilla\/5\.0/.test(r.agent)));
+    const pauses = w.akams.requests
+      .slice(1)
+      .map((r, i) => r.at - w.akams.requests[i].at);
+    assert.ok(Math.min(...pauses) >= 40, `pauses: ${pauses}`);
+    assert.ok(
+      res.stdout.includes(`HTTP requests: ${requests.length + names.length}.`),
+    );
   });
 });
 
@@ -2414,6 +2550,285 @@ test("an AI Skills Navigator assessment is reported with the warning that the ho
   });
 });
 
+test("a card that differs from Microsoft's list is one table in the issue, reported once, and forgotten when it is fixed", async () => {
+  const asn =
+    "https://aiskillsnavigator.microsoft.com/en-us/credentials/cert-9";
+  await withWorld({}, async (w) => {
+    await w.run();
+    assert.equal(w.tracker().practiceList, undefined, "nothing to remember");
+    assert.equal(
+      w.learn.requests.filter((r) => r.path === LIST_PAGE).length,
+      1,
+      "one request",
+    );
+    w.learn.pages[LIST_PAGE].body = listPage([["MB-230", asn]]);
+    // Even with no room for any other change: the list never trips the limit.
+    const res = await w.run({ TODAY: "2026-10-15", MAX_CHANGES: "0" });
+    assert.equal(res.code, 0, res.stderr);
+    assert.equal(
+      res.outputs.issue_title,
+      "Learn content watch: practice assessment differs from Microsoft's list: MB-230",
+    );
+    assert.equal(res.outputs.practice_alerts, "1");
+    assert.match(
+      res.report,
+      /\| MB-230 \| `src\/content\/docs\/dynamics\/MB-230\.mdx` \| `https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-9` \| `https:\/\/learn\.microsoft\.com\/credentials\/certifications\/exams\/mb-230\/practice\/assessment\?assessment-type=practice&assessmentId=11&WT\.mc_id=studentamb_165290` \|/,
+    );
+    assert.match(
+      res.report,
+      /<LinkCard title="Microsoft Learn Practice Assessment \(AI Skills Navigator\)" href="https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-9" target="_blank"/,
+    );
+    assert.match(res.report, /For a card that differs from Microsoft's list/);
+    assert.doesNotMatch(res.report, INTERNAL_WORDS);
+    assert.deepEqual(
+      w.tracker().practiceList.findings.map((f) => [f.code, f.reported]),
+      [["MB-230", "2026-10-15"]],
+    );
+    const quiet = await w.run({ TODAY: "2026-10-16" });
+    assert.equal(quiet.outputs.changes_found, "false");
+    assert.equal(quiet.outputs.baseline_updated, "false");
+    const page = join(w.docs, "dynamics/MB-230.mdx");
+    writeFileSync(
+      page,
+      readFileSync(page, "utf8").replace(
+        '<LinkCard title="Microsoft Learn Practice Assessment"',
+        `<LinkCard title="Microsoft Learn Practice Assessment (AI Skills Navigator)" href="${asn}"/>\n<LinkCard title="Microsoft Learn Practice Assessment (Legacy)"`,
+      ),
+    );
+    const fixed = await w.run({ TODAY: "2026-10-17" });
+    assert.equal(fixed.outputs.changes_found, "false");
+    assert.equal(fixed.outputs.baseline_updated, "true");
+    assert.equal(w.tracker().practiceList, undefined);
+  });
+});
+
+test("a list that cannot be read, or that names too few exams, is no evidence and is reported once after FAILURE_DAYS days", async () => {
+  await withWorld({}, async (w) => {
+    await w.run();
+    const good = w.learn.pages[LIST_PAGE].body;
+    w.learn.pages[LIST_PAGE] = { status: 200, body: "<html>moved</html>" };
+    const first = await w.run({ TODAY: "2026-10-15", FAILURE_DAYS: "2" });
+    assert.equal(first.code, 0, first.stderr);
+    assert.equal(first.outputs.changes_found, "false");
+    assert.match(
+      first.summary,
+      /practice assessments was not compared \(it names 0 exams, fewer than MIN_LISTED \(1\)\)/,
+    );
+    assert.deepEqual(w.tracker().practiceList, {
+      findings: [],
+      failedSince: "2026-10-15",
+    });
+    w.learn.pages[LIST_PAGE] = { status: 500, body: "" };
+    const second = await w.run({ TODAY: "2026-10-16", FAILURE_DAYS: "2" });
+    assert.equal(
+      second.outputs.issue_title,
+      "Learn content watch: Microsoft's list of practice assessments: not readable",
+    );
+    assert.match(
+      second.report,
+      /could not be read for 2 days in a row \(status 500\)/,
+    );
+    const third = await w.run({ TODAY: "2026-10-17", FAILURE_DAYS: "2" });
+    assert.equal(third.outputs.changes_found, "false", "once");
+    w.learn.pages[LIST_PAGE] = { status: 200, body: good };
+    await w.run({ TODAY: "2026-10-18" });
+    assert.equal(w.tracker().practiceList, undefined);
+  });
+});
+
+const ASN_PAGE = "https://aiskillsnavigator.microsoft.com/credentials/cert-";
+
+test("a practice assessment that only the short link opens is reported once, for an exam without a card", async () => {
+  await withWorld({}, async (w) => {
+    await w.run();
+    w.akams.links["AI500-PA"] =
+      `${ASN_PAGE}5?search=AI-500%20Practice%20Assessment`;
+    const res = await w.run({ TODAY: "2026-10-15" });
+    assert.equal(res.code, 0, res.stderr);
+    assert.equal(
+      res.outputs.issue_title,
+      "Learn content watch: practice assessment available: AI-500",
+    );
+    assert.match(
+      res.report,
+      /\| AI-500 \| `src\/content\/docs\/azure\/AI-500\.mdx` \| \[Learn page\]\([^)]+exams\/ai-500\/[^)]+\) \| Microsoft's short link \[aka\.ms\/AI500-PA\]\(https:\/\/aka\.ms\/AI500-PA\); the Learn page gives no address \| AI Skills Navigator answers/,
+    );
+    assert.match(
+      res.report,
+      /<LinkCard title="Microsoft Learn Practice Assessment \(AI Skills Navigator\)" href="https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-5" target="_blank"/,
+    );
+    assert.doesNotMatch(res.report, INTERNAL_WORDS);
+    // The day the short links cannot be read is no news, and neither is the same answer again.
+    w.akams.status = 503;
+    const unread = await w.run({ TODAY: "2026-10-16" });
+    assert.equal(unread.outputs.changes_found, "false", unread.report);
+    w.akams.status = 0;
+    const same = await w.run({ TODAY: "2026-10-17" });
+    assert.equal(same.outputs.changes_found, "false");
+    const quiet = await w.run({ TODAY: "2026-10-18" });
+    assert.equal(quiet.outputs.baseline_updated, "false");
+  });
+});
+
+test("an exam that Microsoft's list does not name is reported once when the short link opens another assessment", async () => {
+  await withWorld({}, async (w) => {
+    const naming = w.learn.pages[LIST_PAGE].body;
+    const silent = listPage([["AZ-104", `${ASN_PAGE}104`]]);
+    w.akams.links["MB230-PA"] = `${ASN_PAGE}9`;
+    const list = await w.run();
+    assert.equal(w.tracker().practiceShortLinks, undefined);
+    assert.doesNotMatch(list.report ?? "", /Microsoft's short links open/);
+    assert.match(
+      list.stdout,
+      /another practice assessment than the short link: MB-230\. The list counts/,
+    );
+    w.learn.pages[LIST_PAGE].body = silent;
+    const res = await w.run({ TODAY: "2026-10-15", MAX_CHANGES: "0" });
+    assert.equal(res.code, 0, res.stderr);
+    assert.equal(
+      res.outputs.issue_title,
+      "Learn content watch: short link opens another practice assessment: MB-230",
+    );
+    assert.equal(res.outputs.practice_alerts, "1");
+    assert.match(
+      res.report,
+      /\| MB-230 \| `src\/content\/docs\/dynamics\/MB-230\.mdx` \| \[aka\.ms\/MB230-PA\]\(https:\/\/aka\.ms\/MB230-PA\) \| `https:\/\/aiskillsnavigator\.microsoft\.com\/credentials\/cert-9` \|/,
+    );
+    assert.match(res.report, /href="[^"]+credentials\/cert-9" target="_blank"/);
+    assert.match(res.report, /For a short link, open it signed in/);
+    assert.doesNotMatch(res.report, INTERNAL_WORDS);
+    assert.deepEqual(w.tracker().practiceShortLinks, {
+      findings: [
+        { code: "MB-230", address: `${ASN_PAGE}9`, since: "2026-10-15" },
+      ],
+    });
+    // The next day the list names the older assessment: it counts, and nothing stays open.
+    w.learn.pages[LIST_PAGE].body = naming;
+    const quiet = await w.run({ TODAY: "2026-10-16" });
+    assert.equal(quiet.outputs.changes_found, "false");
+    assert.equal(w.tracker().practiceShortLinks, undefined);
+    // The card is added, the older one stays below it, and the list still has the older address only.
+    const page = join(w.docs, "dynamics/MB-230.mdx");
+    writeFileSync(
+      page,
+      readFileSync(page, "utf8").replace(
+        '<LinkCard title="Microsoft Learn Practice Assessment"',
+        `<LinkCard title="Microsoft Learn Practice Assessment (AI Skills Navigator)" href="${ASN_PAGE}9"/>\n<LinkCard title="Microsoft Learn Practice Assessment (Legacy)"`,
+      ),
+    );
+    const fixed = await w.run({ TODAY: "2026-10-17" });
+    assert.equal(fixed.outputs.changes_found, "false", fixed.report);
+    assert.equal(w.tracker().practiceShortLinks, undefined);
+    assert.equal(w.tracker().practiceList, undefined);
+    // Without a list nothing new is said about a short link, because the list may name the exam.
+    w.akams.links["MB230-PA"] = `${ASN_PAGE}10`;
+    w.learn.pages[LIST_PAGE].body = "<html>moved</html>";
+    const blind = await w.run({ TODAY: "2026-10-18" });
+    assert.equal(blind.outputs.changes_found, "false", blind.report);
+    assert.equal(w.tracker().practiceShortLinks, undefined);
+  });
+});
+
+test("short links that cannot be read, or a made-up one that opens a page, are no evidence and are reported once", async () => {
+  await withWorld({}, async (w) => {
+    await w.run();
+    w.akams.links["MB230-PA"] = `${ASN_PAGE}9`;
+    w.akams.links["ZZ000-PA"] = ASN_PAGE;
+    const first = await w.run({ TODAY: "2026-10-15", FAILURE_DAYS: "2" });
+    assert.equal(first.code, 0, first.stderr);
+    assert.equal(first.outputs.changes_found, "false");
+    assert.match(
+      first.summary,
+      /short links for practice assessments were not compared \(the short link of an exam that does not exist opens a page too\)/,
+    );
+    assert.deepEqual(w.tracker().practiceShortLinks, {
+      findings: [],
+      failedSince: "2026-10-15",
+    });
+    delete w.akams.links["ZZ000-PA"];
+    // The control name is unknown as it should be, and then nothing usable: three answers in a row are enough.
+    for (const code of ["AB650", "AI500", "AZ802", "GH700", "MB230"])
+      w.akams.links[`${code}-PA`] = { status: 403 };
+    const before = w.akams.requests.length;
+    const second = await w.run({ TODAY: "2026-10-16", FAILURE_DAYS: "2" });
+    assert.equal(w.akams.requests.length - before, 4);
+    assert.equal(
+      second.outputs.issue_title,
+      "Learn content watch: Microsoft's short links for practice assessments: not readable",
+    );
+    assert.match(
+      second.report,
+      /could not be read for 2 days in a row \(status 403\)/,
+    );
+    const third = await w.run({ TODAY: "2026-10-17", FAILURE_DAYS: "2" });
+    assert.equal(third.outputs.changes_found, "false", "once");
+    // One of them only: nothing is concluded for that exam, the others are compared.
+    w.learn.pages[LIST_PAGE].body = listPage([["AZ-104", `${ASN_PAGE}104`]]);
+    w.akams.links = {
+      "AI500-PA": { status: 403 },
+      "GH700-PA": "https://learn.microsoft.com/credentials/",
+      "MB230-PA": `${ASN_PAGE}9`,
+    };
+    const back = await w.run({ TODAY: "2026-10-18" });
+    assert.match(back.stdout, /1 of 5 exams have one [^\n]*, 1 could not be/);
+    assert.match(back.stdout, /aka\.ms\/GH700-PA opens something else/);
+    assert.equal(back.outputs.practice_alerts, "1");
+    assert.deepEqual(
+      w.tracker().practiceShortLinks.findings.map((f) => f.code),
+      ["MB-230"],
+    );
+  });
+});
+
+test("a malformed practice list or short link in the tracker is corrupt, a good one is kept", () => {
+  const tracker = (practiceList) => ({
+    format: 1,
+    courses: [],
+    practiceAssessments: [],
+    practiceList,
+  });
+  const finding = {
+    code: "GH-300",
+    missing: ["https://x"],
+    extra: [],
+    since: "2026-12-29",
+  };
+  const good = { findings: [finding], failedSince: "2026-12-30" };
+  assert.deepEqual(normalizeTracker(tracker(good)).practiceList, good);
+  assert.ok(!("practiceList" in normalizeTracker(tracker(undefined))));
+  const shortLinks = (practiceShortLinks) => ({
+    ...tracker(undefined),
+    practiceShortLinks,
+  });
+  const opened = { code: "GH-100", address: "https://x", since: "2026-12-29" };
+  const kept = { findings: [opened], failureReported: "2026-12-30" };
+  assert.deepEqual(normalizeTracker(shortLinks(kept)).practiceShortLinks, kept);
+  for (const bad of [
+    null,
+    { findings: [{ ...opened, address: undefined }] },
+    { findings: [{ ...opened, since: "yesterday" }] },
+    { findings: [], failedSince: "now" },
+  ])
+    assert.throws(
+      () => normalizeTracker(shortLinks(bad)),
+      /tracker is corrupt/,
+      JSON.stringify(bad),
+    );
+  for (const bad of [
+    null,
+    {},
+    { findings: [{ ...finding, missing: "x" }] },
+    { findings: [{ ...finding, since: "yesterday" }] },
+    { findings: [{ ...finding, reported: "29.12.2026" }] },
+    { findings: [], failedSince: "now" },
+  ])
+    assert.throws(
+      () => normalizeTracker(tracker(bad)),
+      /tracker is corrupt/,
+      JSON.stringify(bad),
+    );
+});
+
 test("the sentence disappearing without a link, and the practice route turning on, are 'changed, check by hand'", async () => {
   await withWorld({}, async (w) => {
     await w.run();
@@ -2560,12 +2975,14 @@ test("course alerts across days: a new learning path, a removed one, and a cours
       title: "A brand new path",
       url: "https://learn.microsoft.com/en-us/training/paths/brand-new-path/?WT.mc_id=api_CatalogApi",
     });
+    const coursePage = "/en-us/training/courses/ai-500t00";
+    w.learn.pages[coursePage] = { status: 200 };
     const day2 = await w.run({ TODAY: "2026-10-15" });
     assert.equal(day2.code, 0, day2.stderr);
     assert.equal(
       day2.outputs.course_alerts,
       "1",
-      "the vanished course waits one more day",
+      "the page of the vanished course still answers",
     );
     assert.equal(
       day2.outputs.issue_title,
@@ -2580,10 +2997,21 @@ test("course alerts across days: a new learning path, a removed one, and a cours
       new RegExp(`\\| removed \\| .*\\(learning path\\) \\| - \\| - \\|`),
     );
     assert.ok(removedUid);
-    assert.match(day2.stderr, /AI-500T00 is not in the catalog today/);
+    assert.match(
+      day2.stderr,
+      /AI-500T00 is not in the catalog .* still answers/,
+    );
+    const asked = () =>
+      w.learn.requests.filter(({ path }) => path === coursePage).length;
+    assert.equal(asked(), 1);
     assert.doesNotMatch(day2.report, /Courses removed/);
 
-    // Day 3: still missing: reported now. The path change is not reported again.
+    // Day 3: the page leads to the list of all courses: reported now. The path change is not reported again.
+    w.learn.pages[coursePage] = {
+      status: 301,
+      location: "/en-us/training/browse/?resource_type=course",
+    };
+    w.learn.pages["/en-us/training/browse/"] = { status: 200 };
     const day3 = await w.run({ TODAY: "2026-10-16" });
     assert.equal(
       day3.outputs.issue_title,
@@ -2592,13 +3020,14 @@ test("course alerts across days: a new learning path, a removed one, and a cours
     assert.match(day3.report, /## Courses removed from the Learn catalog/);
     assert.match(
       day3.report,
-      /\| AI-500 \| \[AI-500T00\]\(https:\/\/learn\.microsoft\.com\/training\/courses\/ai-500t00\?WT\.mc_id=studentamb_165290\) \| .* \| 2026-10-15 \|/,
+      /\| AI-500 \| \[AI-500T00\]\(https:\/\/learn\.microsoft\.com\/training\/courses\/ai-500t00\?WT\.mc_id=studentamb_165290\) \| .* \|/,
     );
     assert.doesNotMatch(day3.report, /Course learning paths changed/);
 
     // Day 4: nothing new.
     const day4 = await w.run({ TODAY: "2026-10-17" });
     assert.equal(day4.outputs.changes_found, "false");
+    assert.equal(asked(), 2, "a removed course is not asked about again");
   });
 });
 
@@ -2954,8 +3383,8 @@ test("a hand-edited date that is not YYYY-MM-DD stops the run instead of silentl
     assert.equal(await readFile(w.trackerFile, "utf8"), before, "untouched");
     assert.equal(res.report, null);
 
-    // Fixed by hand: the removal is reported on this run, since the course has
-    // been missing since before today.
+    // Fixed by hand: the removal is reported on this run, since the page of the
+    // course answers 404.
     tracker.courses.find((c) => c.number === "AI-500T00").missingSince =
       "2026-10-15";
     await writeFile(w.trackerFile, JSON.stringify(tracker, null, 2));
@@ -3266,28 +3695,9 @@ test("a manual run can force a baseline with the input the failsafe message name
   );
 });
 
-test("the schedule is daily at 09:20 UTC and no other monitor that pushes to main starts in the same minute", () => {
-  const cron = (source) =>
-    [...source.matchAll(/^\s*- cron: "(\S+) (\S+) (\S+) (\S+) (\S+)"/gm)].map(
-      (match) => match.slice(1, 6),
-    );
-  const mine = cron(workflowSource);
-  assert.deepEqual(mine, [["20", "9", "*", "*", "*"]]);
-  let others = 0;
-  for (const name of readdirSync(workflowDir)) {
-    if (name === "learn-content-watch.yml" || !name.endsWith(".yml")) continue;
-    const text = readFileSync(join(workflowDir, name), "utf8");
-    if (!/git push/.test(text)) continue;
-    others++;
-    for (const schedule of cron(text)) {
-      assert.notDeepEqual(
-        schedule.slice(0, 2),
-        mine[0].slice(0, 2),
-        `${name} starts at the same time (${schedule.slice(0, 2).join(" ")})`,
-      );
-    }
-  }
-  assert.ok(others > 0, "other pushing workflows were checked");
+test("the check runs three times a day", () => {
+  // workflows.test.mjs keeps every other workflow that pushes off these minutes.
+  assert.match(workflowSource, /^ {4}- cron: "47 1,9,17 \* \* \*"$/m);
 });
 
 // The commit step is plain bash: run it for real against a scratch remote
@@ -3410,12 +3820,14 @@ test("the Learn Content Watch runbook documents the monitor and the files it own
     "scripts/learn-content-watch.mjs",
     "src/data_files/learn-content-watch.json",
     "tests/scripts/learn-content-watch.test.mjs",
-    "09:20 UTC",
+    "47 1,9,17 * * *",
     "force_baseline",
     "FORCE_BASELINE",
     "MIN_COURSES",
+    "MIN_LISTED",
     "MAX_CHANGES",
     "FAILURE_DAYS",
+    "scripts/lib/practice-list.mjs",
     "Working the list",
     "node scripts/audit-missing-resources.mjs",
     "pnpm build",

@@ -106,6 +106,86 @@ test("a list of responsibilities is a role list, a guide without a section has n
   assert.deepEqual(audienceConcepts(prose), []);
 });
 
+/** A profile that mixes paragraphs and lists, as most guides do. */
+const MIXED = [
+  "## Audience profile",
+  "You build agents.",
+  "Your responsibilities include:",
+  "- Planning",
+  "You work with administrators.",
+  "As a candidate, you know the platform well. You should have experience with:",
+  "- PowerShell",
+  "- Bicep",
+  "You should also know Git.",
+  "## Skills at a glance",
+];
+
+test("paragraphs between and after the lists keep their place", () => {
+  const audience = parseAudience(MIXED);
+  assert.deepEqual(audience.intro, [
+    "You build agents.",
+    "You work with administrators.",
+    "You should also know Git.",
+  ]);
+  assert.deepEqual(
+    audience.lists.map((l) => [l.kind, l.after]),
+    [
+      ["role", 1],
+      ["prerequisite", 2],
+    ],
+  );
+  // every paragraph comes first: no number, so the file of such a course says nothing new
+  const first = parseAudience([
+    "## Audience profile",
+    "You build agents.",
+    "A line that leads nowhere:",
+    "You work with administrators.",
+    "You should be familiar with:",
+    "- Git",
+  ]);
+  assert.deepEqual(first.intro, [
+    "You build agents.",
+    "A line that leads nowhere:",
+    "You work with administrators.",
+  ]);
+  assert.ok(!("after" in first.lists[0]));
+  // a course file that lost the order no longer has the profile of its guide
+  const course = buildAudience(audience, null);
+  assert.deepEqual(audienceProblems(course, { guideAudience: audience }), {
+    errors: [],
+    warnings: [],
+  });
+  delete course.lists[0].after;
+  assert.match(
+    audienceProblems(course, { guideAudience: audience }).errors.join(),
+    /differs from the study guide's/,
+  );
+});
+
+test("the page keeps the guide's order, and a whole paragraph is never a heading", () => {
+  const { course } = exampleCourse();
+  course.audience = buildAudience(parseAudience(MIXED), null);
+  const [, section] = renderCourse(course).split("## Audience profile\n\n");
+  assert.deepEqual(section.split("\n## ")[0].trim().split("\n\n"), [
+    "You build agents.",
+    "### Your responsibilities include",
+    "- Planning",
+    "You work with administrators.",
+    "As a candidate, you know the platform well. You should have experience with:",
+    "- PowerShell\n- Bicep",
+    "You should also know Git.",
+  ]);
+  // one long sentence is a paragraph as well
+  const long = `You should be familiar with ${"many products and ".repeat(4)}services`;
+  course.audience = buildAudience(
+    parseAudience(["## Audience profile", `${long}:`, "- Git"]),
+    null,
+  );
+  const page = renderCourse(course);
+  assert.ok(page.includes(`\n\n${long}:\n\n- Git\n`));
+  assert.ok(!page.includes(`### ${long}`));
+});
+
 test("a concept has a key that stays while the wording does, and two lists with one lead do not collide", () => {
   const audience = parseAudience(az104.lines);
   const concepts = audienceConcepts(audience);

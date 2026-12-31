@@ -56,15 +56,6 @@
     },
     {
       "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
-      "target": "/training/modules/introduction-to-github",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
       "target": "/training/modules/introduction-to-github-actions",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -113,14 +104,6 @@
     },
     {
       "task": "use-github-copilot-features/use-github-copilot-cli/@foundations",
-      "target": "/training/modules/introduction-to-github",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "use-github-copilot-features/use-github-copilot-cli/@foundations",
       "target": "/training/modules/mcp-server",
       "decision": "accept",
       "class": "foundation",
@@ -155,14 +138,6 @@
     {
       "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
       "target": "/training/modules/introduction-agentic-devops-microsoft-tools-azure",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-05"
-    },
-    {
-      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
-      "target": "/training/modules/introduction-to-github",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -283,7 +258,7 @@
     },
     {
       "task": "use-github-copilot-features/use-github-copilot-cli/use-github-copilot-cli-interactively-and-in-sessions",
-      "target": "/en/copilot/concepts/agents/copilot-cli/context-management",
+      "target": "/en/copilot/concepts/prompting-and-context/context-management",
       "decision": "accept",
       "class": "supporting",
       "relation": "operate",
@@ -295,7 +270,7 @@
     },
     {
       "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/use-agent-mode-copilot-edits-and-mcp-for-enhanced-developmen",
-      "target": "/en/copilot/concepts/context/mcp",
+      "target": "/en/copilot/concepts/customizations/mcp",
       "decision": "accept",
       "class": "core",
       "reason": "Listed by GitHub Learn for this topic: Connect Copilot to external tools and data through Model Context Protocol (MCP) servers.",
@@ -328,7 +303,7 @@
     },
     {
       "task": "apply-prompt-engineering-and-context-crafting/craft-effective-prompts/apply-best-practices-for-prompt-crafting",
-      "target": "/en/copilot/concepts/prompting/prompt-engineering",
+      "target": "/en/copilot/concepts/prompting-and-context/prompt-engineering",
       "decision": "accept",
       "class": "core",
       "reason": "Listed by GitHub Learn for this topic: Follow these strategies to improve your Copilot results.",
@@ -336,6 +311,178 @@
       "at": "2026-11-17",
       "pinned": true,
       "title": "Prompt engineering for GitHub Copilot - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/identify-the-steps-for-installing-github-copilot-cli",
+      "target": "/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to install Copilot CLI so that you can use Copilot directly from the command line.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Installing GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/generate-scripts-and-manage-files-with-github-copilot-cli",
+      "target": "/en/copilot/concepts/copilot-surfaces/copilot-cli",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The command-line interface (CLI) for GitHub Copilot allows you to use Copilot directly from your terminal.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/generate-scripts-and-manage-files-with-github-copilot-cli",
+      "target": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use GitHub Copilot from the command line.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Using GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/manage-organization-wide-settings-and-policies/utilize-audit-log-events",
+      "target": "/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can use the audit log to review actions taken in your enterprise.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Reviewing audit logs for GitHub Copilot - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/manage-organization-wide-settings-and-policies/utilize-audit-log-events",
+      "target": "/en/copilot/reference/enterprise-administrators/agentic-audit-log-events",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Understand the structure of audit log events for agents in your enterprise.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Audit log events for agents - GitHub Docs"
+    },
+    {
+      "task": "use-github-copilot-features/manage-organization-wide-settings-and-policies/manage-subscriptions-using-the-rest-api",
+      "target": "/en/rest/copilot/copilot-user-management",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use the REST API to manage the GitHub Copilot Business subscription for your organization.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "REST API endpoints for Copilot user management - GitHub Docs"
+    },
+    {
+      "task": "understand-github-copilot-data-and-architecture/describe-data-handling-and-flow/explain-proxy-filtering-and-post-processing",
+      "target": "/en/copilot/responsible-use/inline-suggestions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Public code matching: GitHub Copilot uses a duplication detection system designed to identify when suggestions match publicly available code.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Application card: GitHub Copilot inline suggestions - GitHub Docs"
+    },
+    {
+      "task": "understand-github-copilot-data-and-architecture/understand-lifecycle-and-limitations/visualize-code-suggestion-lifecycle",
+      "target": "/en/copilot/responsible-use/inline-suggestions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use GitHub Copilot inline suggestions responsibly by understanding their purposes, capabilities, and limitations.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Application card: GitHub Copilot inline suggestions - GitHub Docs"
+    },
+    {
+      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/suggest-security-improvements-and-performance-optimizations",
+      "target": "/en/copilot/tutorials/copilot-cookbook/analyze-security/find-vulnerabilities",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Copilot Chat can help find common vulnerabilities in your code and suggest fixes.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Finding existing vulnerabilities in code - GitHub Docs"
+    },
+    {
+      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/suggest-security-improvements-and-performance-optimizations",
+      "target": "/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Copilot Chat can identify performance hotspots and suggest refactoring strategies such as optimizing data structures (for example, using hashmaps instead of arrays), reducing redundant calculations, and improving algorithmic efficiency.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Refactoring for performance optimization - GitHub Docs"
+    },
+    {
+      "task": "improve-developer-productivity-with-github-copilot/support-testing-and-security/@foundations",
+      "target": "/training/modules/introduction-to-github",
+      "decision": "reject",
+      "reason": "A beginners' module on GitHub itself. The skills of the group are testing and security with Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-cli/@foundations",
+      "target": "/training/modules/introduction-to-github",
+      "decision": "reject",
+      "reason": "A beginners' module on GitHub itself. The skills of the group are testing and security with Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
+      "target": "/training/modules/introduction-to-github",
+      "decision": "reject",
+      "reason": "A beginners' module on GitHub itself. The skills of the group are testing and security with Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
+      "target": "/training/modules/introduction-vibe-coding",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces vibe coding, a way to work with the features of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "use-github-copilot-features/use-github-copilot-features-and-capabilities/@foundations",
+      "target": "/training/modules/mcp-server",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what MCP servers are, which the features of this group use.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "apply-prompt-engineering-and-context-crafting/engineer-prompts-for-performance/explain-prompt-engineering-principles",
+      "target": "/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Follow these strategies to improve your Copilot results.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Prompt engineering for GitHub Copilot - GitHub Docs"
+    },
+    {
+      "task": "apply-prompt-engineering-and-context-crafting/engineer-prompts-for-performance/explain-prompt-engineering-principles",
+      "target": "/training/modules/introduction-prompt-engineering-with-github-copilot",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This module highlights the basic core principles of prompt engineering and explains the best practices to create prompts quickly and effectively in GitHub Copilot.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

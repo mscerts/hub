@@ -26,18 +26,31 @@ import {
   eachPick,
   validateCourse,
 } from "./lib/course-format.mjs";
-import { parseGuide } from "./lib/course-guide.mjs";
 import { AREA_BY_PREFIX } from "./lib/areas.mjs";
 import {
   numberReview,
   renderCourse,
   renderCourseVersions,
+  renderCoursePrevious,
+  renderCourseSingle,
 } from "./lib/course-render.mjs";
-import { isComplete, versionLabels, versionMarks } from "./lib/course-next.mjs";
-import { NEXT_SUFFIX } from "./lib/course-format.mjs";
-import { findVersion, guideOfVersion } from "./lib/course-version.mjs";
+import {
+  isComplete,
+  previousLabels,
+  versionLabels,
+  versionMarks,
+  versionsDiffer,
+} from "./lib/course-next.mjs";
+import { NEXT_SUFFIX, PREVIOUS_SUFFIX } from "./lib/course-format.mjs";
+import {
+  findVersion,
+  guideOfVersion,
+  replacedBeforeItsDay,
+} from "./lib/course-version.mjs";
+import { titleReader } from "./lib/course-titles.mjs";
 import { readHistory } from "./lib/guide-history.mjs";
-import { learnsyncDir, readGuides } from "./course-source.mjs";
+import { readCatalogs } from "./lib/learnsync-catalog.mjs";
+import { learnsyncDir, parsedGuide, readGuides } from "./course-source.mjs";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const USAGE = `Usage: node scripts/course-file.mjs validate <CODE|file> [--live]
@@ -108,8 +121,12 @@ function parseArgs(argv) {
   return options;
 }
 
-/** An exam code, or `<CODE>.next` for the upcoming course of the exam. */
-const isCode = (value) => /^[A-Za-z]{2,3}-\d{3}(\.next)?$/i.test(value);
+/**
+ * An exam code, or `<CODE>.next` / `<CODE>.previous` for the upcoming or the previous course of the exam. A code of
+ * four digits is that of a blueprint survey.
+ */
+const isCode = (value) =>
+  /^[A-Za-z]{2,3}-\d{3,4}(\.next|\.previous)?$/i.test(value);
 
 /** The address of the exam's lab page when the hub has one (the course page points there), else null. */
 function labPageOf(code, root) {
@@ -145,10 +162,20 @@ function preparePageOf(examPage) {
   return card ? { title: card[1], href: card[2] } : null;
 }
 
+/** The address of the hub's own study guide of an exam (docs/courses.md, blueprint surveys), or null when it has none. */
+function studyGuideOf(code, root) {
+  const slug = code.toLowerCase();
+  return existsSync(
+    join(root, "src", "content", "docs", "studyguides", `${slug}.mdx`),
+  )
+    ? `/certs/studyguides/${slug}/`
+    : null;
+}
+
 /**
  * The upcoming course of an exam, read for the page: { course, effective } when it is valid against the version of
  * the guide it names and complete, { reason } when it is not ready to be shown (it still has things to build or
- * to confirm), and an Error when the file is wrong.
+ * to confirm, or Microsoft replaced its version before the day came), and an Error when the file is wrong.
  */
 function readUpcoming({ file, env, root, code }) {
   const course = JSON.parse(readFileSync(file, "utf8"));
@@ -173,7 +200,44 @@ function readUpcoming({ file, env, root, code }) {
     };
   if (!version?.asOf)
     return { reason: "The upcoming version states no day it counts from." };
+  if (replacedBeforeItsDay(history, course.inputs?.guideVersion))
+    return {
+      reason: `Microsoft replaced version ${version.n} of the guide, which the upcoming course follows, before its day came (node scripts/course-next.mjs follow ${code}).`,
+    };
   return { course, effective: version.asOf };
+}
+
+/**
+ * The course an exam had before the one in force, read for the page: { course } when it is valid against the
+ * version of the guide it names, and a Error when the file is wrong; { reason } when the page cannot show it (the
+ * course in force states no day its skills count from, or the two follow the same version).
+ */
+function readPrevious({ file, env, root, current }) {
+  const course = JSON.parse(readFileSync(file, "utf8"));
+  const history = readHistory(
+    env.HISTORY_DIR || join(root, "src", "data_files", "study-guide-history"),
+    current.code,
+  );
+  const version = findVersion(history, course.inputs?.guideVersion);
+  const result = validateCourse(course, {
+    guide: version ? guideOfVersion(version) : undefined,
+    history,
+  });
+  if (!result.ok)
+    throw new Error(
+      `the previous course has errors, not rendered: ${result.errors.join("; ")}`,
+    );
+  const since = current.inputs?.guideVersion;
+  if (!since?.asOf)
+    return {
+      reason:
+        "The course in force states no day its skills count from, so there is no day to compare from.",
+    };
+  if ((course.inputs?.guideVersion?.n ?? 0) >= since.n)
+    return {
+      reason: "The previous course follows the same or a newer version.",
+    };
+  return { course, effective: since.asOf };
 }
 
 /**
@@ -188,6 +252,7 @@ export async function main(argv, deps = {}) {
     write = (text) => process.stdout.write(text),
     root = repoRoot,
     verdictsFor,
+    catalogs,
   } = deps;
   let options;
   try {
@@ -202,10 +267,14 @@ export async function main(argv, deps = {}) {
         "src",
         "data_files",
         "courses",
-        `${options.target.toUpperCase().replace(NEXT_SUFFIX.toUpperCase(), NEXT_SUFFIX)}.json`,
+        `${options.target
+          .toUpperCase()
+          .replace(NEXT_SUFFIX.toUpperCase(), NEXT_SUFFIX)
+          .replace(PREVIOUS_SUFFIX.toUpperCase(), PREVIOUS_SUFFIX)}.json`,
       )
     : resolve(options.target);
   const next = file.endsWith(`${NEXT_SUFFIX}.json`);
+  const previousCourse = file.endsWith(`${PREVIOUS_SUFFIX}.json`);
   let course;
   try {
     course = JSON.parse(readFileSync(file, "utf8"));
@@ -248,7 +317,7 @@ export async function main(argv, deps = {}) {
         env.LEARN_EXAMS_FILE ||
           join(root, "src", "data_files", "learn-exams.json"),
       ).get(course.code);
-      if (stored) guide = { ...parseGuide(stored.lines), hash: stored.hash };
+      if (stored) guide = parsedGuide(stored);
     } catch (e) {
       error(e.message);
       return 2;
@@ -261,14 +330,12 @@ export async function main(argv, deps = {}) {
   }
 
   let isCurrent;
+  let titleNow;
   if (options.command === "validate") {
     try {
+      const dir = learnsyncDir({ root, env }) || join(root, "..", "learnsync");
       const lookup =
-        verdictsFor ??
-        (await learnsyncVerdicts({
-          dir: learnsyncDir({ root, env }) || join(root, "..", "learnsync"),
-          live: options.live,
-        }));
+        verdictsFor ?? (await learnsyncVerdicts({ dir, live: options.live }));
       const verdicts = await lookup([
         ...new Set(
           [...eachPick(course)]
@@ -277,14 +344,25 @@ export async function main(argv, deps = {}) {
         ),
       ]);
       isCurrent = (path) => currentFromVerdict(verdicts.get(path));
+      // a caller with a lookup of its own (the tests) brings the catalogs too, or the titles are not compared
+      if (catalogs || !verdictsFor)
+        titleNow = titleReader(
+          catalogs ?? (await readCatalogs({ env: { LEARNSYNC_DIR: dir } })),
+        );
     } catch (e) {
       error(
-        `Cannot check the URLs (${e.message}). Set LEARNSYNC_DIR to a learnsync checkout.`,
+        `Cannot check the pages (${e.message}). Set LEARNSYNC_DIR to a learnsync checkout.`,
       );
       return 2;
     }
   }
-  const result = validateCourse(course, { guide, isCurrent, history, next });
+  const result = validateCourse(course, {
+    guide,
+    isCurrent,
+    titleNow,
+    history,
+    next,
+  });
 
   if (options.command === "validate") {
     const s = result.stats;
@@ -327,6 +405,7 @@ export async function main(argv, deps = {}) {
     labPage: labPageOf(course.code, root),
     examPage: examPage?.path ?? null,
     prepare: preparePageOf(examPage),
+    studyGuide: studyGuideOf(course.code, root),
   };
   // While the study guide announces other tasks, the page has a tab for the course in force and one for the
   // upcoming course (docs/course-next.md): when the upcoming course exists, is valid and is complete.
@@ -358,18 +437,65 @@ export async function main(argv, deps = {}) {
       upcoming = null;
     }
   }
+  // Else, when the course in force has a previous course (course-promote.mjs keeps the one it replaced), the page
+  // has a tab for each, with what differs marked (docs/course-next.md).
+  let previous = null;
+  const previousFile =
+    !upcoming && !next && !previousCourse
+      ? file.replace(/\.json$/, `${PREVIOUS_SUFFIX}.json`)
+      : null;
+  if (
+    previousFile &&
+    existsSync(previousFile) &&
+    !options.review &&
+    !options.group
+  ) {
+    try {
+      previous = readPrevious({
+        file: previousFile,
+        env,
+        root,
+        current: course,
+      });
+    } catch (e) {
+      error(`${course.code}: ${e.message}`);
+      return 1;
+    }
+    if (previous.reason) {
+      log(
+        `${course.code}: ${previous.reason} The page shows the course in force only.`,
+      );
+      previous = null;
+    }
+  }
   let page;
-  if (upcoming) {
+  // Two tabs only when the two versions differ in more than wording: a course whose guide only reworded or moved
+  // some tasks has the same pages in both, so the page is one course with the reworded tasks marked.
+  if (previous) {
+    const marks = versionMarks({ current: previous.course, next: course });
+    const labels = previousLabels({ effective: previous.effective });
+    page = versionsDiffer(marks)
+      ? renderCoursePrevious(course, previous.course, {
+          ...around,
+          marks,
+          labels,
+        })
+      : renderCourseSingle(course, { ...around, side: marks.upcoming, labels });
+  } else if (upcoming) {
     const marks = versionMarks({ current: course, next: upcoming.course });
-    page = renderCourseVersions(course, upcoming.course, {
-      ...around,
-      marks,
-      effective: upcoming.effective,
-      labels: versionLabels({
-        effective: upcoming.effective,
-        counts: marks.counts,
-      }),
-    });
+    const labels = versionLabels({ effective: upcoming.effective });
+    page = versionsDiffer(marks)
+      ? renderCourseVersions(course, upcoming.course, {
+          ...around,
+          marks,
+          effective: upcoming.effective,
+          labels,
+        })
+      : renderCourseSingle(upcoming.course, {
+          ...around,
+          side: marks.upcoming,
+          labels,
+        });
   } else {
     page = renderCourse(course, { ...around, review, only: options.group });
   }

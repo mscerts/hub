@@ -2,6 +2,7 @@
 // what state a history is in on a given day, and the pages built from it (docs/study-guide-changes.md).
 // Offline; the guides are the small fixtures of tests/fixtures/study-guide-changes.
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import {
   emptyHistory,
@@ -13,9 +14,12 @@ import {
   REWORD_THRESHOLD,
   align,
   changeKind,
+  compareVersions,
   diffVersions,
+  norm,
   similarity,
   topicOverlap,
+  VERSION_TITLE_THRESHOLD,
 } from "../../src/utils/guide-changes/diff.mjs";
 import {
   areaGraph,
@@ -29,13 +33,20 @@ import {
   wordDiff,
 } from "../../src/utils/guide-changes/render.mjs";
 import {
+  changeLog,
+  changeSize,
   daysBetween,
   dayBefore,
+  firstRecorded,
+  onDate,
   prettyDate,
+  rewordedTasks,
   shortLabels,
   summarise,
+  untilDate,
   versionState,
 } from "../../src/utils/guide-changes/state.mjs";
+import { keptElsewhere } from "../../src/utils/guide-changes/notes.mjs";
 import {
   taskFingerprint,
   taskTuples,
@@ -252,7 +263,13 @@ test("a guide that cannot be read falls back to a line comparison", () => {
 
 test("small date helpers", () => {
   assert.equal(prettyDate("2026-03-02"), "March 2, 2026");
+  assert.equal(prettyDate("2026-07"), "July 2026");
   assert.equal(dayBefore("2026-03-01"), "2026-02-28");
+  assert.equal(dayBefore("2026-03"), "2026-02-28");
+  assert.equal(onDate("2026-03-02"), "on March 2, 2026");
+  assert.equal(onDate("2026-03"), "in March 2026");
+  assert.equal(untilDate("2026-03-02"), "until March 1, 2026");
+  assert.equal(untilDate("2026-03"), "before March 2026");
   assert.equal(daysBetween("2026-10-01", "2026-10-31"), 30);
   assert.deepEqual(
     shortLabels([
@@ -275,14 +292,181 @@ test("the summary of each kind says what changed, and nothing for no change", ()
   };
   assert.equal(
     stateOf(REWEIGHED()),
-    "Domain weights change: Implement −5, Ingest +5 points.",
+    "Microsoft changed how much each area counts toward the exam (Implement −5, Ingest +5 points). The tasks themselves are the same.",
   );
-  assert.equal(stateOf(TOPICS()), "1 skill added, 1 removed and 1 reworded.");
+  assert.equal(
+    stateOf(TOPICS()),
+    "Microsoft updated part of the study guide: it added 1 task, removed 1 task and reworded one task. The rest of the guide is largely the same.",
+  );
   assert.match(
     stateOf(REWRITTEN()),
-    /^Largely rewritten: \d+ of 12 skills are new or reworded\.$/,
+    /^Microsoft largely rewrote the study guide: \d+ of its 12 tasks are new or reworded, so expect noticeably different material\.$/,
   );
   assert.equal(stateOf(domains()), "");
+});
+
+test("changeSize: the banner's colour follows the same tiers as the sentence", () => {
+  const stats = (added, removed, total = 40) => ({
+    stats: {
+      added,
+      removed,
+      reworded: 0,
+      moved: 0,
+      totalBefore: total,
+      totalNow: total,
+    },
+  });
+  // nothing new or gone (wording, weights, the audience): minor
+  assert.equal(changeSize(stats(0, 0), "topics"), "minor");
+  assert.equal(changeSize(stats(2, 1), "topics"), "minor");
+  // a part of the guide: moderate, from 15% of the tasks
+  assert.equal(changeSize(stats(4, 3), "topics"), "moderate");
+  // a substantial share, or a rewrite whatever the counts say: major
+  assert.equal(changeSize(stats(12, 8), "topics"), "major");
+  assert.equal(changeSize(stats(0, 0), "rewritten"), "major");
+  // no change, no size
+  assert.equal(changeSize(stats(0, 0), "none"), null);
+  assert.equal(changeSize(null, "topics"), null);
+});
+
+test("the same exam's two versions pair a renamed domain, so a new title is not a rewrite", () => {
+  // AB-730 renamed "... Microsoft 365 Copilot" to "... Microsoft Copilot": with exact titles every task of the
+  // domain read as removed and added, and the banner called a wording change a rewrite
+  const renamed = domains().map((d, i) =>
+    i === 0 ? { ...d, title: `${d.title} by using Microsoft Copilot` } : d,
+  );
+  const before = domains().map((d, i) =>
+    i === 0 ? { ...d, title: `${d.title} by using Microsoft 365 Copilot` } : d,
+  );
+  const diff = diffVersions(
+    guide({ asOf: "2026-10-01", domains: before }),
+    guide({ asOf: "2026-11-16", domains: renamed }),
+    { titleThreshold: VERSION_TITLE_THRESHOLD },
+  );
+  assert.equal(diff.stats.added + diff.stats.removed, 0);
+  assert.notEqual(changeKind(diff), "rewritten");
+});
+
+test("the summary is plain language: wording only, small, partial and substantial changes", () => {
+  const say = (stats, audience = false) =>
+    summarise(
+      {
+        stats: {
+          added: 0,
+          removed: 0,
+          reworded: 0,
+          moved: 0,
+          totalBefore: 40,
+          totalNow: 40,
+          weightsChanged: false,
+          ...stats,
+        },
+        audience: { changed: audience },
+        domains: [],
+      },
+      "topics",
+    );
+  // wording only: whether a reworded task still asks for the same thing is not claimed
+  assert.equal(
+    say({ reworded: 4 }),
+    "Microsoft reworded a few tasks; all the others are the same.",
+  );
+  assert.equal(
+    say({ reworded: 1, moved: 2 }),
+    "Microsoft reworded one task and moved two tasks to another place in the guide; all the others are the same.",
+  );
+  assert.match(say({ reworded: 20 }), /^Microsoft reworded many tasks; all/);
+  // new or gone tasks, by their share of the guide
+  assert.equal(
+    say({ added: 2, removed: 1 }),
+    "Microsoft made small changes to the study guide: it added 2 tasks and removed 1 task. Most of the guide is the same.",
+  );
+  assert.match(
+    say({ added: 8, removed: 4 }),
+    /^Microsoft updated part of the study guide: it added 8 tasks and removed 4 tasks\. The rest of the guide is largely the same\.$/,
+  );
+  assert.match(
+    say({ added: 15, removed: 10, reworded: 3 }),
+    /^Microsoft made substantial changes to the study guide: it added 15 tasks, removed 10 tasks and reworded a few tasks\. Read the new version/,
+  );
+  // the audience profile alone, and next to a change
+  assert.equal(
+    say({}, true),
+    "Microsoft updated the audience profile of the study guide; the tasks themselves are the same.",
+  );
+  assert.equal(
+    say({ reworded: 2 }, true),
+    "Microsoft reworded two tasks; all the others are the same. The audience profile was updated too.",
+  );
+});
+
+test("a change of a few reworded tasks names them, any other change does not", () => {
+  const TASKS = [
+    "Implement device-enforced restrictions",
+    "Create a conditional access policy",
+    "Configure session controls for browsers",
+    "Plan emergency access accounts",
+    "Monitor sign-in logs every day",
+    "Review access packages with owners",
+    "Assign licenses to groups of users",
+  ];
+  const named = (after) =>
+    rewordedTasks(
+      diffVersions(
+        guide({ asOf: "2026-10-01", domains: [domain(TASKS)] }),
+        guide({ asOf: "2027-01-26", domains: [domain(after)] }),
+      ),
+    );
+  const domain = (tasks) => ({
+    title: "Implement access",
+    min: 40,
+    max: 60,
+    groups: [{ title: "Plan access", tasks }],
+  });
+  const reword = (count) =>
+    TASKS.map((task, i) => (i < count ? `${task} by policy` : task));
+  assert.deepEqual(
+    named([TASKS[0].replace("device", "app"), ...TASKS.slice(1)]),
+    [
+      {
+        old: "Implement device-enforced restrictions",
+        new: "Implement app-enforced restrictions",
+      },
+    ],
+  );
+  assert.equal(named(reword(5)).length, 5);
+  assert.deepEqual(named(reword(6)), [], "too many to name");
+  assert.deepEqual(named(TASKS), []);
+  assert.deepEqual(
+    named([...reword(1), "Deploy a private network connector"]),
+    [],
+    "a new task: the change page tells of it",
+  );
+  assert.deepEqual(rewordedTasks(null), []);
+});
+
+test("every banner of a change that only reworded a few tasks names all of them", () => {
+  const dir = new URL(
+    "../../src/data_files/study-guide-history/",
+    import.meta.url,
+  );
+  let checked = 0;
+  for (const file of readdirSync(dir)) {
+    const history = JSON.parse(readFileSync(new URL(file, dir), "utf8"));
+    for (const version of history.versions) {
+      const day = version.asOf ?? version.firstSeen;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+      const { banner, diff } = versionState(
+        history,
+        new Date(`${day}T12:00:00Z`),
+      );
+      if (!banner?.reworded) continue;
+      checked++;
+      assert.equal(banner.reworded.length, diff.stats.reworded, history.code);
+      for (const task of banner.reworded) assert.notEqual(task.old, task.new);
+    }
+  }
+  assert.ok(checked > 0, "some guide only had tasks reworded");
 });
 
 test("a version dated ahead is upcoming; the one before it is current", () => {
@@ -326,6 +510,214 @@ test("once the date has come the new version is current, the old one previous", 
   );
 });
 
+// The guides of GH-100, GH-200, GH-500 and GH-900 name only the month
+const MONTH_AHEAD = () =>
+  historyOf(
+    ["2026-07", domains(), "2026-10-15"],
+    ["2027-03", TOPICS(), "2026-12-20"],
+  );
+
+test("a guide that names only the month: the new version is upcoming until the 1st, and no day is invented", () => {
+  const history = MONTH_AHEAD();
+  for (const day of ["2026-12-26", "2027-02-28"]) {
+    const state = versionState(history, at(day));
+    assert.equal(state.upcoming.n, 2, day);
+    assert.equal(state.current.n, 1, day);
+    assert.equal(state.banner.kind, "upcoming", day);
+    assert.equal(state.banner.effective, "2027-03", day);
+  }
+  const from = versionState(history, at("2027-03-01"));
+  assert.equal(from.upcoming, null);
+  assert.equal(from.current.n, 2);
+  assert.equal(from.banner.kind, "recent");
+  assert.equal(from.banner.basis, "effective");
+  assert.equal(versionState(history, at("2027-03-31")).banner, null);
+});
+
+test("the change page of a guide that names only the month says so, and which tab is whose", () => {
+  const history = MONTH_AHEAD();
+  const page = buildChangePage(history, { now: at("2026-12-26") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /A new version takes effect in March 2027\. Microsoft names the month, not the day\. Until then the version of July 2026 is the one you are tested on\./,
+  );
+  assert.match(
+    plain(tab(page, "Current").html),
+    /^ ?Applies to exams taken before March 2027\./,
+  );
+  assert.match(
+    plain(tab(page, "Upcoming").html),
+    /^ ?Applies to exams taken from March 2027\. First seen on December 20, 2026\./,
+  );
+  const log = plain(tab(page, "History").html);
+  assert.match(
+    log,
+    /first version recorded \(skills measured as of July 2026\)/,
+  );
+  assert.match(log, /new version published, effective March 2027\./);
+  const after = buildChangePage(history, { now: at("2027-03-05") });
+  assert.match(
+    plain(tab(after, "Changes").note),
+    /The new version took effect in March 2027\./,
+  );
+  assert.match(
+    plain(tab(after, "Current").html),
+    /^ ?Microsoft's page labels this version "as of March 2027"\./,
+  );
+  assert.match(plain(tab(after, "Previous").html), /^ ?Dated July 2026\. /);
+  // weights: the column of the table names the month too
+  const weights = buildChangePage(
+    historyOf(
+      ["2026-07", domains(), "2026-10-15"],
+      ["2027-03", REWEIGHED(), "2026-12-20"],
+    ),
+    { now: at("2026-12-26") },
+  );
+  assert.match(plain(tab(weights, "Changes").html), /From Mar 2027/);
+});
+
+test("a day in the month that the version before names is no step back", () => {
+  const history = historyOf(
+    ["2026-07", domains(), "2026-10-15"],
+    ["2026-07-20", TOPICS(), "2026-12-20"],
+  );
+  const state = versionState(history, at("2026-12-26"));
+  assert.equal(state.change.regressed, false);
+  assert.equal(state.banner.kind, "recent");
+  // an earlier month is one
+  const back = versionState(
+    historyOf(
+      ["2026-07", domains(), "2026-10-15"],
+      ["2026-06", TOPICS(), "2026-12-20"],
+    ),
+    at("2026-12-26"),
+  );
+  assert.equal(back.change.regressed, true);
+  assert.equal(back.banner, null);
+});
+
+// Microsoft announced TOPICS for January 11, 2027 and changed the page again before that day came
+const announcedThen = (...last) =>
+  historyOf(
+    ["2026-10-14", domains(), "2026-10-15"],
+    ["2027-01-11", TOPICS(), "2026-11-20"],
+    last,
+  );
+
+test("an announced change whose day Microsoft moves never counts from the old day", () => {
+  const history = announcedThen("2027-02-15", TOPICS(), "2027-01-05");
+  // the old day has passed: the exam still measures the first version
+  const between = versionState(history, at("2027-01-20"));
+  assert.equal(between.current.n, 1);
+  assert.equal(between.upcoming.n, 3);
+  assert.equal(between.pair.from.n, 1);
+  assert.equal(between.banner.kind, "upcoming");
+  assert.equal(between.banner.effective, "2027-02-15");
+  assert.equal(
+    between.banner.dateNote,
+    "Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027.",
+  );
+  const page = buildChangePage(history, { now: at("2027-01-20") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /takes effect on February 15, 2027\. Microsoft first announced this change for January 11, 2027 and then moved it to February 15, 2027\. Until then the version of October 14, 2026 is the one you are tested on/,
+  );
+  assert.match(
+    plain(tab(page, "Current").html),
+    /exams taken until February 14, 2027/,
+  );
+  assert.match(
+    plain(tab(page, "History").html),
+    /effective January 11, 2027 \(replaced before that day, so it never took effect\)/,
+  );
+
+  // the new day has come: the change is from the first version, not from the one that never counted
+  const after = versionState(history, at("2027-02-20"));
+  assert.equal(after.current.n, 3);
+  assert.equal(after.previous.n, 1);
+  assert.equal(after.previousSource, "recorded");
+  assert.equal(after.kind, "topics");
+  assert.equal(after.banner.kind, "recent");
+  assert.equal(after.banner.dateNote, undefined);
+});
+
+test("an announced version that Microsoft replaces with other skills is named, and never counts", () => {
+  const history = announcedThen("2027-02-15", REWEIGHED(), "2027-01-05");
+  const state = versionState(history, at("2027-01-20"));
+  assert.equal(state.current.n, 1);
+  assert.equal(state.kind, "weights");
+  assert.equal(
+    state.banner.dateNote,
+    "Microsoft had announced other skills for January 11, 2027 and replaced them before they took effect.",
+  );
+});
+
+test("an announced version that Microsoft takes back changes nothing: no banner, and the page says so", () => {
+  const history = announcedThen("2026-10-14", domains(), "2026-12-28");
+  for (const day of ["2026-12-30", "2027-01-20"]) {
+    const state = versionState(history, at(day));
+    assert.equal(state.upcoming, null);
+    assert.equal(state.current.n, 3);
+    assert.equal(state.previous.n, 1);
+    assert.equal(state.kind, "none");
+    assert.equal(state.banner, null);
+  }
+  const page = buildChangePage(history, { now: at("2026-12-30") });
+  assert.deepEqual(labels(page), ["Changes", "Current", "Previous", "History"]);
+  assert.equal(
+    plain(tab(page, "Changes").note).trim(),
+    "Microsoft had announced a new version for January 11, 2027 and took it back before it took effect. We saw it on December 28, 2026. The skills measured are the same as before the announcement.",
+  );
+
+  // taken back, and something else changed at once: that is a change of its own, from the version that counted
+  const other = versionState(
+    announcedThen("2026-10-14", REWEIGHED(), "2026-12-28"),
+    at("2026-12-30"),
+  );
+  assert.equal(other.previous.n, 1);
+  assert.equal(other.kind, "weights");
+  assert.equal(other.banner.basis, "seen");
+});
+
+test("a version whose day had come counts, also when Microsoft goes back to an earlier one afterwards", () => {
+  // DP-750 in October 2026: the version of October 19 was replaced on October 29 by one dated in March
+  const state = versionState(
+    historyOf(
+      ["2026-03-11", domains(), "2026-10-02"],
+      ["2026-10-19", TOPICS(), "2026-10-10"],
+      ["2026-03-11", domains(), "2026-10-29"],
+    ),
+    at("2026-11-05"),
+  );
+  assert.equal(state.current.n, 3);
+  assert.equal(state.previous.n, 2);
+  assert.equal(state.change.regressed, true);
+  assert.equal(state.announced, null);
+});
+
+test("a version that cannot be read has a banner without a size, and its page is built", () => {
+  // the monitor's reader takes more than the comparison does: such a version must not stop the build of the site
+  const history = historyOf(["2026-10-14", domains(), "2026-10-15"]);
+  history.versions.push({
+    n: 2,
+    asOf: "2027-01-11",
+    firstSeen: "2026-12-11",
+    lines: ["## Skills measured as of January 11, 2027", "Some prose"],
+  });
+  for (const [day, kind] of [
+    ["2026-12-25", "upcoming"],
+    ["2027-01-20", "recent"],
+  ]) {
+    const { banner, kind: change } = versionState(history, at(day));
+    assert.equal(change, "unreadable");
+    assert.equal(banner.kind, kind);
+    assert.equal(banner.size, null);
+    assert.match(banner.summary, /could not be compared task by task/);
+    const page = buildChangePage(history, { now: at(day) });
+    assert.match(plain(tab(page, "Changes").html), /Some prose/);
+  }
+});
+
 test("the banner lasts 30 days from the day the change took effect, then stops; the change page stays", () => {
   const history = historyOf(
     ["2026-10-14", domains(), "2026-10-15"],
@@ -347,6 +739,31 @@ test("a change that moves nothing but the date shows no banner", () => {
   const state = versionState(history, at("2026-11-10"));
   assert.equal(state.kind, "none");
   assert.equal(state.banner, null);
+});
+
+test("a guide that Microsoft publishes after its own date counts from that date, not from the day we saw it", () => {
+  // MB-820: the skills of November 20, 2026 were on Microsoft's page on December 9
+  for (const before of ["2025-06-10", null]) {
+    const history = historyOf(
+      [before, domains(), "2026-10-20"],
+      ["2026-11-20", TOPICS(), "2026-12-09"],
+    );
+    const state = versionState(history, at("2026-12-10"));
+    assert.deepEqual(state.change.effective, {
+      date: "2026-11-20",
+      basis: "effective",
+    });
+    assert.equal(state.banner.kind, "recent");
+    assert.equal(state.banner.daysAgo, 20);
+    // the 30 days count from that date too
+    assert.ok(versionState(history, at("2026-12-19")).banner);
+    assert.equal(versionState(history, at("2026-12-20")).banner, null);
+    const page = buildChangePage(history, { now: at("2026-12-28") });
+    assert.match(
+      plain(tab(page, "Changes").note),
+      /The new version took effect on November 20, 2026\./,
+    );
+  }
 });
 
 test("an undated version takes the day we first saw it", () => {
@@ -373,19 +790,483 @@ test("an undated version takes the day we first saw it", () => {
   );
 });
 
-test("a date earlier than the one it replaced is still the current version, with a note", () => {
-  const history = historyOf(
-    ["2026-10-19", domains(), "2026-10-20"],
-    ["2026-03-11", TOPICS(), "2026-10-29"],
-  );
-  const state = versionState(history, at("2026-11-10"));
-  assert.equal(state.current.n, 2);
-  assert.equal(state.change.regressed, true);
-  assert.deepEqual(state.change.effective, {
-    date: "2026-10-29",
-    basis: "seen",
+// ---------------------------------------------------------------------------
+// Microsoft's page shows an older guide (docs/study-guide-changes.md): six exams in autumn 2026
+// ---------------------------------------------------------------------------
+
+/** An older guide: like TOPICS, with other words in several places. */
+const OLDER = () =>
+  domains((d) => {
+    d[0].groups[0].tasks[0] = "Set up a workspace for lakehouses";
+    d[0].groups[1].tasks[0] = "Share items with viewers";
+    d[1].groups[0].tasks[0] = "Load files with a pipeline";
+    d[2].groups[0].tasks[0] = "Watch refresh failures";
   });
-  assert.match(state.banner.dateNote, /earlier than the one it replaced/);
+const PLUS_ONE = () =>
+  domains((d) => {
+    d[0].groups[0].tasks[0] = "Configure Spark and Python workspace settings";
+    d[1].groups[0].tasks.push(
+      "Handle duplicate, missing, and late-arriving data",
+      "Process intercompany invoices",
+    );
+    d[2].groups[0].tasks.shift();
+  });
+
+test("an older guide on Microsoft's page is the current version while nothing newer follows, and no change of the exam", () => {
+  for (const [asOf, title] of [
+    ["2026-03-11", "an older version, dated March 11, 2026"],
+    [null, "a version without a date"],
+  ]) {
+    const history = historyOf(
+      ["2026-10-19", TOPICS(), "2026-10-20"],
+      [asOf, OLDER(), "2026-10-29"],
+    );
+    const state = versionState(history, at("2026-11-10"));
+    assert.equal(state.current.n, 2);
+    assert.equal(state.previous.n, 1);
+    assert.equal(state.change.regressed, true);
+    assert.deepEqual(state.change.effective, {
+      date: "2026-10-29",
+      basis: "seen",
+    });
+    assert.equal(state.banner, null);
+    const page = buildChangePage(history, { now: at("2026-11-10") });
+    const note = plain(tab(page, "Changes").note);
+    assert.ok(
+      note.includes(
+        `On October 29, 2026 Microsoft's page went back to ${title}. It took the place of the version dated October 19, 2026.`,
+      ),
+      note,
+    );
+    assert.match(note, /we do not announce this as a change of the exam/);
+    assert.ok(
+      plain(tab(page, "History").html).includes(
+        `October 29, 2026 : Microsoft's page went back to ${title}.`,
+      ),
+    );
+  }
+});
+
+test("a version that the page went back to is named when it is one we had seen before", () => {
+  // AI-200: the undated first version, the dated one, and the undated one again
+  const history = historyOf(
+    [null, domains(), "2026-10-15"],
+    ["2026-10-07", REWEIGHED(), "2026-10-16"],
+    [null, domains(), "2026-11-02"],
+  );
+  const page = buildChangePage(history, { now: at("2026-11-10") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /It is the version we first saw on October 15, 2026\./,
+  );
+});
+
+test("a version that Microsoft still has at another address is linked while its page shows the older guide", () => {
+  const versions = [
+    [null, domains(), "2026-10-15"],
+    ["2026-10-07", REWEIGHED(), "2026-10-16"],
+    [null, domains(), "2026-11-02"],
+  ];
+  const ai200 = (...more) => ({
+    ...historyOf(...versions, ...more),
+    code: "AI-200",
+  });
+  const link =
+    '<a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-200?WT.mc_id=studentamb_165290" target="_blank" rel="noopener noreferrer">another address</a>';
+  const page = buildChangePage(ai200(), { now: at("2026-12-26") });
+  const { note } = tab(page, "Changes");
+  assert.match(
+    plain(note),
+    /On December 25, 2026 Microsoft still had the version of October 7, 2026 at another address ?\. Microsoft's page has shown an older study guide by mistake before/,
+  );
+  assert.ok(note.includes(link), note);
+  assert.ok(tab(page, "History").html.includes(link));
+
+  // another exam in the same state has no such address
+  const other = buildChangePage(historyOf(...versions), {
+    now: at("2026-12-26"),
+  });
+  assert.doesNotMatch(tab(other, "Changes").note, /another address/);
+
+  // once Microsoft's page has the newer guide again, or one that follows it, nothing is said about it
+  for (const next of [
+    ["2026-10-07", REWEIGHED(), "2027-01-05"],
+    [
+      "2027-01-04",
+      domains((d) => {
+        d[0].weight = "40–45%";
+        d[1].groups[0].tasks.push("Process intercompany invoices");
+      }),
+      "2027-01-05",
+    ],
+  ]) {
+    const later = buildChangePage(ai200(next), { now: at("2027-01-10") });
+    assert.doesNotMatch(tab(later, "Changes").note, /another address/);
+  }
+});
+
+test("every version said to be at another address is one we recorded, at a study guide address", () => {
+  for (const [code, kept] of keptElsewhere) {
+    const history = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../src/data_files/study-guide-history/${code}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    assert.ok(
+      history.versions.some((v) => v.asOf === kept.asOf),
+      `${code} has a version dated ${kept.asOf}`,
+    );
+    assert.match(
+      kept.url,
+      /^https:\/\/learn\.microsoft\.com\/credentials\/certifications\/resources\/study-guides\/[a-z]{2}-\d{3}\?WT\.mc_id=studentamb_165290$/,
+    );
+    assert.ok(
+      !kept.url.includes(`/${code.toLowerCase()}?`),
+      `${code}: the exam's own address is no other address`,
+    );
+    assert.match(kept.checked, /^\d{4}-\d{2}-\d{2}$/);
+  }
+});
+
+test("an older guide that the page showed for a while, and then the same version again, changed nothing", () => {
+  // AZ-104, DP-600 and DP-700
+  const history = historyOf(
+    ["2026-10-19", TOPICS(), "2026-10-15"],
+    [null, OLDER(), "2026-11-02"],
+    ["2026-10-19", TOPICS(), "2026-12-09"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.equal(state.current.n, 3);
+  assert.equal(state.previous, null);
+  assert.equal(state.pair, null);
+  assert.equal(state.banner, null);
+  assert.deepEqual(state.mistakes, [
+    { from: "2026-11-02", to: "2026-12-09", asOf: null, again: true },
+  ]);
+  const page = buildChangePage(history, { now: at("2026-12-20") });
+  assert.deepEqual(labels(page), ["Changes", "Current", "History"]);
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /No changes recorded\. .* From November 2, 2026 to December 9, 2026 Microsoft's page showed an older version, and then the newer one again\. We take that for a mistake on the page and do not count it as a change\./,
+  );
+  const log = plain(tab(page, "History").html);
+  assert.match(
+    log,
+    /December 9, 2026 : Microsoft's page showed the version dated October 19, 2026 again\./,
+  );
+  assert.match(
+    log,
+    /November 2, 2026 : Microsoft's page went back to an older version \(no date stated\), by the look of it a mistake\. The page showed it until December 9, 2026/,
+  );
+
+  // and it may happen twice
+  const twice = historyOf(
+    ["2026-10-19", TOPICS(), "2026-10-15"],
+    [null, OLDER(), "2026-11-02"],
+    ["2026-10-19", TOPICS(), "2026-12-09"],
+    ["2026-03-11", OLDER(), "2026-12-20"],
+    ["2026-10-19", TOPICS(), "2027-01-05"],
+  );
+  const later = versionState(twice, at("2027-01-10"));
+  assert.equal(later.pair, null);
+  assert.equal(later.mistakes.length, 2);
+  assert.equal(later.mistakes[1].asOf, "2026-03-11");
+});
+
+test("a change is told from the version before the older guide, and dated by what the guide states", () => {
+  // MB-310: one task more, dated four days after the version before
+  const history = historyOf(
+    ["2026-08-14", TOPICS(), "2026-10-15"],
+    ["2025-07-25", OLDER(), "2026-11-21"],
+    ["2026-08-18", PLUS_ONE(), "2026-12-07"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.deepEqual([state.previous.n, state.current.n], [1, 3]);
+  assert.equal(state.diff.stats.added, 1);
+  assert.equal(state.diff.stats.removed, 0);
+  assert.deepEqual(state.change.effective, {
+    date: "2026-08-18",
+    basis: "effective",
+  });
+  assert.equal(state.banner, null, "a change of August is no news in December");
+  const page = buildChangePage(history, { now: at("2026-12-20") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /The new version took effect on August 18, 2026\. From November 21, 2026 to December 7, 2026 Microsoft's page showed an older version, dated July 25, 2025, and then a version that continues the newer one\./,
+  );
+  assert.match(
+    plain(tab(page, "Previous").html),
+    /First recorded on October 15, 2026; we first saw the next version on December 7, 2026\./,
+  );
+  assert.match(
+    plain(tab(page, "History").html),
+    /December 7, 2026 : new version published, dated August 18, 2026\. .*Compared with the version of August 14, 2026, not with the older one that Microsoft's page showed in between\./,
+  );
+
+  // DP-750 and DP-800: the version that follows is dated ahead
+  const ahead = versionState(
+    historyOf(
+      ["2026-10-19", TOPICS(), "2026-10-15"],
+      ["2026-03-11", OLDER(), "2026-10-29"],
+      ["2027-01-14", PLUS_ONE(), "2026-12-16"],
+    ),
+    at("2026-12-20"),
+  );
+  assert.deepEqual([ahead.current.n, ahead.upcoming.n], [1, 3]);
+  assert.equal(ahead.pair.from.n, 1);
+  assert.equal(ahead.banner.kind, "upcoming");
+});
+
+test("an announced version with the same skills says that nothing changes for the exam", () => {
+  const page = buildChangePage(
+    historyOf(
+      ["2026-10-19", TOPICS(), "2026-10-15"],
+      ["2027-01-14", TOPICS(), "2026-12-16"],
+    ),
+    { now: at("2026-12-20") },
+  );
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /A new version takes effect on January 14, 2027, but its skills stay the same\. They are worded exactly as in the version of October 19, 2026/,
+  );
+});
+
+test("older guides shown one after the other are one mistake", () => {
+  const history = historyOf(
+    ["2026-10-19", TOPICS(), "2026-10-15"],
+    [null, OLDER(), "2026-11-02"],
+    ["2026-03-11", domains(), "2026-11-20"],
+    ["2026-10-19", TOPICS(), "2026-12-09"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.equal(state.pair, null);
+  assert.deepEqual(state.mistakes, [
+    { from: "2026-11-02", to: "2026-12-09", asOf: null, again: true },
+  ]);
+});
+
+test("a version that Microsoft really went back to counts: what follows continues it, not the newer one", () => {
+  const history = historyOf(
+    ["2026-10-19", REWRITTEN(), "2026-10-15"],
+    ["2026-03-11", TOPICS(), "2026-10-29"],
+    ["2027-01-14", PLUS_ONE(), "2026-12-16"],
+  );
+  const state = versionState(history, at("2026-12-20"));
+  assert.deepEqual([state.current.n, state.upcoming.n], [2, 3]);
+  assert.deepEqual(state.mistakes, []);
+  assert.equal(state.kind, "topics");
+});
+
+test("an older guide in place of an announced version is a mistake at once, and the announced change stands", () => {
+  const versions = [
+    ["2026-10-14", domains(), "2026-10-15"],
+    ["2027-01-11", TOPICS(), "2026-11-20"],
+    ["2026-03-11", OLDER(), "2026-12-05"],
+  ];
+  const during = historyOf(...versions);
+  const state = versionState(during, at("2026-12-10"));
+  assert.deepEqual([state.current.n, state.upcoming.n], [1, 2]);
+  assert.equal(state.banner.kind, "upcoming");
+  assert.equal(state.announced, null);
+  assert.equal(state.change.regressed, false);
+  let page = buildChangePage(during, { now: at("2026-12-10") });
+  assert.match(
+    plain(tab(page, "Changes").note),
+    /takes effect on January 11, 2027\. .* Since December 5, 2026 Microsoft's page has shown an older version, dated March 11, 2026, which says nothing about the change it announced before\. We take that for a mistake on the page, so the announced change stands\./,
+  );
+  assert.doesNotMatch(
+    plain(tab(page, "Upcoming").html),
+    /the version on Microsoft's page today/,
+  );
+  // its day comes while the page still shows the older guide
+  assert.equal(versionState(during, at("2027-01-15")).current.n, 2);
+
+  // the page shows the announced version again: nothing was moved or replaced
+  const after = historyOf(...versions, ["2027-01-11", TOPICS(), "2026-12-28"]);
+  const back = versionState(after, at("2027-01-03"));
+  assert.deepEqual([back.current.n, back.upcoming.n], [1, 4]);
+  assert.equal(back.announced, null);
+  page = buildChangePage(after, { now: at("2027-01-03") });
+  const log = plain(tab(page, "History").html);
+  assert.match(
+    log,
+    /December 28, 2026 : Microsoft's page showed the version dated January 11, 2027 again\./,
+  );
+  assert.doesNotMatch(log, /never took effect/);
+  const taken = versionState(after, at("2027-01-15"));
+  assert.deepEqual([taken.previous.n, taken.current.n], [1, 4]);
+  assert.equal(taken.banner.kind, "recent");
+  // a course made for the announced version is the course for the same version shown again
+  assert.equal(firstRecorded(after.versions, taken.current).n, 2);
+});
+
+test("the skills in force without a date, in place of an announced version, take the announcement back", () => {
+  const state = versionState(
+    historyOf(
+      ["2026-10-14", domains(), "2026-10-15"],
+      ["2027-01-11", TOPICS(), "2026-11-20"],
+      [null, domains(), "2026-12-05"],
+    ),
+    at("2026-12-10"),
+  );
+  assert.equal(state.upcoming, null);
+  assert.equal(state.current.n, 3);
+  assert.equal(state.announced.change, "withdrawn");
+  assert.equal(state.banner, null);
+});
+
+/** The entries of a history's log on a day, without the texts: `[kind, date, seen]`. */
+const logOn = (history, day) =>
+  changeLog(history, at(day)).map(({ kind, date, seen }) => [kind, date, seen]);
+
+test("the change log keeps every change of a guide, and the announcement of one whose day has come", () => {
+  const history = historyOf(
+    [null, domains(), "2026-10-15"],
+    [null, TOPICS(), "2026-11-02"], // no date: the day we saw it
+    ["2026-11-20", PLUS_ONE(), "2026-12-09"], // published after its day
+    ["2027-01-11", REWRITTEN(), "2026-12-20"],
+  );
+  const changes = [
+    ["changed", "2026-11-02", undefined],
+    ["changed", "2026-11-20", undefined],
+  ];
+  const announced = ["announced", "2027-01-11", "2026-12-20"];
+  assert.deepEqual(logOn(history, "2026-12-26"), [...changes, announced]);
+  assert.deepEqual(logOn(history, "2028-01-01"), [
+    ...changes,
+    announced,
+    ["changed", "2027-01-11", undefined],
+  ]);
+  // each entry has the summary of its own change
+  const log = changeLog(history, at("2028-01-01"));
+  assert.equal(new Set(log.map(({ summary }) => summary)).size, 3);
+  assert.equal(log[2].summary, log[3].summary);
+  assert.ok(log.every((entry) => !("dateNote" in entry)));
+  assert.deepEqual(changeLog(emptyHistory("GH-900")), []);
+  assert.deepEqual(
+    logOn(historyOf([null, domains(), "2026-10-15"]), "2026-12-01"),
+    [],
+  );
+});
+
+test("the change log leaves out what never counted: a moved day, a version taken back, a mistake of the page", () => {
+  // moved to another day: only the new day, with the old one named
+  const moved = announcedThen("2027-02-15", TOPICS(), "2027-01-05");
+  assert.deepEqual(logOn(moved, "2027-01-06"), [
+    ["announced", "2027-02-15", "2027-01-05"],
+  ]);
+  assert.match(changeLog(moved, at("2027-03-01"))[0].dateNote, /then moved it/);
+  assert.deepEqual(logOn(moved, "2027-03-01"), [
+    ["announced", "2027-02-15", "2027-01-05"],
+    ["changed", "2027-02-15", undefined],
+  ]);
+  // taken back: a notice, also when other versions have followed
+  const back = announcedThen("2026-10-14", domains(), "2026-12-28");
+  const withdrawn = ["withdrawn", "2027-01-11", "2026-12-28"];
+  assert.deepEqual(logOn(back, "2027-01-20"), [withdrawn]);
+  const followed = recordVersion(
+    back,
+    guide({ asOf: "2027-05-03", domains: REWRITTEN() }),
+    "2027-04-01",
+  ).history;
+  assert.deepEqual(logOn(followed, "2027-06-01"), [
+    withdrawn,
+    ["announced", "2027-05-03", "2027-04-01"],
+    ["changed", "2027-05-03", undefined],
+  ]);
+  // the announced version again, after an older guide in its place
+  const again = historyOf(
+    ["2026-10-14", domains(), "2026-10-15"],
+    ["2027-01-11", TOPICS(), "2026-11-20"],
+    ["2026-03-11", OLDER(), "2026-12-05"],
+    ["2027-01-11", TOPICS(), "2026-12-28"],
+  );
+  assert.deepEqual(logOn(again, "2027-02-01"), [
+    ["announced", "2027-01-11", "2026-11-20"],
+    ["changed", "2027-01-11", undefined],
+  ]);
+  // known only from the Internet Archive: a change long over when the hub first recorded the
+  // guide is no news, one of the weeks before is (MB-820), and so is one still ahead (MB-500)
+  const imported = (asOf) => {
+    const history = historyOf(
+      ["2026-07-01", domains(), "2026-07-20"],
+      [asOf, TOPICS(), "2026-12-09"],
+    );
+    history.versions[0].archived =
+      "https://web.archive.org/web/2026/https://x/";
+    return logOn(history, "2026-12-20").map(([kind]) => kind);
+  };
+  assert.deepEqual(imported("2026-08-14"), []);
+  assert.deepEqual(imported("2026-11-20"), ["changed"]);
+  assert.deepEqual(imported("2026-12-18"), ["announced", "changed"]);
+  // an older guide shown for a while, and a step back that nothing has followed
+  const older = ["2026-10-19", TOPICS(), "2026-10-15"];
+  assert.deepEqual(
+    logOn(
+      historyOf(
+        older,
+        [null, OLDER(), "2026-11-02"],
+        ["2026-10-19", TOPICS(), "2026-12-09"],
+      ),
+      "2026-12-20",
+    ),
+    [],
+  );
+  assert.deepEqual(
+    logOn(
+      historyOf(older, ["2026-03-11", domains(), "2026-11-02"]),
+      "2026-12-20",
+    ),
+    [],
+  );
+});
+
+test("the recorded guides of autumn 2026: what the page showed by mistake changed no exam", () => {
+  const recorded = (code) => {
+    const history = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../src/data_files/study-guide-history/${code}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    return { ...history, versions: history.versions.slice(0, 3) };
+  };
+  const on = (code) => versionState(recorded(code), at("2026-12-25"));
+  for (const code of ["AZ-104", "DP-600", "DP-700"]) {
+    const state = on(code);
+    assert.equal(state.pair, null, code);
+    assert.equal(state.mistakes.length, 1, code);
+  }
+  const mb310 = on("MB-310");
+  assert.equal(mb310.previous.n, 1);
+  assert.equal(mb310.diff.stats.added, 1);
+  assert.equal(mb310.change.effective.date, "2026-08-18");
+  // Microsoft's own change log of January 14, 2027 names the same two skill groups
+  const dp750 = on("DP-750");
+  assert.deepEqual([dp750.current.n, dp750.upcoming.n], [1, 3]);
+  assert.equal(dp750.diff.stats.reworded, 2);
+  const dp800 = on("DP-800");
+  assert.deepEqual([dp800.current.n, dp800.upcoming.n], [1, 3]);
+  assert.equal(dp800.kind, "none");
+  for (const code of ["MB-310", "DP-800"]) assert.equal(on(code).banner, null);
+  // what the News page tells of them
+  const log = (code) => logOn(recorded(code), "2026-12-25");
+  for (const code of ["AZ-104", "DP-600", "DP-700", "DP-800"])
+    assert.deepEqual(log(code), [], code);
+  assert.deepEqual(log("MB-310"), [["changed", "2026-08-18", undefined]]);
+  assert.deepEqual(log("DP-750"), [["announced", "2027-01-14", "2026-12-16"]]);
+  assert.deepEqual(log("AB-100"), [
+    ["announced", "2026-11-16", "2026-10-22"],
+    ["changed", "2026-11-16", undefined],
+    ["announced", "2027-01-11", "2026-12-11"],
+  ]);
 });
 
 test("Microsoft's own 'prior to' section is the previous version only when none was recorded", () => {
@@ -1047,12 +1928,14 @@ test("the comparison explains each area, links the areas to their place in the f
   assert.match(t.html, /<em>→ Govern and secure tenants<\/em>/);
   // Skills at a glance: how each area changed.
   const glance = t.html.match(
-    /<h4>Skills at a glance<\/h4><ul>[\s\S]*?<\/ul>/,
+    /<h4 aria-level="3">Skills at a glance<\/h4><ul>[\s\S]*?<\/ul>/,
   )[0];
   assert.match(glance, /Govern and secure tenants[\s\S]*merged from/);
   assert.match(glance, /— merged into <a /);
   // Every link points at a heading that exists, and no heading id is used twice.
-  const idList = [...t.html.matchAll(/<h4 id="([^"]+)"/g)].map((m) => m[1]);
+  const idList = [...t.html.matchAll(/<h4 aria-level="3" id="([^"]+)"/g)].map(
+    (m) => m[1],
+  );
   const ids = new Set(idList);
   assert.equal(ids.size, idList.length);
   const targets = [...t.html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
@@ -1251,7 +2134,7 @@ test("a covered skill and a group table show up on the comparison page", () => {
   );
   // The covered skill names the group that covers it, as a link to that group's heading.
   const groupId = t.html.match(
-    /<h5 id="([^"]+)"[^>]*>(?:<ins[^>]*>)?Protect data/,
+    /<h5 aria-level="4" id="([^"]+)"[^>]*>(?:<ins[^>]*>)?Protect data/,
   )[1];
   assert.match(
     t.html,
@@ -1307,7 +2190,7 @@ test("a hand review places every skill: merged skills are listed under the skill
   assert.match(text, /Skills of MS-102 not in AB-650 1/);
   // The two old skills are struck through under the new one, each saying which group it came from (a link).
   const oldGroup = t.html.match(
-    /<h5 id="([^"]+)"[^>]*><del[^>]*>Implement information protection and DLP/,
+    /<h5 aria-level="4" id="([^"]+)"[^>]*><del[^>]*>Implement information protection and DLP/,
   )[1];
   assert.match(
     text,
@@ -1397,4 +2280,368 @@ test("invalid hand reviews fail explicitly instead of silently replacing relatio
       /Invalid hand review for MS-102/,
     );
   }
+});
+
+test("pure phrase expansions and contractions render as inline word diffs instead of remove + add", () => {
+  // AZ-104 audience bullet: adding "or Bicep files" is an inline word diff, not a removed + added bullet
+  const before = guide({
+    asOf: "2023-10-26",
+    domains: domains(),
+    audience: [
+      "### Audience profile",
+      "In addition, you should have experience with:",
+      "- Azure CLI",
+      "- Azure Resource Manager templates",
+      "- Microsoft Entra ID",
+    ],
+  });
+  const after = guide({
+    asOf: "2026-04-17",
+    domains: domains((d) => {
+      d[0].groups[0].tasks[0] = "Improve DAX performance by using DAX Studio";
+    }),
+    audience: [
+      "### Audience profile",
+      "In addition, you should have experience with:",
+      "- Azure CLI",
+      "- Azure Resource Manager templates or Bicep files",
+      "- Microsoft Entra ID",
+    ],
+  });
+  before[before.indexOf("- Configure Spark workspace settings")] =
+    "- Improve DAX performance";
+  const page = buildChangePage(
+    recordVersion(
+      recordVersion(emptyHistory("AZ-104"), before, "2026-11-02").history,
+      after,
+      "2026-11-24",
+    ).history,
+    { now: at("2026-12-06") },
+  );
+  const html = tab(page, "Changes").html;
+  assert.match(
+    html,
+    /Azure Resource Manager templates <ins [^>]*>or Bicep files<\/ins>/,
+  );
+  assert.doesNotMatch(
+    html,
+    /<del[^>]*>Azure Resource Manager templates<\/del>/,
+  );
+  assert.match(
+    html,
+    /Improve DAX performance <ins [^>]*>by using DAX Studio<\/ins>/,
+  );
+
+  // When two old bullets are subsets of a combined new bullet, the longer counterpart wins
+  const aligned = align(
+    [
+      "Configure and process revenue deferrals and recognition, including charges",
+      "Configure deferral defaults and items deferred by default",
+    ],
+    [
+      "Configure and use revenue deferrals and recognition, including for charges, deferral defaults, and items deferred by default",
+    ],
+  );
+  const reword = aligned.find((e) => e.old && e.new);
+  assert.match(reword?.old ?? "", /revenue deferrals/);
+});
+
+test("renamed skill groups in the same domain pair in place instead of duplicating all their tasks", () => {
+  const v1 = guide({
+    asOf: null,
+    domains: [
+      {
+        title: "Plan and configure agent solutions",
+        min: 100,
+        max: 100,
+        groups: [
+          {
+            title: "Deploy Contact Center",
+            tasks: [
+              "Manage and roll out agents by using the Agent hub",
+              "Create solutions for Contact Center deployments",
+            ],
+          },
+          {
+            title: "Create and monitor agent flows in Copilot Studio",
+            tasks: [
+              "Create an agent flow",
+              "Create a human-in-the-loop agent flow",
+              "Configure actions and connectors",
+              "Monitor agent flows",
+              "Add input and output parameters",
+              "Implement error handling in agent flows",
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  const v2 = guide({
+    asOf: "2026-12-18",
+    domains: [
+      {
+        title: "Plan and configure agent solutions",
+        min: 100,
+        max: 100,
+        groups: [
+          {
+            title: "Administer Contact Center",
+            tasks: [
+              "Manage and roll out agents by using the Agent hub",
+              "Create solutions for Contact Center deployments",
+            ],
+          },
+          {
+            title: "Create and configure workflows",
+            tasks: [
+              "Create a workflow",
+              "Create a human-in-the-loop workflow",
+              "Configure actions and connectors",
+              "Monitor workflow runs",
+              "Add input and output parameters",
+              "Implement error handling in workflows",
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  // the pages compare with compareVersions: this rule once held here and not on the pages
+  assert.deepEqual(compareVersions(v1, v2), diffVersions(v1, v2));
+  const d = compareVersions(v1, v2);
+  assert.equal(d.stats.added, 0);
+  assert.equal(d.stats.removed, 0);
+  assert.equal(d.stats.reworded, 4);
+  assert.deepEqual(
+    d.domains[0].groups.map((g) => [g.oldTitle ?? null, g.title]),
+    [
+      ["Deploy Contact Center", "Administer Contact Center"],
+      [
+        "Create and monitor agent flows in Copilot Studio",
+        "Create and configure workflows",
+      ],
+    ],
+  );
+
+  // Expanded 2-word group titles also pair across predecessor comparisons (e.g. AZ-400 -> AZ-401)
+  const cross = diffVersions(
+    guide({
+      asOf: null,
+      domains: [
+        {
+          title: "Pipelines",
+          min: 100,
+          max: 100,
+          groups: [{ title: "Maintain pipelines", tasks: ["Monitor runs"] }],
+        },
+      ],
+    }),
+    guide({
+      asOf: null,
+      domains: [
+        {
+          title: "Pipelines",
+          min: 100,
+          max: 100,
+          groups: [
+            {
+              title: "Maintain Azure DevOps pipelines and GitHub Actions",
+              tasks: ["Monitor runs"],
+            },
+          ],
+        },
+      ],
+    }),
+    { titleThreshold: 0.5 },
+  );
+  assert.equal(cross.domains[0].groups.length, 1);
+  assert.equal(cross.domains[0].groups[0].oldTitle, "Maintain pipelines");
+});
+
+/** Two versions of a guide in which skills moved: word for word, reworded a little, and into another domain. */
+const MOVED = () => {
+  const of = (asOf, tools, knowledge, test, weights) =>
+    guide({
+      asOf,
+      domains: [
+        {
+          title: "Extend agents",
+          min: weights[0],
+          max: weights[0] + 5,
+          groups: [
+            { title: "Add tools", tasks: tools },
+            { title: "Connect knowledge sources", tasks: knowledge },
+          ],
+        },
+        {
+          title: "Operate agents",
+          min: weights[1],
+          max: weights[1] + 5,
+          groups: [{ title: "Test and monitor agents", tasks: test }],
+        },
+      ],
+    });
+  return [
+    of(
+      "2026-10-01",
+      ["Configure MCP tools", "Add a prompt", "Call a REST API"],
+      ["Connect to Copilot connectors", "Ground an agent in a website"],
+      ["Create a test set", "Publish an agent to a channel"],
+      [40, 60],
+    ),
+    of(
+      "2026-12-18",
+      ["Add a prompt", "Call a REST API", "Connect to Copilot connectors"],
+      ["Ground an agent in a website", "Configure MCP servers as tools"],
+      ["Create a test set", "Read the analytics of an agent"],
+      [60, 40],
+    ),
+  ];
+};
+
+test("a skill that moved to another group is moved, not removed and added", () => {
+  const diff = compareVersions(...MOVED());
+  assert.deepEqual(
+    [diff.stats.added, diff.stats.removed, diff.stats.moved],
+    [1, 1, 2],
+  );
+  const [tools, knowledge] = diff.domains[0].groups;
+  const out = tools.items.find((i) => i.kind === "moved-out");
+  assert.equal(out.old, "Configure MCP tools");
+  assert.equal(out.to.place, "Connect knowledge sources");
+  const moved = knowledge.items.find((i) => i.kind === "moved-in");
+  assert.equal(moved.old, "Configure MCP tools");
+  assert.equal(moved.new, "Configure MCP servers as tools");
+  assert.equal(moved.from.place, "Add tools");
+  // a moved skill is not new, so it does not make a guide a rewritten one
+  assert.equal(diff.stats.changedShare, 1 / diff.stats.totalNow);
+  assert.equal(changeKind(diff), "topics");
+  assert.equal(
+    summarise(diff, "topics"),
+    "Microsoft updated part of the study guide: it added 1 task, removed 1 task and moved two tasks to another place in the guide. The rest of the guide is largely the same. The share of the exam each area counts for also changed (Extend +20, Operate −20 points).",
+  );
+});
+
+test("a skill that went to another domain names the domain as well, and other skills stay apart", () => {
+  const [before] = MOVED();
+  const after = before.map((line) =>
+    line === "- Create a test set" ? "- Ground an agent in a website" : line,
+  );
+  const at0 = after.indexOf("- Ground an agent in a website");
+  after[at0] = "- Create a test set of questions and answers for every topic";
+  const diff = compareVersions(before, after);
+  const moved = diff.domains[1].groups[0].items.find(
+    (i) => i.kind === "moved-in",
+  );
+  assert.equal(moved.from.place, "Connect knowledge sources (Extend agents)");
+  // "Create a test set" and the long skill share three words: two skills, not one that moved
+  assert.deepEqual(
+    [diff.stats.added, diff.stats.removed, diff.stats.moved],
+    [1, 1, 1],
+  );
+});
+
+test("the change page shows a moved skill in both places, with the counts and the legend to match", () => {
+  const history = {
+    ...emptyHistory("DP-700"),
+    versions: MOVED().map((lines, i) => ({
+      n: i + 1,
+      asOf: ["2026-10-01", "2026-12-18"][i],
+      firstSeen: ["2026-10-01", "2026-12-18"][i],
+      lines,
+    })),
+  };
+  const page = JSON.stringify(
+    buildChangePage(history, { now: at("2026-12-28") }),
+  );
+  assert.match(page, /→ now in Connect knowledge sources</);
+  assert.match(page, /← from Add tools</);
+  assert.match(page, /Skills moved to another group/);
+  assert.match(page, /A skill that moved to another group is struck through/);
+  // nothing moved: neither the row nor the sentence
+  const [first] = history.versions;
+  const reworded = {
+    ...history,
+    versions: [
+      first,
+      {
+        ...history.versions[1],
+        lines: first.lines.map((l) =>
+          l === "- Add a prompt" ? "- Add a prompt to an agent" : l,
+        ),
+      },
+    ],
+  };
+  assert.doesNotMatch(
+    JSON.stringify(buildChangePage(reworded, { now: at("2026-12-28") })),
+    /moved to another group/,
+  );
+});
+
+test("the banner of a rewritten guide says that the weights moved too", () => {
+  const rewritten = domains().map((d, i) => ({
+    ...d,
+    min: i === 0 ? d.min + 20 : i === 1 ? d.min - 20 : d.min,
+    max: i === 0 ? d.max + 20 : i === 1 ? d.max - 20 : d.max,
+    groups: d.groups.map((g, j) => ({
+      ...g,
+      tasks: g.tasks.map((_, k) => `Zeta${i}${j}${k} eta${k} theta${j}`),
+    })),
+  }));
+  const diff = compareVersions(
+    guide({ asOf: "2026-10-01", domains: domains() }),
+    guide({ asOf: "2026-12-18", domains: rewritten }),
+  );
+  assert.equal(changeKind(diff), "rewritten");
+  assert.match(
+    summarise(diff, "rewritten"),
+    /are new or reworded, so expect noticeably different material\. The share of the exam each area counts for also changed \(.+ \+20, .+ −20 points\)\.$/,
+  );
+  const same = compareVersions(
+    guide({ asOf: "2026-10-01", domains: domains() }),
+    guide({
+      asOf: "2026-12-18",
+      domains: rewritten.map((d, i) => ({
+        ...d,
+        min: domains()[i].min,
+        max: domains()[i].max,
+      })),
+    }),
+  );
+  assert.match(
+    summarise(same, "rewritten"),
+    /noticeably different material\.$/,
+  );
+});
+
+test("no recorded guide shows a skill as removed and added word for word", () => {
+  const dir = new URL(
+    "../../src/data_files/study-guide-history/",
+    import.meta.url,
+  );
+  let compared = 0;
+  for (const file of readdirSync(dir)) {
+    const { code, versions } = JSON.parse(
+      readFileSync(new URL(file, dir), "utf8"),
+    );
+    for (let i = 1; i < versions.length; i++) {
+      const diff = compareVersions(versions[i - 1].lines, versions[i].lines);
+      if (!diff.ok) continue;
+      compared += 1;
+      const texts = (kind, side) =>
+        diff.domains.flatMap((d) =>
+          d.groups.flatMap((g) =>
+            g.items.filter((x) => x.kind === kind).map((x) => norm(x[side])),
+          ),
+        );
+      const added = new Set(texts("added", "new"));
+      assert.deepEqual(
+        texts("removed", "old").filter((t) => added.has(t)),
+        [],
+        `${code}, version ${versions[i].n}`,
+      );
+    }
+  }
+  assert.ok(compared > 20, `${compared} comparisons`);
 });

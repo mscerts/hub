@@ -15,18 +15,21 @@
  * It reads the frontmatter of every page in src/content/docs/vouchers/ that has
  * a `voucherCategory` (those are the pages on the voucher index and the
  * landing page; an ended offer leaves them by losing the category) and looks
- * at three optional fields (validated by src/utils/voucher-fields.ts):
+ * at four optional fields (validated by src/utils/voucher-fields.ts):
  *
  *   voucherEnds: 2026-10-31   last day of the offer, from the official source
  *   reviewBy:    2026-12-01   day to re-check a temporary offer that has no stated end date
  *   linkedExam:  AB-650       exam the offer is tied to (beta / upcoming exam)
+ *   voucherStarts: 2027-01-18 first day of an offer the site still tags UPCOMING
  *
  * A page is reviewed only for what it declares. A stable offer (a standing
- * programme such as the student discount) carries none of the three fields: it
+ * programme such as the student discount) carries none of the four fields: it
  * is silently fine, nothing is asked of it and no report lists it.
  *
  * It reports in ONE running issue (see "Issues" below) that lists:
  *   - pages whose voucherEnds or reviewBy has passed (days overdue);
+ *   - pages whose voucherStarts day has come: the UPCOMING tag is gone by
+ *     itself, the text of the page still has to be rewritten;
  *   - pages whose linkedExam is no longer BETA/UPCOMING in
  *     src/data_files/exam-status.mjs, is flagged GA by the beta exam tracker
  *     (beta-exams.json) while the hub still says BETA, is retiring or retired
@@ -290,6 +293,7 @@ export function readVoucherPage(file) {
     category: "",
     voucherEnds: undefined,
     reviewBy: undefined,
+    voucherStarts: undefined,
     linkedExam: undefined,
     unreadable: "",
   };
@@ -309,6 +313,7 @@ export function readVoucherPage(file) {
   page.category = fields.voucherCategory ?? "";
   page.voucherEnds = fields.voucherEnds;
   page.reviewBy = fields.reviewBy;
+  page.voucherStarts = fields.voucherStarts;
   page.linkedExam = fields.linkedExam;
   return page;
 }
@@ -568,6 +573,33 @@ export function pageFindings(page, ctx, today) {
     }
   }
 
+  // The site drops the UPCOMING tag by itself on the start day, but nobody else
+  // notices that the page still says that nothing can be claimed yet. The field
+  // is meant to go away when the offer starts, so a page that still carries it
+  // from its start day on (unlike the two dates above, that day included) has
+  // not been rewritten.
+  const starts = page.voucherStarts;
+  if (starts !== undefined) {
+    if (!isRealIsoDate(starts)) {
+      findings.push({
+        kind: "invalid-date",
+        signature: `invalid-date:voucherStarts:${starts}`,
+        message: `${code("voucherStarts")} is ${starts === "" ? "empty" : code(clip(starts))}, not a date written ${code("YYYY-MM-DD")}`,
+      });
+    } else if (starts <= today) {
+      const days = daysBetween(starts, today);
+      findings.push({
+        kind: "started",
+        signature: `started:${starts}`,
+        message:
+          `${code(`voucherStarts: ${starts}`)} ` +
+          `${days === 0 ? "is today" : `was ${plural(days, "day", "days")} ago`}: the offer has started, ` +
+          "so the page has to say how to claim it",
+        days,
+      });
+    }
+  }
+
   if (page.linkedExam !== undefined) {
     const examCode = page.linkedExam.toUpperCase();
     if (!/^[A-Z]{2}-\d{3}$/.test(page.linkedExam)) {
@@ -624,7 +656,7 @@ export function trackedBetaExams(beta) {
 
 /**
  * Whether a voucher page is the beta voucher of its exam: the documented title
- * is `Exam <CODE> (beta)` ("Beta voucher format" in AGENTS.md), matched here as
+ * is `Exam <CODE> (beta)` ("Beta voucher format" in docs/pages/vouchers.md), matched here as
  * "(beta)" in any case. A voucher page that only links the exam (an event
  * voucher whose `linkedExam` is there so the review notices when the exam
  * leaves beta) is not one.
@@ -983,6 +1015,15 @@ function editSection(kinds) {
       "",
     );
   }
+  if (has("started")) {
+    lines.push(
+      "For an offer that has started: the site has dropped its UPCOMING tag by itself, the text of the page has not changed. " +
+        "Check the offer at its source, remove the box that says it is upcoming, add the steps to claim it and take " +
+        "`voucherStarts` out of the frontmatter (that is what takes the page off this list). If the start was postponed, " +
+        "change `voucherStarts` to the new first day instead.",
+      "",
+    );
+  }
   if (has("exam-ga", "exam-learn-ga", "exam-retired", "exam-retiring")) {
     lines.push(
       "For a page with a `linkedExam`: once the exam's beta is over or the exam retires, its beta voucher window is " +
@@ -1009,7 +1050,7 @@ function editSection(kinds) {
         "`?WT.mc_id=studentamb_165290` parameter), print the new note with " +
         '`node scripts/beta-note.mjs --code <CODE> --expects "<Microsoft\'s go-live wording>"` (leave out `--expects` when ' +
         "the post names no go-live date or month) and put it on the exam page in place of the old `:::note`, directly after " +
-        'the beta `:::tip`. Then add the beta voucher page ("Beta voucher format" under "Voucher Pages" in `AGENTS.md`, with ' +
+        'the beta `:::tip`. Then add the beta voucher page ("Beta voucher format" in `docs/pages/vouchers.md`, with ' +
         "`voucherEnds` and `linkedExam`) and link it from the exam page.",
       '- **There is no post:** set `announcement` to `"unannounced"` and print the note again with ' +
         "`node scripts/beta-note.mjs --code <CODE>`, so the page stops promising a post.",
@@ -1078,7 +1119,7 @@ export function buildReport({ cfg, today, reviewed, reports, sidebar }) {
   }
 
   out.push(
-    'See the "Voucher Review Monitor" runbook (`docs/monitors/voucher-review.md`) for how the review works and "Voucher Pages" in `AGENTS.md` for the fields.',
+    'See the "Voucher Review Monitor" runbook (`docs/monitors/voucher-review.md`) for how the review works and "Voucher Pages" in `docs/pages/vouchers.md` for the fields.',
     "",
   );
   return out.join("\n");

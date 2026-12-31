@@ -14,7 +14,8 @@
  *       course would record a state its picks were never judged against; --allow-stale builds anyway.
  *   --no-official-course  build an exam that has no official course on Learn (empty scope, every pick from search)
  *       Hands-on pages (exercises, simulations, guided projects, tutorials, quickstarts) are left out of the
- *       course, a page that fits several tasks is shown once and a classic page is left out; all three are
+ *       course, a page that fits several tasks is shown once, and a classic page, a FAQ page and a page for one
+ *       country (scripts/lib/course-not-shown.mjs) are left out; all three are
  *       listed in FILE.routing.json. The picks the judge was not sure of (or flagged as another role or product
  *       area) are in the course and listed in FILE.review.json, for the review copy of the course page
  *       (node scripts/course-file.mjs render ... --review FILE.review.json).
@@ -28,11 +29,16 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { currentFromVerdict, learnsyncVerdicts } from "./course-file.mjs";
-import { currentScope, learnsyncDir, readGuides } from "./course-source.mjs";
+import {
+  currentScope,
+  learnsyncDir,
+  parsedGuide,
+  readGuides,
+} from "./course-source.mjs";
 import { decisionsProblems } from "./lib/course-audience.mjs";
 import { buildCourse } from "./lib/course-build.mjs";
-import { eachPick } from "./lib/course-format.mjs";
-import { parseGuide } from "./lib/course-guide.mjs";
+import { eachPick, isLearnKind } from "./lib/course-format.mjs";
+import { undecidedLines, undecidedModules } from "./lib/course-official.mjs";
 import {
   builtForVersion,
   versionRef,
@@ -83,7 +89,7 @@ function storedGuide({ code, root, env }) {
     env.LEARN_EXAMS_FILE || join(root, "src", "data_files", "learn-exams.json"),
   ).get(code);
   if (!stored) return null;
-  const guide = { ...parseGuide(stored.lines), hash: stored.hash };
+  const guide = parsedGuide(stored);
   return { guide, name: stored.name ?? guide.name ?? null };
 }
 
@@ -229,12 +235,14 @@ export async function main(argv, deps = {}) {
       );
       return 2;
     }
+    // Learn's validator knows nothing of the pages of other sites
+    const onLearn = [...eachPick(result.course)].filter(({ pick }) =>
+      isLearnKind(pick.target.kind),
+    );
     const verdicts = await lookup([
-      ...new Set(
-        [...eachPick(result.course)].map(({ pick }) => pick.target.path),
-      ),
+      ...new Set(onLearn.map(({ pick }) => pick.target.path)),
     ]);
-    const stale = [...eachPick(result.course)].filter(
+    const stale = onLearn.filter(
       ({ pick }) =>
         currentFromVerdict(verdicts.get(pick.target.path)).ok === false,
     );
@@ -298,9 +306,9 @@ export async function main(argv, deps = {}) {
     log(
       `${result.review.length} picks are in the course but marked for review (the judge was not sure of them or flagged them): node scripts/course-file.mjs render ${code} --review ${reviewFile}`,
     );
-  if (routing.classic.length)
+  if (routing.notShown.length)
     log(
-      `${routing.classic.length} accepted classic pages are not in the course (routing.classic).`,
+      `${routing.notShown.length} accepted pages are of a kind that no course shows: classic, FAQ, or for one country (routing.notShown).`,
     );
   if (routing.collapsed.length)
     log(
@@ -313,6 +321,42 @@ export async function main(argv, deps = {}) {
   log(
     `${routing.handsOn.length} accepted hands-on pages are not in the course: the lab page collects them (node scripts/course-labs.mjs ${code} --routing ${routingFile}); ${routing.repeats.length} pages fitted several tasks and are shown once.`,
   );
+  if (result.audit?.bareTasks.length) {
+    log(
+      `${result.audit.bareTasks.length} bare task(s): they have no page and no pointer to one. Run the gap round for them (docs/course-search.md: course-search.mjs ${code} --gaps) and build again; course-publish.mjs refuses the course until it has looked at every one:`,
+    );
+    for (const t of result.audit.bareTasks)
+      log(`  - ${t.group} > ${t.text} (${t.key})`);
+  }
+  if (result.audit?.looseTasks.length) {
+    log(
+      `${result.audit.looseTasks.length} task(s) have only supporting pages: nothing in the course covers them. The gap round looks for a page for these as well:`,
+    );
+    for (const t of result.audit.looseTasks)
+      log(`  - ${t.group} > ${t.text} (${t.key})`);
+  }
+  if (result.audit?.heavyTasks.length) {
+    log(
+      `audit warning: ${result.audit.heavyTasks.length} overloaded task(s) have more than 20 picks (check for reference-stub dumps):`,
+    );
+    for (const t of result.audit.heavyTasks.slice(0, 10))
+      log(`  - ${t.count} picks: ${t.group} > ${t.text} (${t.key})`);
+    if (result.audit.heavyTasks.length > 10)
+      log(`  ... and ${result.audit.heavyTasks.length - 10} more`);
+  }
+  // Microsoft's own modules for the exam that no skill has: easy to miss, so they are named
+  const decisionsFile = join(
+    root,
+    "src",
+    "data_files",
+    "course-decisions",
+    `${code}.json`,
+  );
+  const decided = existsSync(decisionsFile)
+    ? JSON.parse(readFileSync(decisionsFile, "utf8"))
+    : null;
+  for (const line of undecidedLines(code, undecidedModules(course, decided)))
+    log(line);
   log(
     `To use it: move it to src/data_files/courses/${code}.json, then node scripts/course-file.mjs validate ${code} --live`,
   );

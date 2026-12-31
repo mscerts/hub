@@ -16,9 +16,9 @@
  *
  * Three rules of the page are applied here (maintainer, 2026-10-20), and what they take out is reported in
  * `routing`, not lost:
- *   - Classic material (course-classic.mjs) is not learned: an accepted classic page is left out and listed in
- *     `routing.classic`. The generator filters classic pages before they are judged, so this catches only what
- *     was judged before the rule or accepted by hand.
+ *   - Classic material, FAQ pages and pages for one country (course-not-shown.mjs) are not learned: such a page is
+ *     left out although it was accepted, and listed in `routing.notShown`. The generator filters them before they
+ *     are judged, so this catches only what was judged before the rule or accepted by hand.
  *   - Hands-on material (an exercise, a simulation, a guided project, a tutorial, a quickstart) is not in the
  *     course: the lab page collects it (course-handson.mjs). `routing.handsOn` lists every such page that was
  *     accepted, with the tasks it was accepted for, so that scripts/course-labs.mjs can add what the lab page lacks.
@@ -42,16 +42,21 @@
 
 import {
   COURSE_SCHEMA_VERSION,
+  DOC_KINDS,
+  PICK_KINDS,
   courseStats,
+  coversTask,
+  isLearnKind,
+  kindOfPath,
   moduleOfPick,
   validateCourse,
 } from "./course-format.mjs";
-import { isClassic } from "./course-classic.mjs";
 import { CONCEPT_TITLE } from "./course-candidates.mjs";
 import { isConceptPath } from "./course-toc.mjs";
-import { ACCEPTED_BY_MAINTAINER, kindOfPath } from "./course-gates.mjs";
+import { ACCEPTED_BY_MAINTAINER } from "./course-gates.mjs";
 import { buildAudience } from "./course-audience.mjs";
 import { handsOnReason } from "./course-handson.mjs";
+import { notShown } from "./course-not-shown.mjs";
 import {
   FOUNDATION_CLASS,
   foundationKey,
@@ -62,7 +67,7 @@ import {
 
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const SOURCE_ORDER = { P1: 0, P2: 1, P3: 2, P4: 3, P5: 4, P6: 5 };
-const KIND_ORDER = { module: 0, unit: 1, docs: 2, github: 3 };
+const KIND_ORDER = Object.fromEntries(PICK_KINDS.map((kind, i) => [kind, i]));
 // a page that fits a task as core stays there; a page of the fundamentals comes before one that only supports a task
 const CLASS_ORDER = { core: 0, [FOUNDATION_CLASS]: 1, supporting: 2 };
 
@@ -130,10 +135,14 @@ function pickOf(item, day) {
   return { pick };
 }
 
+/** Where a pick stands among the picks of its task: by class, then by where it came from, then by kind. */
+export const pickRank = (pick) =>
+  CLASS_ORDER[pick.class] * 100 +
+  SOURCE_ORDER[pick.source] * 10 +
+  KIND_ORDER[pick.target.kind];
+
 const pickOrder = (a, b) =>
-  CLASS_ORDER[a.pick.class] - CLASS_ORDER[b.pick.class] ||
-  SOURCE_ORDER[a.pick.source] - SOURCE_ORDER[b.pick.source] ||
-  KIND_ORDER[a.pick.target.kind] - KIND_ORDER[b.pick.target.kind] ||
+  pickRank(a.pick) - pickRank(b.pick) ||
   (b.item.coverage ?? 0) - (a.item.coverage ?? 0) ||
   byText(a.pick.target.path, b.pick.target.path);
 
@@ -150,13 +159,14 @@ const fitOrder = (a, b) =>
  * Apply the two rules of the page to the accepted rows (see the top of this file).
  *   accepted  Map: task key -> [{ pick, item }]
  *   taskKeys  the task keys in the guide's order
- * Returns { accepted, handsOn, classic, collapsed, repeats }: `accepted` the same shape without the classic and
- * hands-on pages and with every page under one task only; `classic` [{ path, title, tasks }] sorted by path;
+ * Returns { accepted, handsOn, notShown, collapsed, repeats }: `accepted` the same shape without the pages no course
+ * shows and the hands-on pages, and with every page under one task only; `notShown` [{ path, title, reason, tasks }]
+ * sorted by path (reason: classic, faq or localization);
  * `handsOn` [{ path, kind, title, reason, module?, moduleTitle?, tasks }] sorted by path; `collapsed`
  * [{ path, module, title, moduleTitle, tasks }] for every accepted unit that became its module, sorted by path;
  * `blocked` [{ path, module, title, tasks }] for every accepted unit whose module the maintainer rejected for that
  * task (`rejected`: the Set or Map of "<task key>|<path>" the builder remembers); `repeats` [{ path, title,
- * shownUnder, alsoFits }] for every page that fitted several tasks.
+ * shownUnder, alsoFits, coreFor }] for every page that fitted several tasks (`coreFor`: those of `alsoFits` it covers).
  */
 export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
   const order = new Map(taskKeys.map((key, i) => [key, i]));
@@ -167,21 +177,23 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
     if (!groupOrder.has(group)) groupOrder.set(group, groupOrder.size);
   }
   const handsOn = new Map();
-  const classic = new Map();
+  const unwanted = new Map();
   const collapsed = new Map();
   const blocked = new Map();
   const byPath = new Map();
   for (const key of taskKeys) {
     for (const row of accepted.get(key) ?? []) {
       const { pick, item } = row;
-      if (isClassic({ title: pick.title, path: pick.target.path })) {
-        const entry = classic.get(pick.target.path) ?? {
+      const never = notShown({ ...pick.target, title: pick.title });
+      if (never) {
+        const entry = unwanted.get(pick.target.path) ?? {
           path: pick.target.path,
           title: pick.title,
+          reason: never.reason,
           tasks: [],
         };
         if (!entry.tasks.includes(key)) entry.tasks.push(key);
-        classic.set(pick.target.path, entry);
+        unwanted.set(pick.target.path, entry);
         continue;
       }
       const reason = handsOnReason({
@@ -277,6 +289,8 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
   const bump = (key) => load.set(key, (load.get(key) ?? 0) + 1);
   const kept = new Map();
   const repeats = [];
+  const inOrder = (rows) =>
+    rows.map((r) => r.taskKey).sort((a, b) => order.get(a) - order.get(b));
   const paths = [...byPath].sort(
     (a, b) => a[1].length - b[1].length || byText(a[0], b[0]),
   );
@@ -285,12 +299,15 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
     const pinned = allRows
       .filter((r) => r.item.gate?.pinned)
       .sort((a, b) => order.get(a.taskKey) - order.get(b.taskKey))[0];
-    // a module stays in the first skill group where it was accepted; the rest of the rule is within that group
+    // a module stays in the earliest skill group where it is a core pick (if any), else the earliest group where
+    // it was accepted; a loose supporting or foundation accept in an earlier group must not steal a core module
     let rows = allRows;
     if (pinned) rows = [pinned];
     else if (allRows[0].pick.target.kind === "module" && allRows.length > 1) {
+      const coreRows = allRows.filter((r) => r.pick.class === "core");
+      const pool = coreRows.length > 0 ? coreRows : allRows;
       const first = Math.min(
-        ...allRows.map((r) => groupOrder.get(groupKeyOf(r.taskKey))),
+        ...pool.map((r) => groupOrder.get(groupKeyOf(r.taskKey))),
       );
       rows = allRows.filter(
         (r) => groupOrder.get(groupKeyOf(r.taskKey)) === first,
@@ -318,13 +335,29 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
           corePathsByTask.get(c.taskKey)?.delete(path);
         }
       } else {
-        const top = rows.reduce(
+        // overlaps cannot point at @foundations (course-format.mjs), so when a non-core page fits both
+        // Fundamentals and a task that has no picks of its own yet, give it to the bare task instead of hiding it
+        const hasCore = coreCompetitors.length > 0;
+        const hasFoundation = rows.some((r) => isFoundationKey(r.taskKey));
+        const bareTasks =
+          !hasCore && hasFoundation
+            ? rows.filter(
+                (r) =>
+                  !isFoundationKey(r.taskKey) &&
+                  (load.get(r.taskKey) ?? 0) === 0,
+              )
+            : [];
+        const pool = bareTasks.length > 0 ? bareTasks : rows;
+        const top = pool.reduce(
           (m, r) => (fitOrder(r, m) < 0 ? r : m),
-          rows[0],
+          pool[0],
         );
-        // a module introduces the skill group's first task it fits, whatever the load; a docs page goes to the thinnest task
-        const byGuide = rows[0].pick.target.kind === "module";
-        winner = rows
+        // a module introduces the skill group's first task it fits, whatever the load; a docs page goes to the
+        // thinnest task, but one that is only an introduction is read before the first skill group that needs it
+        const byGuide =
+          pool[0].pick.target.kind === "module" ||
+          pool.every((r) => isFoundationKey(r.taskKey));
+        winner = pool
           .filter((r) => fitOrder(r, top) === 0)
           .sort(
             (a, b) =>
@@ -337,16 +370,15 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
           )[0];
       }
     }
-    if (allRows.length > 1)
+    const others = allRows.filter((r) => r !== winner);
+    if (others.length)
       repeats.push({
         path,
         title: winner.pick.title,
         kind: winner.pick.target.kind,
         shownUnder: winner.taskKey,
-        alsoFits: allRows
-          .filter((r) => r !== winner)
-          .map((r) => r.taskKey)
-          .sort((a, b) => order.get(a) - order.get(b)),
+        alsoFits: inOrder(others),
+        coreFor: inOrder(others.filter((r) => r.pick.class === "core")),
       });
     bump(winner.taskKey);
     const list = kept.get(winner.taskKey) ?? [];
@@ -359,7 +391,7 @@ export function routePicks({ accepted, taskKeys, rejected = new Map() }) {
   });
   return {
     accepted: kept,
-    classic: [...classic.values()]
+    notShown: [...unwanted.values()]
       .map(inGuideOrder)
       .sort((a, b) => byText(a.path, b.path)),
     handsOn: [...handsOn.values()]
@@ -507,13 +539,12 @@ export function buildCourse({
       continue;
     }
     const kind = m.target.kind ?? kindOfPath(path);
-    const modulePath =
-      kind === "docs" || kind === "github"
-        ? null
-        : path.split("/").slice(0, 4).join("/");
+    const modulePath = DOC_KINDS.includes(kind)
+      ? null
+      : path.split("/").slice(0, 4).join("/");
     const moduleInfo = modulePath ? (describe?.(modulePath) ?? null) : null;
     const title =
-      (kind === "docs" || kind === "github"
+      (DOC_KINDS.includes(kind)
         ? null
         : (describe?.(path)?.title ??
           (kind === "module" ? moduleInfo?.title : null))) ??
@@ -545,16 +576,15 @@ export function buildCourse({
             },
           }
         : {}),
-      source:
-        kind === "github"
-          ? "P6"
-          : own
-            ? "P1"
-            : modulePath
-              ? "P3"
-              : listedBy.has(path)
-                ? "P2"
-                : "P4",
+      source: !isLearnKind(kind)
+        ? "P6"
+        : own
+          ? "P1"
+          : modulePath
+            ? "P3"
+            : listedBy.has(path)
+              ? "P2"
+              : "P4",
       ...(!modulePath && listedBy.has(path) ? { via: listedBy.get(path) } : {}),
       ...(unitSig ? { unitSig } : {}),
       signals: {},
@@ -616,7 +646,7 @@ export function buildCourse({
     }
   }
   const routing = {
-    classic: routed.classic,
+    notShown: routed.notShown,
     handsOn: routed.handsOn,
     collapsed: routed.collapsed,
     blocked: routed.blocked,
@@ -666,43 +696,34 @@ export function buildCourse({
                 foundations.map((r) => r.pick),
                 g.tasks.map((t) => t.text),
                 g.title,
+                name,
               ),
             }
           : {}),
         tasks: g.tasks.map((t) => {
           const picks = rowsOf(t.key).map((r) => r.pick);
-          // a task without a module of its own points to the module that also covers it but is shown under another task
-          const overlaps = picks.some((p) => p.target.kind === "module")
-            ? []
-            : routed.repeats
-                .filter(
-                  (r) =>
-                    r.kind === "module" &&
-                    r.alsoFits.includes(t.key) &&
-                    !isFoundationKey(r.shownUnder),
-                )
-                .map((r) => ({
-                  path: r.path,
-                  title: r.title,
-                  shownUnder: r.shownUnder,
-                }));
-          // likewise, a task without documentation of its own points to accepted docs placed once under sibling tasks
-          const docOverlaps = picks.some(
-            (p) => p.target.kind === "docs" || p.target.kind === "github",
-          )
-            ? []
-            : routed.repeats
-                .filter(
-                  (r) =>
-                    (r.kind === "docs" || r.kind === "github") &&
-                    r.alsoFits.includes(t.key) &&
-                    !isFoundationKey(r.shownUnder),
-                )
-                .map((r) => ({
-                  path: r.path,
-                  title: r.title,
-                  shownUnder: r.shownUnder,
-                }));
+          // a task that no module (or documentation page) of its own covers points to the one that does and is shown
+          // under another task; when it has related pages of its own, only to a page that covers it (core)
+          const pointers = (kinds) =>
+            coversTask(picks, kinds)
+              ? []
+              : routed.repeats
+                  .filter(
+                    (r) =>
+                      kinds.includes(r.kind) &&
+                      (picks.some((p) => kinds.includes(p.target.kind))
+                        ? r.coreFor
+                        : r.alsoFits
+                      ).includes(t.key) &&
+                      !isFoundationKey(r.shownUnder),
+                  )
+                  .map((r) => ({
+                    path: r.path,
+                    title: r.title,
+                    shownUnder: r.shownUnder,
+                  }));
+          const overlaps = pointers(["module"]);
+          const docOverlaps = pointers(DOC_KINDS);
           return {
             key: t.key,
             text: t.text,
@@ -722,6 +743,7 @@ export function buildCourse({
     inputs: {
       guideHash: guide.hash,
       ...(guide.asOf?.text ? { guideAsOf: guide.asOf.text } : {}),
+      ...(guide.survey ? { survey: guide.survey } : {}),
       scopeFingerprint: scope.inputs.fingerprint,
       scope: structuredClone(scope.inputs.snapshot),
       picked: [...picked].sort((a, b) => byText(a[0], b[0])),
@@ -742,15 +764,56 @@ export function buildCourse({
   warnings.push(...checked.warnings);
   if (problems.length)
     return { ok: false, course: null, problems, warnings, stats: null };
+  const audit = auditBuiltCourse(course);
   return {
     ok: true,
     course,
     problems,
     warnings,
     stats: courseStats(course),
+    audit,
     routing,
     review,
     // how many of the maintainer's accepts became picks although they are not candidates
     addedWithoutCandidate,
   };
+}
+
+/** Default pick count above which a task is flagged as potentially overloaded during post-build audit. */
+export const DEFAULT_HEAVY_TASK_THRESHOLD = 20;
+
+/**
+ * Post-build quality check on a finished course:
+ *   - bareTasks: tasks with zero picks and zero overlap pointers (likely recall gaps or misrouted modules)
+ *   - looseTasks: tasks with supporting picks only and no pointer: related pages, but none that covers the task
+ *   - heavyTasks: tasks exceeding `heavyTaskThreshold` picks (likely reference-stub or uncurated dumps)
+ */
+export function auditBuiltCourse(
+  course,
+  { heavyTaskThreshold = DEFAULT_HEAVY_TASK_THRESHOLD } = {},
+) {
+  const bareTasks = [];
+  const looseTasks = [];
+  const heavyTasks = [];
+  for (const domain of course?.domains ?? []) {
+    for (const group of domain.groups ?? []) {
+      for (const task of group.tasks ?? []) {
+        const count = (task.picks ?? []).length;
+        const hasOverlap =
+          (task.overlaps ?? []).length > 0 ||
+          (task.docOverlaps ?? []).length > 0;
+        const row = {
+          key: task.key,
+          text: task.text,
+          group: group.title,
+          domain: domain.title,
+        };
+        if (!hasOverlap && !coversTask(task.picks))
+          (count === 0 ? bareTasks : looseTasks).push(row);
+        if (count > heavyTaskThreshold) heavyTasks.push({ ...row, count });
+      }
+    }
+  }
+  heavyTasks.sort((a, b) => b.count - a.count || byText(a.key, b.key));
+  return { bareTasks, looseTasks, heavyTasks };
 }

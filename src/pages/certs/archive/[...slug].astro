@@ -3,6 +3,9 @@ import { getCollection, render } from "astro:content";
 import MainLayout from "@/layouts/MainLayout.astro";
 import DocsPage from "@components/docs/templates/DocsPage.astro";
 import { Aside } from "@components/docs";
+import { examCodeOfEntry } from "@utils/guide-change.mjs";
+import { searchNames } from "@utils/search-names.mjs";
+import learnExams from "@data/learn-exams.json";
 
 export async function getStaticPaths() {
   return (await getCollection("archive", ({ data }) => !data.draft)).map(
@@ -15,6 +18,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
+const examCode = examCodeOfEntry(entry.id);
 const archiveNotice = entry.id.startsWith("vouchers/")
   ? "expired-offer"
   : entry.id === "security/sc-730"
@@ -37,6 +41,11 @@ const archiveNotice = entry.id.startsWith("vouchers/")
     sectionLabel="Archive"
     sourcePath={entry.filePath}
     archiveNotice={archiveNotice}
+    searchNames={
+      examCode
+        ? searchNames(examCode, entry.data, learnExams.certifications)
+        : undefined
+    }
   >
     <Content components={{ Aside }} />
   </DocsPage>

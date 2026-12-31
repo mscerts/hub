@@ -6,6 +6,8 @@ export const MCP_PROTOCOL_VERSION = "2025-03-26";
 
 export interface ToolDefinition {
   name: string;
+  /** The name a client shows to people. */
+  title: string;
   description: string;
   inputSchema: {
     type: "object";
@@ -13,6 +15,18 @@ export interface ToolDefinition {
     required?: string[];
   };
 }
+
+/**
+ * What every tool of this server is: it reads the site's content and changes
+ * nothing. Without these marks a client has to take a tool for one that may
+ * change something, and ChatGPT asks for confirmation before it runs one.
+ */
+export const READ_ONLY_TOOL = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+} as const;
 
 export type ToolHandler = (
   args: Record<string, unknown>,
@@ -29,6 +43,8 @@ export interface RegisteredTool {
 }
 
 export interface ProtocolOptions {
+  /** What a client is told about the server when it connects. */
+  instructions?: string;
   onError?: (
     error: unknown,
     context: { method: string; toolName?: string },
@@ -200,6 +216,7 @@ export async function handleMcpRequest(
       protocolVersion: MCP_PROTOCOL_VERSION,
       capabilities: { tools: { listChanged: false } },
       serverInfo: { name: "msfthub", version: "0.1.0" },
+      ...(options.instructions ? { instructions: options.instructions } : {}),
     });
   }
 
@@ -215,8 +232,10 @@ export async function handleMcpRequest(
     return respondWithResult({
       tools: tools.map((tool) => ({
         name: tool.definition.name,
+        title: tool.definition.title,
         description: tool.definition.description,
         inputSchema: tool.definition.inputSchema,
+        annotations: { title: tool.definition.title, ...READ_ONLY_TOOL },
       })),
     });
   }

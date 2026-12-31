@@ -198,6 +198,10 @@
         "16eb27bc0a5549c2c88e2d6711e4c59a8a5a4638"
       ],
       [
+        "/training/modules/implement-data-classification-sensitive-information",
+        "46d921becbfb6a34ded357952c0c3b8b9c5e21e2"
+      ],
+      [
         "/training/modules/implement-data-loss-prevention-policies-microsoft-365",
         "7ca723262ce2beb729fb0acacfe2616a43d69615"
       ],
@@ -280,18 +284,6 @@
       [
         "/training/modules/respond-to-data-loss-prevention-alerts-microsoft-365",
         "3cba04643a26fc30157c2631c29e8986db04a9f9"
-      ],
-      [
-        "/training/modules/transition-prepare-fundamentals-level-security-compliance-identity",
-        "6f9fcba28fcb813f0b328c8e8b377c3e68d6cdfe"
-      ],
-      [
-        "/training/modules/understand-ai-agents-prompting",
-        "bd8e57437c7a4c2ba845f1608ee751c1148d7d27"
-      ],
-      [
-        "/training/modules/understand-foundations-generative-ai-business-leaders",
-        "9fd6baeb69d96f1faad06c4a1921e71e4d9feb8c"
       ]
     ],
     "builtAt": "2026-11-04"
@@ -344,21 +336,6 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-sensitivity-labels-microsoft-365"
-              },
-              "title": "Explore sensitivity labels",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces sensitivity labels, the labels whose usage this group's monitoring task watches; labels are a neighbouring group, so the pick is low confidence.",
-              "evidence": "Manage data protection using sensitivity labels",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
             }
           ],
           "tasks": [
@@ -366,6 +343,34 @@
               "key": "implement-information-protection/implement-and-manage-data-classification/identify-sensitive-information-requirements-for-an-organizat",
               "text": "Identify sensitive information requirements for an organization's data",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/sit-sensitive-information-type-learn-about"
+                  },
+                  "title": "Learn about sensitive information types",
+                  "class": "core",
+                  "source": "P2",
+                  "via": "/training/modules/m365-compliance-information-classify-data",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "module",
+                    "path": "/training/modules/implement-data-classification-sensitive-information"
+                  },
+                  "title": "Implement data classification of sensitive information",
+                  "class": "core",
+                  "source": "P3",
+                  "evidence": "Identify how data classification of sensitive items is handled in Microsoft 365.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -476,7 +481,7 @@
                     "kind": "docs",
                     "path": "/purview/sit-get-started-exact-data-match-based-sits-overview"
                   },
-                  "title": "Get started with exact data match based sensitive information types",
+                  "title": "Get Started with EDM SITs in Microsoft Purview",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/create-manage-sensitive-information-types",
@@ -563,7 +568,7 @@
                     "kind": "docs",
                     "path": "/purview/data-classification-activity-explorer-available-events"
                   },
-                  "title": "Labeling activities that are available in Activity explorer",
+                  "title": "Labeling actions reported in Activity explorer",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-review-analyze-data-classification",
@@ -591,7 +596,22 @@
             {
               "key": "implement-information-protection/implement-and-manage-data-classification/configure-optical-character-recognition-ocr-support-for-sens",
               "text": "Configure optical character recognition (OCR) support for sensitive info types",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/ocr-learn-about"
+                  },
+                  "title": "Learn about optical character recognition in Microsoft Purview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how optical character recognition (OCR) in Microsoft Purview scans images for sensitive information across Exchange, SharePoint, OneDrive, Teams, and devices.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -612,6 +632,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-sensitivity-labels-microsoft-365"
+              },
+              "title": "Explore sensitivity labels",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains sensitivity labels, which this group creates.",
+              "evidence": "Manage data protection using sensitivity labels",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -755,7 +790,7 @@
                     "kind": "docs",
                     "path": "/purview/sensitivity-labels-versions"
                   },
-                  "title": "Minimum versions for sensitivity labels in Office apps",
+                  "title": "Minimum versions for sensitivity labels in Microsoft 365 Apps",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P2",
@@ -840,7 +875,7 @@
                     "kind": "docs",
                     "path": "/purview/sensitivity-labels-teams-groups-sites"
                   },
-                  "title": "Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 groups, and SharePoint sites",
+                  "title": "Use sensitivity labels to protect collaborative workspaces (groups and sites)",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/apply-manage-sensitivity-labels",
@@ -891,25 +926,10 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/purview-data-loss-prevention-understand-plan"
-              },
-              "title": "Understand and plan data loss prevention",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Introduces what data loss prevention does and how it applies protection, a concept the group's DLP-related tasks rely on.",
-              "evidence": "Understand the role of data loss prevention (DLP)",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/purview/dlp-on-premises-scanner-learn"
               },
-              "title": "Learn about the data loss prevention on-premises repositories",
+              "title": "Learn about data loss prevention on-premises repositories",
               "class": "foundation",
               "source": "P2",
               "via": "/training/modules/purview-protect-on-premises-data",
@@ -940,7 +960,22 @@
             {
               "key": "implement-information-protection/implement-information-protection-for-windows-file-shares-and/plan-and-implement-the-microsoft-purview-information-protect",
               "text": "Plan and implement the Microsoft Purview Information Protection client",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/information-protection-client"
+                  },
+                  "title": "Extend sensitivity labeling on Windows",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Extend sensitivity labels to more file types on Windows, using the Microsoft Purview Information Protection client.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "implement-information-protection/implement-information-protection-for-windows-file-shares-and/manage-files-by-using-the-microsoft-purview-information-prot",
@@ -996,7 +1031,7 @@
                     "kind": "docs",
                     "path": "/purview/deploy-scanner"
                   },
-                  "title": "Learn about the information protection scanner",
+                  "title": "Learn about the Microsoft Purview Information Protection scanner",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-protect-on-premises-data",
@@ -1010,7 +1045,7 @@
                     "kind": "docs",
                     "path": "/purview/deploy-scanner-manage"
                   },
-                  "title": "Running the information protection scanner",
+                  "title": "Running the Microsoft Purview Information Protection scanner",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-protect-on-premises-data",
@@ -1024,7 +1059,7 @@
                     "kind": "docs",
                     "path": "/purview/deploy-scanner-configure-install"
                   },
-                  "title": "Configure and install the information protection scanner",
+                  "title": "Configure and install the Microsoft Purview Information Protection scanner",
                   "class": "supporting",
                   "relation": "prerequisite",
                   "source": "P2",
@@ -1077,7 +1112,7 @@
                     "kind": "docs",
                     "path": "/purview/ome"
                   },
-                  "title": "Message encryption",
+                  "title": "Microsoft Purview Message Encryption",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/deploy-message-encryption-microsoft-365",
@@ -1091,7 +1126,7 @@
                     "kind": "docs",
                     "path": "/purview/set-up-new-message-encryption-capabilities"
                   },
-                  "title": "Set up Message Encryption",
+                  "title": "Set up Microsoft Purview Message Encryption",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/deploy-message-encryption-microsoft-365",
@@ -1105,7 +1140,7 @@
                     "kind": "docs",
                     "path": "/purview/email-encryption"
                   },
-                  "title": "Email encryption",
+                  "title": "Email encryption in Microsoft 365",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/deploy-message-encryption-microsoft-365",
@@ -1193,22 +1228,6 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/purview/dlp-policy-reference"
-              },
-              "title": "Data loss prevention policy reference",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/purview-implement-endpoint-dlp",
-              "why": "A reference of the DLP policy concepts and components a learner needs before creating policies.",
-              "evidence": "Data loss prevention policy reference",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
                 "path": "/purview/dlp-learn-about-dlp"
               },
               "title": "Learn about data loss prevention",
@@ -1219,6 +1238,22 @@
               "evidence": "Learn about data loss prevention",
               "decision": {
                 "by": "auto",
+                "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/purview/dlp-policy-reference"
+              },
+              "title": "Data loss prevention policy reference",
+              "class": "foundation",
+              "source": "P2",
+              "via": "/training/modules/purview-implement-endpoint-dlp",
+              "why": "A reference of the DLP policy concepts and components a learner needs before creating policies.",
+              "evidence": "Data loss prevention policy reference",
+              "decision": {
+                "by": "maintainer",
                 "at": "2026-11-04"
               }
             },
@@ -1235,6 +1270,21 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/purview-data-loss-prevention-understand-plan"
+              },
+              "title": "Understand and plan data loss prevention",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains data loss prevention and how to plan it, the subject of this group.",
+              "evidence": "Understand the role of data loss prevention (DLP)",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -1308,7 +1358,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-microsoft365-copilot-location-learn-about"
                   },
-                  "title": "DLP for Microsoft 365 Copilot and Copilot Chat",
+                  "title": "Microsoft Purview DLP for Microsoft 365 Copilot and Cowork",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -1393,7 +1443,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-create-deploy-policy"
                   },
-                  "title": "Create and deploy data loss prevention policies",
+                  "title": "Create and deploy a data loss prevention policy",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-data-loss-prevention-create-manage-policies",
@@ -1454,7 +1504,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-network-data-security-learn"
                   },
-                  "title": "Learn about Microsoft Purview Network Data Security (preview)",
+                  "title": "Learn about Microsoft Purview Network Data Security",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -1471,7 +1521,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-on-premises-scanner-get-started"
                   },
-                  "title": "Get started with the data loss prevention on-premises repositories",
+                  "title": "Get started with data loss prevention for on-premises repositories",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -1582,7 +1632,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-use-policies-non-microsoft-cloud-apps"
                   },
-                  "title": "Use data loss prevention policies for non-Microsoft cloud apps",
+                  "title": "Use DLP policies for non-Microsoft cloud apps",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/create-configure-data-loss-prevention-policies",
@@ -1730,7 +1780,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-create-policy-files-edlp-doesnt-scan"
                   },
-                  "title": "Help protect files that Endpoint DLP doesn't scan",
+                  "title": "Help protect files that Endpoint Data Loss Prevention doesn't scan",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -1793,6 +1843,13 @@
                     "at": "2026-11-04"
                   }
                 }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/purview/data-classification-activity-explorer",
+                  "title": "Get started with activity explorer",
+                  "shownUnder": "manage-risks-alerts-and-activities/manage-information-security-alerts-and-activities/analyze-purview-activities-by-using-activity-explorer"
+                }
               ]
             }
           ]
@@ -1800,6 +1857,21 @@
         {
           "title": "Implement and manage retention",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/explore-retention-policies-labels-microsoft-365"
+              },
+              "title": "Explore retention in Microsoft 365",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Explains the principles of retention, retention policies and retention labels before the group's tasks configure them.",
+              "evidence": "Examine the principles of retention",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-11-14"
+              }
+            },
             {
               "target": {
                 "kind": "module",
@@ -1835,7 +1907,7 @@
                 "kind": "docs",
                 "path": "/purview/retention"
               },
-              "title": "Learn about retention policies and retention labels",
+              "title": "Learn about retention policies & labels to retain or delete",
               "class": "foundation",
               "source": "P2",
               "via": "/training/modules/purview-understand-retention",
@@ -1844,21 +1916,6 @@
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/explore-retention-policies-labels-microsoft-365"
-              },
-              "title": "Explore retention in Microsoft 365",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains the principles of retention, retention policies and retention labels before the group's tasks configure them.",
-              "evidence": "Examine the principles of retention",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-14"
               }
             }
           ],
@@ -1917,7 +1974,7 @@
                     "kind": "docs",
                     "path": "/purview/file-plan-manager"
                   },
-                  "title": "Use file plan to create and manage retention labels",
+                  "title": "Use file plan to manage retention labels",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-retention-recovery",
@@ -1944,7 +2001,7 @@
                     "kind": "docs",
                     "path": "/purview/create-apply-retention-labels"
                   },
-                  "title": "Publish retention labels and apply them in apps",
+                  "title": "Publish and apply retention labels",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-retention-recovery",
@@ -2005,7 +2062,7 @@
                     "kind": "docs",
                     "path": "/purview/create-retention-policies"
                   },
-                  "title": "Create and configure retention policies",
+                  "title": "Automatically retain or delete content by using retention policies",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-retention-recovery",
@@ -2019,7 +2076,7 @@
                     "kind": "docs",
                     "path": "/purview/retention-flowchart"
                   },
-                  "title": "Flowchart to determine when an item will be retained or permanently deleted",
+                  "title": "Flowchart to determine when an item is retained or deleted",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -2242,7 +2299,22 @@
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/configure-policy-indicators",
               "text": "Configure policy indicators",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/insider-risk-management-settings-policy-indicators"
+                  },
+                  "title": "Configure policy indicators in Insider Risk Management",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Configure policy indicators in Microsoft Purview Insider Risk Management to define the type of risk activities that you want to detect and investigate.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/select-an-appropriate-policy-template",
@@ -2266,7 +2338,7 @@
                     "kind": "docs",
                     "path": "/purview/insider-risk-management-policy-templates"
                   },
-                  "title": "Risky AI usage policy template",
+                  "title": "Learn about Insider Risk Management policy templates",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-create-manage-insider-risk-policy",
@@ -2331,7 +2403,36 @@
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/manage-forensic-evidence-settings",
               "text": "Manage forensic evidence settings",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/insider-risk-management-forensic-evidence"
+                  },
+                  "title": "Learn about Insider Risk Management forensic evidence",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Insider Risk Management forensic evidence in Microsoft Purview. Forensic evidence is an investigative tool for viewing captured user activity to help determine whether the user's actions pose a risk and might lead to a security incident.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/insider-risk-management-forensic-evidence-configure"
+                  },
+                  "title": "Get started with Insider Risk Management forensic evidence",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Get started with Insider Risk Management forensic evidence in Microsoft Purview. Forensic evidence is an investigative tool for viewing captured security-related user activity to help determine whether the user's actions pose a risk and might lead to a security incident.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/enable-and-configure-insider-risk-levels-for-adaptive-protec",
@@ -2557,7 +2658,7 @@
                     "kind": "docs",
                     "path": "/purview/audit-log-investigate-accounts"
                   },
-                  "title": "Use Microsoft Purview Audit (Premium) to investigate compromised accounts",
+                  "title": "Use MailItemsAccessed to investigate compromised accounts",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-audit-search-investigate",
@@ -2599,7 +2700,7 @@
                     "kind": "docs",
                     "path": "/purview/audit-copilot"
                   },
-                  "title": "Audit logs for Copilot and AI activities",
+                  "title": "Audit logs for Copilot and AI applications",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -2759,7 +2860,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-alerts-dashboard-get-started"
                   },
-                  "title": "Get started with the data loss prevention Alerts dashboard",
+                  "title": "Get started with the DLP Alerts dashboard",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-data-loss-prevention-alerts",
@@ -2773,7 +2874,7 @@
                     "kind": "docs",
                     "path": "/purview/dlp-alerts-get-started"
                   },
-                  "title": "Get started with the data loss prevention alerts",
+                  "title": "Get started with data loss prevention alerts",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-data-loss-prevention-alerts",
@@ -2852,7 +2953,7 @@
                     "kind": "docs",
                     "path": "/purview/insider-risk-management-activities"
                   },
-                  "title": "Investigate insider risk management activities",
+                  "title": "Investigate Microsoft Purview Insider Risk Management activities",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-insider-risk-investigate-alerts",
@@ -3036,7 +3137,7 @@
                     "kind": "docs",
                     "path": "/purview/edisc-search-query"
                   },
-                  "title": "Create a search query for a case in eDiscovery",
+                  "title": "Create a search for a case in eDiscovery",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-ediscovery-search",
@@ -3149,36 +3250,6 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/transition-prepare-fundamentals-level-security-compliance-identity"
-              },
-              "title": "Transition to and prepare for fundamentals-level security, compliance, and identity course",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Introduces general cybersecurity concepts such as attack vectors, prevention and Zero Trust that the group's controls assume.",
-              "evidence": "What is cybersecurity?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-foundations-generative-ai-business-leaders"
-              },
-              "title": "Understand the foundations of generative AI for business leaders",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Teaches what generative AI models are and what cost drivers they carry, the AI concepts behind the services this group protects.",
-              "evidence": "Understand generative AI models",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
                 "path": "/training/modules/intro-generative-ai-explore-basics"
               },
               "title": "Introduction to generative AI - Exploring the basics",
@@ -3186,37 +3257,6 @@
               "source": "P4",
               "why": "Introduces what generative AI and large language models are, the concept base for the AI services this group protects.",
               "evidence": "What is generative AI?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/understand-ai-agents-prompting"
-              },
-              "title": "Understand AI agents and prompting",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what AI agents are and how prompts shape Copilot responses, the concept base for the AI services this group protects.",
-              "evidence": "What are AI agents?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/purview/dspm-for-ai"
-              },
-              "title": "Data Security Posture Management for AI",
-              "class": "foundation",
-              "source": "P2",
-              "via": "/training/modules/purview-ai-understand-risks",
-              "why": "Explains what Data Security Posture Management for AI is, the core concept behind every task of this group.",
-              "evidence": "Learn about Data Security Posture Management (DSPM) for AI",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-04"
@@ -3291,7 +3331,52 @@
             {
               "key": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-pre-requisites-for-data-security-posture-managemen",
               "text": "Implement pre-requisites for Data Security Posture Management (DSPM) for AI",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/data-security-posture-management-considerations"
+                  },
+                  "title": "Considerations for deploying Microsoft Purview Data Security Posture Management",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use this section to identify prerequisites that aren't included in setup tasks.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/data-security-posture-management-setup"
+                  },
+                  "title": "Setup tasks for Microsoft Purview Data Security Posture Management",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Some of these setup tasks include creating preconfigured policies with just one click so you can more quickly gain insights and protect your data.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/data-security-posture-management-learn-about"
+                  },
+                  "title": "Learn about Microsoft Purview Data Security Posture Management (DSPM)",
+                  "class": "supporting",
+                  "relation": "prerequisite",
+                  "source": "P4",
+                  "why": "What Data Security Posture Management does today: the version that took the place of DSPM for AI.",
+                  "evidence": "This solution provides unified visibility and control for both traditional applications and AI apps and agents, supporting data governance across Microsoft 365, Azure, and Fabric.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/purview-ai-secure-copilot",
@@ -3314,6 +3399,20 @@
               "key": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/manage-roles-and-permissions-for-dspm-for-ai",
               "text": "Manage roles and permissions for DSPM for AI",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/data-security-posture-management-permissions"
+                  },
+                  "title": "Permissions for Microsoft Purview Data Security Posture Management",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Roles and role groups that can view, create, and edit in Data Security Posture Management:",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -3341,7 +3440,7 @@
                     "kind": "docs",
                     "path": "/purview/developer/configurepurview"
                   },
-                  "title": "Configure Microsoft Purview solutions in Data Security Posture Management (DSPM) for AI for Custom AI Applications",
+                  "title": "Configure Data Security Posture Management (DSPM) for AI for custom AI apps - purview-sdk",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/purview-ai-developer-apps",
@@ -3372,7 +3471,24 @@
             {
               "key": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/monitor-activities-in-dspm-for-ai",
               "text": "Monitor activities in DSPM for AI",
-              "picks": [],
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/purview/dspm-task-mapping"
+                  },
+                  "title": "Map tasks that you used to do in Microsoft Purview Data Security Posture Management (DSPM) for AI, or in Microsoft Purview Data Security Posture Management (DSPM), to the new version of DSPM",
+                  "class": "supporting",
+                  "relation": "same-workflow",
+                  "source": "P4",
+                  "why": "The skill has the name of the previous version; this page says where its reports and the activity explorer are in the current one.",
+                  "evidence": "To help you navigate the new Data Security Posture Management for the tasks you used to do in previous versions, use the following tables.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-29"
+                  }
+                }
+              ],
               "overlaps": [
                 {
                   "path": "/training/modules/purview-ai-developer-apps",
@@ -4980,6 +5096,12 @@
       "at": "2026-11-04"
     },
     {
+      "taskKey": "implement-information-protection/implement-information-protection-for-windows-file-shares-and/plan-and-implement-the-microsoft-purview-information-protect",
+      "path": "/training/modules/purview-implement-endpoint-dlp",
+      "reason": "Belongs under \"Configure Endpoint DLP settings\", not here.",
+      "at": "2026-11-14"
+    },
+    {
       "taskKey": "manage-risks-alerts-and-activities/implement-and-manage-microsoft-purview-insider-risk-manageme/@foundations",
       "path": "/entra/identity/conditional-access/concept-filter-for-applications",
       "reason": "Conditional Access filters, a different product area.",
@@ -5809,9 +5931,21 @@
     },
     {
       "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "path": "/purview/dspm-for-ai",
+      "reason": "Microsoft calls this version classic and has replaced it with the new Data Security Posture Management, whose pages are on the tasks.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
       "path": "/training/modules/describe-purview-risk-compliance-governance",
       "reason": "Not part of this task; the page fits a different task, product area or exam, or is a generic overview.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "path": "/training/modules/explore-retention-policies-labels-microsoft-365",
+      "reason": "Belongs under the fundamentals of \"Implement and manage retention\", not here.",
+      "at": "2026-11-14"
     },
     {
       "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
@@ -5824,6 +5958,18 @@
       "path": "/training/modules/purview-ai-developer-apps",
       "reason": "Written for developers securing AI development environments, a different job role from the security administrator.",
       "at": "2026-11-04"
+    },
+    {
+      "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "path": "/training/modules/understand-ai-agents-prompting",
+      "reason": "A module that teaches business users how to write prompts. The skills of the group protect the data that AI services use.",
+      "at": "2026-12-29"
+    },
+    {
+      "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
+      "path": "/training/modules/understand-foundations-generative-ai-business-leaders",
+      "reason": "A module on generative AI for business leaders. The group has an introduction to generative AI and one to Copilot and its agents.",
+      "at": "2026-12-29"
     },
     {
       "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/implement-controls-in-microsoft-365-productivity-workloads-t",
@@ -5842,18 +5988,6 @@
       "path": "/fabric/enterprise/powerbi/service-security-sensitivity-label-overview",
       "reason": "Sensitivity labels in Power BI, a different product area than Purview controls for AI services.",
       "at": "2026-11-04"
-    },
-    {
-      "taskKey": "implement-information-protection/implement-information-protection-for-windows-file-shares-and/plan-and-implement-the-microsoft-purview-information-protect",
-      "path": "/training/modules/purview-implement-endpoint-dlp",
-      "reason": "Belongs under \"Configure Endpoint DLP settings\", not here.",
-      "at": "2026-11-14"
-    },
-    {
-      "taskKey": "manage-risks-alerts-and-activities/protect-data-used-by-ai-services/@foundations",
-      "path": "/training/modules/explore-retention-policies-labels-microsoft-365",
-      "reason": "Belongs under the fundamentals of \"Implement and manage retention\", not here.",
-      "at": "2026-11-14"
     }
   ]
 }

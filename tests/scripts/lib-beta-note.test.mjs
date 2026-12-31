@@ -736,7 +736,7 @@ test("every note buildBetaNote writes passes checkBetaNote, whatever the start",
 // ---------------------------------------------------------------------------
 
 const TIP =
-  ":::tip\nThis is a beta exam. The content is still being developed and there are not many resources available yet. We will update this page as we find more resources and as the exam content is finalized.\n\nIf you have any resources that you would like to recommend, please let us know and we will add them.\n:::";
+  ":::tip\nThis is a beta exam. The content is still being developed and there are not many resources available yet. We will update this page as we find more resources and as the exam content is finalized.\n\nIf you are in China, India, Pakistan or Türkiye, you [can't take beta exams](https://learn.microsoft.com/credentials/support/about-beta-exams?WT.mc_id=studentamb_165290). You can take this exam as soon as it is generally available.\n\nIf you have any resources that you would like to recommend, please let us know and we will add them.\n:::";
 const page = (...blocks) =>
   `---\ntitle: AZ-999 Study Materials\n---\nimport { Card } from '@components/docs';\n\n${blocks.join("\n\n")}\n\n<Card title="Get Started" icon="star">\n\n</Card>\n`;
 

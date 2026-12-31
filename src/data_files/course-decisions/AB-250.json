@@ -204,7 +204,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-09",
-      "title": "Configure conversation orchestration in Dynamics 365 Contact Center (preview)"
+      "title": "Configure conversation orchestration in Dynamics 365 Contact Center"
     },
     {
       "task": "configure-work-distribution/configure-basic-and-unified-routing/configure-basic-routing-rule-sets",
@@ -263,16 +263,6 @@
       "at": "2026-11-09"
     },
     {
-      "task": "configure-work-distribution/configure-queues/@foundations",
-      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Understand how unified routing affects queue items and live work items for routed records"
-    },
-    {
       "task": "configure-work-distribution/configure-queues/create-and-manage-queues",
       "target": "/dynamics365/customer-service/administer/set-up-queues-manage-activities-cases",
       "decision": "reject",
@@ -299,7 +289,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/dynamics365/contact-center/administer/create-rollout-plans",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -307,7 +297,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/dynamics365/contact-center/extend/intro-messaging-apis",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -315,7 +305,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/dynamics365/customer-service/administer/configure-bot-best-practices",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -323,7 +313,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/dynamics365/customer-service/administer/configure-preferred-agent",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -331,7 +321,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/configure-chat-digital-channels-contact-center",
       "decision": "accept",
       "class": "foundation",
@@ -340,7 +330,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/configure-experience-profiles-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -348,7 +338,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/configure-queues-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -356,7 +346,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/configure-voice-agents-contact-center",
       "decision": "accept",
       "class": "foundation",
@@ -365,7 +355,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/configure-voice-channel-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -373,7 +363,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/describe-business-value-microsoft-power-platform-services",
       "decision": "accept",
       "class": "foundation",
@@ -382,7 +372,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/describe-dynamics-365-contact-center-representative-experience",
       "decision": "accept",
       "class": "foundation",
@@ -391,7 +381,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/describe-dynamics-365-contact-center-supervisor-experience",
       "decision": "accept",
       "class": "foundation",
@@ -400,7 +390,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/@foundations",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
       "target": "/training/modules/explore-self-service-capabilities",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -408,7 +398,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "target": "/dynamics365/contact-center/administer/migrate-survey-agents",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -416,7 +406,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "target": "/dynamics365/guidance/implementation-guide/change-management",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -424,7 +414,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "target": "/dynamics365/guidance/implementation-guide/project-governance-key-project-areas",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -432,7 +422,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "target": "/training/modules/configure-voice-agents-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -440,7 +430,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "target": "/training/modules/intro-implement-dynamics-365-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -448,7 +438,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/agent-sensitive-data-masking",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -456,7 +446,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/bot-scenario-configure",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -464,7 +454,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-copilot-features",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -472,7 +462,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-fallback-actions-ivr-agent",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -480,7 +470,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-multilingual-agents",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -488,7 +478,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-proactive-engagement-messaging",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -496,7 +486,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-proactive-engagement-voice",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -504,7 +494,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-salesforce-connector",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -512,7 +502,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-screen-recording",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -520,7 +510,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/configure-surveys",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -528,7 +518,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/create-rollout-plans",
       "decision": "accept",
       "class": "supporting",
@@ -539,7 +529,7 @@
       "title": "Create rollout plans to manage AI agents"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/enable-intent-for-service-reps",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -547,7 +537,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/manage-customer-intent-agent",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -555,7 +545,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/migrate-azure-communication-services-direct-routing-to-operator-connect",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -563,7 +553,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/migrate-azure-communication-services-direct-routing-to-teams-direct-routing",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -571,7 +561,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/migrate-direct-offer-to-teams-calling-plan",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -579,7 +569,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/migrate-from-azure-communication-services",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -587,7 +577,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/set-up-voice-agents-to-use-intents",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -595,7 +585,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/administer/use-service-operations-agent",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -603,7 +593,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/api-conversation",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -611,7 +601,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/api-conversation-context",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -619,7 +609,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/api-conversation-messages",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -627,7 +617,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/api-conversation-webhook",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -635,7 +625,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas-get-representative-availability-before-conversation",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -643,7 +633,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas-get-representative-availability-conversation",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -651,7 +641,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas_canceldeliverytask",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -659,7 +649,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas_createoperation",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -667,7 +657,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas_createproactivebulkdelivery",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -675,7 +665,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas_createproactivedelivery",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -683,7 +673,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas_createproactivesmsdelivery",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -691,7 +681,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas_createsimpleproactivedelivery",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -699,7 +689,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/ccaas_getdeliverytasks",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -707,7 +697,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/api/record-transcription-api",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -715,7 +705,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/error-handling",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -723,7 +713,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/intro-messaging-apis",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -731,7 +721,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/msdyn-queueextension",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -739,7 +729,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/contact-center/extend/representative-availability-overview",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -747,7 +737,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/add-profile-default",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -755,7 +745,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/auto-close-conversation-powerapps",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -763,7 +753,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/configure-email-sensitivity",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -771,7 +761,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -779,7 +769,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/configure-sentiment-analysis",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -787,7 +777,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/context-variables-for-bot",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -795,7 +785,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/create-chat-auth-settings",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -803,7 +793,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/customize-session-form",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -811,7 +801,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/geo-location-provider",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -819,7 +809,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/macros-session-action",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -827,7 +817,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/overview-bots",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -835,7 +825,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/persistent-chat",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -843,7 +833,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/role-persona-mapping",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -851,7 +841,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/routing-trigger-automatic",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -859,7 +849,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/set-up-multilingual-pva-bot",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -867,7 +857,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/unified-routing-best-practices",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -875,7 +865,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/voice-channel-pva-bots",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -883,7 +873,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/voice-channel-survey",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -891,7 +881,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/administer/voice-channel-sync-from-acs",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -899,7 +889,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/auto-close-conversation",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -907,7 +897,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/bot-escalate-end-conversation",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -915,7 +905,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/deactivate-queue-items",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -923,7 +913,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/parse-activity-json-to-get-bot-context",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -931,7 +921,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/send-auth-token-starting-chat",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -939,7 +929,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/third-party-co-browse",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -947,15 +937,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
-      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
-      "decision": "reject",
-      "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
-      "by": "maintainer",
-      "at": "2026-11-09"
-    },
-    {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/develop/user-details-teams-azure-bot",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -963,7 +945,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/implement/overview-users",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -971,7 +953,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/implement/service-quotas",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -979,7 +961,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/use/manage-skills",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -987,7 +969,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/customer-service/use/use-sensitivity-labels",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -995,7 +977,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -1003,7 +985,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/guidance/resources/copilot-studio-multilanguage-bot",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -1011,7 +993,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
       "target": "/dynamics365/guidance/resources/cs-set-up-cif2-simulator",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -1019,7 +1001,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "target": "/training/modules/ai-copilot-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -1027,7 +1009,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "target": "/training/modules/configure-productivity-tools-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -1035,7 +1017,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "target": "/training/modules/configure-queues-contact-center",
       "decision": "accept",
       "class": "supporting",
@@ -1045,7 +1027,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-an-omnichannel-environment",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-an-omnichannel-environment",
       "target": "/training/modules/configure-voice-agents-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -1053,7 +1035,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/manage-and-roll-out-agents-by-using-the-agent-hub",
       "target": "/training/modules/configure-routing-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -1356,7 +1338,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-diagnose-dashboard-to-proactively-investigate-iss",
       "target": "/training/modules/analytics-reporting-contact-center",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
@@ -1364,7 +1346,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-diagnose-dashboard-to-proactively-investigate-iss",
       "target": "/training/modules/configure-core-capabilities-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -1372,7 +1354,7 @@
       "at": "2026-11-09"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-health-agent-to-proactively-investigate-issues",
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-the-diagnose-dashboard-to-proactively-investigate-iss",
       "target": "/training/modules/intro-implement-dynamics-365-contact-center",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
@@ -1538,17 +1520,6 @@
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "by": "maintainer",
       "at": "2026-11-09"
-    },
-    {
-      "task": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
-      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Security FAQs about AI agents"
     },
     {
       "task": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
@@ -2240,16 +2211,6 @@
       "title": "Calculate conversation metrics"
     },
     {
-      "task": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/@foundations",
-      "target": "/dynamics365/guidance/agent-templates/service-agent-templates",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-09",
-      "title": "Service Agent Templates Overview"
-    },
-    {
       "task": "manage-analytics-for-the-dynamics-365-contact-center/customize-analytics-and-reporting/@foundations",
       "target": "/dynamics365/customer-service/use/case-analytics-overview",
       "decision": "reject",
@@ -2274,7 +2235,7 @@
       "at": "2026-11-14"
     },
     {
-      "task": "deploy-dynamics-365-contact-center/deploy-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/configure-application-lifecycle-management-alm-for-dynamics",
       "target": "/training/modules/configure-core-capabilities-contact-center",
       "decision": "accept",
       "class": "core",
@@ -2291,6 +2252,290 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/configure-copilot-for-third-party-ccaas-solutions",
+      "target": "/contact-center-intelligence/implement/overview-contact-center-intelligence",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Microsoft Contact Center Intelligence adds an intelligent layer to your existing CCaaS platforms. Discover how to deploy omnichannel agents and improve AI workflows today.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Overview of Microsoft Contact Center Intelligence"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/configure-copilot-for-third-party-ccaas-solutions",
+      "target": "/dynamics365/customer-service/develop/embed-third-party-contact-center",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to build a Channel Integration Framework 2.0 agent panel that brings calls, a live transcript, and case handling from NiCE CXone or another contact center as a service (CCaaS) provider into Copilot Service workspace.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Embed a non-Microsoft contact center in Copilot Service workspace (preview)"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/enable-agent-simulation-to-evaluate-journeys",
+      "target": "/dynamics365/contact-center/administer/configure-simulation-agent",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Simulate your AI agents in Dynamics 365 Contact Center to validate routing. Ensure accurate voice call handling by running natural language prompts.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use AI-generated conversations for agentic simulations in Dynamics 365 Contact Center (preview)"
+    },
+    {
+      "task": "implement-channels/configure-chat-and-digital-channels/configure-the-record-based-channel",
+      "target": "/dynamics365/customer-service/administer/set-up-record-routing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "To route records, you must enable them for routing in the records channel configuration.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Set up unified routing for records"
+    },
+    {
+      "task": "configure-work-distribution/configure-basic-and-unified-routing/configure-routing-for-records",
+      "target": "/dynamics365/customer-service/administer/set-up-record-routing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Set up unified routing for records",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Set up unified routing for records"
+    },
+    {
+      "task": "implement-channels/configure-chat-and-digital-channels/manage-chat-in-native-mobile-apps-by-using-the-messaging-sdk",
+      "target": "/dynamics365/customer-service/develop/render-live-chat-widget-mobile",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the mobile messaging SDK and how to use sample code to embed live chat widget code directly in your mobile apps.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Customize live chat widgets for mobile apps"
+    },
+    {
+      "task": "implement-channels/provision-and-manage-the-voice-channel/configure-inbound-and-outbound-calling-profiles",
+      "target": "/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to create outbound and inbound profiles for direct inward dialing and outbound calling.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Configure outbound and inbound profiles"
+    },
+    {
+      "task": "implement-channels/provision-and-manage-the-voice-channel/configure-the-voice-channel",
+      "target": "/dynamics365/customer-service/administer/configure-outbound-inbound-profiles",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Inbound and outbound profiles are configured for the voice channel next to the channel setup.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure outbound and inbound profiles"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/use-best-practices-for-developing-ai-capabilities",
+      "target": "/dynamics365/customer-service/administer/configure-bot-best-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Explore best practices for configuring AI agents in Dynamics 365 Contact Center.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Best practices for configuring AI agents"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-voice-agents/implement-best-practices-for-configuring-voice-agents",
+      "target": "/dynamics365/customer-service/administer/configure-bot-best-practices",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Best practices for configuring AI agents"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/evaluate-the-total-cost-of-ownership-for-a-dynamics-365-cont",
+      "target": "/dynamics365/customer-service/administer/voice-channel-pricing-scenarios",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use this article to understand how pricing works in the voice channel.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Pricing scenarios for voice calling"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/evaluate-the-total-cost-of-ownership-for-a-dynamics-365-cont",
+      "target": "/power-platform/admin/manage-usage-customer-conversation-harness",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to plan, control, and monitor Copilot Credit consumption for Microsoft Contact Center AI customer conversations.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Manage costs for agents powered by the Customer Conversation harness - Power Platform"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/extend-copilot-capabilities-with-prompt-plugins-and-tools",
+      "target": "/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to extend Copilot in Dynamics 365 Customer Service by using the Microsoft Copilot Studio.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Extend Copilot with Copilot Studio (preview)"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-compliant-call-recording-in-copilot-studio",
+      "target": "/microsoft-copilot-studio/voice-consent-based-record",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Use the consent based recording settings so your voice-enabled agent requests a user's consent when interacting with your customers.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Consent-based recording - Microsoft Copilot Studio"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-voice-agents/configure-the-real-time-speech-agent",
+      "target": "/microsoft-copilot-studio/voice-realtime-configure",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Handle dynamic customer interactions by configuring real-time agents in Microsoft Copilot Studio. Learn how to enable voice and customize speech.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure real-time agents - Microsoft Copilot Studio"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/@foundations",
+      "target": "/training/modules/introduction-develop-ai-agents",
+      "decision": "reject",
+      "reason": "A general module on how AI agents are developed. The skills of the group are the Copilot features for service representatives.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "configure-agents-and-ai-capabilities/configure-agent-assist-capabilities-in-dynamics-365-contact/@foundations",
+      "target": "/training/modules/explore-microsoft-365-copilot-agents",
+      "decision": "reject",
+      "reason": "A general module on Microsoft 365 Copilot and its agents, not about Dynamics 365 Contact Center.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "configure-work-distribution/configure-queues/@foundations",
+      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
+      "decision": "reject",
+      "reason": "A developer page about what unified routing does to records that code reads through the API. The skills of the group are set up without code.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/create-solutions-for-dynamics-365-contact-center-deployments",
+      "target": "/dynamics365/customer-service/develop/unified-routing-impact-on-apis",
+      "decision": "reject",
+      "reason": "A developer page about what unified routing does to records that code reads through the API. The skills of the group are set up without code.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-analytics-for-the-dynamics-365-contact-center/configure-the-dynamics-365-contact-center-supervisor-experie/@foundations",
+      "target": "/dynamics365/guidance/agent-templates/service-agent-templates",
+      "decision": "reject",
+      "reason": "A list of agent templates to start from in Copilot Studio, not a feature of the supervisor experience.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "implement-channels/configure-chat-and-digital-channels/@foundations",
+      "target": "/dynamics365/contact-center/use/channels",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the channels of Dynamics 365 Contact Center, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of channels"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/@foundations",
+      "target": "/dynamics365/customer-service/implement/introduction-omnichannel",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Dynamics 365 Contact Center, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Introduction to Dynamics 365 Contact Center"
+    },
+    {
+      "task": "configure-the-dynamics-365-contact-center-representative-exp/create-and-administer-knowledge-management/@foundations",
+      "target": "/training/modules/explore-self-service-capabilities",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces self-service with knowledge articles and the knowledge management agent, which this group sets up.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "configure-work-distribution/configure-basic-and-unified-routing/@foundations",
+      "target": "/dynamics365/contact-center/administer/overview-customer-intent-agent",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains how the Customer Intent Agent finds out what a customer wants, the base of intent-based routing.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of Customer Intent Agent"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/implement-dynamics-365-contact-center/@foundations",
+      "target": "/dynamics365/contact-center/implement/overview-contact-center",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of Dynamics 365 Contact Center, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Dynamics 365 Contact Center overview"
+    },
+    {
+      "task": "deploy-dynamics-365-contact-center/administer-dynamics-365-contact-center/@foundations",
+      "target": "/dynamics365/contact-center/use/overview-ai-agents-copilot-features",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the AI agents and Copilot features of the contact center, before this group manages and rolls out agents.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Overview of AI agents and Copilot features"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/configure-the-channel-integration-framework",
+      "target": "/dynamics365/channel-integration-framework/faq-channel-integration-framework",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-channels/configure-channel-features/design-the-dynamics-365-contact-center-setup",
+      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

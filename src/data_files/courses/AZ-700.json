@@ -92,7 +92,7 @@
       ],
       [
         "/training/modules/intro-to-azure-application-gateway",
-        "50077de337095b296138dfac1e9b394de6036b25"
+        "ca06bc7209ad14d2e2ac87d5fa4e13cea6b57696"
       ],
       [
         "/training/modules/intro-to-azure-dns",
@@ -104,7 +104,7 @@
       ],
       [
         "/training/modules/intro-to-azure-expressroute",
-        "64f06cc1d3eb61964599f82dcb02378e77cef499"
+        "06050cb55de85c514011964b4dc3a53ff2c61a5f"
       ],
       [
         "/training/modules/intro-to-azure-firewall-manager",
@@ -112,7 +112,7 @@
       ],
       [
         "/training/modules/intro-to-azure-load-balancer",
-        "d96621c70a4bc222da3f76dc7bba04a083f659df"
+        "16202600db63b6bd0227987682eaec1356ef8cb5"
       ],
       [
         "/training/modules/intro-to-azure-network-watcher",
@@ -145,6 +145,7 @@
       {
         "lead": "As a candidate for this exam, you should have subject matter expertise in planning, implementing, and managing Azure networking solutions, including",
         "kind": "role",
+        "after": 0,
         "items": [
           {
             "text": "Core network infrastructure"
@@ -217,21 +218,6 @@
           "foundations": [
             {
               "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-vpn-gateway"
-              },
-              "title": "Introduction to Azure VPN Gateway",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces what a VPN gateway is and how it works, the concept behind the virtual network gateway subnetting tasks.",
-              "evidence": "Introduction to Azure VPN Gateway",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
                 "kind": "docs",
                 "path": "/azure/virtual-network-manager/concept-ip-address-management"
               },
@@ -273,6 +259,21 @@
               "decision": {
                 "by": "maintainer",
                 "at": "2026-11-05"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/virtual-network/virtual-networks-overview"
+              },
+              "title": "What is Azure Virtual Network?",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what a virtual network is, the base of the IP addressing in this group.",
+              "evidence": "Discover how Azure Virtual Network enables secure communication between cloud resources",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             },
             {
@@ -1015,22 +1016,6 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/dns/private-dns-migration-guide"
-                  },
-                  "title": "Migrating legacy Azure DNS private zones to the new resource model",
-                  "class": "supporting",
-                  "relation": "operate",
-                  "source": "P4",
-                  "why": "Explains migrating legacy private DNS zones to the current resource model, which a professional meets when running older zones.",
-                  "evidence": "This guide provides step by step instruction on how to migrate legacy private DNS zones to latest resource model",
-                  "decision": {
-                    "by": "auto",
-                    "at": "2026-11-05"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
                     "path": "/azure/dns/private-reverse-dns"
                   },
                   "title": "Create and manage reverse DNS zones in Azure Private DNS",
@@ -1230,53 +1215,6 @@
         },
         {
           "title": "Design and implement VNet connectivity and routing",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-network-watcher"
-              },
-              "title": "Introduction to Azure Network Watcher",
-              "class": "foundation",
-              "source": "P3",
-              "why": "Explains what Network Watcher is and how it helps diagnose networks, the tool behind the group's routing diagnosis task.",
-              "evidence": "What is Azure Network Watcher?",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/virtual-network/network-security-groups-overview"
-              },
-              "title": "Azure network security groups overview",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains network security groups and how they filter traffic, a filter that the routing design of this group works alongside.",
-              "evidence": "Network security groups help you filter network traffic between Azure resources.",
-              "decision": {
-                "by": "maintainer",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/virtual-network/virtual-networks-overview"
-              },
-              "title": "What is Azure Virtual Network?",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Azure Virtual Network and its key concepts, the base for every task in this group.",
-              "evidence": "Discover how Azure Virtual Network enables secure communication between cloud resources",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "design-and-implement-core-networking-infrastructure/design-and-implement-vnet-connectivity-and-routing/design-service-chaining-including-gateway-transit",
@@ -1710,7 +1648,36 @@
             {
               "key": "design-and-implement-core-networking-infrastructure/design-and-implement-vnet-connectivity-and-routing/design-and-implement-azure-route-server",
               "text": "Design and implement Azure Route Server",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/route-server/multiregion"
+                  },
+                  "title": "Multi-region networking with Azure Route Server",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to design multi-region network architectures using Azure Route Server for high availability and disaster recovery scenarios.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/route-server/overview"
+                  },
+                  "title": "What is Azure Route Server?",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how Azure Route Server simplifies dynamic routing between network virtual appliances and Azure virtual networks using BGP protocol for automated route management.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-core-networking-infrastructure/design-and-implement-vnet-connectivity-and-routing/identify-appropriate-use-cases-for-azure-nat-gateway",
@@ -1743,6 +1710,36 @@
           "foundations": [
             {
               "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-to-azure-network-watcher"
+              },
+              "title": "Introduction to Azure Network Watcher",
+              "class": "foundation",
+              "source": "P3",
+              "why": "Introduces Azure Network Watcher, with which this group monitors networks.",
+              "evidence": "What is Azure Network Watcher?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
+                "path": "/azure/network-watcher/network-watcher-overview"
+              },
+              "title": "Azure Network Watcher Overview",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Overview of Azure Network Watcher, with which this group monitors networks.",
+              "evidence": "Azure Network Watcher Overview",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
                 "kind": "docs",
                 "path": "/azure/network-watcher/network-insights-overview"
               },
@@ -1768,21 +1765,6 @@
               "evidence": "Describe Azure DDoS protection",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-azure-firewall"
-              },
-              "title": "Introduction to Azure Firewall",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Introduces Azure Firewall, one of the network security services whose recommendations the group evaluates; leaning pick.",
-              "evidence": "What is Azure Firewall?",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-05"
               }
             },
@@ -1915,6 +1897,21 @@
         {
           "title": "Design, implement, and manage a site-to-site VPN connection",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-to-azure-vpn-gateway"
+              },
+              "title": "Introduction to Azure VPN Gateway",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Azure VPN Gateway, with which this group connects sites.",
+              "evidence": "Introduction to Azure VPN Gateway",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -3092,7 +3089,22 @@
             {
               "key": "design-implement-and-manage-connectivity-services/design-implement-and-manage-a-point-to-site-vpn-connection/specify-azure-requirements-for-azure-network-adapter",
               "text": "Specify Azure requirements for Azure Network Adapter",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/manage/windows-admin-center/azure/use-azure-network-adapter"
+                  },
+                  "title": "Connect server to Azure Virtual Network - Azure Network Adapter",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides requirements and steps on how to use Azure Network Adapter to connect a server to an Azure Virtual Network.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -3190,7 +3202,36 @@
             {
               "key": "design-implement-and-manage-connectivity-services/design-implement-and-manage-azure-expressroute/design-and-implement-expressroute-to-meet-requirements-inclu",
               "text": "Design and implement ExpressRoute to meet requirements, including cross-region connectivity, redundancy, and disaster recovery",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/expressroute/design-architecture-for-resiliency"
+                  },
+                  "title": "Design and architect Azure ExpressRoute for resiliency",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to design and architect Azure ExpressRoute for resiliency to ensure high availability and reliability in your network connections between on-premises and Azure.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/expressroute/designing-for-disaster-recovery-with-expressroute-privatepeering"
+                  },
+                  "title": "Azure ExpressRoute: Designing for disaster recovery",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This page provides architectural recommendations for disaster recovery while using Azure ExpressRoute.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-implement-and-manage-connectivity-services/design-implement-and-manage-azure-expressroute/design-and-implement-expressroute-options-including-global-r",
@@ -3409,21 +3450,6 @@
               "evidence": "Azure Virtual WAN Overview",
               "decision": {
                 "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/intro-to-azure-firewall-manager"
-              },
-              "title": "Introduction to Azure Firewall Manager",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Teaches what Azure Firewall Manager is, the concept behind secured virtual hubs; low confidence.",
-              "evidence": "Introduction to Azure Firewall Manager",
-              "decision": {
-                "by": "maintainer",
                 "at": "2026-11-05"
               }
             },
@@ -3663,9 +3689,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/azure/virtual-wan/customer-controlled-gateway-maintenance"
+                    "path": "/azure/virtual-wan/customer-controlled-maintenance"
                   },
-                  "title": "Configure customer-controlled maintenance for your Virtual WAN gateways",
+                  "title": "Configure customer-controlled maintenance for your Virtual WAN - Azure Virtual WAN",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -4364,7 +4390,22 @@
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-load-balancer-and-azure-traffic-m/implement-gateway-load-balancer",
               "text": "Implement Gateway Load Balancer",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/load-balancer/gateway-overview"
+                  },
+                  "title": "Gateway load balancer",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Overview of gateway load balancer SKU for Azure Load Balancer.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-load-balancer-and-azure-traffic-m/implement-a-load-balancing-rule",
@@ -4517,13 +4558,13 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/application-gateway/application-gateway-ssl-policy-overview"
+                "path": "/azure/application-gateway/overview"
               },
-              "title": "TLS policy overview for Azure Application Gateway",
+              "title": "What is Azure Application Gateway",
               "class": "foundation",
               "source": "P4",
-              "why": "Introduces the TLS policy concept of Application Gateway, which the TLS task builds on.",
-              "evidence": "Learn how to configure TLS policy for Azure Application Gateway",
+              "why": "Introduces what Application Gateway does with web traffic, the first concept of the group.",
+              "evidence": "Learn how you can use an Azure application gateway to manage web traffic to your application.",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -4532,13 +4573,13 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/application-gateway/overview"
+                "path": "/azure/application-gateway/application-gateway-ssl-policy-overview"
               },
-              "title": "What is Azure Application Gateway",
+              "title": "TLS policy overview for Azure Application Gateway",
               "class": "foundation",
               "source": "P4",
-              "why": "Introduces what Application Gateway does with web traffic, the first concept of the group.",
-              "evidence": "Learn how you can use an Azure application gateway to manage web traffic to your application.",
+              "why": "Introduces the TLS policy concept of Application Gateway, which the TLS task builds on.",
+              "evidence": "Learn how to configure TLS policy for Azure Application Gateway",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -4824,7 +4865,36 @@
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-routing-rules",
               "text": "Configure routing rules",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/application-gateway/configuration-request-routing-rules"
+                  },
+                  "title": "Azure Application Gateway request routing rules configuration",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article describes how to configure the Azure Application Gateway request routing rules.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/application-gateway/url-route-overview"
+                  },
+                  "title": "Azure Application Gateway URL-based content routing overview",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article provides an overview of the Azure Application Gateway URL-based content routing, UrlPathMap configuration and PathBasedRouting rule.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-http-settings",
@@ -4842,6 +4912,20 @@
               "key": "design-and-implement-application-delivery-services/design-and-implement-azure-application-gateway/configure-transport-layer-security-tls",
               "text": "Configure Transport Layer Security (TLS)",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/application-gateway/configure-key-vault-portal"
+                  },
+                  "title": "Configure TLS termination with Key Vault certificates - Portal",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use an Azure portal to integrate your key vault with your application gateway for TLS/SSL termination certificates.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -5526,16 +5610,16 @@
             {
               "target": {
                 "kind": "docs",
-                "path": "/azure/network-watcher/network-watcher-overview"
+                "path": "/azure/virtual-network/network-security-groups-overview"
               },
-              "title": "Azure Network Watcher Overview",
+              "title": "Azure network security groups overview",
               "class": "foundation",
               "source": "P4",
-              "why": "The Network Watcher overview explains its monitoring, diagnostics and logging capabilities, the concepts behind flow logs and IP flow verify.",
-              "evidence": "Azure Network Watcher Overview",
+              "why": "Explains network security groups, which this group manages.",
+              "evidence": "Network security groups help you filter network traffic between Azure resources.",
               "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
+                "by": "maintainer",
+                "at": "2026-12-29"
               }
             }
           ],
@@ -5580,6 +5664,20 @@
               "key": "design-and-implement-azure-network-security-services/implement-and-manage-network-security-groups/associate-an-asg-to-a-network-interface",
               "text": "Associate an ASG to a network interface",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-network/virtual-network-network-interface"
+                  },
+                  "title": "Create, Change, or Delete Azure Network Interfaces",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can add NICs only to application security groups in the same virtual network and location as the NIC.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -5742,7 +5840,7 @@
                     "kind": "docs",
                     "path": "/azure/network-watcher/vnet-flow-logs-filtering"
                   },
-                  "title": "Filter Virtual Network Flow Logs (Preview)",
+                  "title": "Filter Virtual Network Flow Logs - Azure Network Watcher",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P4",
@@ -6018,6 +6116,36 @@
         {
           "title": "Design and implement Azure Firewall and Azure Firewall Manager",
           "foundations": [
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-azure-firewall"
+              },
+              "title": "Introduction to Azure Firewall",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Azure Firewall, which this group designs.",
+              "evidence": "What is Azure Firewall?",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/intro-to-azure-firewall-manager"
+              },
+              "title": "Introduction to Azure Firewall Manager",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Introduces Azure Firewall Manager, which this group uses.",
+              "evidence": "Introduction to Azure Firewall Manager",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
             {
               "target": {
                 "kind": "docs",
@@ -10243,6 +10371,12 @@
       "path": "/azure/azure-vmware/native-dns-forward-lookup-zone",
       "reason": "Configuring DNS forward lookup zones for Azure VMware Solution is specific to that product.",
       "at": "2026-11-05"
+    },
+    {
+      "taskKey": "design-and-implement-core-networking-infrastructure/design-and-implement-name-resolution/design-private-dns-zones",
+      "path": "/azure/dns/private-dns-migration-guide",
+      "reason": "Only about zones of the public preview, unsupported since the end of 2019.",
+      "at": "2026-12-27"
     },
     {
       "taskKey": "design-and-implement-core-networking-infrastructure/design-and-implement-name-resolution/design-private-dns-zones",

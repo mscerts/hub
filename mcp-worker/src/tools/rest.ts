@@ -1,5 +1,15 @@
+import { MAX_AREA, findSections, outlineOf } from "../course-sections.ts";
 import type { RegisteredTool } from "../protocol.ts";
+import { skillsChange } from "../skills-change.ts";
 import type { ContentBundle, DocPage } from "../types.ts";
+import {
+  EXAM_CATEGORIES,
+  aboutFormerExam,
+  docUrl,
+  findPage,
+  json,
+  notFound,
+} from "./shared.ts";
 
 const AREA_BY_PREFIX: Record<string, string> = {
   AB: "aibusiness",
@@ -10,67 +20,13 @@ const AREA_BY_PREFIX: Record<string, string> = {
   MB: "dynamics",
   MD: "microsoft365",
   MS: "microsoft365",
+  MO: "office",
   PL: "power",
   SC: "security",
 };
 
-const COURSE_AREAS = [
-  "azure",
-  "aibusiness",
-  "github",
-  "microsoft365",
-  "security",
-  "power",
-  "dynamics",
-] as const;
-
-function canonicalDocUrl(slug: string): string {
-  return `https://msfthub.com/certs/${slug}/`;
-}
-
 function canonicalBlogUrl(slug: string): string {
   return `https://msfthub.com/news/${slug}/`;
-}
-
-function json(data: unknown) {
-  return {
-    content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }],
-  };
-}
-
-function notFound(msg: string) {
-  return { content: [{ type: "text" as const, text: msg }], isError: true };
-}
-
-function findDoc(docs: DocPage[], slug: string): DocPage | undefined {
-  const lower = slug.trim().toLowerCase();
-  const compact = lower.replace(/[^a-z0-9]/g, "");
-  return docs.find((d) => {
-    const docSlug = d.slug.toLowerCase();
-    const tail = docSlug.split("/").pop() ?? "";
-    return (
-      docSlug === lower ||
-      tail === lower ||
-      (compact.length > 0 && tail.replace(/[^a-z0-9]/g, "") === compact)
-    );
-  });
-}
-
-function groupLinks(doc: DocPage) {
-  const grouped: Record<
-    string,
-    { title: string; href: string; description?: string }[]
-  > = {};
-  for (const link of doc.links) {
-    const tab = link.tab ?? "General";
-    if (!grouped[tab]) grouped[tab] = [];
-    grouped[tab].push({
-      title: link.title,
-      href: link.href,
-      ...(link.description ? { description: link.description } : {}),
-    });
-  }
-  return grouped;
 }
 
 function courseExamCode(slug: string): string {
@@ -92,6 +48,7 @@ export function voucherTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_vouchers",
+        title: "List exam vouchers and discounts",
         description:
           "List active discounted Microsoft exam voucher programs on msfthub. " +
           "Includes free and discounted exam voucher opportunities.",
@@ -106,7 +63,7 @@ export function voucherTools(bundle: ContentBundle): RegisteredTool[] {
             voucherCategory: v.voucherCategory,
             ...(v.voucherStarts ? { voucherStarts: v.voucherStarts } : {}),
             ...(v.voucherEnds ? { voucherEnds: v.voucherEnds } : {}),
-            url: canonicalDocUrl(v.slug),
+            url: docUrl(v.slug),
           })),
         );
       },
@@ -115,9 +72,11 @@ export function voucherTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_voucher",
+        title: "Details of an exam voucher",
         description:
-          "Get full details and links for a specific active exam voucher program. " +
-          "Use slug from msfthub_list_vouchers, e.g. 'studentdiscount', 'betaexams'.",
+          "Get the conditions, the steps and the links of a specific exam voucher program. " +
+          "Use slug from msfthub_list_vouchers, e.g. 'studentdiscount', 'betaexams'. " +
+          "An offer that is paused or has expired is answered with 'status': 'Not available now' and the reason.",
         inputSchema: {
           type: "object",
           properties: {
@@ -131,11 +90,15 @@ export function voucherTools(bundle: ContentBundle): RegisteredTool[] {
         },
       },
       handler({ slug }) {
-        const doc = findDoc(vouchers, String(slug));
-        if (!doc)
-          return notFound(
-            `Voucher '${slug}' not found. Use msfthub_list_vouchers to see available programs.`,
-          );
+        const doc = findPage(vouchers, String(slug));
+        if (!doc) {
+          const closed = findPage(bundle.closedOffers, String(slug));
+          return closed
+            ? json(closed)
+            : notFound(
+                `Voucher '${slug}' not found. Use msfthub_list_vouchers to see available programs.`,
+              );
+        }
 
         return json({
           slug: doc.slug,
@@ -144,9 +107,8 @@ export function voucherTools(bundle: ContentBundle): RegisteredTool[] {
           voucherCategory: doc.voucherCategory,
           ...(doc.voucherStarts ? { voucherStarts: doc.voucherStarts } : {}),
           ...(doc.voucherEnds ? { voucherEnds: doc.voucherEnds } : {}),
-          url: canonicalDocUrl(doc.slug),
+          url: docUrl(doc.slug),
           content: doc.body,
-          links: groupLinks(doc),
         });
       },
     },
@@ -164,6 +126,7 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_guides",
+        title: "List certification guides",
         description:
           "List all certification program and exam preparation guide pages on msfthub. " +
           "Covers scheduling exams, certification dashboard, renewal, student opportunities, and how to prepare.",
@@ -176,7 +139,7 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
             title: g.title,
             description: g.description,
             category: g.category,
-            url: canonicalDocUrl(g.slug),
+            url: docUrl(g.slug),
           })),
         );
       },
@@ -185,8 +148,9 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_guide",
+        title: "Read a certification guide",
         description:
-          "Get content and links from a specific certification or preparation guide page. " +
+          "Get a specific certification or preparation guide page as Markdown, with its links. " +
           "Use slug from msfthub_list_guides, e.g. 'schedulingexam', 'certificationrenewal', 'role-based'.",
         inputSchema: {
           type: "object",
@@ -201,7 +165,7 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
         },
       },
       handler({ slug }) {
-        const doc = findDoc(guides, String(slug));
+        const doc = findPage(guides, String(slug));
         if (!doc)
           return notFound(
             `Guide '${slug}' not found. Use msfthub_list_guides to see available guides.`,
@@ -212,9 +176,8 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
           title: doc.title,
           description: doc.description,
           category: doc.category,
-          url: canonicalDocUrl(doc.slug),
+          url: docUrl(doc.slug),
           content: doc.body,
-          links: doc.links,
         });
       },
     },
@@ -223,16 +186,18 @@ export function guideTools(bundle: ContentBundle): RegisteredTool[] {
 
 export function labTools(bundle: ContentBundle): RegisteredTool[] {
   const labs = bundle.docs.filter(
-    (d: DocPage) => d.category === "labs" && /^labs\/[^/]+\/[^/]+$/.test(d.slug),
+    (d: DocPage) =>
+      d.category === "labs" && /^labs\/[^/]+\/[^/]+$/.test(d.slug),
   );
 
   return [
     {
       definition: {
         name: "msfthub_get_exam_labs",
+        title: "Hands-on labs of an exam",
         description:
-          "Get lab exercise resources for a specific Microsoft certification exam. " +
-          "Returns links to Applied Skills, Microsoft Learn labs, and GitHub hands-on exercises.",
+          "Get the hands-on exercises for a specific Microsoft certification exam: " +
+          "'content' is the page as Markdown, with the links to Applied Skills, Microsoft Learn exercises and GitHub labs under their own headings.",
         inputSchema: {
           type: "object",
           properties: {
@@ -245,35 +210,21 @@ export function labTools(bundle: ContentBundle): RegisteredTool[] {
         },
       },
       handler({ exam }) {
-        const raw = String(exam).trim().toLowerCase();
-        const normalized = raw
-          .replace(/^(?:certs\/)?(?:labs\/)?(?:[a-z0-9]+\/)?/, "")
-          .replace(/[^a-z0-9]/g, "");
-        const doc =
-          normalized.length > 0
-            ? labs.find((d: DocPage) => {
-                const docSlug = d.slug.toLowerCase();
-                const code = (docSlug.split("/").pop() ?? "").replace(
-                  /[^a-z0-9]/g,
-                  "",
-                );
-                return docSlug === raw || code === normalized;
-              })
-            : undefined;
-
+        const doc = findPage(labs, String(exam));
         if (!doc)
-          return notFound(
-            `No lab page found for exam '${exam}'. Labs may not be available for all exams.`,
+          return (
+            aboutFormerExam(bundle, String(exam)) ??
+            notFound(
+              `No lab page found for exam '${exam}'. Labs may not be available for all exams.`,
+            )
           );
 
         return json({
           slug: doc.slug,
           title: doc.title,
           description: doc.description,
-          url: canonicalDocUrl(doc.slug),
+          url: docUrl(doc.slug),
           content: doc.body,
-          labs: doc.links,
-          labsByCategory: groupLinks(doc),
         });
       },
     },
@@ -289,6 +240,7 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_courses",
+        title: "List study guide courses",
         description:
           "List structured Study Guide Courses on msfthub. " +
           "Each course maps official study guide skills task-by-task to Microsoft Learn modules and documentation.",
@@ -297,9 +249,9 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
           properties: {
             category: {
               type: "string",
-              enum: [...COURSE_AREAS],
+              enum: [...EXAM_CATEGORIES],
               description:
-                "Optional exam area filter: azure | aibusiness | github | microsoft365 | security | power | dynamics",
+                "Optional exam area filter: azure | aibusiness | github | microsoft365 | office | security | power | dynamics",
             },
           },
         },
@@ -316,8 +268,10 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
               title: c.title,
               description: c.description,
               category: courseArea(c.slug),
-              resourceCount: c.links.length,
-              url: canonicalDocUrl(c.slug),
+              resourceCount: (c.areas ?? [])
+                .flatMap((area) => area.groups)
+                .reduce((sum, group) => sum + group.resources, 0),
+              url: docUrl(c.slug),
             })),
         );
       },
@@ -326,10 +280,14 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_course",
+        title: "Study guide course of an exam",
         description:
-          "Get the structured Study Guide Course for a Microsoft certification exam, " +
-          "including task-by-task learning modules and documentation links. " +
-          "Pass the exam code, e.g. 'AZ-104', 'SC-300', 'PL-300'.",
+          "Get the structured Study Guide Course for a Microsoft certification exam: " +
+          "the Microsoft Learn modules and documentation pages for each skill of its study guide. " +
+          "Pass the exam code, e.g. 'AZ-104', 'SC-300', 'PL-300'. " +
+          "A course is long, so without 'section' you get its outline: the skill areas and skill groups with their numbers, and the skills of each group. " +
+          "Then pass 'section' for the links of one skill group, each under the skill it belongs to. " +
+          "'skillsChange' says when the skills the exam measures change, or changed in the last 30 days, which skills the course follows, and the old and new words ('reworded') when only a few skills were reworded.",
         inputSchema: {
           type: "object",
           properties: {
@@ -337,27 +295,65 @@ export function courseTools(bundle: ContentBundle): RegisteredTool[] {
               type: "string",
               description: "Exam code or course slug, e.g. 'AZ-104', 'SC-300'",
             },
+            section: {
+              type: "string",
+              description:
+                "A number from the outline, e.g. '2.1' for a skill group or '2' for a whole skill area, or words of a skill, e.g. 'storage accounts'",
+            },
           },
           required: ["exam"],
         },
       },
-      handler({ exam }) {
-        const doc = findDoc(courses, String(exam));
+      handler({ exam, section }) {
+        const doc = findPage(courses, String(exam));
         if (!doc)
-          return notFound(
-            `Study Guide Course '${exam}' not found. Use msfthub_list_courses to see available courses.`,
+          return (
+            aboutFormerExam(bundle, String(exam)) ??
+            notFound(
+              `Study Guide Course '${exam}' not found. Use msfthub_list_courses to see available courses.`,
+            )
           );
 
-        return json({
+        const course = {
           exam: courseExamCode(doc.slug),
-          slug: doc.slug,
-          title: doc.title,
-          description: doc.description,
-          category: courseArea(doc.slug),
-          url: canonicalDocUrl(doc.slug),
-          content: doc.body,
-          resources: groupLinks(doc),
-        });
+          url: docUrl(doc.slug),
+          ...skillsChange(doc),
+        };
+        const outline = outlineOf(doc.areas ?? []);
+        const wanted = String(section ?? "").trim();
+        if (!wanted)
+          return json({
+            ...course,
+            slug: doc.slug,
+            title: doc.title,
+            description: doc.description,
+            category: courseArea(doc.slug),
+            content: doc.body,
+            outline,
+          });
+
+        const found = findSections(doc.areas ?? [], wanted);
+        const [first] = found;
+        if (!first)
+          return notFound(
+            `The course of ${course.exam} has no section '${wanted}'. Its skill groups: ${outline
+              .flatMap((area) => area.groups)
+              .map((group) => `${group.section} ${group.title}`)
+              .join("; ")}.`,
+          );
+        if (found.length > 1)
+          return json({
+            ...course,
+            note: `'${wanted}' is in more than one section. Ask for one of them by its number.`,
+            sections: found.map(({ content: _, ...rest }) => rest),
+          });
+        if (!first.area && first.content.length > MAX_AREA)
+          return json({
+            ...course,
+            note: "This skill area is too long for one answer. Ask for its skill groups by their number.",
+            ...outline.find((area) => area.section === first.section),
+          });
+        return json({ ...course, ...first });
       },
     },
   ];
@@ -368,6 +364,7 @@ export function blogTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_list_blog_posts",
+        title: "List blog posts",
         description:
           "List all msfthub blog posts covering Microsoft certification news, " +
           "site updates, new voucher offers, and announcements.",
@@ -393,6 +390,7 @@ export function blogTools(bundle: ContentBundle): RegisteredTool[] {
     {
       definition: {
         name: "msfthub_get_blog_post",
+        title: "Read a blog post",
         description:
           "Get the full content and metadata of a specific msfthub blog post. " +
           "Use slug from msfthub_list_blog_posts.",

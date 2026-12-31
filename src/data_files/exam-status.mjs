@@ -3,11 +3,18 @@ export const examStatuses = {
     "AI-300": { text: "NEW", variant: "success", since: "2026-09-24" },
     "AI-500": { text: "NEW", variant: "success", since: "2026-09-30" },
     "AZ-400": { text: "RETIRING", variant: "danger" },
-    "AZ-401": { text: "BETA", variant: "tip" },
+    "AZ-401": {
+      text: "NEW",
+      variant: "success",
+      since: "2026-12-28",
+      leftBeta: true,
+      betaResultsOut: "2026-12-30",
+    },
     "AZ-800": { text: "RETIRED", variant: "note" },
     "AZ-801": { text: "RETIRED", variant: "note" },
     "AZ-802": { text: "NEW", variant: "success", since: "2026-09-24" },
     "DP-800": { text: "NEW", variant: "success", since: "2026-09-24" },
+    "DP-1000": { text: "POTENTIAL", variant: "note", since: "2026-12-22" },
   },
   github: {
     "GH-600": { text: "NEW", variant: "success", since: "2026-09-24" },
@@ -20,8 +27,9 @@ export const examStatuses = {
     "AB-650": { text: "NEW", variant: "success", since: "2026-10-31" },
   },
   microsoft365: {
-    "MS-102": { text: "RETIRING", variant: "danger" },
+    "MS-102": { text: "RETIRED", variant: "note" },
   },
+  office: {},
   security: {
     "SC-500": { text: "NEW", variant: "success", since: "2026-09-24" },
   },
@@ -37,6 +45,11 @@ export const examStatuses = {
 // passed (the same cut-off as the RetirementBanner: the date is before today,
 // UTC); the tracker entry stays as history.
 //
+// POTENTIAL is an exam Microsoft says it is considering and has not confirmed
+// ("Potential Exam Treatment" in docs/pages/potential-and-at-risk-exams.md). It carries `since`, the day Microsoft
+// said so: the News page and the feeds publish the exam under that day, and the
+// badge does not expire. UPCOMING is only for an exam that Microsoft has confirmed.
+//
 // NEW replaces BETA for the first NEW_BADGE_DAYS days of a generally available
 // exam. It carries `since`, the day the hub recorded the exam as GA (the day
 // the beta monitor flagged it, or the day BETA was removed; this is not
@@ -44,6 +57,14 @@ export const examStatuses = {
 // shows it through `visibleExamStatuses`, which leaves it out from the 90th
 // day on, at the next build. The entry can stay in this file afterwards or be
 // deleted; nothing needs to remove it.
+//
+// `leftBeta: true` on a NEW exam says that it came out of beta on its `since`
+// day. For the next 10 business days its page then tells the people who took it
+// during the beta when to expect their result (src/utils/beta-results.mjs).
+// When Microsoft has released the results, add the day as `betaResultsOut`: the
+// page then says that they are out, and the News page announces it. When
+// Microsoft announced another time for an exam's results, `betaResultWeeks: 8`
+// says so (GH-700, "approximately eight weeks after the beta period concludes").
 export const NEW_BADGE_DAYS = 90;
 
 const DAY_MS = 86_400_000;
@@ -93,12 +114,27 @@ export function isExamStatusVisible(status, today = new Date()) {
 }
 
 /**
- * examStatuses as the site shows them: expired and invalid NEW entries left
- * out, and `since` dropped, so a badge is just { text, variant }.
+ * Whether the hub marks an exam POTENTIAL. Such an exam has no study guide yet,
+ * so its page has neither a Study Guide card nor a Study Guide Changes card, and
+ * no Study Guide Changes page is built for it (docs/study-guide-changes.md).
  */
-export function visibleExamStatuses(today = new Date()) {
+export function isPotentialExam(code) {
+  return Object.values(examStatuses).some(
+    (exams) => exams[code]?.text === "POTENTIAL",
+  );
+}
+
+/**
+ * examStatuses as the site shows them: expired and invalid NEW entries left
+ * out, and `since` dropped, so a badge is just { text, variant }. The tests pass
+ * a list of their own, so that no exam's real status is written into a test.
+ */
+export function visibleExamStatuses(
+  today = new Date(),
+  statuses = examStatuses,
+) {
   return Object.fromEntries(
-    Object.entries(examStatuses).map(([area, exams]) => [
+    Object.entries(statuses).map(([area, exams]) => [
       area,
       Object.fromEntries(
         Object.entries(exams)
@@ -125,21 +161,27 @@ export const RETIRED_LISTED_DAYS = 90;
  * date there, or whose date is still ahead, is left out of the list (the
  * Retiring Exam Monitor reports a RETIRED badge without a tracker entry).
  */
-export function recentExamStatuses(retirementDates, today = new Date()) {
+export function recentExamStatuses(
+  retirementDates,
+  today = new Date(),
+  statuses = examStatuses,
+) {
   const now = todayDay(today);
   return Object.fromEntries(
-    Object.entries(visibleExamStatuses(today)).map(([area, exams]) => [
-      area,
-      Object.fromEntries(
-        Object.entries(exams).filter(([code, status]) => {
-          if (status.text !== "RETIRED") return true;
-          const retired = utcDay(retirementDates?.[code]);
-          if (retired === null) return false;
-          const age = Math.round((now - retired) / DAY_MS);
-          return age >= 0 && age < RETIRED_LISTED_DAYS;
-        }),
-      ),
-    ]),
+    Object.entries(visibleExamStatuses(today, statuses)).map(
+      ([area, exams]) => [
+        area,
+        Object.fromEntries(
+          Object.entries(exams).filter(([code, status]) => {
+            if (status.text !== "RETIRED") return true;
+            const retired = utcDay(retirementDates?.[code]);
+            if (retired === null) return false;
+            const age = Math.round((now - retired) / DAY_MS);
+            return age >= 0 && age < RETIRED_LISTED_DAYS;
+          }),
+        ),
+      ],
+    ),
   );
 }
 
@@ -151,6 +193,7 @@ export const examStatusNames = {
   RETIRING: "Retiring",
   RETIRED: "Retired",
   UPCOMING: "Upcoming",
+  POTENTIAL: "Potential",
 };
 
 export const examStatusStyles = {
@@ -162,6 +205,8 @@ export const examStatusStyles = {
   RETIRING: "bg-red-100 text-red-800 dark:bg-red-400/15 dark:text-red-300",
   RETIRED: "bg-gray-100 text-gray-700 dark:bg-[#64748b]/15 dark:text-[#cbd5e1]",
   UPCOMING: "bg-blue-100 text-blue-800 dark:bg-blue-400/15 dark:text-blue-300",
+  POTENTIAL:
+    "bg-[#ede9fe] text-[#5b21b6] dark:bg-[#8b5cf6]/15 dark:text-[#c4b5fd]",
 };
 
 export const voucherBadgeStyles = {

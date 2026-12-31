@@ -62,6 +62,27 @@ test("a documentation family is the first two path segments, three for the roots
     docFamily("/rest/api/storageservices/x"),
     "/rest/api/storageservices",
   );
+  // Business Central: flat functional articles stay under /dynamics365/business-central, while subtrees split by role/area
+  assert.equal(
+    docFamily("/dynamics365/business-central/finance-posting-groups"),
+    "/dynamics365/business-central",
+  );
+  assert.equal(
+    docFamily("/dynamics365/business-central/dev-itpro/developer/devenv-views"),
+    "/dynamics365/business-central/dev-itpro/developer",
+  );
+  assert.equal(
+    docFamily(
+      "/dynamics365/business-central/dev-itpro/administration/migrate-data",
+    ),
+    "/dynamics365/business-central/dev-itpro/administration",
+  );
+  assert.equal(
+    docFamily(
+      "/dynamics365/business-central/srb/working-with-contracts/contract-deferrals",
+    ),
+    "/dynamics365/business-central/srb",
+  );
   assert.equal(docFamily("/azure"), "/azure");
   assert.equal(docFamily("/"), "/");
 });
@@ -240,6 +261,105 @@ test("hardFilter on its own: locale, retired markers, cache, moves and boilerpla
     "not-in-cache",
   );
   assert.equal(ask("module", "/training/modules/x", "Routes"), null);
+
+  // reference-stub, localization and faq filters apply to docs pages without dropping container or global pages
+  const noCachePools = { ...pools, docPaths: null };
+  const askDoc = (path, title) =>
+    hardFilter({ kind: "docs", path, title }, noCachePools);
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/application/base-application/page/microsoft.finance.dimension.dimensions",
+      'Page "Dimensions"',
+    ),
+    "reference-stub",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/dev-itpro/developer/methods-auto/file/file-close-method",
+      "File.Close() Method",
+    ),
+    "reference-stub",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/dev-itpro/developer/methods-auto/file/file-data-type",
+      "File data type",
+    ),
+    null,
+    "data-type container overview stays",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/dev-itpro/developer/triggers-auto/events/table/devenv-onafterinsertevent-table-trigger",
+      "OnAfterInsertEvent trigger",
+    ),
+    "reference-stub",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/dev-itpro/developer/triggers-auto/devenv-triggers",
+      "Triggers overview",
+    ),
+    null,
+    "triggers overview stays",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/dev-itpro/developer/analyzers/codecop-aa0050",
+      "CodeCop Warning AA0050",
+    ),
+    "reference-stub",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/dev-itpro/developer/diagnostics/diagnostic-al402",
+      "Compiler Error AL0402",
+    ),
+    "reference-stub",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/reports/report-30",
+      "Dimension Check Value Posting (Report)",
+    ),
+    "reference-stub",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/localfunctionality/australia/cost-plus",
+      "Cost Plus (AU)",
+    ),
+    "localization",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/finance/localizations/india/gst-invoice",
+      "GST Invoice",
+    ),
+    "localization",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/finance/localizations/global/global-exchange-rate-type-sales-tax",
+      "Exchange rate type for sales tax",
+    ),
+    null,
+    "global localization guide stays",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/dev-itpro/administration/telemetry-faq",
+      "Telemetry FAQ",
+    ),
+    "faq",
+  );
+  assert.equal(
+    askDoc(
+      "/dynamics365/business-central/copilot-overview",
+      "Copilot FAQ - Business Central",
+    ),
+    "faq",
+  );
 });
 
 test("a task the exam's own course does not cover is anchored on the whole exam and says so", () => {

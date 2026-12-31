@@ -15,6 +15,17 @@ function walkMdx(dir, out = []) {
   return out;
 }
 
+/** The files of a folder of the repository, those in its subfolders too, whose names match. */
+function walkFiles(dir, name, out = []) {
+  for (const ent of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const path = `${dir}/${ent.name}`;
+    if (ent.isDirectory()) {
+      if (ent.name !== "node_modules") walkFiles(path, name, out);
+    } else if (name.test(ent.name)) out.push(path);
+  }
+  return out;
+}
+
 function stripCommentsAndFences(raw) {
   return raw
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, (m) =>
@@ -34,6 +45,9 @@ const THIRD_PARTY_NO_TRACKING_HOSTS = new Set([
   "microsoftlearning.github.io",
   "microsoft.github.io",
 ]);
+
+/** The language in an address, such as /en-us/. */
+const LOCALE_RE = /^\/[a-z]{2}-[a-z]{2}(?:\/|$)/i;
 
 const LEGACY_INTERNAL_PREFIX_RE =
   /^\/(?:wiki|wiki-next|azure|aibusiness|dynamics|github|microsoft365|power|security|guide|prepare|vouchers|labs|courses)(?:\/|$)/;
@@ -102,11 +116,20 @@ export function checkContentLink({
   }
 
   const host = parsed.hostname.toLowerCase();
+  // Without a language AI Skills Navigator opens in the visitor's own, like Learn.
+  if (host === "aiskillsnavigator.microsoft.com") {
+    if (LOCALE_RE.test(parsed.pathname)) {
+      problems.push(
+        `${loc}: AI Skills Navigator URL contains locale segment: "${href}"`,
+      );
+    }
+  }
+
   if (host === "learn.microsoft.com" || host.endsWith(".learn.microsoft.com")) {
-    if (/^\/[a-z]{2}-[a-z]{2}(?:\/|$)/i.test(parsed.pathname)) {
+    if (LOCALE_RE.test(parsed.pathname)) {
       problems.push(`${loc}: Learn URL contains locale segment: "${href}"`);
     }
-    // Pearson VUE handoff links intentionally carry no tracking parameter (AGENTS.md > Beta voucher format).
+    // Pearson VUE handoff links intentionally carry no tracking parameter (docs/pages/vouchers.md > Beta voucher format).
     if (
       !parsed.pathname.includes("/schedule-through-pearson-vue") &&
       parsed.searchParams.get("WT.mc_id") !== "studentamb_165290"
@@ -143,7 +166,9 @@ export function checkContentLink({
 }
 
 export function expectedPrepareTier(code, examName) {
-  if (["AB-730", "AB-731", "GH-700"].includes(code)) return "business";
+  // The Microsoft Office Specialist exams are business-user certifications ("Role: Business User" on Learn).
+  if (["AB-730", "AB-731", "GH-700"].includes(code) || code.startsWith("MO-"))
+    return "business";
   if (
     examName.includes("Fundamentals") ||
     code === "GH-900" ||
@@ -164,6 +189,14 @@ test("checkContentLink catches the URL, tracking, affiliate and archive mistakes
     }).join("\n"),
     /locale segment/,
   );
+  const navigator = (path) =>
+    checkContentLink({
+      file: "a.mdx",
+      line: 3,
+      href: `https://aiskillsnavigator.microsoft.com${path}`,
+    });
+  assert.match(navigator("/en-us/labs/lab-1").join("\n"), /locale segment/);
+  assert.deepEqual(navigator("/labs/lab-1"), []);
   assert.match(
     checkContentLink({
       file: "a.mdx",
@@ -244,7 +277,7 @@ test("all content files use normalized URLs, canonical internal routes and ::: c
       }
 
       const isExamPage =
-        /^src\/content\/docs\/(?:aibusiness|azure|dynamics|github|microsoft365|power|security)\/[A-Z]{2,3}-\d{3}\.mdx$/.test(
+        /^src\/content\/docs\/(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)\/[A-Z]{2,3}-\d{3,4}\.mdx$/.test(
           rel,
         );
       const isActiveDocs = collection === "docs";
@@ -313,8 +346,9 @@ test("every exam page keeps practice tests out of Paid and ends Get Started with
       const cleaned = stripCommentsAndFences(raw);
 
       const paidBody =
-        cleaned.match(/<TabItem\s+label="Paid">([\s\S]*?)<\/TabItem>/)?.[1] ??
-        "";
+        cleaned.match(
+          /<TabItem\s+label="Paid"(?=\s|>)[^>]*>([\s\S]*?)<\/TabItem>/,
+        )?.[1] ?? "";
       for (const m of paidBody.matchAll(/<LinkCard\b[^>]*\btitle="([^"]+)"/g)) {
         const cardTitle = m[1];
         if (
@@ -331,7 +365,7 @@ test("every exam page keeps practice tests out of Paid and ends Get Started with
 
       const getStarted =
         cleaned.match(
-          /<Card\s+title="Get Started"[^>]*>([\s\S]*?)<Tabs>/,
+          /<Card\s+title="Get Started"[^>]*>([\s\S]*?)<Tabs\b[^>]*>/,
         )?.[1] ?? "";
       const gsCards = [
         ...getStarted.matchAll(
@@ -350,4 +384,46 @@ test("every exam page keeps practice tests out of Paid and ends Get Started with
   }
 
   assert.deepEqual(problems, []);
+});
+
+test("no page and no course holds a character that nobody sees", () => {
+  // Copied titles bring them along: a search for the words then misses the card.
+  const unseen = /[\u00ad\u200b-\u200f\u2060\ufeff]/;
+  const files = [
+    ...walkFiles("src/content", /\.mdx?$/i),
+    ...walkFiles("src/data_files/courses", /\.json$/),
+    ...walkFiles("src/data_files/course-decisions", /\.json$/),
+  ];
+  const problems = [];
+  for (const file of files)
+    readFileSync(join(root, file), "utf8")
+      .split("\n")
+      .forEach((line, i) => {
+        const found = line.match(unseen)?.[0];
+        if (found)
+          problems.push(
+            `${file}:${i + 1}: U+${found.codePointAt(0).toString(16).padStart(4, "0")} in ${line.trim().slice(0, 120)}`,
+          );
+      });
+  assert.ok(files.length > 200);
+  assert.deepEqual(problems, []);
+});
+
+test("no text file holds a zero byte: git and grep would treat it as a picture and show no change in it", () => {
+  const text = /\.(?:mdx?|mjs|ts|js|astro|css|json|ya?ml)$/;
+  const files = [
+    "src",
+    "scripts",
+    "tests",
+    "docs",
+    "mcp-worker/src",
+    "mcp-worker/scripts",
+    "mcp-worker/tests",
+    ".github",
+  ].flatMap((dir) => walkFiles(dir, text));
+  assert.ok(files.length > 500);
+  assert.deepEqual(
+    files.filter((file) => readFileSync(join(root, file)).includes(0)),
+    [],
+  );
 });

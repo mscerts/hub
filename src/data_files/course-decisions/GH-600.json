@@ -361,7 +361,7 @@
     },
     {
       "task": "implement-tool-use-and-environment-interaction/configure-mcp-servers/add-an-mcp-server-as-a-tool-to-an-agent",
-      "target": "/microsoft-365/copilot/extensibility/build-mcp-plugins",
+      "target": "/plugins/build-mcp-plugins",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -369,7 +369,7 @@
     },
     {
       "task": "implement-tool-use-and-environment-interaction/configure-mcp-servers/add-an-mcp-server-as-a-tool-to-an-agent",
-      "target": "/microsoft-365/copilot/extensibility/build-reuse-mcp-servers",
+      "target": "/plugins/build-reuse-mcp-servers",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -377,7 +377,7 @@
     },
     {
       "task": "implement-tool-use-and-environment-interaction/configure-mcp-servers/add-an-mcp-server-as-a-tool-to-an-agent",
-      "target": "/microsoft-365/copilot/extensibility/configure-plugin-mcp-servers",
+      "target": "/plugins/configure-plugin-mcp-servers",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -385,7 +385,7 @@
     },
     {
       "task": "implement-tool-use-and-environment-interaction/configure-mcp-servers/add-an-mcp-server-as-a-tool-to-an-agent",
-      "target": "/microsoft-365/copilot/extensibility/overview-plugins",
+      "target": "/plugins/overview-plugins",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -393,7 +393,7 @@
     },
     {
       "task": "implement-tool-use-and-environment-interaction/configure-mcp-servers/add-an-mcp-server-as-a-tool-to-an-agent",
-      "target": "/microsoft-365/copilot/extensibility/plugin-dynamic-tool-discovery",
+      "target": "/plugins/plugin-dynamic-tool-discovery",
       "decision": "reject",
       "reason": "Neighbouring task, other product, FAQ or generic page; not a teaching step for this task.",
       "by": "maintainer",
@@ -491,15 +491,6 @@
       "at": "2026-11-06"
     },
     {
-      "task": "implement-tool-use-and-environment-interaction/integrate-agents-within-development-environments/@foundations",
-      "target": "/training/modules/explore-azure-pipelines",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-06"
-    },
-    {
       "task": "implement-tool-use-and-environment-interaction/integrate-agents-within-development-environments/configure-an-agent-to-be-invoked-in-a-ci-workflow",
       "target": "/azure/foundry/agents/concepts/routines",
       "decision": "reject",
@@ -540,16 +531,6 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-06"
-    },
-    {
-      "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/@foundations",
-      "target": "/azure/developer/python/sdk/fundamentals/overview",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-06",
-      "title": "Overview - Python on Azure"
     },
     {
       "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/@foundations",
@@ -1031,7 +1012,7 @@
     },
     {
       "task": "implement-tool-use-and-environment-interaction/select-and-configure-agent-tools/configure-agent-tools",
-      "target": "/microsoft-365/copilot/extensibility/plugin-dynamic-tool-discovery",
+      "target": "/plugins/plugin-dynamic-tool-discovery",
       "decision": "reject",
       "reason": "Dropped on review: neighbouring-step, FAQ, developer-reference or niche page.",
       "by": "maintainer",
@@ -1247,15 +1228,6 @@
       "at": "2026-11-06"
     },
     {
-      "task": "orchestrate-multi-agent-coordination/operate-and-manage-multi-agent-workflows/@foundations",
-      "target": "/training/modules/describe-pipelines-concurrency",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-06"
-    },
-    {
       "task": "perform-evaluation-error-analysis-and-tuning/analyze-agent-failures-and-identify-root-causes/@foundations",
       "target": "/training/modules/introduction-prompt-engineering-with-github-copilot",
       "decision": "reject",
@@ -1425,7 +1397,7 @@
     },
     {
       "task": "prepare-agent-architecture-and-sdlc-processes/integrate-agents-into-the-software-development-lifecycle-sdl/define-inputs-outputs-and-success-criteria-for-agents",
-      "target": "/microsoft-365/copilot/extensibility/evaluation-write-assertions",
+      "target": "/plugins/evaluation-write-assertions",
       "decision": "accept",
       "class": "supporting",
       "relation": "same-workflow",
@@ -1593,7 +1565,7 @@
     },
     {
       "task": "implement-tool-use-and-environment-interaction/configure-mcp-servers/add-an-mcp-server-as-a-tool-to-an-agent",
-      "target": "/en/copilot/concepts/context/mcp",
+      "target": "/en/copilot/concepts/customizations/mcp",
       "decision": "accept",
       "class": "core",
       "reason": "Listed by GitHub Learn for this topic: Connect Copilot to external tools and data through Model Context Protocol (MCP) servers.",
@@ -1604,7 +1576,7 @@
     },
     {
       "task": "manage-memory-state-and-execution/persist-agent-state-and-manage-context-drift/detect-and-correct-drift-during-extended-agent-execution",
-      "target": "/en/copilot/concepts/agents/copilot-cli/context-management",
+      "target": "/en/copilot/concepts/prompting-and-context/context-management",
       "decision": "accept",
       "class": "supporting",
       "relation": "operate",
@@ -1624,6 +1596,280 @@
       "at": "2026-11-17",
       "pinned": true,
       "title": "Governing agents in GitHub Enterprise - GitHub Well-Architected"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-escalation-paths",
+      "target": "/en/copilot/how-tos/use-copilot-agents/cloud-agent/manage-rationale-confidence-approvals",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Changes rated below the threshold are held as suggestions; changes at or above it apply automatically.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Managing rationale, confidence, and approvals for issues - GitHub Docs"
+    },
+    {
+      "task": "perform-evaluation-error-analysis-and-tuning/define-success-criteria-and-evaluation-signals-for-agent-tas/specify-expected-outcomes-and-operational-constraints-for-ag",
+      "target": "/en/copilot/tutorials/cloud-agent/get-the-best-results",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Complete acceptance criteria on what a good solution looks like (for example, should there be unit tests?).",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Best practices for using GitHub Copilot to work on tasks - GitHub Docs"
+    },
+    {
+      "task": "perform-evaluation-error-analysis-and-tuning/tune-agent-behavior-based-on-evaluation-results/revise-instructions-workflows-or-constraints",
+      "target": "/en/copilot/concepts/prompting-and-context/custom-instructions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Customize GitHub Copilot responses to your preferences, project conventions, and organization requirements.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Custom instructions for GitHub Copilot - GitHub Docs"
+    },
+    {
+      "task": "perform-evaluation-error-analysis-and-tuning/tune-agent-behavior-based-on-evaluation-results/revise-instructions-workflows-or-constraints",
+      "target": "/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Create repository custom instructions files that give Copilot additional context on how to understand your project and how to build, test and validate its changes.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Adding repository custom instructions for GitHub Copilot - GitHub Docs"
+    },
+    {
+      "task": "perform-evaluation-error-analysis-and-tuning/tune-agent-behavior-based-on-evaluation-results/refine-tool-usage-and-tool-access",
+      "target": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Control which tools Copilot CLI can use to avoid unintended changes.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Allowing and denying tool use - GitHub Docs"
+    },
+    {
+      "task": "perform-evaluation-error-analysis-and-tuning/tune-agent-behavior-based-on-evaluation-results/refine-tool-usage-and-tool-access",
+      "target": "/en/copilot/reference/custom-agents-configuration",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The custom agent tools property controls which tools are available to your agent, including those from MCP servers.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Custom agents configuration - GitHub Docs"
+    },
+    {
+      "task": "orchestrate-multi-agent-coordination/detect-and-respond-to-multi-agent-failures-and-degraded-beha/implement-multi-agent-recovery-patterns-including-rollback-a",
+      "target": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Stop an active Copilot CLI operation, or rewind a session to undo changes in conversation history and optionally restore files.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Canceling operations and rolling back changes in GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "orchestrate-multi-agent-coordination/detect-and-respond-to-multi-agent-failures-and-degraded-beha/implement-multi-agent-recovery-patterns-including-rollback-a",
+      "target": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/steer-agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Interrupt an agent that is heading in the wrong direction.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Steering agents in GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "orchestrate-multi-agent-coordination/manage-the-lifecycle-of-agents-within-multi-agent-workflows/update-reconfigure-or-replace-agents-without-disrupting-acti",
+      "target": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/test-custom-agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Before you release or update a custom agent in your organization or enterprise, you can test the agent privately to ensure it meets your standards.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Testing and releasing custom agents in your organization or enterprise - GitHub Docs"
+    },
+    {
+      "task": "implement-guardrails-and-accountability/implement-guardrails-and-human-in-the-loop-workflows/preserve-execution-velocity-by-minimizing-approvals-that-do",
+      "target": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/autopilot",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Autopilot mode lets Copilot carry a well-defined coding task through multiple steps without waiting for you after each step.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Allowing GitHub Copilot to work autonomously - GitHub Docs"
+    },
+    {
+      "task": "implement-guardrails-and-accountability/implement-guardrails-and-human-in-the-loop-workflows/preserve-execution-velocity-by-minimizing-approvals-that-do",
+      "target": "/en/copilot/concepts/customizations/allowing-safe-commands",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The assisted permissions option reduces manual approval prompts by using a large language model to assess permission requests.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Allowing safe commands to run without manual approval - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/integrate-agents-within-development-environments/@foundations",
+      "target": "/training/modules/explore-azure-pipelines",
+      "decision": "reject",
+      "reason": "About Azure Pipelines. The exam uses GitHub Actions, and its introduction is in the first skill group.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/@foundations",
+      "target": "/azure/developer/python/sdk/fundamentals/overview",
+      "decision": "reject",
+      "reason": "About the Azure libraries for Python, not about agents on GitHub.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "orchestrate-multi-agent-coordination/operate-and-manage-multi-agent-workflows/@foundations",
+      "target": "/training/modules/describe-pipelines-concurrency",
+      "decision": "reject",
+      "reason": "About parallel jobs in Azure Pipelines, not about agents that work side by side on GitHub.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/configure-mcp-servers/@foundations",
+      "target": "/training/modules/mcp-server",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what MCP servers are, which this group configures.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-agent-architecture-and-sdlc-processes/define-boundaries-between-planning-reasoning-and-action/configure-agent-planning-to-be-distinct-from-agent-execution",
+      "target": "/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-plan-mode",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Have Copilot research a task and draft an implementation plan for your review before any code is changed.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Using plan mode in your IDE - GitHub Docs"
+    },
+    {
+      "task": "prepare-agent-architecture-and-sdlc-processes/define-boundaries-between-planning-reasoning-and-action/configure-agent-planning-to-be-distinct-from-agent-execution",
+      "target": "/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Perform deep research on a repository, create an implementation plan, and make iterative code changes on a branch, then create a pull request when you're ready.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Research, plan, and iterate on code changes with Copilot - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/integrate-agents-within-development-environments/evaluate-the-execution-context-for-an-agent",
+      "target": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Sessions can run in a cloud sandbox, on GitHub Actions, or in a custom environment.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Configure the development environment for agents on GitHub Actions - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/integrate-agents-within-development-environments/configure-an-agent-to-be-invoked-in-a-ci-workflow",
+      "target": "/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can run Copilot CLI in a GitHub Actions workflow using either a personal access token or the built-in GITHUB_TOKEN.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Copilot CLI in GitHub Actions - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/integrate-agents-within-development-environments/configure-an-agent-to-be-invoked-in-a-ci-workflow",
+      "target": "/en/copilot/how-tos/copilot-cli/automate-copilot-cli/automate-with-actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Integrate GitHub Copilot CLI into your GitHub Actions workflows.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Automating tasks with Copilot CLI and GitHub Actions - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-error-handling",
+      "target": "/en/copilot/how-tos/copilot-sdk/hooks/error-handling",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The onErrorOccurred hook is called when errors occur during session execution.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Error handling hook - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-retries",
+      "target": "/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can re-run a workflow run, all failed jobs in a workflow run, or specific jobs in a workflow run up to 30 days after its initial run.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Re-running workflows and jobs - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-rollbacks",
+      "target": "/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Stop an active Copilot CLI operation, or rewind a session to undo changes in conversation history and optionally restore files.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Canceling operations and rolling back changes in GitHub Copilot CLI - GitHub Docs"
+    },
+    {
+      "task": "implement-tool-use-and-environment-interaction/operate-agents-with-safe-execution-paths-and-robust-error-ha/implement-rollbacks",
+      "target": "/training/modules/aaai-implement-cicd-multi-agent-systems-github-actions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Automate rollback procedures triggered by quality regression detection",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "orchestrate-multi-agent-coordination/manage-the-lifecycle-of-agents-within-multi-agent-workflows/add-agents-to-existing-multi-agent-workflows",
+      "target": "/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can create specialized agents with tailored expertise for specific development tasks.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Creating custom agents for Copilot cloud agent - GitHub Docs"
+    },
+    {
+      "task": "orchestrate-multi-agent-coordination/manage-the-lifecycle-of-agents-within-multi-agent-workflows/add-agents-to-existing-multi-agent-workflows",
+      "target": "/en/copilot/how-tos/copilot-sdk/features/custom-agents",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Define specialized agents with scoped tools and prompts, then let Copilot orchestrate them as sub-agents within a single session.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Custom agents and sub-agent orchestration - GitHub Docs"
     }
   ],
   "excludedFamilies": []

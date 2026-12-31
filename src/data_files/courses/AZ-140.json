@@ -98,7 +98,7 @@
       ],
       [
         "/training/modules/advanced-security-compute",
-        "d53d23e7debeef6eb0405b269d1d4ef3d234b291"
+        "056add94506ac49c5f4e0e69477c1a36b7ab2fec"
       ],
       [
         "/training/modules/azure-netapp-files-data-protection",
@@ -106,7 +106,7 @@
       ],
       [
         "/training/modules/enable-enforce-just-in-time-vm-access",
-        "9047c1d78e7150551ab5b89eb6bfec05569e173f"
+        "988982be7e32572b863fa120ec51be7a4ff58d7f"
       ],
       [
         "/training/modules/explore-azure-virtual-desktop",
@@ -148,6 +148,7 @@
       {
         "lead": "To deliver these experiences, you should work closely with",
         "kind": "prerequisite",
+        "after": 1,
         "items": [
           {
             "key": "audience/to-deliver-these-experiences-you-should/azure-administrators",
@@ -174,6 +175,7 @@
       {
         "lead": "You should have experience with Azure technologies, including",
         "kind": "prerequisite",
+        "after": 1,
         "items": [
           {
             "key": "audience/you-should-have-experience-with-azure-te/compute",
@@ -243,6 +245,36 @@
             {
               "target": {
                 "kind": "docs",
+                "path": "/azure/virtual-desktop/overview"
+              },
+              "title": "What is Azure Virtual Desktop? - Azure - Azure Virtual Desktop",
+              "class": "foundation",
+              "source": "P4",
+              "why": "Explains what Azure Virtual Desktop is, the product of the exam.",
+              "evidence": "Azure Virtual Desktop is a desktop and app virtualization service that runs on Azure",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/azure-virtual-desktop-architecture"
+              },
+              "title": "Azure Virtual Desktop Architecture",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Explains the architecture of Azure Virtual Desktop, the product of the exam.",
+              "evidence": "Azure Virtual Desktop components",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
+            },
+            {
+              "target": {
+                "kind": "docs",
                 "path": "/azure/virtual-desktop/terminology"
               },
               "title": "Azure Virtual Desktop terminology - Azure - Azure Virtual Desktop",
@@ -293,6 +325,34 @@
               "key": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/design-network-configuration-for-session-hosts-to-meet-requi",
               "text": "Design network configuration for session hosts to meet requirements for Azure Virtual Desktop",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/network-connectivity"
+                  },
+                  "title": "Understanding Azure Virtual Desktop network connectivity - Azure",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about Azure Virtual Desktop network connectivity.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/required-fqdn-endpoint"
+                  },
+                  "title": "Required FQDNs and endpoints for Azure Virtual Desktop - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This article lists the required FQDNs and endpoints you need to allow for your session hosts and users.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -367,21 +427,6 @@
               "source": "P1",
               "why": "Teaches personal and multi-session desktop scenarios and how user identities and profiles relate to storage.",
               "evidence": "Personal and multi-session desktop scenarios",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            },
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/azure-virtual-desktop-architecture"
-              },
-              "title": "Azure Virtual Desktop Architecture",
-              "class": "foundation",
-              "source": "P1",
-              "why": "Teaches the Azure Virtual Desktop components and pooled or personal desktops that user data storage attaches to.",
-              "evidence": "Azure Virtual Desktop components",
               "decision": {
                 "by": "auto",
                 "at": "2026-11-05"
@@ -520,6 +565,13 @@
                     "at": "2026-11-05"
                   }
                 }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/design-azure-virtual-desktop-architecture",
+                  "title": "Design the Azure Virtual Desktop architecture",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/assess-network-capacity-and-speed-requirements-for-azure-vir"
+                }
               ]
             },
             {
@@ -564,12 +616,61 @@
                     "at": "2026-11-05"
                   }
                 }
+              ],
+              "docOverlaps": [
+                {
+                  "path": "/azure/virtual-desktop/licensing",
+                  "title": "Licensing Azure Virtual Desktop - Azure Virtual Desktop",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/configure-licensing-for-session-hosts-including-user-eligibi"
+                }
               ]
             },
             {
               "key": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/plan-a-host-pool-architecture",
               "text": "Plan a host pool architecture",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/configure-host-pool-load-balancing"
+                  },
+                  "title": "Configure host pool load balancing in Azure Virtual Desktop - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "How to configure the load balancing method for pooled host pools in Azure Virtual Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/host-pool-management-approaches"
+                  },
+                  "title": "Host pool management approaches - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can choose one of two host pool management approaches, standard and using a session host configuration.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/regional-host-pools"
+                  },
+                  "title": "Regional Host Pools - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "These are new host pools where the metadata is stored in a more resilient manner that reduces the impact of any future database or Azure region outages.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -653,6 +754,34 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/add-session-hosts-host-pool"
+                  },
+                  "title": "Add session hosts to a host pool - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add session host virtual machines to a host pool in Azure Virtual Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/deploy-azure-virtual-desktop"
+                  },
+                  "title": "Deploy Azure Virtual Desktop - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to deploy Azure Virtual Desktop by creating a host pool, workspace, application group, and session hosts, and then assign users.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/install-configure-apps-session-host"
                   },
@@ -666,6 +795,13 @@
                     "by": "auto",
                     "at": "2026-11-05"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/create-configure-host-pools-session-hosts",
+                  "title": "Create and configure host pools and session hosts for Azure Virtual Desktop",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/design-network-configuration-for-session-hosts-to-meet-requi"
                 }
               ]
             },
@@ -703,7 +839,50 @@
             {
               "key": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/configure-licensing-for-session-hosts-including-user-eligibi",
               "text": "Configure licensing for session hosts, including user eligibility for Windows client access and RDS Client Access License (CAL) requirements for Windows Server",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/apply-windows-license"
+                  },
+                  "title": "Apply Windows license to session host virtual machines - Azure - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "If you deploy Windows Server as session hosts in Azure Virtual Desktop, a Remote Desktop Services license server must be accessible from those virtual machines.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/licensing"
+                  },
+                  "title": "Licensing Azure Virtual Desktop - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "An overview of licensing Azure Virtual Desktop for internal and external commercial purposes, including per-user access pricing.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-server/remote/remote-desktop-services/rds-client-access-license"
+                  },
+                  "title": "License Remote Desktop Services with Client Access Licenses (CALs)",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Each user and device that connects to a Remote Desktop Services session host or Azure Virtual Desktop session host running Windows Server needs a Remote Desktop Services (RDS) client access license (CAL).",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -961,7 +1140,7 @@
                     "kind": "docs",
                     "path": "/azure/virtual-machines/soft-delete-gallery"
                   },
-                  "title": "Soft Delete in Azure Compute Gallery (Preview) - Azure Virtual Machines",
+                  "title": "Soft Delete in Azure Compute Gallery - Azure Virtual Machines",
                   "class": "supporting",
                   "relation": "operate",
                   "source": "P4",
@@ -1113,6 +1292,20 @@
               "picks": [
                 {
                   "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/authentication"
+                  },
+                  "title": "Azure Virtual Desktop identities and authentication - Azure - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Identities and authentication methods for Azure Virtual Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
                     "kind": "module",
                     "path": "/training/modules/m365-prepare-for-wvd"
                   },
@@ -1142,6 +1335,13 @@
                     "by": "auto",
                     "at": "2026-11-05"
                   }
+                }
+              ],
+              "overlaps": [
+                {
+                  "path": "/training/modules/manage-access",
+                  "title": "Manage access for Azure Virtual Desktop",
+                  "shownUnder": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/recommend-resource-groups-subscriptions-and-management-group"
                 }
               ]
             },
@@ -1550,7 +1750,22 @@
             {
               "key": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/choose-a-deployment-method-for-the-client",
               "text": "Choose a deployment method for the client",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-app/get-started-connect-devices-desktops-apps"
+                  },
+                  "title": "Connect to Windows devices and apps with Windows App - Windows App",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can also download Windows App for Windows as a standalone installer outside of the Microsoft Store as a .msix file.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/deploy-and-troubleshoot-azure-virtual-desktop-clients",
@@ -1603,7 +1818,36 @@
             {
               "key": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/configure-user-settings-through-microsoft-intune-policies-or",
               "text": "Configure user settings through Microsoft Intune policies or Group Policy",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/administrative-template"
+                  },
+                  "title": "Add the administrative template for Azure Virtual Desktop to Group Policy - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to add the administrative template (ADMX) for Azure Virtual Desktop to Group Policy to configure certain features.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/windows-app/configure-windows-app-settings-intune-gpo"
+                  },
+                  "title": "Configure Windows App settings with Intune or Group Policy - Windows App",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "An article describing how to configure Windows App settings using ADMX backed Intune or GPO policies",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/configure-remote-desktop-protocol-rdp-properties-on-a-host-p",
@@ -1654,7 +1898,22 @@
             {
               "key": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/assign-and-unassign-personal-desktops-to-users",
               "text": "Assign and unassign personal desktops to users",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type"
+                  },
+                  "title": "Configure personal desktop assignment in Azure Virtual Desktop - Azure - Azure Virtual Desktop",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "How to configure the assignment type of a personal host pool, unassign or reassign desktops, assign multiple desktops to a user, or set a friendly name for a desktop in Azure Virtual Desktop.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1799,23 +2058,6 @@
       "groups": [
         {
           "title": "Monitor and manage Azure Virtual Desktop services",
-          "foundations": [
-            {
-              "target": {
-                "kind": "docs",
-                "path": "/azure/virtual-desktop/overview"
-              },
-              "title": "What is Azure Virtual Desktop? - Azure - Azure Virtual Desktop",
-              "class": "foundation",
-              "source": "P4",
-              "why": "Explains what Azure Virtual Desktop is, the introductory concept behind every task in this group.",
-              "evidence": "Azure Virtual Desktop is a desktop and app virtualization service that runs on Azure",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-05"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "monitor-and-maintain-an-azure-virtual-desktop-infrastructure/monitor-and-manage-azure-virtual-desktop-services/configure-log-collection-and-analysis-for-azure-virtual-desk",

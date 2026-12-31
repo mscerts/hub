@@ -693,28 +693,6 @@
     },
     {
       "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
-      "target": "/azure/azure-netapp-files/faq-application-resilience",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Application resilience FAQs for Azure NetApp Files"
-    },
-    {
-      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
-      "target": "/azure/azure-netapp-files/faq-backup",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Azure NetApp Files backup FAQs"
-    },
-    {
-      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
       "target": "/azure/azure-netapp-files/faq-clone",
       "decision": "reject",
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
@@ -2049,16 +2027,6 @@
       "title": "Monitor the health of your backups using Azure Backup Metrics (preview)"
     },
     {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
-      "target": "/azure/storage/blobs/versioning-overview",
-      "decision": "accept",
-      "class": "foundation",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Blob Versioning in Azure Storage - Azure Storage"
-    },
-    {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
       "target": "/azure/sap/monitor/data-reference",
       "decision": "accept",
@@ -2076,17 +2044,6 @@
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "by": "maintainer",
       "at": "2026-11-04"
-    },
-    {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
-      "target": "/azure/sap/monitor/faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Frequently asked questions about Azure Monitor for SAP solutions"
     },
     {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
@@ -2181,17 +2138,6 @@
       "by": "maintainer",
       "at": "2026-11-04",
       "title": "Audit and enforce backup during VM creation automatically using Azure Policy"
-    },
-    {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
-      "target": "/azure/backup/backup-azure-backup-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Answers to common questions - Azure Backup"
     },
     {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
@@ -2323,39 +2269,6 @@
       "reason": "Dropped in review: T-SQL or catalog reference entry, product-variant detail, FAQ, troubleshooting detail, deeper than the exam needs or neighbouring-task page.",
       "by": "maintainer",
       "at": "2026-11-04"
-    },
-    {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
-      "target": "/azure/backup/backup-center-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Backup center - FAQ - Azure Backup"
-    },
-    {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
-      "target": "/azure/backup/backup-center-govern-environment",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Govern your backup estate using Backup Center"
-    },
-    {
-      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
-      "target": "/azure/backup/backup-center-obtain-insights",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Obtain insights using Backup center"
     },
     {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
@@ -2674,7 +2587,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Overview of security features - Azure Backup"
+      "title": "Overview of security and cyber recovery in Azure Backup - Azure Backup"
     },
     {
       "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
@@ -3841,6 +3754,400 @@
       "reason": "Introduces Azure Monitor for networks and Network Watcher, the two tools this task names; it is not specific to SAP.",
       "by": "maintainer",
       "at": "2026-11-15",
+      "pinned": true
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/identify-cost-implications-for-target-workloads",
+      "target": "/azure/sap/workloads/planning-guide",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can incur substantial cost if the SAP application layer and the DBMS layer are segregated between two peered Azure virtual networks.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Plan and implement an SAP deployment on Azure"
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-data-management-services",
+      "target": "/azure/sap/workloads/dbms-guide-sapiq",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the SAP BW near-line storage (NLS) solution with SAP IQ on Azure, including architecture, sizing, storage, and high availability.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Implement SAP BW NLS with SAP IQ on Azure"
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/design-and-implement-integration-with-sap-rise/design-and-implement-integration-of-data-management-services",
+      "target": "/azure/sap/workloads/sap-information-lifecycle-management",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about SAP Information Lifecycle Management (ILM) with Microsoft Azure Blob Storage.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "SAP Information Lifecycle Management with Microsoft Azure Blob Storage"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-performance-and-costs-for-an-sap-workload-by-using",
+      "target": "/azure/sap/center-sap-solutions/view-advisor-recommendation",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to view Advisor recommendations in Azure Workload Center to spot risks and optimize workload configurations fast.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "View Advisor recommendations - Azure Workload Center for SAP"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/optimize-costs-by-using-azure-savings-plans-or-reserved-inst",
+      "target": "/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to decide between a savings plan and a reservation.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Decide between a savings plan and a reservation - Microsoft Cost Management"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-compute-solution-for-sap-workloads/create-a-custom-image-and-deploy-it-to-an-azure-virtual-mach",
+      "target": "/azure/virtual-machines/capture-image-resource",
+      "decision": "reject",
+      "reason": "Describes the older managed images; Azure Compute Gallery is the current technology, which the course has.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-storage-by-using-azure-monitor",
+      "target": "/azure/storage/common/storage-metrics-migration",
+      "decision": "reject",
+      "reason": "Storage Analytics metrics retired on January 9, 2024.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-azure-virtual-machines-by-using-azure-monitor",
+      "target": "/azure/azure-monitor/vm/vminsights-migrate-deprecated-policies",
+      "decision": "reject",
+      "reason": "Only about policies that Microsoft has replaced.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-center-actions",
+      "decision": "reject",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-center-faq",
+      "decision": "reject",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-center-govern-environment",
+      "decision": "reject",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-center-monitor-operate",
+      "decision": "reject",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-center-obtain-insights",
+      "decision": "reject",
+      "reason": "Backup center was replaced by Resiliency in Azure and is no longer found in the search of the Azure portal.",
+      "by": "maintainer",
+      "at": "2026-12-27"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/resiliency/resiliency-overview",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "operate",
+      "reason": "Resiliency in Azure is a unified cloud-native experience for resiliency posture management",
+      "by": "maintainer",
+      "at": "2026-12-27",
+      "pinned": true,
+      "title": "What is Resiliency?"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
+      "target": "/azure/storage/blobs/versioning-overview",
+      "decision": "reject",
+      "reason": "About versions of blobs in a storage account. The skills of the group are the monitoring and the backup of SAP systems.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "design-and-implement-high-availability-and-disaster-recovery/design-and-implement-a-disaster-recovery-solution-for-sap-on/@foundations",
+      "target": "/azure/sap/workloads/disaster-recovery-overview-guide",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what disaster recovery means for an SAP workload, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Disaster Recovery overview and infrastructure guidelines for SAP workload"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/@foundations",
+      "target": "/azure/storage/files/storage-files-planning",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what to plan for an Azure Files deployment, one of the storage options of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Plan an Azure Files deployment"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/@foundations",
+      "target": "/training/modules/explore-monitoring-requirements-of-azure-for-sap-workloads",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what has to be monitored in an SAP landscape, the subject of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-compute-solution-for-sap-workloads/@foundations",
+      "target": "/azure/virtual-machines/sizes/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of the sizes of virtual machines, from which this group chooses.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Virtual machine sizes overview - Azure Virtual Machines"
+    },
+    {
+      "task": "design-and-implement-high-availability-and-disaster-recovery/design-and-implement-a-high-availability-solution-for-sap-on/@foundations",
+      "target": "/azure/load-balancer/components",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the parts of a load balancer, which every highly available SAP system on Azure needs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Azure Load Balancer Components Overview"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-application-resilience",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-application-volume-group",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-backup",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-volumes-by-using-azure-netapp-files",
+      "target": "/azure/azure-netapp-files/faq-capacity-management",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/design-and-implement-data-protection",
+      "target": "/azure/azure-netapp-files/faq-data-migration-protection",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-azure-backup-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/backup-azure-vm-backup-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-backups-by-using-azure-backup",
+      "target": "/azure/backup/sap-hana-faq-backup-azure-vm",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/manage-virtual-instances-by-using-azure-center-for-sap-solut",
+      "target": "/azure/sap/center-sap-solutions/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/configure-azure-monitor-for-sap-solutions",
+      "target": "/azure/sap/monitor/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-storage-by-using-azure-monitor",
+      "target": "/azure/storage/blobs/monitor-blob-storage-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/choose-a-storage-type",
+      "target": "/azure/virtual-machines/faq-for-disks",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
+      "target": "/azure/virtual-machines/linux/disk-encryption-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-a-storage-solution-for-sap-on-azure-vir/configure-encryption-for-storage-disks-and-data",
+      "target": "/azure/virtual-machines/windows/disk-encryption-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/design-and-implement-virtual-networks-and-subnets",
+      "target": "/azure/virtual-network/virtual-networks-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-and-implement-an-infrastructure-to-support-sap-worklo/design-and-implement-networking-for-sap-on-azure-virtual-mac/implement-accelerated-networking-for-azure-virtual-machines",
+      "target": "/azure/virtual-network/virtual-network-optimize-network-bandwidth",
+      "decision": "reject",
+      "reason": "It is about tuning the network throughput of a virtual machine, so it stands under \"Analyze and optimize network performance\".",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/specify-an-azure-support-plan-for-the-target-infrastructure",
+      "target": "/training/modules/explore-licensing-pricing-support",
+      "decision": "accept",
+      "class": "core",
+      "reason": "walks through the support request process for Azure virtual machines",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "migrate-sap-workloads-to-azure/identify-requirements-for-target-infrastructure/identify-software-licensing-requirements-for-target-workload",
+      "target": "/training/modules/explore-licensing-pricing-support",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/analyze-and-optimize-network-performance",
+      "target": "/azure/virtual-network/virtual-network-optimize-network-bandwidth",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Optimize network throughput for Windows and Linux virtual machines, including major distributions such as Ubuntu and Red Hat.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Optimize Azure VM network throughput"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/optimize-performance-and-costs/analyze-and-optimize-network-performance",
+      "target": "/troubleshoot/azure/virtual-network/virtual-network-test-latency",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to test network latency between Azure virtual machines on a virtual network.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Test network latency between Azure VMs"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-networking-by-using-azure-monitor-and-azure-network",
+      "target": "/azure/network-watcher/connection-monitor-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about Azure Network Watcher connection monitor and how to use it to monitor network communication in a distributed environment.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Connection Monitor Overview - Azure Network Watcher"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-networking-by-using-azure-monitor-and-azure-network",
+      "target": "/azure/network-watcher/network-watcher-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about Azure Network Watcher's monitoring, diagnostics, logging, and metrics capabilities in a virtual network.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Azure Network Watcher Overview"
+    },
+    {
+      "task": "maintain-sap-workloads-on-azure/monitor-and-maintain-sap-on-azure/monitor-networking-by-using-azure-monitor-and-azure-network",
+      "target": "/training/modules/intro-to-azure-network-watcher",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This module explains what Azure Network Watcher does, how it works, and when you should choose to use Network Watcher as a solution to meet your organization's needs.",
+      "by": "maintainer",
+      "at": "2026-12-30",
       "pinned": true
     }
   ],

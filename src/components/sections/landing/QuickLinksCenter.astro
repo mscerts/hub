@@ -2,9 +2,12 @@
 import { getCollection } from "astro:content";
 import Icon from "@components/ui/icons/Icon.astro";
 import { Icon as PackIcon } from "astro-icon/components";
-import MeasureUpBanner from "../../../assets/images/mUhalloween2026.webp";
+import MeasureUpBanner from "../../../assets/images/mUdec2026.webp";
 import { recentExamStatuses, examStatusNames } from "@data/exam-status.mjs";
 import retiringExams from "@data/retiring-exams.json";
+import betaExams from "@data/beta-exams.json";
+import { betaResultsDue } from "@utils/beta-results.mjs";
+import { statusNote } from "@utils/status-note.mjs";
 import { compareVoucherRecency } from "@utils/voucher-recency";
 import { isUpcomingVoucher } from "@utils/voucher-upcoming.mjs";
 
@@ -66,6 +69,7 @@ const retirementDates = Object.fromEntries(
 );
 
 const docIds = new Set(docs.map((doc) => doc.id));
+const betaEntries = new Map(betaExams.exams.map((exam) => [exam.code, exam]));
 
 const statusChanges = Object.entries(
   recentExamStatuses(retirementDates),
@@ -75,6 +79,11 @@ const statusChanges = Object.entries(
     return {
       code,
       status: status.text,
+      note: statusNote(status.text, {
+        beta: betaEntries.get(code),
+        betaResults: betaResultsDue(code),
+        retirementDate: retirementDates[code],
+      }),
       href: docIds.has(id) ? `/certs/${id}/` : `/certs/archive/${id}/`,
     };
   }),
@@ -95,14 +104,15 @@ const getStatusClass = (status: string) => {
       return "bg-gray-100 text-gray-700 dark:bg-[#64748b]/15 dark:text-[#cbd5e1]";
     case "UPCOMING":
       return "bg-blue-100 text-blue-800 dark:bg-blue-400/15 dark:text-blue-300";
+    case "POTENTIAL":
+      return "bg-[#ede9fe] text-[#5b21b6] dark:bg-[#8b5cf6]/15 dark:text-[#c4b5fd]";
     default:
       return "bg-gray-100 text-gray-700 dark:bg-[#64748b]/15 dark:text-[#cbd5e1]";
   }
 };
 const getStatusName = (status: string) =>
-  examStatusNames[
-    status.replace(" ", "_") as keyof typeof examStatusNames
-  ] ?? status;
+  examStatusNames[status.replace(" ", "_") as keyof typeof examStatusNames] ??
+  status;
 
 const voucherLabels = {
   "100%": "100% off",
@@ -159,7 +169,7 @@ const vouchers = docs
     <div class="min-h-24 rounded-xl bg-neutral-800 bg-[url('/ab-banner.svg')] bg-cover bg-center bg-no-repeat p-4 text-center shadow-sm sm:p-6 dark:bg-blue-900">
       <a
         class="group inline-flex items-center gap-x-2 rounded-full border-2 border-neutral-50 px-4 py-2 text-sm font-semibold text-neutral-50 backdrop-brightness-75 transition duration-300 hover:border-neutral-100/70 hover:text-neutral-50/70 sm:backdrop-brightness-100"
-        href="/certs/"
+        href="/certs/#aibusiness"
       >
         <span class="block sm:hidden">New AI/AB Certs</span>
         <span class="hidden sm:block">New AI/AB Certifications on the Hub</span>
@@ -181,8 +191,8 @@ const vouchers = docs
     </div>
   </div>
 
-  <div class="mt-8 grid gap-4 lg:grid-cols-12 lg:items-start">
-    <div class="grid gap-4 lg:col-span-7">
+  <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
+    <div class="grid grid-cols-1 gap-4 lg:col-span-7">
       <article class="relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 p-6 text-neutral-100 shadow-xl sm:p-8 dark:border-neutral-700">
         <div class="relative max-w-xl">
           <div class="flex items-center gap-3 text-orange-300">
@@ -197,7 +207,7 @@ const vouchers = docs
             Start with the certification guide, find your exam, then move
             directly into the resources that match your goal.
           </p>
-          <div class="mt-8 grid gap-3 sm:grid-cols-3">
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <a
               href="/certs/guide/introduction/"
               class="rounded-xl border border-white/15 bg-white/10 p-4 transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300"
@@ -229,11 +239,11 @@ const vouchers = docs
         </div>
       </article>
 
-      <div class="grid gap-4 sm:grid-cols-3">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {resourceLinks.map((link) => (
           <a
             href={link.href}
-            class="group rounded-2xl border border-neutral-300 bg-white p-5 transition hover:-translate-y-0.5 hover:border-orange-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 dark:border-neutral-700 dark:bg-neutral-900/60 dark:hover:border-orange-300 dark:focus-visible:outline-orange-300"
+            class="group rounded-2xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-orange-700 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 dark:border-neutral-700 dark:bg-neutral-900/60 dark:hover:border-orange-300 dark:focus-visible:outline-orange-300"
           >
             <PackIcon
               name={link.icon}
@@ -249,7 +259,7 @@ const vouchers = docs
         ))}
       </div>
 
-      <section class="rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-900/60">
+      <section class="rounded-2xl border border-border bg-card p-5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-900/60">
         <div class="flex items-end justify-between gap-4">
           <div>
             <p class="text-xs font-semibold tracking-[0.16em] text-orange-800 uppercase dark:text-orange-300">
@@ -267,7 +277,7 @@ const vouchers = docs
           </a>
         </div>
         <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
-          Categorized voucher pages appear here automatically as they are added.
+          The discounts that were added or changed most recently.
         </p>
         <ul class="mt-5 divide-y divide-neutral-200 dark:divide-neutral-800">
           {vouchers.map((voucher) => (
@@ -281,12 +291,18 @@ const vouchers = docs
                   class={`shrink-0 rounded-full px-2 py-1 text-[0.65rem] font-bold tracking-wide uppercase ${
                     isUpcomingVoucher(voucher.data.voucherStarts)
                       ? "bg-amber-100 text-amber-950 dark:bg-amber-400/15 dark:text-amber-300"
-                      : getVoucherBadgeClass(voucher.data.voucherCategory, voucher.data.title)
+                      : getVoucherBadgeClass(
+                          voucher.data.voucherCategory,
+                          voucher.data.title,
+                        )
                   }`}
                 >
                   {isUpcomingVoucher(voucher.data.voucherStarts)
                     ? "Upcoming"
-                    : getVoucherLabel(voucher.data.voucherCategory, voucher.data.title)}
+                    : getVoucherLabel(
+                        voucher.data.voucherCategory,
+                        voucher.data.title,
+                      )}
                 </span>
               </a>
             </li>
@@ -303,8 +319,8 @@ const vouchers = docs
       </section>
     </div>
 
-    <aside class="grid gap-4 lg:col-span-5">
-      <section class="rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-900/60">
+    <aside class="grid grid-cols-1 gap-4 lg:col-span-5">
+      <section class="rounded-2xl border border-border bg-card p-5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-900/60">
         <div class="flex items-start justify-between gap-4">
           <div>
             <p class="text-xs font-semibold tracking-[0.16em] text-orange-800 uppercase dark:text-orange-300">
@@ -340,7 +356,7 @@ const vouchers = docs
         </ul>
       </section>
 
-      <section class="rounded-2xl border border-neutral-300 bg-white p-5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-900/60">
+      <section class="rounded-2xl border border-border bg-card p-5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-900/60">
         <div class="flex items-end justify-between gap-4">
           <div>
             <p class="text-xs font-semibold tracking-[0.16em] text-orange-800 uppercase dark:text-orange-300">
@@ -358,8 +374,8 @@ const vouchers = docs
           </a>
         </div>
         <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
-          Exams currently carrying a new, beta, at-risk, retiring, or retired
-          marker.
+          Exams currently carrying a new, beta, potential, at-risk, retiring, or
+          retired marker.
         </p>
         <ul class="mt-5 divide-y divide-neutral-200 dark:divide-neutral-800">
           {statusChanges.map((exam) => (
@@ -368,7 +384,17 @@ const vouchers = docs
                 href={exam.href}
                 class="flex items-center justify-between gap-3 py-3 text-sm font-semibold text-neutral-800 hover:text-orange-800 dark:text-neutral-200 dark:hover:text-orange-300"
               >
-                <span>{exam.code}</span>
+                <span class="flex flex-col">
+                  <span>{exam.code}</span>
+                  {exam.note && (
+                    <span
+                      class="text-xs font-normal text-neutral-600 dark:text-neutral-400"
+                      title={exam.note.title}
+                    >
+                      {exam.note.text}
+                    </span>
+                  )}
+                </span>
                 <span
                   class={`rounded-full px-2 py-1 text-[0.65rem] font-bold tracking-wide uppercase ${getStatusClass(exam.status)}`}
                 >
@@ -387,7 +413,7 @@ const vouchers = docs
       href="https://www.measureup.com/subscription-plans-for-individuals?source=banner&key=7&u=44"
       target="_blank"
       rel="noopener noreferrer"
-      class="block w-full max-w-4xl overflow-hidden rounded-xl border border-neutral-300/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 dark:border-neutral-700 dark:bg-neutral-900 dark:focus-visible:outline-orange-300"
+      class="block w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-700 dark:border-neutral-700 dark:bg-neutral-900 dark:focus-visible:outline-orange-300"
       aria-label="MeasureUp subscription plans"
     >
       <img

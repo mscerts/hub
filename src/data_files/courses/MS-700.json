@@ -151,6 +151,7 @@
       {
         "lead": "You collaborate with owners of other areas, including",
         "kind": "role",
+        "after": 2,
         "items": [
           {
             "text": "Identity"
@@ -209,16 +210,16 @@
             {
               "target": {
                 "kind": "module",
-                "path": "/training/modules/introduction-teams-meetings-calling"
+                "path": "/training/modules/introduction-to-collaborating-microsoft-teams"
               },
-              "title": "Introduction to Teams meetings and calling",
+              "title": "Introduction to collaborating with Microsoft Teams",
               "class": "foundation",
-              "source": "P1",
-              "why": "Introduces meetings and calling, the workloads whose network needs this group plans for; unsure how much network content it gives.",
-              "evidence": "Overview of Teams meetings and events",
+              "source": "P4",
+              "why": "Introduces Microsoft Teams, the product of the exam.",
+              "evidence": "What is Microsoft Teams?",
               "decision": {
                 "by": "maintainer",
-                "at": "2026-11-04"
+                "at": "2026-12-29"
               }
             }
           ],
@@ -226,7 +227,36 @@
             {
               "key": "configure-and-manage-a-teams-environment/plan-network-settings-for-teams/calculate-network-bandwidth-capacity-for-teams-voice-video-m",
               "text": "Calculate network bandwidth capacity for Teams voice, video, meetings, and events",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/network-planner"
+                  },
+                  "title": "Use the Network planner for Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Admin can learn how to use the Network Planner to determine network requirements for Microsoft Teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/prepare-network"
+                  },
+                  "title": "Prepare your organization's network for Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn about preparing your organization's network for Microsoft Teams, including network requirements, network optimization, and bandwidth requirements.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-a-teams-environment/plan-network-settings-for-teams/analyze-network-impact-by-using-teams-network-planner",
@@ -263,6 +293,34 @@
               "key": "configure-and-manage-a-teams-environment/plan-network-settings-for-teams/assess-network-readiness-and-connectivity-by-using-the-micro",
               "text": "Assess network readiness and connectivity by using the Microsoft Teams Network Assessment Tool and Microsoft 365 network connectivity test tool",
               "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/networking/assessing-network-connectivity"
+                  },
+                  "title": "Assessing Microsoft 365 network connectivity",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "The Microsoft 365 connectivity test is a network assessment tool that runs basic connectivity tests against your Microsoft 365 tenant and makes specific network design recommendations for optimal Microsoft 365 performance.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/networking/office-365-network-mac-perf-onboarding-tool"
+                  },
+                  "title": "Microsoft 365 network connectivity test tool",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "This tests for UDP connectivity to the Microsoft Teams service front door.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-30"
+                  }
+                },
                 {
                   "target": {
                     "kind": "module",
@@ -452,7 +510,36 @@
             {
               "key": "configure-and-manage-a-teams-environment/plan-and-implement-governance-for-teams/identify-where-teams-stores-content",
               "text": "Identify where Teams stores content",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoftteams/privacy/location-of-data-in-teams"
+                  },
+                  "title": "Location of data in Microsoft Teams - Microsoft Teams",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "In this article, you will learn about where does the data resides geographically in Microsoft Teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/sharepoint/teams-connected-sites"
+                  },
+                  "title": "Teams and SharePoint integration - SharePoint in Microsoft 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "These sites are where the team's files are stored.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "configure-and-manage-a-teams-environment/plan-and-implement-governance-for-teams/plan-and-manage-update-policies",
@@ -778,29 +865,41 @@
             {
               "key": "configure-and-manage-a-teams-environment/configure-and-manage-external-collaboration/configure-a-multitenant-organization-mto",
               "text": "Configure a multitenant organization (MTO)",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/tenant/plan-multi-tenant-org-overview"
+                  },
+                  "title": "Plan for multitenant organizations in Microsoft 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to plan for multitenant organizations in Microsoft 365.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/tenant/set-up-multi-tenant-org"
+                  },
+                  "title": "Set up a multitenant org in Microsoft 365",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "You can set up a multitenant organization or add tenants to an existing one in the Microsoft 365 admin center.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
         {
           "title": "Manage Teams clients and devices",
-          "foundations": [
-            {
-              "target": {
-                "kind": "module",
-                "path": "/training/modules/introduction-to-collaborating-microsoft-teams"
-              },
-              "title": "Introduction to collaborating with Microsoft Teams",
-              "class": "foundation",
-              "source": "P4",
-              "why": "A light introduction to what Teams is and how people use it, a basic base for the group's client and device tasks.",
-              "evidence": "What is Microsoft Teams?",
-              "decision": {
-                "by": "auto",
-                "at": "2026-11-04"
-              }
-            }
-          ],
           "tasks": [
             {
               "key": "configure-and-manage-a-teams-environment/manage-teams-clients-and-devices/identify-licensing-requirements-for-teams-phone-accounts-and",
@@ -903,7 +1002,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
                   },
-                  "title": "Microsoft Teams add-on licenses - Microsoft Docs",
+                  "title": "Microsoft Teams add-on licenses - Microsoft Teams",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -938,9 +1037,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/devices/device-management"
+                    "path": "/microsoftteams/rooms/inventory"
                   },
-                  "title": "Manage your devices in Microsoft Teams",
+                  "title": "Inventory management for resource accounts and devices in Teams Rooms Pro Management portal - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-deploy-manage-teams-devices",
@@ -960,7 +1059,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/rooms/create-resource-account"
                   },
-                  "title": "Create and configure resource accounts for rooms and shared Teams devices",
+                  "title": "How to create and configure resource accounts for Teams Rooms and panels - Microsoft Teams",
                   "class": "core",
                   "source": "P4",
                   "evidence": "Create and configure resource accounts for rooms and shared Teams devices",
@@ -991,7 +1090,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/rooms/coordinated-meetings"
                   },
-                  "title": "Set up Coordinated Meetings with Microsoft Teams Rooms on Windows and Surface Hub",
+                  "title": "Set up coordinated meetings between multiple Microsoft Teams Rooms - Microsoft Teams",
                   "class": "supporting",
                   "relation": "deeper",
                   "source": "P2",
@@ -1006,9 +1105,9 @@
                 {
                   "target": {
                     "kind": "docs",
-                    "path": "/microsoftteams/rooms/rooms-manage"
+                    "path": "/microsoftteams/rooms/rooms-pro-management"
                   },
-                  "title": "Manage Microsoft Teams Rooms",
+                  "title": "Microsoft Teams Rooms Pro management - Microsoft Teams",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -1032,23 +1131,6 @@
                   "via": "/training/modules/configure-deploy-manage-teams-devices",
                   "why": "Planning Microsoft Teams Rooms comes before configuring accounts and systems for them.",
                   "evidence": "Plan for Microsoft Teams Rooms",
-                  "decision": {
-                    "by": "maintainer",
-                    "at": "2026-11-04"
-                  }
-                },
-                {
-                  "target": {
-                    "kind": "docs",
-                    "path": "/microsoftteams/rooms/rooms-pro-management"
-                  },
-                  "title": "Microsoft Teams Rooms Pro Management",
-                  "class": "supporting",
-                  "relation": "same-workflow",
-                  "source": "P2",
-                  "via": "/training/modules/plan-microsoft-teams-rooms-surface-hub",
-                  "why": "The Pro Management portal is where a professional manages Teams Rooms devices after their accounts are set up.",
-                  "evidence": "Microsoft Teams Rooms Pro Management",
                   "decision": {
                     "by": "maintainer",
                     "at": "2026-11-04"
@@ -1286,7 +1368,50 @@
             {
               "key": "manage-teams-channels-chats-and-apps/create-and-manage-teams/create-and-manage-frontline-teams-and-experiences",
               "text": "Create and manage frontline teams and experiences",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/frontline/deploy-flexible-membership-teams-at-scale"
+                  },
+                  "title": "Deploy frontline teams with flexible membership",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to deploy and manage frontline teams in bulk to drive collaboration for every location in your frontline workforce.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/frontline/deploy-teams-at-scale"
+                  },
+                  "title": "Deploy frontline static teams at scale with PowerShell for frontline workers",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn how to use PowerShell to deploy static teams at scale for the frontline workers in your organization.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                },
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/microsoft-365/frontline/frontline-team-options"
+                  },
+                  "title": "How to find the best frontline team solution for your organization",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Learn whether flexible teams or static teams are the best option for your organization's frontline teams.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -1512,6 +1637,21 @@
                 "by": "auto",
                 "at": "2026-11-04"
               }
+            },
+            {
+              "target": {
+                "kind": "module",
+                "path": "/training/modules/introduction-teams-meetings-calling"
+              },
+              "title": "Introduction to Teams meetings and calling",
+              "class": "foundation",
+              "source": "P1",
+              "why": "Introduces meetings and calling in Teams, the subject of this group.",
+              "evidence": "Overview of Teams meetings and events",
+              "decision": {
+                "by": "maintainer",
+                "at": "2026-12-29"
+              }
             }
           ],
           "tasks": [
@@ -1652,7 +1792,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/getting-phone-numbers-for-your-users"
                   },
-                  "title": "Manage phone numbers for your organization in Microsoft Teams",
+                  "title": "Get Microsoft Calling Plan telephone numbers for your organization - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-teams-phone-system",
@@ -1696,7 +1836,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/set-up-phone-system-voicemail"
                   },
-                  "title": "Set up Cloud Voicemail - Microsoft Docs",
+                  "title": "Set up Cloud Voicemail - Microsoft Teams",
                   "class": "supporting",
                   "relation": "same-workflow",
                   "source": "P2",
@@ -1726,7 +1866,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/aa-cq-setup-authorized-users"
                   },
-                  "title": "Set up Auto attendant and Call queue authorized users",
+                  "title": "Setup - Authorized Users - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-auto-attendants-call-queues",
@@ -1753,7 +1893,7 @@
                     "kind": "docs",
                     "path": "/microsoftteams/settings-policies-reference"
                   },
-                  "title": "Manage voice and calling policies in Microsoft Teams",
+                  "title": "Teams settings and policies reference - Microsoft Teams",
                   "class": "core",
                   "source": "P2",
                   "via": "/training/modules/configure-manage-voice-users",
@@ -1971,7 +2111,22 @@
             {
               "key": "monitor-report-on-and-troubleshoot-teams/troubleshoot-audio-video-and-client-issues/troubleshoot-microsoft-365-copilot-and-ai-experiences-in-tea",
               "text": "Troubleshoot Microsoft 365 Copilot and AI experiences in Teams",
-              "picks": []
+              "picks": [
+                {
+                  "target": {
+                    "kind": "docs",
+                    "path": "/copilot/implement/copilot-service-diagnostic-tool"
+                  },
+                  "title": "Microsoft Copilot service plan diagnostic tool and service plans",
+                  "class": "core",
+                  "source": "P4",
+                  "evidence": "Use this information to troubleshoot missing Copilot functionality by checking if the issue is associated with a missing service plan.",
+                  "decision": {
+                    "by": "maintainer",
+                    "at": "2026-12-25"
+                  }
+                }
+              ]
             },
             {
               "key": "monitor-report-on-and-troubleshoot-teams/troubleshoot-audio-video-and-client-issues/troubleshoot-issues-with-joining-meetings-and-accessing-feat",

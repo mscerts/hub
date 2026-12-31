@@ -684,17 +684,6 @@
     },
     {
       "task": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
-      "target": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-setup-faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-04",
-      "title": "Solve common problems when setting up supplier communications features (production-ready preview)"
-    },
-    {
-      "task": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
       "target": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-try-out",
       "decision": "accept",
       "class": "supporting",
@@ -1784,6 +1773,178 @@
       "at": "2026-11-14",
       "pinned": true,
       "title": "Wave templates - Supply Chain Management | Dynamics 365"
+    },
+    {
+      "task": "implement-the-inventory-to-deliver-process/manage-warehouse-operations/configure-work-policies-and-work-breaks",
+      "target": "/dynamics365/supply-chain/warehousing/warehouse-work-policies",
+      "decision": "accept",
+      "class": "core",
+      "reason": "A work policy controls whether warehouse work is created when a manufactured item is reported as finished, or when goods are received by using the Warehouse Management mobile app.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Work policies - Supply Chain Management | Dynamics 365"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/plan-production-operations/execute-explosion-and-validate-results",
+      "target": "/dynamics365/supply-chain/master-planning/trace-explosion",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how you can use tracing to explore the causes behind the outcome of an order explosion, including outlines on various examples.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Use tracing for explosion"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/run-production-operations/configure-bom-and-formula-lines-resources-routes-and-warehou",
+      "target": "/dynamics365/supply-chain/production-control/manage-subcontract-work-production",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how subcontracted operations are managed in Dynamics 365 Supply Chain Management, including an outline on allocated production operations.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Manage subcontracting work in production"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/run-production-operations/create-and-process-picking-list-journals",
+      "target": "/dynamics365/finance/general-ledger/production-posting",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Register materials as consumed during production when you post the production picking list journal.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "title": "Production order posting"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/develop-production-strategies/configure-scrap-and-production-error-quantity-posting-parame",
+      "target": "/dynamics365/finance/general-ledger/production-posting",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Explains production order posting of error quantities, a neighbouring posting step the task's parameters control.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Production order posting"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/run-production-operations/create-and-process-job-card-and-route-card-journals",
+      "target": "/dynamics365/supply-chain/production-control/production-feedback",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The Production job card and Production route card journals are used to report time and quantities per job or operation.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Production feedback"
+    },
+    {
+      "task": "implement-the-inventory-to-deliver-process/manage-inventory-quality/@foundations",
+      "target": "/dynamics365/supply-chain/inventory/quality-management-processes",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Overview of quality and nonconformance management, which this group sets up.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Quality and nonconformance management overview"
+    },
+    {
+      "task": "implement-the-source-to-pay-process/manage-supplier-relationships/configure-vendor-collaboration-features",
+      "target": "/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-setup-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "implement-the-design-to-retire-process/manage-active-products/calculate-and-activate-item-cost-prices",
+      "target": "/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can also enable the pending cost records for individual items by clicking the Activate button on the Item price page.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Update standard costs for a new manufactured item"
+    },
+    {
+      "task": "implement-the-design-to-retire-process/manage-active-products/configure-items-with-standard-costs",
+      "target": "/dynamics365/supply-chain/cost-management/update-standard-costs-new-manufactured-item",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about updating standard costs for a new manufactured item",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Update standard costs for a new manufactured item"
+    },
+    {
+      "task": "implement-the-inventory-to-deliver-process/process-inbound-goods/receive-incoming-goods-by-using-mobile-device-and-post-produ",
+      "target": "/dynamics365/supply-chain/procurement/product-receipt-against-purchase-orders",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about the various options for registering products as received, including an outline on preregistration and registration.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Product receipt against purchase orders"
+    },
+    {
+      "task": "implement-the-inventory-to-deliver-process/process-inbound-goods/receive-incoming-goods-by-using-mobile-device-and-post-produ",
+      "target": "/dynamics365/supply-chain/supply-chain-management-mobile-app/set-up-mobile-device-menu-item-register-received-items",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to set up a mobile device menu item that warehouse workers use to register the receipt of items that were ordered on a purchase order.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Set up a mobile device menu item to register received items - Supply Chain Management | Dynamics 365"
+    },
+    {
+      "task": "implement-the-inventory-to-deliver-process/process-inbound-goods/manage-an-inbound-load-planning-workbench",
+      "target": "/dynamics365/supply-chain/warehousing/create-or-modify-an-inbound-load",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Go to Warehouse management > Loads > Inbound load planning workbench.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Create or modify an inbound load"
+    },
+    {
+      "task": "implement-the-inventory-to-deliver-process/process-inbound-goods/manage-an-inbound-load-planning-workbench",
+      "target": "/dynamics365/supply-chain/warehousing/inbound-load-handling",
+      "decision": "accept",
+      "class": "core",
+      "reason": "On the Inbound load planning workbench page, on the Action Pane, on the Supply and demand tab, select Add > To new load.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Warehouse handling of inbound loads for purchase and inbound shipment orders - Supply Chain Management | Dynamics 365"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/develop-production-strategies/manage-resource-groups-resources-and-resource-capabilities",
+      "target": "/dynamics365/supply-chain/production-control/operations-resources",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can also assign a calendar to a resource group to specify the working times for both the resource group and all the operations resources that are assigned to the resource group.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Operations resources"
+    },
+    {
+      "task": "implement-the-plan-to-produce-process/develop-production-strategies/manage-resource-groups-resources-and-resource-capabilities",
+      "target": "/dynamics365/supply-chain/production-control/resource-capabilities",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about resource capabilities and how capabilities and related concepts are used to select appropriate resources for an activity.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Resource capabilities"
     }
   ],
   "excludedFamilies": []

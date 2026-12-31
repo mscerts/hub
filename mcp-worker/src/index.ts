@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { SERVER_INSTRUCTIONS } from "./instructions.ts";
 import { handleMcpRequest, type RegisteredTool } from "./protocol.ts";
 import {
   isAllowedOrigin,
@@ -258,6 +259,7 @@ app.post("/mcp", async (c) => {
   try {
     return finish(
       await handleMcpRequest(body, tools, {
+        instructions: SERVER_INSTRUCTIONS,
         onError(error, context) {
           logEvent("error", "mcp_tool_failed", {
             requestId,

@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 // Judges the scheduled EXTERNAL link check (see docs/monitors/link-checker.md).
 //
-// The weekly Link Checker workflow runs lychee over the built site (every .html
-// file under dist/) for the host allowlist in lychee-external.toml and writes
-// lychee's JSON report. This script turns that report into one stable,
+// The daily Link Checker workflow runs lychee over the built site (every .html
+// file under dist/), for every link to another website that lychee-external.toml
+// and .lycheeignore do not leave out, and writes lychee's JSON report. This script turns that report into one stable,
 // deduplicated alert:
 //
 //   - a link counts as dead only after it failed on TWO consecutive runs (the
 //     tracker keeps the links that failed last time), so a host that was down for
 //     an hour or a rate-limited answer never opens an issue;
 //   - 403, 429, 5xx, timeouts and unclear network errors are warnings (job summary
-//     only), never failures, and never change what the tracker knows about a link;
+//     only), never failures, and never change what the tracker knows about a dead link.
+//     A link that gives no clear answer for ten days in a row goes into an issue of its
+//     own, to be opened by hand (scripts/lib/unanswered-links.mjs, the tracker's
+//     `unanswered` map);
 //   - ONE issue (stable title, label broken-link) lists the confirmed dead links
 //     with the source files that contain them (file:line) and what to do. A later
 //     run edits that issue and comments when links are added or fixed instead of
@@ -30,11 +33,15 @@
 //     same site (the site root included), after at least one permanent hop (301, 308), is
 //     "probably gone": same tracker (the `redirects` map), same two-runs rule, a second table in
 //     the same running issue. Temporary hops only (302, 303, 307) are a warning in the job
-//     summary. Other redirects (http to https, www, a trailing slash, a locale, a query; another
-//     site; another page of the same site) are only counted. A run without usable redirect
-//     data (no verbose, REDIRECT_CHECK=0, more than MAX_REDIRECT_FINDINGS candidates at once)
-//     leaves what the check knew as it was. A link that still is the right page goes into
-//     .lycheeignore (a regular expression per line): the redirect check skips what it matches.
+//     summary. A link that ends on a Microsoft sign-in page, or an aka.ms short link that no
+//     longer exists, is "probably gone" too, whatever the codes of its chain. Another page of
+//     the same site is listed in the job summary; the other redirects (http to https, www, a
+//     trailing slash, a locale, a query; another site) are only counted. A run without usable
+//     redirect data (no verbose, REDIRECT_CHECK=0, more than MAX_REDIRECT_FINDINGS candidates at
+//     once) leaves what the check knew as it was. A link that still is the right page (or that is
+//     meant to open a sign-in, like a free trial) goes into .lycheeignore (a regular expression
+//     per line): the redirect check skips what it matches, and so does lychee itself, unless the
+//     link also matches `include` in lychee-external.toml.
 //
 // The first run is a silent baseline: nothing has failed twice yet. The issue is
 // created BEFORE the tracker is written (the workflow only commits the tracker when
@@ -43,7 +50,7 @@
 //
 // Usage:
 //   node scripts/link-failures.mjs          judge lychee's JSON report (the default)
-//   node scripts/link-failures.mjs list     print the links the allowlist selects in dist/ (no network)
+//   node scripts/link-failures.mjs list     print the links of dist/ that lychee would check (no network)
 //   node scripts/link-failures.mjs check    lychee-free runner for a local run: checks those links with
 //                                           fetch() (following redirects by hand, 10 hops at most, and
 //                                           recording them) and writes a report in lychee's JSON shape
@@ -61,8 +68,8 @@
 //   TRACKER_FILE         src/data_files/link-failures.json
 //   SRC_DIR              src      (where a link is looked up for file:line)
 //   DIST_DIR             dist     (list / check: the built site)
-//   CONFIG_FILE          lychee-external.toml   (list / check: the allowlist is its `include`)
-//   LYCHEE_IGNORE_FILE   .lycheeignore   (the redirect check skips the links its lines match)
+//   CONFIG_FILE          lychee-external.toml   (list / check: which links to leave out)
+//   LYCHEE_IGNORE_FILE   .lycheeignore   (the links its lines match: skipped by the redirect check, list and check)
 //   REPORT_FILE          <tmpdir>/link-failures-report.md   (the issue text, written whenever there is one)
 //   ERROR_FILE           <tmpdir>/link-failures-error.md    (why the check could not be trusted)
 //   MIN_LINKS_CHECKED    300      (fewer links answered = the check is broken, nothing is judged)
@@ -70,16 +77,16 @@
 //   REPORT_AFTER_RUNS    2        (consecutive failing runs before a link is reported)
 //   STREAK_MAX_GAP_DAYS  15       (a first failure older than this does not count as "the run before")
 //   REDIRECT_CHECK       1        (0 = skip the redirect check: what it knew stays as it was)
-//   MAX_REDIRECT_FINDINGS 25      (more permanent redirects to a parent page than this in one run = a change of
-//                                  the site, not retired pages: none is reported, the state stays as it was)
+//   MAX_REDIRECT_FINDINGS 25      (more links than this that are "probably gone" by a redirect in one run = a change
+//                                  of a site, not retired pages: none is reported, the state stays as it was)
 //   TODAY                (unset)  tests only: the date of the run, YYYY-MM-DD
 //   CREATE_ISSUES        0        (1 = create, edit, comment on and close issues with the gh CLI)
 //   DRY_RUN              0        (1 = do not touch issues or the tracker)
 //   GH_TOKEN / GITHUB_REPOSITORY / GITHUB_SERVER_URL / GITHUB_RUN_ID   used for the gh CLI and run links
 //   GH_CLI_SCRIPT        (unset)  tests only: run this Node script instead of the gh CLI
 //   REPO_ROOT            (unset)  tests only: use another tree for the relative paths above
-//   check only: INCLUDE_PATTERNS (JSON array replacing the toml `include`), FETCH_DELAY_MS (500),
-//               CHECK_TIMEOUT_MS (20000), CHECK_RETRIES (2), CHECK_RETRY_WAIT_MS (2000)
+//   check only: FETCH_DELAY_MS (500), CHECK_TIMEOUT_MS (20000), CHECK_RETRIES (2),
+//               CHECK_RETRY_WAIT_MS (2000)
 //
 // Writes GITHUB_OUTPUT keys: tracker_updated, reported_count (the links of both tables of the
 // issue), warning_count, check_failed.
@@ -104,7 +111,15 @@ import {
 } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { annotate, appendStepSummary, writeOutput } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { ensureLabel, listOpenIssues, makeGh } from "./lib/gh.mjs";
+import { closedByHand } from "./lib/list-issue.mjs";
+import {
+  UNANSWERED_DAYS,
+  UNANSWERED_ISSUE_TITLE,
+  advanceUnanswered,
+  keepUnansweredIssue,
+} from "./lib/unanswered-links.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -115,6 +130,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 /** The one issue that lists the confirmed dead links: runs find the open one by this exact title. */
 export const DEAD_LINKS_ISSUE_TITLE = "Link Checker: dead external links";
 export const DEAD_LINKS_ISSUE_LABEL = "broken-link";
+const LABEL_LOOK = {
+  color: "d93f0b",
+  description: "A link on the site no longer works",
+};
 /** The issue that says the external check itself could not be trusted. */
 export const CHECK_FAILED_ISSUE_TITLE = "Link Checker: external check failed";
 export const CHECK_FAILED_ISSUE_LABEL = "bug";
@@ -125,11 +144,11 @@ export const DEFAULT_MAX_FAILED_PCT = 25;
 export const DEFAULT_MAX_REDIRECT_FINDINGS = 25;
 /** The marker line in the issue body that carries the listed links (read back to see what changed). */
 export const URLS_MARKER = "link-failures-urls";
-/** The same for the links of the second table, the ones that now redirect to a parent page. */
+/** The same for the links of the second table, the ones that now redirect to a parent page or a sign-in page. */
 export const REDIRECTS_MARKER = "link-failures-redirects";
 /** The heading of that second table in the running issue. */
 export const REDIRECTS_HEADING =
-  "Links that now redirect to a parent page (the page is probably gone)";
+  "Links that now redirect to a parent page or a sign-in page (the page is probably gone)";
 
 /** Answers that say "no" to a visitor without a browser or an account, not "this page is gone". */
 const WARNING_CODES = new Set([401, 403, 405, 406, 407, 408, 429]);
@@ -156,6 +175,8 @@ const MAX_TABLE_ROWS = 80;
 const MAX_BODY_CHARS = 60_000;
 const MAX_MARKER_CHARS = 15_000;
 const MAX_LOCATIONS_PER_LINK = 5;
+/** Rows of the job summary's list of moved links: all of them on a normal day (35 on 2026-12-25). */
+const MAX_MOVED_LISTED = 200;
 
 // ---------------------------------------------------------------------------
 // Config
@@ -498,7 +519,7 @@ export function untrustworthyReason(
   const { successful, errors, timeouts, unknown } = report.counts;
   const checked = successful + errors + timeouts + unknown;
   if (checked < cfg.minLinksChecked) {
-    return `lychee answered for only ${checked} links (at least ${cfg.minLinksChecked} are expected). The allowlist in lychee-external.toml selects roughly 800 links of the built site, so the build, the input glob or the allowlist is probably broken.`;
+    return `lychee answered for only ${checked} links (at least ${cfg.minLinksChecked} are expected). The built site has far more links to other websites, so the build, the input glob or the filters in lychee-external.toml are probably broken.`;
   }
   const tally = failureTally(results);
   const failed = tally.hard + tally.timedOut;
@@ -510,11 +531,17 @@ export function untrustworthyReason(
 }
 
 // ---------------------------------------------------------------------------
-// Redirects: links that still answer, but now land on a parent page
+// Redirects: links that still answer, but now land on a parent page or a sign-in page
 // ---------------------------------------------------------------------------
 
 /** A permanent redirect says "this address is gone for good"; 302, 303 and 307 do not. */
 const PERMANENT_REDIRECT_CODES = new Set([301, 308]);
+/**
+ * Hosts that show nothing but Microsoft's sign-in form. A link that ends on one gives a visitor
+ * nothing of what it names: a blog post that Microsoft took back, or published again under another
+ * address, answers like this (with 302 hops, and lychee calls the form 200 OK).
+ */
+const SIGN_IN_HOSTS = new Set(["login.microsoftonline.com", "login.live.com"]);
 /** The locale segment that starts many Microsoft paths: en-us, cs-cz (the hyphenated form only). */
 const LOCALE_SEGMENT = /^[a-z]{2}-[a-z]{2}$/i;
 /** A last path segment that only names the default document of a directory: /x/index.html is /x/. */
@@ -561,6 +588,7 @@ export function normalizeUrl(url) {
  *                   the site root included (a link to the root itself can never be demoted)
  *   dead-shortlink  an `aka.ms` short link that Microsoft resolved to `bing.com/?ref=aka` because the
  *                   alias does not exist or was retired
+ *   sign-in         Microsoft's sign-in form (SIGN_IN_HOSTS) for a link that is no sign-in address itself
  *   moved           another page of the same site
  *   other-site      another host (a short link, a domain move): not judged
  *   unknown         an address that is not http(s)
@@ -570,6 +598,9 @@ export function redirectRelation(origin, final) {
   const to = normalizeUrl(final);
   if (!from || !to) return "unknown";
   if (from.host !== to.host) {
+    if (SIGN_IN_HOSTS.has(to.host) && !SIGN_IN_HOSTS.has(from.host)) {
+      return "sign-in";
+    }
     if (from.host === "aka.ms" && to.host === "bing.com") {
       try {
         if (new URL(final).searchParams.get("ref") === "aka") {
@@ -653,8 +684,9 @@ const unusableRedirects = (reason) => ({
  *
  * `usable` is false when there is nothing to judge from: no `redirect_map`, or lychee counted
  * redirects but lists none (it only lists them when run verbose). An empty map next to a count
- * of 0 is usable and means that nothing redirects. A candidate (`redirect-hub`) is `permanent`
- * when at least one hop is a 301 or a 308. `tooMany` is set when more than `maxFindings`
+ * of 0 is usable and means that nothing redirects. A candidate carries its `relation`. A
+ * `redirect-hub` is `permanent` when at least one hop is a 301 or a 308; a `dead-shortlink` and a
+ * `sign-in` always are, whatever the codes say. `tooMany` is set when more than `maxFindings`
  * permanent candidates stand in one run.
  */
 export function analyzeRedirects(
@@ -737,8 +769,12 @@ export function analyzeRedirects(
     else {
       analysis.candidates.push({
         ...seen,
+        // the query of a sign-in address belongs to one single request (nonce, state): only the
+        // page itself is kept, so the tracker and the issue say the same on every run
+        final: relation === "sign-in" ? final.split(/[?#]/)[0] : final,
+        relation,
         permanent:
-          relation === "dead-shortlink" ||
+          relation !== "redirect-hub" ||
           seen.codes.some((c) => PERMANENT_REDIRECT_CODES.has(c)),
       });
     }
@@ -783,6 +819,40 @@ const validRedirect = (entry) =>
     (Array.isArray(entry.pages) &&
       entry.pages.every((page) => typeof page === "string")));
 
+/** A record of a link without a clear answer: since when, and when a person last opened it. */
+const validUnanswered = (entry) =>
+  isPlainObject(entry) &&
+  ISO_DAY.test(entry.firstSeen ?? "") &&
+  (entry.opened === undefined || ISO_DAY.test(entry.opened));
+
+/**
+ * The records of a map that the tracker only has while there is something in it: a file without it is
+ * an old one, or one with nothing to keep, not a corrupt one.
+ */
+function readRecords(data, name, isValid, pick) {
+  const map = data[name] ?? {};
+  if (!isPlainObject(map)) {
+    throw new Error(`The tracker has a "${name}" that is not an object`);
+  }
+  return Object.fromEntries(
+    Object.entries(map).map(([url, entry]) => {
+      if (!isValid(entry)) {
+        throw new Error(
+          `The tracker entry for ${plain(url, 100)} (${name}) is malformed`,
+        );
+      }
+      return [url, pick(entry)];
+    }),
+  );
+}
+
+/** A tracker with only those of its two optional maps that hold something. */
+const withRecords = (failing, redirects, unanswered) => ({
+  failing,
+  ...(Object.keys(redirects).length > 0 ? { redirects } : {}),
+  ...(Object.keys(unanswered).length > 0 ? { unanswered } : {}),
+});
+
 /** Validate the tracker file's text. Throws on a corrupt file (a failsafe, not a silent reset). */
 export function parseTracker(text) {
   let data;
@@ -806,33 +876,25 @@ export function parseTracker(text) {
       reason: String(entry.reason ?? ""),
     };
   }
-  // `redirects` is newer than the file: a tracker without it is an old one, not a corrupt one
-  if (data.redirects === undefined) return { failing };
-  if (!isPlainObject(data.redirects)) {
-    throw new Error('The tracker has a "redirects" that is not an object');
-  }
-  const redirects = {};
-  for (const [url, entry] of Object.entries(data.redirects)) {
-    if (!validRedirect(entry)) {
-      throw new Error(
-        `The tracker entry for ${plain(url, 100)} (redirects) is malformed`,
-      );
-    }
-    redirects[url] = {
+  return withRecords(
+    failing,
+    readRecords(data, "redirects", validRedirect, (entry) => ({
       firstSeen: entry.firstSeen,
       lastSeen: entry.lastSeen,
       runs: entry.runs,
       final: entry.final,
       codes: entry.codes,
       pages: entry.pages ?? [],
-    };
-  }
-  return Object.keys(redirects).length > 0
-    ? { failing, redirects }
-    : { failing };
+    })),
+    readRecords(data, "unanswered", validUnanswered, (entry) => ({
+      firstSeen: entry.firstSeen,
+      reason: String(entry.reason ?? ""),
+      ...(entry.opened ? { opened: entry.opened } : {}),
+    })),
+  );
 }
 
-/** The file text of a tracker: sorted keys, and no `redirects` key while there is none to keep. */
+/** The file text of a tracker: sorted keys, and no `redirects` or `unanswered` while there is none to keep. */
 export function serializeTracker(tracker) {
   const failing = {};
   for (const url of Object.keys(tracker.failing).sort()) {
@@ -848,6 +910,16 @@ export function serializeTracker(tracker) {
       file.redirects[url] = { firstSeen, lastSeen, runs, final, codes, pages };
     }
   }
+  const silent = Object.keys(tracker.unanswered ?? {}).sort();
+  if (silent.length > 0) {
+    file.unanswered = Object.fromEntries(
+      silent.map((url) => {
+        // JSON leaves out an `opened` that is undefined
+        const { firstSeen, reason, opened } = tracker.unanswered[url];
+        return [url, { firstSeen, reason, opened }];
+      }),
+    );
+  }
   return `${JSON.stringify(file, null, 2)}\n`;
 }
 
@@ -861,7 +933,7 @@ const dayNumber = (isoDate) =>
  *   record from an earlier day                          -> runs + 1
  *   record from today (a second run on the same day)    -> unchanged: one day counts once
  *   confirmed record (runs >= reportAfterRuns)          -> unchanged, so a link that stays
- *                                                          the same causes no weekly commit
+ *                                                          the same causes no extra commit
  */
 function advanceEntry(old, seen, today, { reportAfterRuns, gapDays }) {
   if (old && old.runs >= reportAfterRuns) return old;
@@ -883,7 +955,8 @@ const streakOptions = (options) => ({
  *   hard failure (broken / unreachable)                    -> advanceEntry
  *   warning        an inconclusive answer: the record, if any, is kept exactly as it was
  *   not in this run (fine again, or removed from the site)  -> dropped
- * The `redirects` of the tracker are advanced by advanceRedirects.
+ * The `redirects` of the tracker are advanced by advanceRedirects, its `unanswered` by
+ * advanceUnanswered.
  */
 export function advanceTracker(previous, results, today, options = {}) {
   const streak = streakOptions(options);
@@ -905,14 +978,14 @@ export function advanceTracker(previous, results, today, options = {}) {
 }
 
 /**
- * The `redirects` of the tracker after this run: the links that now redirect to a parent page,
- * by the same streak rules as the dead links (advanceEntry). `previous` is the tracker's
+ * The `redirects` of the tracker after this run: the links that now redirect to a parent page or a
+ * sign-in page, by the same streak rules as the dead links (advanceEntry). `previous` is the tracker's
  * `redirects`, `analysis` analyzeRedirects(), `results` the failed links of the run.
  *   permanent candidate                          -> advanceEntry, with what this run saw
  *                                                   (where it lands, the codes, the pages)
  *   candidate with temporary hops only           -> the record, if any, is kept as it was
  *   a link with an inconclusive answer this run  -> the record is kept as it was
- *   anything else (it does not redirect to a parent page any more, it is ignored, it failed
+ *   anything else (it does not redirect to such a page any more, it is ignored, it failed
  *   for good, it left the site)                  -> dropped
  * With nothing to judge from (analysis not usable: no verbose, switched off) or a flood of
  * candidates (analysis.tooMany) nothing is learned and nothing is lost: `previous` as it was.
@@ -1133,7 +1206,7 @@ export function extractListedUrls(body) {
   return readMarker(body, URLS_MARKER);
 }
 
-/** The links of the second table (redirecting to a parent page) an issue body lists: none for an issue that has no such table. */
+/** The links of the second table (redirecting to a parent page or a sign-in page) an issue body lists: none for an issue that has no such table. */
 export function extractListedRedirects(body) {
   return readMarker(body, REDIRECTS_MARKER);
 }
@@ -1142,24 +1215,24 @@ export function extractListedRedirects(body) {
 const oneLine = (value) => String(value).replace(/[\r\n\t]+/g, " ");
 
 const DEAD_INTRO =
-  "These links failed the weekly external link check of the built site on two runs in a row, so they are very likely really gone and not a passing outage. The list is the current state: the next weekly run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
+  "These links failed the daily external link check of the built site on two runs in a row, so they are very likely really gone and not a passing outage. The list is the current state: the next daily run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
 const REDIRECTS_ONLY_INTRO =
-  "The weekly external link check of the built site found no dead link. The list is the current state: the next weekly run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
+  "The daily external link check of the built site found no dead link. The list is the current state: the next daily run edits it, comments here when links are added or fixed, and closes this issue when none is left.";
 const REDIRECTS_INTRO =
-  "These links still answer, but a permanent redirect now sends them to a parent page of their own site (often the site root or a hub page) on two runs in a row. That usually means the page behind the link was retired. They are less urgent than a dead link: nothing fails for a visitor, but the card no longer leads where it says.";
+  "These links still answer, but on two runs in a row they led somewhere else: with a permanent redirect to a parent page of their own site (often the site root or a hub page), to Microsoft's sign-in page or, for a Microsoft short link that does not exist any more, to Bing. That usually means the page behind the link was retired, or published again under another address. They are less urgent than a dead link: a visitor gets a page, but not the one the card names.";
 const REDIRECTS_STEP =
-  "For a link that redirects to a parent page: open it. If the page is gone, remove the card (and anything on the page that depends on it) or use the verified replacement; never guess an address. If it is still the right page, add its URL to `.lycheeignore` (one regular expression per line, dots escaped): that excludes it from the redirect check, and the next run drops it from this list.";
+  "For a link that redirects to a parent page or a sign-in page: open it in a private window. If the page is gone, remove the card (and anything on the page that depends on it) or use the verified replacement; never guess an address. A blog post that now asks for a sign-in was often published again: look for its headline on the same blog. If the link is still right (a parent page that has the content, a free trial that starts with a sign-in), add its URL to `.lycheeignore` (one regular expression per line, dots escaped): that excludes it from the redirect check, and the next run drops it from this list.";
 const BUILD_STEP =
-  "Run `pnpm build`. The check runs again next Monday; you can also start the Link Checker workflow by hand.";
+  "Run `pnpm build`. The check runs again tomorrow; you can also start the Link Checker workflow by hand.";
 const UNLISTED_DEAD =
   "Links that fail only once, and answers like 403, 429, 5xx or a timeout, are not listed: they say little about the page.";
 const UNLISTED_REDIRECTS =
-  "Redirects that only change the form of the address (http to https, `www`, a trailing slash, a locale, a query), that lead to another site or to another page of the same site, or that are only temporary, are not listed either.";
+  "Redirects that only change the form of the address (http to https, `www`, a trailing slash, a locale, a query), that lead to another page of the same site or to another site, or that lead to a parent page only temporarily, are not listed either.";
 
 /**
  * The text of the running issue: the table of the dead links and, when there are any, a second,
- * lower-urgency one with the links that now redirect to a parent page (`redirects`: the
- * confirmed entries of the tracker's `redirects`). It depends only on the confirmed links (no
+ * lower-urgency one with the links that now redirect to a parent page or a sign-in page (`redirects`:
+ * the confirmed entries of the tracker's `redirects`). It depends only on the confirmed links (no
  * dates or run links), so an unchanged situation yields an identical text and no edit; with no
  * `redirects` it is exactly the text of the dead links alone.
  * `locations` maps a link to `{ places, total }`, `pages` maps it to site paths (shown sorted;
@@ -1242,8 +1315,8 @@ export function buildDeadLinksBody(
     const steps = [];
     if (entries.length > 0) {
       steps.push(
-        "Open the link. If the page moved, replace it with the verified new address and keep the tracking parameters (`?WT.mc_id=studentamb_165290`, `#u44`). If a repository was replaced, use its successor (see Lab Pages in `AGENTS.md`). If nothing replaces it, remove the card and anything on the page that depends on it. Never guess a replacement address.",
-        "A link that works in a browser but is reported here means the host blocks this checker. Do not edit the page: remove the host from `include` in `lychee-external.toml`.",
+        "Open the link. If the page moved, replace it with the verified new address and keep the tracking parameters (`?WT.mc_id=studentamb_165290`, `#u44`). If a repository was replaced, use its successor (see `docs/pages/labs.md`). If nothing replaces it, remove the card and anything on the page that depends on it. Never guess a replacement address.",
+        "A link that works in a browser but is reported here means the host blocks this checker. Do not edit the page: add the host to `exclude` in `lychee-external.toml`, with the reason.",
       );
     }
     if (redirects.length > 0) steps.push(REDIRECTS_STEP);
@@ -1292,14 +1365,17 @@ export function buildChangeComment({
   };
   section("Newly confirmed dead", added);
   section("Fixed or gone", removed);
-  section("Newly redirecting to a parent page", addedRedirects);
-  section("No longer redirecting to a parent page, or gone", removedRedirects);
+  section(
+    "Newly redirecting to a parent page or a sign-in page",
+    addedRedirects,
+  );
+  section("No longer redirecting to such a page, or gone", removedRedirects);
   lines.push("", "The list in the issue text is up to date.");
   return lines.join("\n");
 }
 
 export function buildCloseComment({ today, runUrl }) {
-  return `No link has failed on two consecutive runs and none redirects to a parent page in the link check of ${today}${runUrl ? ` ([run](${runUrl}))` : ""}, so there is nothing left to fix. Closing this issue; a link that fails twice in a row, or that redirects to a parent page twice in a row, opens a new one.`;
+  return `No link has failed on two consecutive runs and none redirects to a parent page or a sign-in page in the link check of ${today}${runUrl ? ` ([run](${runUrl}))` : ""}, so there is nothing left to fix. Closing this issue; a link that fails twice in a row, or that redirects to such a page twice in a row, opens a new one.`;
 }
 
 export function buildCheckFailedBody({
@@ -1331,7 +1407,7 @@ export function buildCheckFailedBody({
     steps.splice(
       1,
       0,
-      "If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: remove it from `include` in `lychee-external.toml`.",
+      "If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: add it to `exclude` in `lychee-external.toml`, with the reason.",
     );
   }
   lines.push(
@@ -1361,6 +1437,8 @@ const normalizeBody = (text) =>
  *                       returns, if any (never a second issue; with several open copies, only
  *                       the oldest is touched);
  *   inactive, some open close each with `closeComment`.
+ * With `today`, an issue that a person closed lately (closedByHand) stays closed while
+ * `changeComment` finds nothing new in it.
  * The state is the open issue, not the tracker: every run re-derives it. When the issue is
  * needed a failed lookup or write throws (nothing was written yet); when it is only being
  * closed a failure is reported and the next run tries again. The text of the open issue is
@@ -1377,6 +1455,7 @@ export function syncIssue({
   body,
   changeComment = () => null,
   closeComment,
+  today = null,
 }) {
   const result = (action, extra = {}) => ({
     action,
@@ -1410,6 +1489,10 @@ export function syncIssue({
       return result(changed || comment ? "updated" : "unchanged", {
         number: issue.number,
       });
+    }
+    const closed = today && closedByHand(gh, { title, label, today });
+    if (closed && !changeComment(closed)) {
+      return result("left closed for now", { number: closed.number });
     }
     ensureLabel(gh, label, {
       color: labelColor,
@@ -1476,8 +1559,8 @@ const redirectBullet = (r, state = "") =>
 /**
  * The "Redirects" section of the job summary, as lines: what the redirect check saw, or why it did
  * not look. `redirects` is `{ status, reason, analysis, maxFindings }` where status is "off",
- * "unusable" (no data to judge from), "too-many" (a flood of permanent redirects to a parent
- * page: none is reported) or "ok"; `tracker` is the tracker after the run and `confirmed` the set
+ * "unusable" (no data to judge from), "too-many" (a flood of links that are probably gone: none is
+ * reported) or "ok"; `tracker` is the tracker after the run and `confirmed` the set
  * of redirecting links that are reported.
  */
 export function buildRedirectSummary({ redirects, tracker, confirmed }) {
@@ -1500,12 +1583,20 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
     lines.push("No link answered through a redirect.");
     return lines;
   }
+  const count = (relation) =>
+    a.candidates.filter((c) => c.relation === relation).length;
   const parts = [
     `${a.same} only changed the form of the address (http to https, \`www\`, a trailing slash, a locale, a query)`,
     `${a.otherSite} lead to another site (not judged)`,
     `${a.moved.length} to another page of the same site`,
-    `${a.candidates.length} to a parent page of their own site`,
+    `${count("redirect-hub")} to a parent page of their own site`,
   ];
+  const signIn = count("sign-in");
+  const shortLinks = count("dead-shortlink");
+  if (signIn) parts.push(`${signIn} to a sign-in page`);
+  if (shortLinks) {
+    parts.push(`${shortLinks} to Bing (an \`aka.ms\` short link that is gone)`);
+  }
   if (a.unknown) parts.push(`${a.unknown} to an address that is not http(s)`);
   if (a.ignored) parts.push(`${a.ignored} skipped (.lycheeignore)`);
   lines.push(
@@ -1514,7 +1605,7 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
   if (status === "too-many") {
     lines.push(
       "",
-      `**Too many at once:** ${a.permanent} links now redirect permanently to a parent page of their own site, more than the limit of ${maxFindings} (\`MAX_REDIRECT_FINDINGS\`). That looks like a change of the site, not ${a.permanent} retired pages, so none of them was reported and what the redirect check knew was left as it was. By host:`,
+      `**Too many at once:** ${a.permanent} links now redirect permanently to a parent page of their own site or to a sign-in page, more than the limit of ${maxFindings} (\`MAX_REDIRECT_FINDINGS\`). That looks like a change of the site, not ${a.permanent} retired pages, so none of them was reported and what the redirect check knew was left as it was. By host:`,
       "",
       ...a.hosts.slice(0, 15).map((h) => `- ${code(h.host)}: ${h.count}`),
     );
@@ -1524,7 +1615,7 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
   if (permanent.length && status === "ok") {
     lines.push(
       "",
-      `**Probably gone: a permanent redirect to a parent page (${permanent.length})**`,
+      `**Probably gone: a permanent redirect to a parent page, or a redirect to a sign-in page (${permanent.length})**`,
       "",
     );
     for (const r of permanent.slice(0, 100)) {
@@ -1551,10 +1642,13 @@ export function buildRedirectSummary({ redirects, tracker, confirmed }) {
   if (a.moved.length) {
     lines.push(
       "",
-      `**Moved to another page of the same site (${a.moved.length}): not reported${a.moved.length > 20 ? ", first 20" : ""}**`,
+      `**Moved to another page of the same site (${a.moved.length}): not reported**`,
       "",
-      ...a.moved.slice(0, 20).map((r) => redirectBullet(r)),
+      ...a.moved.slice(0, MAX_MOVED_LISTED).map((r) => redirectBullet(r)),
     );
+    if (a.moved.length > MAX_MOVED_LISTED) {
+      lines.push(`- and ${a.moved.length - MAX_MOVED_LISTED} more`);
+    }
   }
   return lines;
 }
@@ -1568,6 +1662,7 @@ export function buildSummary({
   today,
   redirects = null,
   redirectReportable = [],
+  toOpen = [],
 }) {
   const hard = [...results.values()].filter((r) => r.kind !== "warning");
   const warnings = [...results.values()].filter((r) => r.kind === "warning");
@@ -1598,7 +1693,7 @@ export function buildSummary({
     }
     lines.push(
       "",
-      "### Warnings (403, 429, 5xx, timeouts, network errors): not failures, never reported",
+      "### Warnings (403, 429, 5xx, timeouts, network errors): not failures",
       "",
     );
     for (const [host, n] of [...byHost]
@@ -1608,7 +1703,7 @@ export function buildSummary({
     }
     lines.push(
       "",
-      "A host that shows up here every week cannot be verified by this check: remove it from `include` in `lychee-external.toml`.",
+      `A link that gives no clear answer for ${UNANSWERED_DAYS} days in a row goes into the issue "${UNANSWERED_ISSUE_TITLE}": ${toOpen.length} on its list now.`,
     );
   }
   if (redirects) {
@@ -1719,7 +1814,7 @@ function annotateRedirects(cfg, run) {
     annotateRun(
       cfg,
       "warning",
-      `${analysis.permanent} links now redirect permanently to a parent page of their own site, more than the limit of ${maxFindings} (MAX_REDIRECT_FINDINGS): none was reported and what the redirect check knew was left as it was. Hosts: ${hosts}.`,
+      `${analysis.permanent} links now redirect permanently to a parent page of their own site or to a sign-in page, more than the limit of ${maxFindings} (MAX_REDIRECT_FINDINGS): none was reported and what the redirect check knew was left as it was. Hosts: ${hosts}.`,
     );
   } else if (run.status === "ok") {
     const temporary = run.analysis.candidates.filter(
@@ -1753,7 +1848,7 @@ export function runReport(cfg) {
     });
     writeFileSync(cfg.errorFile, `${body}\n`);
     annotateRun(cfg, "error", reason);
-    // the job summary names the failing hosts, so the host to remove from `include` is visible
+    // the job summary names the failing hosts, so the host to add to `exclude` is visible
     // without opening the raw lychee log
     appendStepSummary(
       cfg.stepSummary,
@@ -1813,30 +1908,31 @@ export function runReport(cfg) {
   const advanced = advanceTracker(previous, results, cfg.today, cfg);
   const reportable = reportableEntries(advanced, cfg.reportAfterRuns);
   const redirectRun = judgeRedirects(cfg, report, results, previous);
-  const next =
-    Object.keys(redirectRun.redirects).length > 0
-      ? { ...advanced, redirects: redirectRun.redirects }
-      : advanced;
-  const redirectReportable = reportableRedirects(next, cfg.reportAfterRuns);
+  const { redirects } = redirectRun;
+  const redirectReportable = reportableRedirects(
+    { redirects },
+    cfg.reportAfterRuns,
+  );
   const issueActive = reportable.length > 0 || redirectReportable.length > 0;
 
   // 3. the dead-links issue (BEFORE the tracker is written)
+  const pagesOf = (url) =>
+    [...(results.get(url)?.pages ?? [])].map((p) =>
+      pageFromInput(p, basename(cfg.distDir)),
+    );
+  let index;
+  const locate = (url, max) =>
+    lookupLocations(
+      (index ??= buildSourceIndex(cfg.srcDir, cfg.root)),
+      url,
+      max,
+    );
   const locations = new Map();
   const pages = new Map();
-  if (issueActive) {
-    const index = buildSourceIndex(cfg.srcDir, cfg.root);
-    for (const entry of [...reportable, ...redirectReportable]) {
-      locations.set(entry.url, lookupLocations(index, entry.url));
-    }
-    for (const entry of reportable) {
-      pages.set(
-        entry.url,
-        [...(results.get(entry.url)?.pages ?? [])].map((p) =>
-          pageFromInput(p, basename(cfg.distDir)),
-        ),
-      );
-    }
+  for (const { url } of [...reportable, ...redirectReportable]) {
+    locations.set(url, locate(url));
   }
+  for (const { url } of reportable) pages.set(url, pagesOf(url));
   const body = issueActive
     ? buildDeadLinksBody(reportable, {
         locations,
@@ -1850,8 +1946,8 @@ export function runReport(cfg) {
     enabled,
     title: DEAD_LINKS_ISSUE_TITLE,
     label: DEAD_LINKS_ISSUE_LABEL,
-    labelColor: "d93f0b",
-    labelDescription: "A link on the site no longer works",
+    labelColor: LABEL_LOOK.color,
+    labelDescription: LABEL_LOOK.description,
     active: issueActive,
     body,
     changeComment: (open) => {
@@ -1882,6 +1978,7 @@ export function runReport(cfg) {
         : null;
     },
     closeComment: buildCloseComment({ today: cfg.today, runUrl: cfg.runUrl }),
+    today: cfg.today,
   });
   if (issue.error) {
     annotateRun(
@@ -1890,6 +1987,28 @@ export function runReport(cfg) {
       `Could not close the dead-links issue (${issue.error}); the next run tries again.`,
     );
   }
+  // the links nobody can judge from here; one that stands in the issue above is not asked about twice
+  const listed = new Set(
+    [...reportable, ...redirectReportable].map(({ url }) => url),
+  );
+  const unanswered = keepUnansweredIssue({
+    gh,
+    enabled,
+    label: DEAD_LINKS_ISSUE_LABEL,
+    look: LABEL_LOOK,
+    records: advanceUnanswered(
+      previous.unanswered ?? {},
+      new Map([...results].filter(([url]) => !listed.has(url))),
+      cfg.today,
+    ),
+    today: cfg.today,
+    placesOf: (url) => {
+      const places = locate(url, Infinity).places;
+      return places.length
+        ? [...new Set(places.map((place) => place.replace(/:\d+$/, "")))]
+        : pagesOf(url);
+    },
+  });
   // a healthy run ends the "check failed" alert
   const recovered = syncIssue({
     gh,
@@ -1908,6 +2027,7 @@ export function runReport(cfg) {
   }
 
   // 4. the tracker (only when something changed: no churn commits)
+  const next = withRecords(advanced.failing, redirects, unanswered.records);
   const serialized = serializeTracker(next);
   const stored = existsSync(cfg.trackerFile)
     ? readFileSync(cfg.trackerFile, "utf8")
@@ -1930,6 +2050,7 @@ export function runReport(cfg) {
     today: cfg.today,
     redirects: redirectRun,
     redirectReportable,
+    toOpen: unanswered.due,
   });
   appendStepSummary(cfg.stepSummary, summary);
   console.log(summary);
@@ -1942,16 +2063,19 @@ export function runReport(cfg) {
     annotateRun(
       cfg,
       "warning",
-      `${warningCount} links answered with 403, 429, 5xx, a timeout or a network error; they are warnings only (see the job summary).`,
+      `${warningCount} links answered with 403, 429, 5xx, a timeout or a network error; they are warnings only (see the job summary). After ${UNANSWERED_DAYS} days in a row such a link goes into the issue "${UNANSWERED_ISSUE_TITLE}".`,
     );
   }
   annotateRedirects(cfg, redirectRun);
-  if (cfg.dryRun && issueActive) {
-    console.log(`DRY_RUN: the issue would say:\n\n${body}\n`);
+  for (const text of [body, unanswered.body]) {
+    if (cfg.dryRun && text) {
+      console.log(`DRY_RUN: the issue would say:\n\n${text}\n`);
+    }
   }
   console.log(
     `Issue "${DEAD_LINKS_ISSUE_TITLE}": ${issue.action}${issue.number ? ` (#${issue.number})` : ""}; tracker ${trackerUpdated ? "updated" : "unchanged"}`,
   );
+  console.log(`Issue "${UNANSWERED_ISSUE_TITLE}": ${unanswered.note}`);
   return {
     exitCode: 0,
     outputs: {
@@ -1967,11 +2091,11 @@ export function runReport(cfg) {
 // list / check: the lychee-free runner for a local run
 // ---------------------------------------------------------------------------
 
-/** The strings of the top-level `include` array of lychee-external.toml (TOML literal or basic strings). */
-export function readIncludePatterns(tomlText) {
-  const start = tomlText.search(/^include\s*=\s*\[/m);
+/** The strings of a top-level array of lychee-external.toml (TOML literal or basic strings). */
+export function readPatternList(tomlText, key) {
+  const start = tomlText.search(new RegExp(`^${key}\\s*=\\s*\\[`, "m"));
   if (start < 0) {
-    throw new Error("No `include = [` array found in the lychee config");
+    throw new Error(`No \`${key} = [\` array found in the lychee config`);
   }
   const patterns = [];
   for (let i = tomlText.indexOf("[", start) + 1; i < tomlText.length; i++) {
@@ -1993,32 +2117,27 @@ export function readIncludePatterns(tomlText) {
       i = end;
     }
   }
-  throw new Error("The `include` array of the lychee config is not closed");
+  throw new Error(`The \`${key}\` array of the lychee config is not closed`);
 }
 
-const decodeEntities = (text) =>
-  text
-    .replace(/&#x([0-9a-f]+);/gi, (_, h) =>
-      String.fromCodePoint(parseInt(h, 16)),
-    )
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
+/**
+ * Whether lychee would check a link (v0.24.2): one that matches `exclude`, to which lychee adds
+ * the lines of .lycheeignore, is skipped unless it matches `include` too; every other one is
+ * checked.
+ */
+export function linkFilter({ include, exclude }) {
+  const wanted = include.map((p) => new RegExp(p));
+  const unwanted = exclude.map((p) => new RegExp(p));
+  return (href) =>
+    wanted.some((re) => re.test(href)) || !unwanted.some((re) => re.test(href));
+}
 
 /**
- * Every http(s) link in the built pages that the allowlist selects, as lychee would see
- * it: `Map<normalised URL, Set<page file relative to the repo, e.g. dist/certs/x/index.html>>`.
- * The fragment is dropped (it is never sent to the server).
+ * Every http(s) link in the built pages that `isChecked` (linkFilter) lets through, as lychee
+ * would see it: `Map<normalised URL, Set<page file relative to the repo, e.g.
+ * dist/certs/x/index.html>>`. The fragment is dropped (it is never sent to the server).
  */
-export function collectDistLinks(
-  distDir,
-  includePatterns,
-  root = dirname(distDir),
-) {
-  const include = includePatterns.map((p) => new RegExp(p));
+export function collectDistLinks(distDir, isChecked, root = dirname(distDir)) {
   const links = new Map();
   for (const path of walkFiles(distDir)) {
     if (!path.toLowerCase().endsWith(".html")) continue;
@@ -2037,7 +2156,7 @@ export function collectDistLinks(
       } catch {
         continue;
       }
-      if (!include.some((re) => re.test(href))) continue;
+      if (!isChecked(href)) continue;
       if (!links.has(href)) links.set(href, new Set());
       links.get(href).add(page);
     }
@@ -2217,17 +2336,19 @@ async function runCheckCommand(cfg, e, listOnly) {
   if (!existsSync(cfg.distDir)) {
     throw new Error(`${cfg.distDir} does not exist: run \`pnpm build\` first`);
   }
-  const patterns = e.INCLUDE_PATTERNS
-    ? JSON.parse(e.INCLUDE_PATTERNS)
-    : readIncludePatterns(readFileSync(cfg.configFile, "utf8"));
-  const links = collectDistLinks(cfg.distDir, patterns, cfg.root);
+  const config = readFileSync(cfg.configFile, "utf8");
+  const isChecked = linkFilter({
+    include: readPatternList(config, "include"),
+    exclude: [...readPatternList(config, "exclude"), ...readLycheeIgnore(cfg)],
+  });
+  const links = collectDistLinks(cfg.distDir, isChecked, cfg.root);
   const hosts = new Map();
   for (const url of links.keys()) {
     const host = new URL(url).host;
     hosts.set(host, (hosts.get(host) ?? 0) + 1);
   }
   console.log(
-    `${links.size} links on ${hosts.size} host${hosts.size === 1 ? "" : "s"} selected by the allowlist:`,
+    `${links.size} links on ${hosts.size} host${hosts.size === 1 ? "" : "s"} to check:`,
   );
   for (const [host, n] of [...hosts].sort((a, b) => b[1] - a[1])) {
     console.log(`  ${String(n).padStart(4)}  ${host}`);
@@ -2245,8 +2366,7 @@ async function runCheckCommand(cfg, e, listOnly) {
     timeoutMs: num(e.CHECK_TIMEOUT_MS, 20_000),
     retries: num(e.CHECK_RETRIES, 2),
     retryWaitMs: num(e.CHECK_RETRY_WAIT_MS, 2000),
-    userAgent:
-      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 msfthub-link-checker",
+    userAgent: "msfthub-link-check (+https://msfthub.com)",
   });
   mkdirSync(dirname(cfg.lycheeJson), { recursive: true });
   writeFileSync(cfg.lycheeJson, `${JSON.stringify(report, null, 2)}\n`);

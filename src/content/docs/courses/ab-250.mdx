@@ -2,42 +2,30 @@
 title: AB-250 Study Guide Course
 description: "Follow a structured AB-250 course organized by study guide task, with Microsoft Learn training and documentation."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 import CourseVersions from '@components/CourseVersions.astro';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-250 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-250?WT.mc_id=studentamb_165290) (December 18, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-250 labs page](/certs/labs/aibusiness/ab-250/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official AB-250 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-250?WT.mc_id=studentamb_165290) (December 18, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [AB-250 labs page](/certs/labs/aibusiness/ab-250/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [AB-250 Study Materials](/certs/aibusiness/ab-250/) page.
 :::
 
-<CourseVersions effective="2026-12-18" currentLabel="Current, until December 17, 2026" upcomingLabel="Upcoming, from December 18, 2026">
-
-<div slot="intro">
-
-:::caution
-The skills measured change on December 18, 2026. The first tab is the course for what the exam measures until December 17, 2026, the second tab the course for the skills measured from December 18, 2026. What differs between them is marked in words as well as colour; the Study Guide Changes page shows every difference word for word.
-:::
-
-</div>
+<CourseVersions currentLabel="Current, from December 18, 2026" previousLabel="Previous, until December 17, 2026">
 
 <div slot="current">
 
 <div class="course-legend">
 
-:::note
-This is the course for the skills measured until December 17, 2026. A task that leaves is marked "Leaves December 18, 2026", a card the upcoming course does not have says "Until December 17, 2026", and a reworded task keeps its old wording here.
-:::
+<p>For exams taken from December 18, 2026. Green is new since the previous course and yellow moved here from another place.</p>
+
+<p class="course-strip"><span class="course-chip course-chip--neutral">1 task reworded</span> <span class="course-chip course-chip--added">1 task new</span> <span class="course-chip course-chip--added">3 cards new</span></p>
 
 </div>
 
-<h2 id="current-audience-profile">Audience profile</h2>
+<h2 id="current-audience-profile">Audience profile <span class="course-mark course-mark--neutral">Updated from December 18, 2026</span></h2>
 
-As a candidate for this Microsoft Certification, you're a contact center engineer or solutions pro who designs, implements, and supports AI-powered contact center solutions by using Microsoft Dynamics 365 Contact Center and service-oriented autonomous agents. Your role involves translating business and service requirements into scalable, well-governed contact center solutions that include human representatives and AI-driven capabilities.
-
-You typically collaborate with customer service leaders, contact center managers, IT teams, and legal and compliance stakeholders to help ensure that solutions align with operational goals, organizational policies, and responsible AI principles, including security, data protection, transparency, and accountability.
-
-Additionally, you should have experience with Microsoft Power Platform, Microsoft Copilot Studio, Power BI, Microsoft Teams, and Microsoft Foundry. You should know how to use automation, integrations, and AI capabilities to extend and optimize service workflows. You also need to understand how to design modern contact centers, where human representatives, AI agents, and autonomous AI agents work together within secure, compliant, and well-governed systems.
+As a candidate for this Microsoft Certification, you're a contact center engineer or functional consultant who designs, implements, and supports AI-powered contact center solutions by using Microsoft Dynamics 365 Contact Center and service-oriented autonomous agents. Your role involves translating business and service requirements into scalable, well-governed contact center solutions that include human representatives and AI-driven capabilities.
 
 <h3 id="current-in-this-role-youre-responsible-for">In this role, you're responsible for</h3>
 
@@ -51,6 +39,9 @@ Additionally, you should have experience with Microsoft Power Platform, Microsof
 - Monitoring and resolving operational issues identified in the contact center.
 - Configuring proactive engagement capabilities, including outbound dial modes and journey orchestration.
 - Configuring workforce management capabilities, including demand forecasting, scheduling, and skills alignment.
+- Configuring quality management and performance improvement capabilities, including manual and automated evaluations, coaching, and screen recording.
+
+You typically collaborate with customer service leaders, contact center managers, IT teams, and legal and compliance stakeholders to help ensure that solutions align with operational goals, organizational policies, and responsible AI principles, including security, data protection, transparency, and accountability.
 
 <h3 id="current-for-this-exam-you-should-have">For this exam, you should have</h3>
 
@@ -60,6 +51,8 @@ Additionally, you should have experience with Microsoft Power Platform, Microsof
 - A fundamental understanding of agents, along with AI self-service and AI-assisted experiences.
 - Experience working in or supporting business environments that focus on agent productivity, routing, service performance.
 - Familiarity with the supervisor role and related activities.
+
+Additionally, you should have experience with Microsoft Power Platform, Microsoft Copilot Studio, Power BI, Microsoft Teams, and Microsoft Foundry. You should know how to use automation, integrations, and AI capabilities to extend and optimize service workflows. You also need to understand how to design modern contact centers, where human representatives, AI agents, and autonomous AI agents work together within secure, compliant, and well-governed systems.
 
 <h2 id="current-deploy-dynamics-365-contact-center-15-20">Deploy Dynamics 365 Contact Center (15–20%)</h2>
 
@@ -72,16 +65,18 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Explore Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/explore-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure AI agents and Copilot in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/ai-copilot-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the foundations of Dynamics 365 customer engagement apps" href="https://learn.microsoft.com/training/modules/describe-foundations-customer-engagement-apps?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore case management in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/explore-case-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand features of Copilot Studio agents" href="https://learn.microsoft.com/training/modules/understand-features-copilot-studio-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft AI agent solutions" href="https://learn.microsoft.com/training/modules/introduction-microsoft-ai-agent-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/explore-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Dynamics 365 Contact Center overview" href="https://learn.microsoft.com/dynamics365/contact-center/implement/overview-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/implement/introduction-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Service Operations Agent in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-service-operations-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of agents" href="https://learn.microsoft.com/dynamics365/customer-service/administer/overview-bots?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Welcome to Dynamics 365 Customer Service" href="https://learn.microsoft.com/dynamics365/customer-service/implement/overview?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -145,20 +140,29 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 <h4 id="current-configure-copilot-for-third-party-ccaas-solutions">Configure Copilot for third-party CCaaS solutions</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Overview of Microsoft Contact Center Intelligence" href="https://learn.microsoft.com/contact-center-intelligence/implement/overview-contact-center-intelligence?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Embed a non-Microsoft contact center in Copilot Service workspace (preview)" href="https://learn.microsoft.com/dynamics365/customer-service/develop/embed-third-party-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h4 id="current-enable-agent-simulation-to-evaluate-journeys">Enable agent simulation to evaluate journeys</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use AI-generated conversations for agentic simulations in Dynamics 365 Contact Center (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-simulation-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
-<h4 id="current-enable-the-health-agent-to-proactively-investigate-issues">Enable the Health Agent to proactively investigate issues <span class="course-mark course-mark--neutral">Reworded from December 18, 2026</span></h4>
+<h4 id="current-enable-the-diagnose-dashboard-to-proactively-investigate-issues"><ins class="course-ins">Enable the Diagnose Dashboard to proactively investigate issues</ins> <span class="course-mark course-mark--added">Reworded</span><span class="course-was">Was: Enable the Health Agent to proactively investigate issues</span></h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Enable Diagnose dashboard" also covers this task. It is listed once, under [Configure supervisor settings](#current-configure-supervisor-settings) in the skill group Configure the Dynamics 365 Contact Center supervisor experience.
 :::
 
 <h4 id="current-enable-agents-to-perform-transformation-environment-migration-and-configuration">Enable agents to perform transformation, environment migration, and configuration</h4>
@@ -175,7 +179,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h3 id="current-deploy-dynamics-365-contact-center">Deploy Dynamics 365 Contact Center</h3>
+<h3 id="current-administer-dynamics-365-contact-center">Administer Dynamics 365 Contact Center</h3>
 
 <h4 id="current-fundamentals-1">Fundamentals</h4>
 
@@ -188,8 +192,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Describe Dynamics 365 Contact Center supervisor experience" href="https://learn.microsoft.com/training/modules/describe-dynamics-365-contact-center-supervisor-experience?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe work allocation capabilities" href="https://learn.microsoft.com/training/modules/describe-work-allocation-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore Microsoft Copilot Studio and agent harnesses" href="https://learn.microsoft.com/training/modules/explore-copilot-studio-agent-harnesses?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Design and deploy intelligent voice agents in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/configure-voice-agents-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to implementing Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/intro-implement-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Design and deploy intelligent voice agents in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/configure-voice-agents-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the business value of Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the business value of Microsoft Power Platform services" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure chat and digital channels in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/configure-chat-digital-channels-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -197,6 +201,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Contact Center Admin Workspace overview (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/contact-center-admin-workspace-overview?WT.mc_id=studentamb_165290" target="_blank" change="added" tag="New from December 18, 2026"/>
+      <LinkCard title="Overview of AI agents and Copilot features" href="https://learn.microsoft.com/dynamics365/contact-center/use/overview-ai-agents-copilot-features?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of agent hub for administrators" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-agent-hub?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -347,6 +353,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Introduction to the chat channel" href="https://learn.microsoft.com/dynamics365/customer-service/administer/set-up-chat-widget?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of channels" href="https://learn.microsoft.com/dynamics365/contact-center/use/channels?WT.mc_id=studentamb_165290" target="_blank" change="added" tag="New from December 18, 2026"/>
       <LinkCard title="Overview of SMS channels" href="https://learn.microsoft.com/dynamics365/customer-service/administer/sms-channel-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -369,7 +376,7 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
 <h4 id="current-configure-the-record-based-channel">Configure the record-based channel</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Set up unified routing for records" also covers this task. It is listed once, under [Configure routing for records](#current-configure-routing-for-records) in the skill group Configure basic and unified routing.
 :::
 
 <h4 id="current-configure-digital-channels">Configure digital channels</h4>
@@ -459,9 +466,13 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
 
 <h4 id="current-manage-chat-in-native-mobile-apps-by-using-the-messaging-sdk-for-dynamics-365-contact-center">Manage chat in native mobile apps by using the Messaging SDK for Dynamics 365 Contact Center</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Customize live chat widgets for mobile apps" href="https://learn.microsoft.com/dynamics365/customer-service/develop/render-live-chat-widget-mobile?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h4 id="current-configure-a-custom-messaging-channel-by-using-messaging-apis">Configure a custom messaging channel by using messaging APIs</h4>
 
@@ -517,7 +528,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <h4 id="current-configure-the-voice-channel">Configure the voice channel</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -549,7 +560,7 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
 <h4 id="current-integrate-a-non-microsoft-interactive-voice-response-ivr-system-with-voice-channel">Integrate a non-Microsoft interactive voice response (IVR) system with voice channel</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -577,7 +588,7 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
 <h4 id="current-configure-inbound-and-outbound-calling-profiles">Configure inbound and outbound calling profiles</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Configure outbound and inbound profiles" also covers this task. It is listed once, under [Configure the voice channel](#current-configure-the-voice-channel).
 :::
 
 <h4 id="current-configure-call-recording-transcription-and-real-time-translation">Configure call recording, transcription, and real-time translation</h4>
@@ -630,7 +641,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Architecture overview of Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/architecture-overview-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Architecture overview of Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/architecture-overview-channel-integration-framework-v2?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/implement/introduction-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -696,7 +706,7 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Configure custom presence for representatives" href="https://learn.microsoft.com/dynamics365/customer-service/administer/presence-custom-presence?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage custom presence for representatives" href="https://learn.microsoft.com/dynamics365/contact-center/administer/manage-presence?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -777,18 +787,21 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
       <LinkCard title="Manage session templates in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/session-templates-cif?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure support for single and multiple channel providers with Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/support-multiple-providers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of templates in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/templates-overview-cif?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose between Dynamics 365 Channel Integration Framework 1.0 and 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/choose-between-versions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="FAQ about Dynamics 365 Channel Integration Framework" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/faq-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/system-requirements-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Integrate with multisession apps" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/integration-multi-session-experiences?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/system-requirements-channel-integration-framework-v2?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (10)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Choose between Dynamics 365 Channel Integration Framework 1.0 and 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/choose-between-versions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/system-requirements-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Integrate with multisession apps" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/integration-multi-session-experiences?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/system-requirements-channel-integration-framework-v2?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -967,7 +980,6 @@ The Microsoft Learn module "Optimize staffing with workforce management in Dynam
       <LinkCard title="Architecture for contact center with existing CRM" href="https://learn.microsoft.com/dynamics365/guidance/reference-architectures/contact-center-existing-crm-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to reference architectures for digital contact centers" href="https://learn.microsoft.com/dynamics365/guidance/reference-architectures/contact-center-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create and manage workstreams" href="https://learn.microsoft.com/dynamics365/customer-service/administer/create-workstreams?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security FAQs about AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/ai-agents-security-faqs?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure customer-first direct callback in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Plan migration from Azure Communication Services" href="https://learn.microsoft.com/dynamics365/contact-center/administer/migrate-from-azure-communication-services?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Trust center for Dynamics 365" href="https://learn.microsoft.com/dynamics365/contact-center/administer/trust-center?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -987,7 +999,7 @@ The Microsoft Learn module "Optimize staffing with workforce management in Dynam
 <h4 id="current-use-best-practices-when-setting-up-voice">Use best practices when setting up voice</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -1001,14 +1013,19 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
 <h4 id="current-use-best-practices-for-developing-ai-capabilities">Use best practices for developing AI capabilities</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Best practices for configuring AI agents" also covers this task. It is listed once, under [Implement best practices for configuring voice agents](#current-implement-best-practices-for-configuring-voice-agents) in the skill group Configure voice agents.
 :::
 
 <h4 id="current-evaluate-the-total-cost-of-ownership-for-a-dynamics-365-contact-center-implementation">Evaluate the total cost of ownership for a Dynamics 365 Contact Center implementation</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Pricing scenarios for voice calling" href="https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-pricing-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage costs for agents powered by the Customer Conversation harness - Power Platform" href="https://learn.microsoft.com/power-platform/admin/manage-usage-customer-conversation-harness?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h2 id="current-configure-agents-and-ai-capabilities-10-15">Configure agents and AI capabilities (10–15%)</h2>
 
@@ -1021,9 +1038,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Introduction to developing AI agents" href="https://learn.microsoft.com/training/modules/introduction-develop-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore Microsoft 365 Copilot and agents" href="https://learn.microsoft.com/training/modules/explore-microsoft-365-copilot-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore self-service capabilities in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-self-service-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to tools for declarative agents in Copilot Studio" href="https://learn.microsoft.com/training/modules/introduction-copilot-studio-actions?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1098,9 +1112,13 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 <h4 id="current-extend-copilot-capabilities-with-prompt-plugins-and-tools">Extend Copilot capabilities with prompt plugins and tools</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extend Copilot with Copilot Studio (preview)" href="https://learn.microsoft.com/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h4 id="current-interpret-the-copilot-analytics-report">Interpret the Copilot analytics report</h4>
 
@@ -1140,9 +1158,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Overview of Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Dynamics 365 Contact Center overview" href="https://learn.microsoft.com/dynamics365/contact-center/implement/overview-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of AI agents and Copilot features" href="https://learn.microsoft.com/dynamics365/contact-center/use/overview-ai-agents-copilot-features?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Autonomous service agents in Dynamics 365" href="https://learn.microsoft.com/dynamics365/contact-center/administer/autonomous-agents-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1151,7 +1166,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <h4 id="current-configure-ivr-with-voice-agents-by-using-generative-ai-or-classic-orchestration">Configure IVR with voice agents by using generative AI or classic orchestration</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-manage-variables-in-copilot-studio">Manage variables in Copilot Studio</h4>
@@ -1167,7 +1182,7 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
 <h4 id="current-secure-the-dynamics-365-contact-center-voice-channel">Secure the Dynamics 365 Contact Center voice channel</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -1181,32 +1196,40 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
 
 <h4 id="current-configure-compliant-call-recording-in-copilot-studio">Configure compliant call recording in Copilot Studio</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Consent-based recording - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/voice-consent-based-record?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h4 id="current-configure-sip-header-transfers">Configure SIP header transfers</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-configure-the-real-time-speech-agent">Configure the Real-time Speech agent</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure real-time agents - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/voice-realtime-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 <h4 id="current-configure-dual-tone-multi-frequency-dtmf-natural-language-understanding-nlu-and-speech-based-ivr">Configure dual-tone multi-frequency (DTMF), natural language understanding (NLU), and speech-based IVR</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-configure-copilot-studio-voice-triggers">Configure Copilot Studio voice triggers</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-implement-best-practices-for-configuring-voice-agents">Implement best practices for configuring voice agents</h4>
@@ -1234,18 +1257,6 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
 
 <h3 id="current-configure-queues">Configure queues</h3>
 
-<h4 id="current-fundamentals-8">Fundamentals</h4>
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Understand how unified routing affects queue items and live work items for routed records" href="https://learn.microsoft.com/dynamics365/customer-service/develop/unified-routing-impact-on-apis?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
 <h4 id="current-create-and-manage-queues">Create and manage queues</h4>
 
 <Tabs>
@@ -1257,7 +1268,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Create and manage queues for unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/administer/queues-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use the Queues view to monitor queue metrics and performance (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-queues?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use the Queues view to monitor queue metrics and performance" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-queues?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Show customers their average wait time in a queue" href="https://learn.microsoft.com/dynamics365/customer-service/administer/average-wait-time?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Enable tables for queues" href="https://learn.microsoft.com/dynamics365/customer-service/administer/enable-entities-for-queues?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage overflow of work items in queues" href="https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1271,19 +1282,19 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <h4 id="current-configure-queue-prioritization">Configure queue prioritization</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-configure-overflow-and-fallback">Configure overflow and fallback</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-configure-work-assignment-methods">Configure work assignment methods</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -1298,7 +1309,7 @@ The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" als
 <h4 id="current-set-up-operating-hours">Set up operating hours</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -1311,7 +1322,7 @@ The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" als
 
 <h3 id="current-configure-basic-and-unified-routing">Configure basic and unified routing</h3>
 
-<h4 id="current-fundamentals-9">Fundamentals</h4>
+<h4 id="current-fundamentals-8">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1319,6 +1330,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview of unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/administer/overview-unified-routing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1326,13 +1338,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <h4 id="current-configure-workstreams-including-configuring-context-variables-and-associating-agents-in-copilot-studio">Configure workstreams, including configuring context variables and associating agents in Copilot Studio</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-configure-work-classification-rules">Configure work classification rules</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -1346,7 +1358,7 @@ The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" al
 <h4 id="current-configure-the-engagement-agent">Configure the engagement agent</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <h4 id="current-configure-skills-based-routing">Configure skills-based routing</h4>
@@ -1425,8 +1437,8 @@ The Microsoft Learn module "Use skill-based routing in Dynamics 365 Customer Ser
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
 - "Manage case workloads with Dynamics 365 Customer Service queues": under [Create and manage queues](#current-create-and-manage-queues) in the skill group Configure queues
-- "Configure queues in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center
-- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center
+- "Configure queues in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center
+- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -1434,7 +1446,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
     <CardGrid>
       <LinkCard title="Configure route-to-queue rules" href="https://learn.microsoft.com/dynamics365/customer-service/administer/configure-route-to-queue-rules?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Automatically route cases using basic routing rulesets" href="https://learn.microsoft.com/dynamics365/customer-service/administer/create-rules-automatically-route-cases?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure conversation orchestration in Dynamics 365 Contact Center (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure conversation orchestration in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="How to set up unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/administer/set-up-routing-process?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use best practices to set up unified routing in Customer Service" href="https://learn.microsoft.com/dynamics365/customer-service/administer/unified-routing-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="View diagnostics for unified routing (Dynamics 365 Customer Service)" href="https://learn.microsoft.com/dynamics365/customer-service/administer/unified-routing-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1445,7 +1457,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 <h4 id="current-diagnose-unified-routing-by-using-conversation-diagnostics">Diagnose unified routing by using conversation diagnostics</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -1460,7 +1472,7 @@ The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" al
 
 <h3 id="current-configure-experience-profiles">Configure experience profiles</h3>
 
-<h4 id="current-fundamentals-10">Fundamentals</h4>
+<h4 id="current-fundamentals-9">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1551,7 +1563,7 @@ The Microsoft Learn module "Tailor the agent workspace with experience profiles 
 
 <h3 id="current-configure-productivity-tools">Configure productivity tools</h3>
 
-<h4 id="current-fundamentals-11">Fundamentals</h4>
+<h4 id="current-fundamentals-10">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1645,15 +1657,20 @@ The Microsoft Learn module "Accelerate service delivery with productivity tools 
 
 <h3 id="current-create-and-administer-knowledge-management">Create and administer knowledge management</h3>
 
-<h4 id="current-fundamentals-12">Fundamentals</h4>
+<h4 id="current-fundamentals-11">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore self-service capabilities in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-self-service-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Understand the knowledge article creation process" href="https://learn.microsoft.com/dynamics365/customer-service/use/ka-process?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of knowledge management" href="https://learn.microsoft.com/dynamics365/customer-service/use/overview-knowledge-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand the knowledge article creation process" href="https://learn.microsoft.com/dynamics365/customer-service/use/ka-process?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1712,7 +1729,6 @@ The Microsoft Learn module "Configure knowledge management in Dynamics 365 Custo
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage Customer Knowledge Management Agent" href="https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use knowledge insights for Customer Knowledge Management Agent" href="https://learn.microsoft.com/dynamics365/customer-service/use/admin-km-agent-insights?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Review knowledge articles created by the Customer Knowledge Management Agent" href="https://learn.microsoft.com/dynamics365/customer-service/use/admin-km-agent-review?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1729,7 +1745,7 @@ The Microsoft Learn module "Configure knowledge management in Dynamics 365 Custo
 
 <h3 id="current-configure-the-dynamics-365-contact-center-supervisor-experience">Configure the Dynamics 365 Contact Center supervisor experience</h3>
 
-<h4 id="current-fundamentals-13">Fundamentals</h4>
+<h4 id="current-fundamentals-12">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1738,7 +1754,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Overview of real-time analytics for record routing" href="https://learn.microsoft.com/dynamics365/customer-service/use/rr-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of case analytics using the Shared Analytics Platform" href="https://learn.microsoft.com/dynamics365/customer-service/use/case-analytics-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Service Agent Templates Overview" href="https://learn.microsoft.com/dynamics365/guidance/agent-templates/service-agent-templates?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Personas and privileges in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/implement/persona-privilege-mapping?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use Quality Assurance Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/use-quality-assurance-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Omnichannel for Customer Service dashboards" href="https://learn.microsoft.com/dynamics365/customer-service/use/omnichannel-analytics-insights?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1781,6 +1796,20 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
       <LinkCard title="Use evaluations" href="https://learn.microsoft.com/dynamics365/contact-center/use/use-evaluations?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use quality and coaching skill" href="https://learn.microsoft.com/dynamics365/contact-center/use/use-quality-coach?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use on-demand evaluation" href="https://learn.microsoft.com/dynamics365/contact-center/use/on-demand-evaluation?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="current-configure-the-quality-assurance-agent"><ins class="course-ins">Configure the Quality Assurance agent</ins> <span class="course-mark course-mark--added">New from December 18, 2026</span></h4>
+
+:::note
+The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#current-manage-conversations) in the skill group Configure channel features.
+:::
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use the Quality Assurance Agent dashboard in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/use/quality-assurance-agent-dashboard?WT.mc_id=studentamb_165290" target="_blank" change="added" tag="New from December 18, 2026"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1845,7 +1874,7 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
     <CardGrid>
       <LinkCard title="View Agent insights dashboard" href="https://learn.microsoft.com/dynamics365/contact-center/use/agent-insights?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Diagnose contact center health with the Application Insights dashboard" href="https://learn.microsoft.com/dynamics365/contact-center/use/diagnose-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use real-time assisted service in real-time streaming analytics (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-assisted-service?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use real-time assisted service in real-time streaming analytics" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-assisted-service?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Monitor and supervise autonomous agents" href="https://learn.microsoft.com/dynamics365/customer-service/use/supervise-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Access diagnostics for unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/use/supervisor-access-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -1854,7 +1883,7 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
 
 <h3 id="current-customize-analytics-and-reporting">Customize analytics and reporting</h3>
 
-<h4 id="current-fundamentals-14">Fundamentals</h4>
+<h4 id="current-fundamentals-13">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -1863,7 +1892,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Overview of data model customization" href="https://learn.microsoft.com/dynamics365/customer-service/use/datamodel-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the analytics data model" href="https://learn.microsoft.com/dynamics365/customer-service/use/overview-analytics-data-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of real-time streaming analytics (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of real-time streaming analytics" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of the real-time Omnichannel analytics dashboard" href="https://learn.microsoft.com/dynamics365/customer-service/use/intro-realtime-analytics-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -1907,7 +1936,7 @@ The Microsoft Learn module "Unlock insights with analytics and reporting in Dyna
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
 - "Unlock insights with analytics and reporting in Dynamics 365 Contact Center": under [Interpret the Copilot analytics report](#current-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center
-- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center
+- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#current-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -1928,25 +1957,21 @@ The Microsoft Learn module "Unlock insights with analytics and reporting in Dyna
 
 </div>
 
-<div slot="upcoming">
+<div slot="previous">
 
 <div class="course-legend">
 
-:::note
-This is the course for the skills measured from December 18, 2026. New and reworded tasks are green and underlined with a badge, and a card the current course does not have is green and says "New from December 18, 2026".
-:::
+<p>For exams taken until December 17, 2026. Red is no longer in the course, yellow moved to another place, and a reworded task keeps its old wording.</p>
+
+<p class="course-strip"><span class="course-chip course-chip--neutral">1 task reworded</span> <span class="course-chip course-chip--removed">1 card gone</span></p>
 
 </div>
 
-<h2 id="upcoming-audience-profile">Audience profile</h2>
+<h2 id="previous-audience-profile">Audience profile <span class="course-mark course-mark--neutral">Updated from December 18, 2026</span></h2>
 
-As a candidate for this Microsoft Certification, you're a contact center engineer or functional consultant who designs, implements, and supports AI-powered contact center solutions by using Microsoft Dynamics 365 Contact Center and service-oriented autonomous agents. Your role involves translating business and service requirements into scalable, well-governed contact center solutions that include human representatives and AI-driven capabilities.
+As a candidate for this Microsoft Certification, you're a contact center engineer or solutions pro who designs, implements, and supports AI-powered contact center solutions by using Microsoft Dynamics 365 Contact Center and service-oriented autonomous agents. Your role involves translating business and service requirements into scalable, well-governed contact center solutions that include human representatives and AI-driven capabilities.
 
-You typically collaborate with customer service leaders, contact center managers, IT teams, and legal and compliance stakeholders to help ensure that solutions align with operational goals, organizational policies, and responsible AI principles, including security, data protection, transparency, and accountability.
-
-Additionally, you should have experience with Microsoft Power Platform, Microsoft Copilot Studio, Power BI, Microsoft Teams, and Microsoft Foundry. You should know how to use automation, integrations, and AI capabilities to extend and optimize service workflows. You also need to understand how to design modern contact centers, where human representatives, AI agents, and autonomous AI agents work together within secure, compliant, and well-governed systems.
-
-<h3 id="upcoming-in-this-role-youre-responsible-for">In this role, you're responsible for</h3>
+<h3 id="previous-in-this-role-youre-responsible-for">In this role, you're responsible for</h3>
 
 - Configuring workstreams and engagement channels.
 - Designing, managing, and implementing routing strategies.
@@ -1958,9 +1983,10 @@ Additionally, you should have experience with Microsoft Power Platform, Microsof
 - Monitoring and resolving operational issues identified in the contact center.
 - Configuring proactive engagement capabilities, including outbound dial modes and journey orchestration.
 - Configuring workforce management capabilities, including demand forecasting, scheduling, and skills alignment.
-- Configuring quality management and performance improvement capabilities, including manual and automated evaluations, coaching, and screen recording.
 
-<h3 id="upcoming-for-this-exam-you-should-have">For this exam, you should have</h3>
+You typically collaborate with customer service leaders, contact center managers, IT teams, and legal and compliance stakeholders to help ensure that solutions align with operational goals, organizational policies, and responsible AI principles, including security, data protection, transparency, and accountability.
+
+<h3 id="previous-for-this-exam-you-should-have">For this exam, you should have</h3>
 
 - Experience implementing or planning to implement contact center as a service (CCaaS) solutions.
 - An understanding of how voice, social, and digital channels are used and orchestrated in a contact center.
@@ -1969,27 +1995,31 @@ Additionally, you should have experience with Microsoft Power Platform, Microsof
 - Experience working in or supporting business environments that focus on agent productivity, routing, service performance.
 - Familiarity with the supervisor role and related activities.
 
-<h2 id="upcoming-deploy-dynamics-365-contact-center-15-20">Deploy Dynamics 365 Contact Center (15–20%)</h2>
+Additionally, you should have experience with Microsoft Power Platform, Microsoft Copilot Studio, Power BI, Microsoft Teams, and Microsoft Foundry. You should know how to use automation, integrations, and AI capabilities to extend and optimize service workflows. You also need to understand how to design modern contact centers, where human representatives, AI agents, and autonomous AI agents work together within secure, compliant, and well-governed systems.
 
-<h3 id="upcoming-implement-dynamics-365-contact-center">Implement Dynamics 365 Contact Center</h3>
+<h2 id="previous-deploy-dynamics-365-contact-center-15-20">Deploy Dynamics 365 Contact Center (15–20%)</h2>
 
-<h4 id="upcoming-fundamentals">Fundamentals</h4>
+<h3 id="previous-implement-dynamics-365-contact-center">Implement Dynamics 365 Contact Center</h3>
+
+<h4 id="previous-fundamentals">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Explore Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/explore-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure AI agents and Copilot in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/ai-copilot-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Describe the foundations of Dynamics 365 customer engagement apps" href="https://learn.microsoft.com/training/modules/describe-foundations-customer-engagement-apps?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Explore case management in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/explore-case-management?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand features of Copilot Studio agents" href="https://learn.microsoft.com/training/modules/understand-features-copilot-studio-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Microsoft AI agent solutions" href="https://learn.microsoft.com/training/modules/introduction-microsoft-ai-agent-solutions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/explore-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Dynamics 365 Contact Center overview" href="https://learn.microsoft.com/dynamics365/contact-center/implement/overview-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/implement/introduction-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of Service Operations Agent in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-service-operations-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of agents" href="https://learn.microsoft.com/dynamics365/customer-service/administer/overview-bots?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Welcome to Dynamics 365 Customer Service" href="https://learn.microsoft.com/dynamics365/customer-service/implement/overview?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -1997,7 +2027,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-copilot-service-workspace">Configure the Copilot Service workspace</h4>
+<h4 id="previous-configure-the-copilot-service-workspace">Configure the Copilot Service workspace</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2017,7 +2047,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-and-extend-connectors-for-dynamics-365-contact-center">Configure and extend connectors for Dynamics 365 Contact Center</h4>
+<h4 id="previous-configure-and-extend-connectors-for-dynamics-365-contact-center">Configure and extend connectors for Dynamics 365 Contact Center</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2035,7 +2065,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-embedded-dynamics-365-contact-center-mode">Configure embedded Dynamics 365 Contact Center mode</h4>
+<h4 id="previous-configure-embedded-dynamics-365-contact-center-mode">Configure embedded Dynamics 365 Contact Center mode</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2051,28 +2081,41 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-copilot-for-third-party-ccaas-solutions">Configure Copilot for third-party CCaaS solutions</h4>
+<h4 id="previous-configure-copilot-for-third-party-ccaas-solutions">Configure Copilot for third-party CCaaS solutions</h4>
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Overview of Microsoft Contact Center Intelligence" href="https://learn.microsoft.com/contact-center-intelligence/implement/overview-contact-center-intelligence?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Embed a non-Microsoft contact center in Copilot Service workspace (preview)" href="https://learn.microsoft.com/dynamics365/customer-service/develop/embed-third-party-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="previous-enable-agent-simulation-to-evaluate-journeys">Enable agent simulation to evaluate journeys</h4>
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Use AI-generated conversations for agentic simulations in Dynamics 365 Contact Center (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-simulation-agent?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="previous-enable-the-health-agent-to-proactively-investigate-issues">Enable the Health Agent to proactively investigate issues <span class="course-mark course-mark--neutral">Reworded from December 18, 2026</span><span class="course-was">Now: Enable the Diagnose Dashboard to proactively investigate issues</span></h4>
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Check your contact center health" href="https://learn.microsoft.com/dynamics365/customer-service/administer/check-contact-center-health?WT.mc_id=studentamb_165290" target="_blank" change="removed" tag="Until December 17, 2026"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="previous-enable-agents-to-perform-transformation-environment-migration-and-configuration">Enable agents to perform transformation, environment migration, and configuration</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
-:::
-
-<h4 id="upcoming-enable-agent-simulation-to-evaluate-journeys">Enable agent simulation to evaluate journeys</h4>
-
-:::note
-No Learn module or documentation page covers this task yet.
-:::
-
-<h4 id="upcoming-enable-the-diagnose-dashboard-to-proactively-investigate-issues"><ins class="course-ins">Enable the Diagnose Dashboard to proactively investigate issues</ins> <span class="course-mark course-mark--added">Reworded</span></h4>
-
-:::note
-The Microsoft Learn documentation page "Enable Diagnose dashboard" also covers this task. It is listed once, under [Configure supervisor settings](#upcoming-configure-supervisor-settings) in the skill group Configure the Dynamics 365 Contact Center supervisor experience.
-:::
-
-<h4 id="upcoming-enable-agents-to-perform-transformation-environment-migration-and-configuration">Enable agents to perform transformation, environment migration, and configuration</h4>
-
-:::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace).
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace).
 :::
 
 <Tabs>
@@ -2083,40 +2126,47 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-administer-dynamics-365-contact-center">Administer Dynamics 365 Contact Center</h3>
+<h3 id="previous-deploy-dynamics-365-contact-center">Deploy Dynamics 365 Contact Center</h3>
 
-<h4 id="upcoming-fundamentals-1">Fundamentals</h4>
+<h4 id="previous-fundamentals-1">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Describe Dynamics 365 Contact Center representative experience" href="https://learn.microsoft.com/training/modules/describe-dynamics-365-contact-center-representative-experience?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe Dynamics 365 Contact Center supervisor experience" href="https://learn.microsoft.com/training/modules/describe-dynamics-365-contact-center-supervisor-experience?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe work allocation capabilities" href="https://learn.microsoft.com/training/modules/describe-work-allocation-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Explore Microsoft Copilot Studio and agent harnesses" href="https://learn.microsoft.com/training/modules/explore-copilot-studio-agent-harnesses?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Design and deploy intelligent voice agents in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/configure-voice-agents-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to implementing Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/intro-implement-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe the business value of Microsoft Power Platform" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Describe the business value of Microsoft Power Platform services" href="https://learn.microsoft.com/training/modules/describe-business-value-microsoft-power-platform-services?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure chat and digital channels in Dynamics 365 Contact Center" href="https://learn.microsoft.com/training/modules/configure-chat-digital-channels-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Contact Center Admin Workspace overview (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/contact-center-admin-workspace-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of AI agents and Copilot features" href="https://learn.microsoft.com/dynamics365/contact-center/use/overview-ai-agents-copilot-features?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of agent hub for administrators" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-agent-hub?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of channels" href="https://learn.microsoft.com/dynamics365/contact-center/use/channels?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-and-roll-out-agents-by-using-the-agent-hub">Manage and roll out agents by using the Agent hub</h4>
+<h4 id="previous-manage-and-roll-out-agents-by-using-the-agent-hub">Manage and roll out agents by using the Agent hub</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-create-solutions-for-dynamics-365-contact-center-deployments">Create solutions for Dynamics 365 Contact Center deployments</h4>
+<h4 id="previous-create-solutions-for-dynamics-365-contact-center-deployments">Create solutions for Dynamics 365 Contact Center deployments</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Configure the voice channel in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment)
-- "Configure Dynamics 365 Contact Center core capabilities": under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
+- "Configure the voice channel in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment)
+- "Configure Dynamics 365 Contact Center core capabilities": under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -2142,10 +2192,10 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-application-lifecycle-management-alm-for-dynamics-365-contact-center-deployments">Configure application lifecycle management (ALM) for Dynamics 365 Contact Center deployments</h4>
+<h4 id="previous-configure-application-lifecycle-management-alm-for-dynamics-365-contact-center-deployments">Configure application lifecycle management (ALM) for Dynamics 365 Contact Center deployments</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2160,7 +2210,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-an-omnichannel-environment">Manage an omnichannel environment</h4>
+<h4 id="previous-manage-an-omnichannel-environment">Manage an omnichannel environment</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2178,9 +2228,9 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-manage-users">Manage users</h3>
+<h3 id="previous-manage-users">Manage users</h3>
 
-<h4 id="upcoming-fundamentals-2">Fundamentals</h4>
+<h4 id="previous-fundamentals-2">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2192,16 +2242,16 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-user-settings">Configure user settings</h4>
+<h4 id="previous-configure-user-settings">Configure user settings</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-create-user-accounts">Create user accounts</h4>
+<h4 id="previous-create-user-accounts">Create user accounts</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2212,10 +2262,10 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-security-roles-including-custom-security-roles-and-personas">Manage security roles, including custom security roles and personas</h4>
+<h4 id="previous-manage-security-roles-including-custom-security-roles-and-personas">Manage security roles, including custom security roles and personas</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2226,7 +2276,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-capacity-profiles">Manage capacity profiles</h4>
+<h4 id="previous-manage-capacity-profiles">Manage capacity profiles</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2237,11 +2287,11 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h2 id="upcoming-implement-channels-30-35">Implement channels (30–35%)</h2>
+<h2 id="previous-implement-channels-30-35">Implement channels (30–35%)</h2>
 
-<h3 id="upcoming-configure-chat-and-digital-channels">Configure chat and digital channels</h3>
+<h3 id="previous-configure-chat-and-digital-channels">Configure chat and digital channels</h3>
 
-<h4 id="upcoming-fundamentals-3">Fundamentals</h4>
+<h4 id="previous-fundamentals-3">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2254,10 +2304,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-chat-channel">Configure the chat channel</h4>
+<h4 id="previous-configure-the-chat-channel">Configure the chat channel</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2268,22 +2318,22 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-record-based-channel">Configure the record-based channel</h4>
+<h4 id="previous-configure-the-record-based-channel">Configure the record-based channel</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Set up unified routing for records" also covers this task. It is listed once, under [Configure routing for records](#previous-configure-routing-for-records) in the skill group Configure basic and unified routing.
 :::
 
-<h4 id="upcoming-configure-digital-channels">Configure digital channels</h4>
+<h4 id="previous-configure-digital-channels">Configure digital channels</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-and-embed-a-chat-widget">Configure and embed a chat widget</h4>
+<h4 id="previous-configure-and-embed-a-chat-widget">Configure and embed a chat widget</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2298,7 +2348,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-proactive-chat">Configure proactive chat</h4>
+<h4 id="previous-configure-proactive-chat">Configure proactive chat</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2313,7 +2363,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-pre-chat-surveys">Configure pre-chat surveys</h4>
+<h4 id="previous-configure-pre-chat-surveys">Configure pre-chat surveys</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2323,7 +2373,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-quick-replies">Manage quick replies</h4>
+<h4 id="previous-manage-quick-replies">Manage quick replies</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2335,7 +2385,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-extend-the-chat-experience-using-the-live-chat-sdk">Extend the chat experience using the live chat SDK</h4>
+<h4 id="previous-extend-the-chat-experience-using-the-live-chat-sdk">Extend the chat experience using the live chat SDK</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2347,7 +2397,7 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-authentication-settings-for-chat">Configure authentication settings for chat</h4>
+<h4 id="previous-configure-authentication-settings-for-chat">Configure authentication settings for chat</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2359,13 +2409,17 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-chat-in-native-mobile-apps-by-using-the-messaging-sdk-for-dynamics-365-contact-center">Manage chat in native mobile apps by using the Messaging SDK for Dynamics 365 Contact Center</h4>
+<h4 id="previous-manage-chat-in-native-mobile-apps-by-using-the-messaging-sdk-for-dynamics-365-contact-center">Manage chat in native mobile apps by using the Messaging SDK for Dynamics 365 Contact Center</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Customize live chat widgets for mobile apps" href="https://learn.microsoft.com/dynamics365/customer-service/develop/render-live-chat-widget-mobile?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
-<h4 id="upcoming-configure-a-custom-messaging-channel-by-using-messaging-apis">Configure a custom messaging channel by using messaging APIs</h4>
+<h4 id="previous-configure-a-custom-messaging-channel-by-using-messaging-apis">Configure a custom messaging channel by using messaging APIs</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2380,7 +2434,7 @@ No Learn module or documentation page covers this task yet.
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-enable-real-time-translation-of-conversations">Enable real-time translation of conversations</h4>
+<h4 id="previous-enable-real-time-translation-of-conversations">Enable real-time translation of conversations</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2391,7 +2445,7 @@ No Learn module or documentation page covers this task yet.
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-customer-settings-including-location-and-self-service-settings">Configure customer settings, including location and self-service settings</h4>
+<h4 id="previous-configure-customer-settings-including-location-and-self-service-settings">Configure customer settings, including location and self-service settings</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2401,9 +2455,9 @@ No Learn module or documentation page covers this task yet.
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-provision-and-manage-the-voice-channel">Provision and manage the voice channel</h3>
+<h3 id="previous-provision-and-manage-the-voice-channel">Provision and manage the voice channel</h3>
 
-<h4 id="upcoming-fundamentals-4">Fundamentals</h4>
+<h4 id="previous-fundamentals-4">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2416,10 +2470,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-voice-channel">Configure the voice channel</h4>
+<h4 id="previous-configure-the-voice-channel">Configure the voice channel</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2448,10 +2502,10 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-integrate-a-non-microsoft-interactive-voice-response-ivr-system-with-voice-channel">Integrate a non-Microsoft interactive voice response (IVR) system with voice channel</h4>
+<h4 id="previous-integrate-a-non-microsoft-interactive-voice-response-ivr-system-with-voice-channel">Integrate a non-Microsoft interactive voice response (IVR) system with voice channel</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2462,7 +2516,7 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-phone-numbers">Manage phone numbers</h4>
+<h4 id="previous-manage-phone-numbers">Manage phone numbers</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2476,13 +2530,13 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-inbound-and-outbound-calling-profiles">Configure inbound and outbound calling profiles</h4>
+<h4 id="previous-configure-inbound-and-outbound-calling-profiles">Configure inbound and outbound calling profiles</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Configure outbound and inbound profiles" also covers this task. It is listed once, under [Configure the voice channel](#previous-configure-the-voice-channel).
 :::
 
-<h4 id="upcoming-configure-call-recording-transcription-and-real-time-translation">Configure call recording, transcription, and real-time translation</h4>
+<h4 id="previous-configure-call-recording-transcription-and-real-time-translation">Configure call recording, transcription, and real-time translation</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2492,10 +2546,10 @@ No Learn module or documentation page covers this task yet.
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-agent-feedback">Configure agent feedback</h4>
+<h4 id="previous-configure-agent-feedback">Configure agent feedback</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2506,7 +2560,7 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-voice-calls-via-the-ccaas-sdk-api">Manage voice calls via the CCaaS SDK API</h4>
+<h4 id="previous-manage-voice-calls-via-the-ccaas-sdk-api">Manage voice calls via the CCaaS SDK API</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2516,9 +2570,9 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-configure-channel-features">Configure channel features</h3>
+<h3 id="previous-configure-channel-features">Configure channel features</h3>
 
-<h4 id="upcoming-fundamentals-5">Fundamentals</h4>
+<h4 id="previous-fundamentals-5">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -2532,12 +2586,11 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Architecture overview of Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/architecture-overview-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Architecture overview of Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/architecture-overview-channel-integration-framework-v2?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/implement/introduction-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-context-variables">Manage context variables</h4>
+<h4 id="previous-manage-context-variables">Manage context variables</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2547,7 +2600,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-automatic-customer-identification">Configure automatic customer identification</h4>
+<h4 id="previous-configure-automatic-customer-identification">Configure automatic customer identification</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2557,10 +2610,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-close-conversations-automatically">Close conversations automatically</h4>
+<h4 id="previous-close-conversations-automatically">Close conversations automatically</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2571,7 +2624,7 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-enable-consult-with-representatives-and-transfer-of-conversations">Enable consult with representatives and transfer of conversations</h4>
+<h4 id="previous-enable-consult-with-representatives-and-transfer-of-conversations">Enable consult with representatives and transfer of conversations</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2581,7 +2634,7 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-sensitive-data-masking">Configure sensitive data masking</h4>
+<h4 id="previous-configure-sensitive-data-masking">Configure sensitive data masking</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2593,20 +2646,20 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-custom-presences">Configure custom presences</h4>
+<h4 id="previous-configure-custom-presences">Configure custom presences</h4>
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Configure custom presence for representatives" href="https://learn.microsoft.com/dynamics365/customer-service/administer/presence-custom-presence?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage custom presence for representatives" href="https://learn.microsoft.com/dynamics365/contact-center/administer/manage-presence?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-messages-including-templates-formatting-automated-messages-and-outbound-messages">Configure messages, including templates, formatting, automated messages, and outbound messages</h4>
+<h4 id="previous-configure-messages-including-templates-formatting-automated-messages-and-outbound-messages">Configure messages, including templates, formatting, automated messages, and outbound messages</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2617,10 +2670,10 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-active-conversation-settings">Manage active conversation settings</h4>
+<h4 id="previous-manage-active-conversation-settings">Manage active conversation settings</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2637,10 +2690,10 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-timeline">Configure the timeline</h4>
+<h4 id="previous-configure-the-timeline">Configure the timeline</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2653,16 +2706,16 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-use-custom-connectors-with-the-timeline-control">Use custom connectors with the timeline control</h4>
+<h4 id="previous-use-custom-connectors-with-the-timeline-control">Use custom connectors with the timeline control</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-the-channel-integration-framework">Configure the channel integration framework</h4>
+<h4 id="previous-configure-the-channel-integration-framework">Configure the channel integration framework</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2679,22 +2732,25 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
       <LinkCard title="Manage session templates in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/session-templates-cif?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure support for single and multiple channel providers with Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/support-multiple-providers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of templates in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/templates-overview-cif?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose between Dynamics 365 Channel Integration Framework 1.0 and 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/choose-between-versions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="FAQ about Dynamics 365 Channel Integration Framework" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/faq-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/system-requirements-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Integrate with multisession apps" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/integration-multi-session-experiences?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/system-requirements-channel-integration-framework-v2?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (10)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Choose between Dynamics 365 Channel Integration Framework 1.0 and 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/choose-between-versions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 1.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v1/administer/system-requirements-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Authenticate channel users in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/authenticate-channel-users?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Enable outbound communication in Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/enable-outbound-communication-clicktoact?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/get-channel-integration-framework?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Integrate with multisession apps" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/integration-multi-session-experiences?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="System requirements for Dynamics 365 Channel Integration Framework 2.0" href="https://learn.microsoft.com/dynamics365/channel-integration-framework/v2/administer/system-requirements-channel-integration-framework-v2?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-conversations">Manage conversations</h4>
+<h4 id="previous-manage-conversations">Manage conversations</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2721,10 +2777,10 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-feedback-by-using-copilot-studio">Configure feedback by using Copilot Studio</h4>
+<h4 id="previous-configure-feedback-by-using-copilot-studio">Configure feedback by using Copilot Studio</h4>
 
 :::note
-The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#upcoming-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure advanced settings for channels in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure embedded Dynamics 365 Contact Center mode](#previous-configure-embedded-dynamics-365-contact-center-mode) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2735,7 +2791,7 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-file-attachments">Manage file attachments</h4>
+<h4 id="previous-manage-file-attachments">Manage file attachments</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2748,10 +2804,10 @@ The Microsoft Learn module "Configure advanced settings for channels in Dynamics
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-manage-proactive-outbound-engagement">Manage proactive outbound engagement</h4>
+<h4 id="previous-manage-proactive-outbound-engagement">Manage proactive outbound engagement</h4>
 
 :::note
-The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#upcoming-configure-proactive-chat) in the skill group Configure chat and digital channels.
+The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#previous-configure-proactive-chat) in the skill group Configure chat and digital channels.
 :::
 
 <Tabs>
@@ -2770,22 +2826,22 @@ The Microsoft Learn module "Reach customers first with proactive engagement in D
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-proactive-outbound-campaigns-including-workstreams-and-triggers">Configure proactive outbound campaigns, including workstreams and triggers</h4>
+<h4 id="previous-configure-proactive-outbound-campaigns-including-workstreams-and-triggers">Configure proactive outbound campaigns, including workstreams and triggers</h4>
 
 :::note
-The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#upcoming-configure-proactive-chat) in the skill group Configure chat and digital channels.
+The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#previous-configure-proactive-chat) in the skill group Configure chat and digital channels.
 :::
 
-<h4 id="upcoming-configure-dialing-methods-for-proactive-outbound-campaigns">Configure dialing methods for proactive outbound campaigns</h4>
+<h4 id="previous-configure-dialing-methods-for-proactive-outbound-campaigns">Configure dialing methods for proactive outbound campaigns</h4>
 
 :::note
-The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#upcoming-configure-proactive-chat) in the skill group Configure chat and digital channels.
+The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#previous-configure-proactive-chat) in the skill group Configure chat and digital channels.
 :::
 
-<h4 id="upcoming-set-up-the-proactive-outbound-dashboard">Set up the proactive outbound dashboard</h4>
+<h4 id="previous-set-up-the-proactive-outbound-dashboard">Set up the proactive outbound dashboard</h4>
 
 :::note
-The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#upcoming-configure-proactive-chat) in the skill group Configure chat and digital channels.
+The Microsoft Learn module "Reach customers first with proactive engagement in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure proactive chat](#previous-configure-proactive-chat) in the skill group Configure chat and digital channels.
 :::
 
 <Tabs>
@@ -2797,7 +2853,7 @@ The Microsoft Learn module "Reach customers first with proactive engagement in D
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-workforce-management-wfm">Configure Workforce management (WFM)</h4>
+<h4 id="previous-configure-workforce-management-wfm">Configure Workforce management (WFM)</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2807,10 +2863,10 @@ The Microsoft Learn module "Reach customers first with proactive engagement in D
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-shift-management-and-scheduling">Configure shift management and scheduling</h4>
+<h4 id="previous-configure-shift-management-and-scheduling">Configure shift management and scheduling</h4>
 
 :::note
-The Microsoft Learn module "Optimize staffing with workforce management in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure Workforce management (WFM)](#upcoming-configure-workforce-management-wfm).
+The Microsoft Learn module "Optimize staffing with workforce management in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure Workforce management (WFM)](#previous-configure-workforce-management-wfm).
 :::
 
 <Tabs>
@@ -2828,10 +2884,10 @@ The Microsoft Learn module "Optimize staffing with workforce management in Dynam
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-forecasting">Configure forecasting</h4>
+<h4 id="previous-configure-forecasting">Configure forecasting</h4>
 
 :::note
-The Microsoft Learn module "Optimize staffing with workforce management in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure Workforce management (WFM)](#upcoming-configure-workforce-management-wfm).
+The Microsoft Learn module "Optimize staffing with workforce management in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure Workforce management (WFM)](#previous-configure-workforce-management-wfm).
 :::
 
 <Tabs>
@@ -2852,13 +2908,13 @@ The Microsoft Learn module "Optimize staffing with workforce management in Dynam
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-integrate-third-party-wfm-solutions">Integrate third-party WFM solutions</h4>
+<h4 id="previous-integrate-third-party-wfm-solutions">Integrate third-party WFM solutions</h4>
 
 :::note
-The Microsoft Learn module "Optimize staffing with workforce management in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure Workforce management (WFM)](#upcoming-configure-workforce-management-wfm).
+The Microsoft Learn module "Optimize staffing with workforce management in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure Workforce management (WFM)](#previous-configure-workforce-management-wfm).
 :::
 
-<h4 id="upcoming-design-the-dynamics-365-contact-center-setup">Design the Dynamics 365 Contact Center setup</h4>
+<h4 id="previous-design-the-dynamics-365-contact-center-setup">Design the Dynamics 365 Contact Center setup</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -2869,7 +2925,6 @@ The Microsoft Learn module "Optimize staffing with workforce management in Dynam
       <LinkCard title="Architecture for contact center with existing CRM" href="https://learn.microsoft.com/dynamics365/guidance/reference-architectures/contact-center-existing-crm-dynamics-365-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to reference architectures for digital contact centers" href="https://learn.microsoft.com/dynamics365/guidance/reference-architectures/contact-center-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create and manage workstreams" href="https://learn.microsoft.com/dynamics365/customer-service/administer/create-workstreams?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Security FAQs about AI agents" href="https://learn.microsoft.com/dynamics365/contact-center/administer/ai-agents-security-faqs?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Configure customer-first direct callback in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-customer-first-callback?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Plan migration from Azure Communication Services" href="https://learn.microsoft.com/dynamics365/contact-center/administer/migrate-from-azure-communication-services?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Trust center for Dynamics 365" href="https://learn.microsoft.com/dynamics365/contact-center/administer/trust-center?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -2886,10 +2941,10 @@ The Microsoft Learn module "Optimize staffing with workforce management in Dynam
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-use-best-practices-when-setting-up-voice">Use best practices when setting up voice</h4>
+<h4 id="previous-use-best-practices-when-setting-up-voice">Use best practices when setting up voice</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -2900,32 +2955,34 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-use-best-practices-for-developing-ai-capabilities">Use best practices for developing AI capabilities</h4>
+<h4 id="previous-use-best-practices-for-developing-ai-capabilities">Use best practices for developing AI capabilities</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn documentation page "Best practices for configuring AI agents" also covers this task. It is listed once, under [Implement best practices for configuring voice agents](#previous-implement-best-practices-for-configuring-voice-agents) in the skill group Configure voice agents.
 :::
 
-<h4 id="upcoming-evaluate-the-total-cost-of-ownership-for-a-dynamics-365-contact-center-implementation">Evaluate the total cost of ownership for a Dynamics 365 Contact Center implementation</h4>
+<h4 id="previous-evaluate-the-total-cost-of-ownership-for-a-dynamics-365-contact-center-implementation">Evaluate the total cost of ownership for a Dynamics 365 Contact Center implementation</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Pricing scenarios for voice calling" href="https://learn.microsoft.com/dynamics365/customer-service/administer/voice-channel-pricing-scenarios?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Manage costs for agents powered by the Customer Conversation harness - Power Platform" href="https://learn.microsoft.com/power-platform/admin/manage-usage-customer-conversation-harness?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
-<h2 id="upcoming-configure-agents-and-ai-capabilities-10-15">Configure agents and AI capabilities (10–15%)</h2>
+<h2 id="previous-configure-agents-and-ai-capabilities-10-15">Configure agents and AI capabilities (10–15%)</h2>
 
-<h3 id="upcoming-configure-agent-assist-capabilities-in-dynamics-365-contact-center">Configure agent assist capabilities in Dynamics 365 Contact Center</h3>
+<h3 id="previous-configure-agent-assist-capabilities-in-dynamics-365-contact-center">Configure agent assist capabilities in Dynamics 365 Contact Center</h3>
 
-<h4 id="upcoming-fundamentals-6">Fundamentals</h4>
+<h4 id="previous-fundamentals-6">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Introduction to developing AI agents" href="https://learn.microsoft.com/training/modules/introduction-develop-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore Microsoft 365 Copilot and agents" href="https://learn.microsoft.com/training/modules/explore-microsoft-365-copilot-agents?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Explore self-service capabilities in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-self-service-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to tools for declarative agents in Copilot Studio" href="https://learn.microsoft.com/training/modules/introduction-copilot-studio-actions?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -2936,13 +2993,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-copilot-summaries">Configure Copilot summaries</h4>
+<h4 id="previous-configure-copilot-summaries">Configure Copilot summaries</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Configure AI for case management in Dynamics 365 Customer Service": under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
-- "Configure Dynamics 365 Contact Center core capabilities": under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
+- "Configure AI for case management in Dynamics 365 Customer Service": under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
+- "Configure Dynamics 365 Contact Center core capabilities": under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -2957,14 +3014,14 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-ask-a-question-feature">Configure the Ask a question feature</h4>
+<h4 id="previous-configure-the-ask-a-question-feature">Configure the Ask a question feature</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Configure knowledge management in Dynamics 365 Customer Service and Contact Center": under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service)
-- "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center": under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
-- "Configure Dynamics 365 Contact Center core capabilities": under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
+- "Configure knowledge management in Dynamics 365 Customer Service and Contact Center": under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service)
+- "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center": under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
+- "Configure Dynamics 365 Contact Center core capabilities": under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -2976,7 +3033,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service">Configure knowledge sources for Copilot in Dynamics 365 Customer Service</h4>
+<h4 id="previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service">Configure knowledge sources for Copilot in Dynamics 365 Customer Service</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -2998,13 +3055,17 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-extend-copilot-capabilities-with-prompt-plugins-and-tools">Extend Copilot capabilities with prompt plugins and tools</h4>
+<h4 id="previous-extend-copilot-capabilities-with-prompt-plugins-and-tools">Extend Copilot capabilities with prompt plugins and tools</h4>
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Extend Copilot with Copilot Studio (preview)" href="https://learn.microsoft.com/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
-<h4 id="upcoming-interpret-the-copilot-analytics-report">Interpret the Copilot analytics report</h4>
+<h4 id="previous-interpret-the-copilot-analytics-report">Interpret the Copilot analytics report</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3019,10 +3080,10 @@ No Learn module or documentation page covers this task yet.
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-create-a-smart-assist-bot">Create a smart assist bot</h4>
+<h4 id="previous-create-a-smart-assist-bot">Create a smart assist bot</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3033,30 +3094,27 @@ The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilit
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-configure-voice-agents">Configure voice agents</h3>
+<h3 id="previous-configure-voice-agents">Configure voice agents</h3>
 
-<h4 id="upcoming-fundamentals-7">Fundamentals</h4>
+<h4 id="previous-fundamentals-7">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Overview of Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Dynamics 365 Contact Center overview" href="https://learn.microsoft.com/dynamics365/contact-center/implement/overview-contact-center?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of AI agents and Copilot features" href="https://learn.microsoft.com/dynamics365/contact-center/use/overview-ai-agents-copilot-features?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Autonomous service agents in Dynamics 365" href="https://learn.microsoft.com/dynamics365/contact-center/administer/autonomous-agents-overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-ivr-with-voice-agents-by-using-generative-ai-or-classic-orchestration">Configure IVR with voice agents by using generative AI or classic orchestration</h4>
+<h4 id="previous-configure-ivr-with-voice-agents-by-using-generative-ai-or-classic-orchestration">Configure IVR with voice agents by using generative AI or classic orchestration</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-manage-variables-in-copilot-studio">Manage variables in Copilot Studio</h4>
+<h4 id="previous-manage-variables-in-copilot-studio">Manage variables in Copilot Studio</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -3066,10 +3124,10 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-secure-the-dynamics-365-contact-center-voice-channel">Secure the Dynamics 365 Contact Center voice channel</h4>
+<h4 id="previous-secure-the-dynamics-365-contact-center-voice-channel">Secure the Dynamics 365 Contact Center voice channel</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3081,37 +3139,45 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-compliant-call-recording-in-copilot-studio">Configure compliant call recording in Copilot Studio</h4>
+<h4 id="previous-configure-compliant-call-recording-in-copilot-studio">Configure compliant call recording in Copilot Studio</h4>
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Consent-based recording - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/voice-consent-based-record?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="previous-configure-sip-header-transfers">Configure SIP header transfers</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-sip-header-transfers">Configure SIP header transfers</h4>
+<h4 id="previous-configure-the-real-time-speech-agent">Configure the Real-time Speech agent</h4>
+
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configure real-time agents - Microsoft Copilot Studio" href="https://learn.microsoft.com/microsoft-copilot-studio/voice-realtime-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
+<h4 id="previous-configure-dual-tone-multi-frequency-dtmf-natural-language-understanding-nlu-and-speech-based-ivr">Configure dual-tone multi-frequency (DTMF), natural language understanding (NLU), and speech-based IVR</h4>
 
 :::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-the-real-time-speech-agent">Configure the Real-time Speech agent</h4>
+<h4 id="previous-configure-copilot-studio-voice-triggers">Configure Copilot Studio voice triggers</h4>
 
 :::note
-No Learn module or documentation page covers this task yet.
+The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-dual-tone-multi-frequency-dtmf-natural-language-understanding-nlu-and-speech-based-ivr">Configure dual-tone multi-frequency (DTMF), natural language understanding (NLU), and speech-based IVR</h4>
-
-:::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
-:::
-
-<h4 id="upcoming-configure-copilot-studio-voice-triggers">Configure Copilot Studio voice triggers</h4>
-
-:::note
-The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
-:::
-
-<h4 id="upcoming-implement-best-practices-for-configuring-voice-agents">Implement best practices for configuring voice agents</h4>
+<h4 id="previous-implement-best-practices-for-configuring-voice-agents">Implement best practices for configuring voice agents</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -3121,7 +3187,7 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-multilingual-voice-agents">Configure multilingual voice agents</h4>
+<h4 id="previous-configure-multilingual-voice-agents">Configure multilingual voice agents</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -3132,23 +3198,11 @@ The Microsoft Learn module "Configure the voice channel in Dynamics 365 Contact 
   </TabItem>
 </Tabs>
 
-<h2 id="upcoming-configure-work-distribution-10-15">Configure work distribution (10–15%)</h2>
+<h2 id="previous-configure-work-distribution-10-15">Configure work distribution (10–15%)</h2>
 
-<h3 id="upcoming-configure-queues">Configure queues</h3>
+<h3 id="previous-configure-queues">Configure queues</h3>
 
-<h4 id="upcoming-fundamentals-8">Fundamentals</h4>
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Understand how unified routing affects queue items and live work items for routed records" href="https://learn.microsoft.com/dynamics365/customer-service/develop/unified-routing-impact-on-apis?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
-<h4 id="upcoming-create-and-manage-queues">Create and manage queues</h4>
+<h4 id="previous-create-and-manage-queues">Create and manage queues</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3159,7 +3213,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Create and manage queues for unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/administer/queues-omnichannel?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use the Queues view to monitor queue metrics and performance (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-queues?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use the Queues view to monitor queue metrics and performance" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-queues?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Show customers their average wait time in a queue" href="https://learn.microsoft.com/dynamics365/customer-service/administer/average-wait-time?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Enable tables for queues" href="https://learn.microsoft.com/dynamics365/customer-service/administer/enable-entities-for-queues?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Manage overflow of work items in queues" href="https://learn.microsoft.com/dynamics365/customer-service/administer/manage-overflow?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -3170,22 +3224,22 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-queue-prioritization">Configure queue prioritization</h4>
+<h4 id="previous-configure-queue-prioritization">Configure queue prioritization</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-overflow-and-fallback">Configure overflow and fallback</h4>
+<h4 id="previous-configure-overflow-and-fallback">Configure overflow and fallback</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-work-assignment-methods">Configure work assignment methods</h4>
+<h4 id="previous-configure-work-assignment-methods">Configure work assignment methods</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3197,10 +3251,10 @@ The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" als
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-set-up-operating-hours">Set up operating hours</h4>
+<h4 id="previous-set-up-operating-hours">Set up operating hours</h4>
 
 :::note
-The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3211,9 +3265,9 @@ The Microsoft Learn module "Configure queues in Dynamics 365 Contact Center" als
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-configure-basic-and-unified-routing">Configure basic and unified routing</h3>
+<h3 id="previous-configure-basic-and-unified-routing">Configure basic and unified routing</h3>
 
-<h4 id="upcoming-fundamentals-9">Fundamentals</h4>
+<h4 id="previous-fundamentals-8">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -3221,20 +3275,21 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Documentation">
     <CardGrid>
       <LinkCard title="Overview of unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/administer/overview-unified-routing?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of Customer Intent Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/overview-customer-intent-agent?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-workstreams-including-configuring-context-variables-and-associating-agents-in-copilot-studio">Configure workstreams, including configuring context variables and associating agents in Copilot Studio</h4>
+<h4 id="previous-configure-workstreams-including-configuring-context-variables-and-associating-agents-in-copilot-studio">Configure workstreams, including configuring context variables and associating agents in Copilot Studio</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-work-classification-rules">Configure work classification rules</h4>
+<h4 id="previous-configure-work-classification-rules">Configure work classification rules</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3245,13 +3300,13 @@ The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" al
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-engagement-agent">Configure the engagement agent</h4>
+<h4 id="previous-configure-the-engagement-agent">Configure the engagement agent</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-skills-based-routing">Configure skills-based routing</h4>
+<h4 id="previous-configure-skills-based-routing">Configure skills-based routing</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3267,10 +3322,10 @@ The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" al
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-ai-enabled-skills-based-routing">Configure AI-enabled skills-based routing</h4>
+<h4 id="previous-configure-ai-enabled-skills-based-routing">Configure AI-enabled skills-based routing</h4>
 
 :::note
-The Microsoft Learn module "Use skill-based routing in Dynamics 365 Customer Service" also covers this task. It is listed once, under [Configure skills-based routing](#upcoming-configure-skills-based-routing).
+The Microsoft Learn module "Use skill-based routing in Dynamics 365 Customer Service" also covers this task. It is listed once, under [Configure skills-based routing](#previous-configure-skills-based-routing).
 :::
 
 <Tabs>
@@ -3282,7 +3337,7 @@ The Microsoft Learn module "Use skill-based routing in Dynamics 365 Customer Ser
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-intent-based-routing">Configure intent-based routing</h4>
+<h4 id="previous-configure-intent-based-routing">Configure intent-based routing</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -3292,7 +3347,7 @@ The Microsoft Learn module "Use skill-based routing in Dynamics 365 Customer Ser
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-preferred-representative-routing">Configure preferred representative routing</h4>
+<h4 id="previous-configure-preferred-representative-routing">Configure preferred representative routing</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -3302,7 +3357,7 @@ The Microsoft Learn module "Use skill-based routing in Dynamics 365 Customer Ser
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-routing-for-records">Configure routing for records</h4>
+<h4 id="previous-configure-routing-for-records">Configure routing for records</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3321,14 +3376,14 @@ The Microsoft Learn module "Use skill-based routing in Dynamics 365 Customer Ser
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-basic-routing-rule-sets">Configure basic routing rule sets</h4>
+<h4 id="previous-configure-basic-routing-rule-sets">Configure basic routing rule sets</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Manage case workloads with Dynamics 365 Customer Service queues": under [Create and manage queues](#upcoming-create-and-manage-queues) in the skill group Configure queues
-- "Configure queues in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center
-- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center
+- "Manage case workloads with Dynamics 365 Customer Service queues": under [Create and manage queues](#previous-create-and-manage-queues) in the skill group Configure queues
+- "Configure queues in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center
+- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -3336,7 +3391,7 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
     <CardGrid>
       <LinkCard title="Configure route-to-queue rules" href="https://learn.microsoft.com/dynamics365/customer-service/administer/configure-route-to-queue-rules?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Automatically route cases using basic routing rulesets" href="https://learn.microsoft.com/dynamics365/customer-service/administer/create-rules-automatically-route-cases?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure conversation orchestration in Dynamics 365 Contact Center (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure conversation orchestration in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="How to set up unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/administer/set-up-routing-process?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use best practices to set up unified routing in Customer Service" href="https://learn.microsoft.com/dynamics365/customer-service/administer/unified-routing-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="View diagnostics for unified routing (Dynamics 365 Customer Service)" href="https://learn.microsoft.com/dynamics365/customer-service/administer/unified-routing-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -3344,10 +3399,10 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-diagnose-unified-routing-by-using-conversation-diagnostics">Diagnose unified routing by using conversation diagnostics</h4>
+<h4 id="previous-diagnose-unified-routing-by-using-conversation-diagnostics">Diagnose unified routing by using conversation diagnostics</h4>
 
 :::note
-The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3358,11 +3413,11 @@ The Microsoft Learn module "Configure routing in Dynamics 365 Contact Center" al
   </TabItem>
 </Tabs>
 
-<h2 id="upcoming-configure-the-dynamics-365-contact-center-representative-experience-15-20">Configure the Dynamics 365 Contact Center representative experience (15–20%)</h2>
+<h2 id="previous-configure-the-dynamics-365-contact-center-representative-experience-15-20">Configure the Dynamics 365 Contact Center representative experience (15–20%)</h2>
 
-<h3 id="upcoming-configure-experience-profiles">Configure experience profiles</h3>
+<h3 id="previous-configure-experience-profiles">Configure experience profiles</h3>
 
-<h4 id="upcoming-fundamentals-10">Fundamentals</h4>
+<h4 id="previous-fundamentals-9">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -3374,7 +3429,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-create-experience-profiles">Create experience profiles</h4>
+<h4 id="previous-create-experience-profiles">Create experience profiles</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3391,7 +3446,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-application-tab-templates">Configure application tab templates</h4>
+<h4 id="previous-configure-application-tab-templates">Configure application tab templates</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3406,10 +3461,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-agent-inbox-including-creating-custom-views">Configure the agent inbox, including creating custom views</h4>
+<h4 id="previous-configure-the-agent-inbox-including-creating-custom-views">Configure the agent inbox, including creating custom views</h4>
 
 :::note
-The Microsoft Learn module "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3420,13 +3475,13 @@ The Microsoft Learn module "Tailor the agent workspace with experience profiles 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-session-templates">Configure session templates</h4>
+<h4 id="previous-configure-session-templates">Configure session templates</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Configure experience profiles in Dynamics 365 Customer Service": under [Create experience profiles](#upcoming-create-experience-profiles)
-- "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center": under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
+- "Configure experience profiles in Dynamics 365 Customer Service": under [Create experience profiles](#previous-create-experience-profiles)
+- "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center": under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -3437,10 +3492,10 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-notification-template">Configure notification template</h4>
+<h4 id="previous-configure-notification-template">Configure notification template</h4>
 
 :::note
-The Microsoft Learn module "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Tailor the agent workspace with experience profiles in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3451,9 +3506,9 @@ The Microsoft Learn module "Tailor the agent workspace with experience profiles 
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-configure-productivity-tools">Configure productivity tools</h3>
+<h3 id="previous-configure-productivity-tools">Configure productivity tools</h3>
 
-<h4 id="upcoming-fundamentals-11">Fundamentals</h4>
+<h4 id="previous-fundamentals-10">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -3465,7 +3520,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-enable-custom-productivity-panels">Enable custom productivity panels</h4>
+<h4 id="previous-enable-custom-productivity-panels">Enable custom productivity panels</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3480,13 +3535,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-scripts-including-slugs">Configure scripts, including slugs</h4>
+<h4 id="previous-configure-scripts-including-slugs">Configure scripts, including slugs</h4>
 
 :::note
-The Microsoft Learn module "Accelerate service delivery with productivity tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Enable custom productivity panels](#upcoming-enable-custom-productivity-panels).
+The Microsoft Learn module "Accelerate service delivery with productivity tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Enable custom productivity panels](#previous-enable-custom-productivity-panels).
 :::
 
-<h4 id="upcoming-create-macros">Create macros</h4>
+<h4 id="previous-create-macros">Create macros</h4>
 
 <Tabs>
   <TabItem label="Learning">
@@ -3507,10 +3562,10 @@ The Microsoft Learn module "Accelerate service delivery with productivity tools 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-enable-teams-collaboration">Enable Teams collaboration</h4>
+<h4 id="previous-enable-teams-collaboration">Enable Teams collaboration</h4>
 
 :::note
-The Microsoft Learn module "Accelerate service delivery with productivity tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Enable custom productivity panels](#upcoming-enable-custom-productivity-panels).
+The Microsoft Learn module "Accelerate service delivery with productivity tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Enable custom productivity panels](#previous-enable-custom-productivity-panels).
 :::
 
 <Tabs>
@@ -3521,10 +3576,10 @@ The Microsoft Learn module "Accelerate service delivery with productivity tools 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-extend-the-productivity-panel-by-using-the-app-profile-manager-javascript-api-reference">Extend the productivity panel by using the app profile manager JavaScript API reference</h4>
+<h4 id="previous-extend-the-productivity-panel-by-using-the-app-profile-manager-javascript-api-reference">Extend the productivity panel by using the app profile manager JavaScript API reference</h4>
 
 :::note
-The Microsoft Learn module "Accelerate service delivery with productivity tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Enable custom productivity panels](#upcoming-enable-custom-productivity-panels).
+The Microsoft Learn module "Accelerate service delivery with productivity tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Enable custom productivity panels](#previous-enable-custom-productivity-panels).
 :::
 
 <Tabs>
@@ -3535,7 +3590,7 @@ The Microsoft Learn module "Accelerate service delivery with productivity tools 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-extend-the-customer-service-representative-experience-by-using-the-omnichannel-javascript-api">Extend the customer service representative experience by using the Omnichannel JavaScript API</h4>
+<h4 id="previous-extend-the-customer-service-representative-experience-by-using-the-omnichannel-javascript-api">Extend the customer service representative experience by using the Omnichannel JavaScript API</h4>
 
 <Tabs>
   <TabItem label="Documentation">
@@ -3545,28 +3600,33 @@ The Microsoft Learn module "Accelerate service delivery with productivity tools 
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-create-and-administer-knowledge-management">Create and administer knowledge management</h3>
+<h3 id="previous-create-and-administer-knowledge-management">Create and administer knowledge management</h3>
 
-<h4 id="upcoming-fundamentals-12">Fundamentals</h4>
+<h4 id="previous-fundamentals-11">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
 <Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Explore self-service capabilities in Dynamics 365" href="https://learn.microsoft.com/training/modules/explore-self-service-capabilities?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Understand the knowledge article creation process" href="https://learn.microsoft.com/dynamics365/customer-service/use/ka-process?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of knowledge management" href="https://learn.microsoft.com/dynamics365/customer-service/use/overview-knowledge-management?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Understand the knowledge article creation process" href="https://learn.microsoft.com/dynamics365/customer-service/use/ka-process?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-internal-knowledge-search-capabilities">Configure internal knowledge search capabilities</h4>
+<h4 id="previous-configure-internal-knowledge-search-capabilities">Configure internal knowledge search capabilities</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Search and filter knowledge articles by using Dynamics 365 Customer Service": under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center
-- "Configure knowledge management in Dynamics 365 Customer Service and Contact Center": under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center
+- "Search and filter knowledge articles by using Dynamics 365 Customer Service": under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center
+- "Configure knowledge management in Dynamics 365 Customer Service and Contact Center": under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -3577,10 +3637,10 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-integrate-and-search-external-knowledge-sources">Integrate and search external knowledge sources</h4>
+<h4 id="previous-integrate-and-search-external-knowledge-sources">Integrate and search external knowledge sources</h4>
 
 :::note
-The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3591,10 +3651,10 @@ The Microsoft Learn module "Configure knowledge management in Dynamics 365 Custo
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-tables-for-knowledge-management">Configure tables for knowledge management</h4>
+<h4 id="previous-configure-tables-for-knowledge-management">Configure tables for knowledge management</h4>
 
 :::note
-The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3605,33 +3665,32 @@ The Microsoft Learn module "Configure knowledge management in Dynamics 365 Custo
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-customer-knowledge-management-agent">Configure the Customer Knowledge Management agent</h4>
+<h4 id="previous-configure-the-customer-knowledge-management-agent">Configure the Customer Knowledge Management agent</h4>
 
 :::note
-The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
-      <LinkCard title="Manage Customer Knowledge Management Agent" href="https://learn.microsoft.com/dynamics365/customer-service/administer/admin-km-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use knowledge insights for Customer Knowledge Management Agent" href="https://learn.microsoft.com/dynamics365/customer-service/use/admin-km-agent-insights?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Review knowledge articles created by the Customer Knowledge Management Agent" href="https://learn.microsoft.com/dynamics365/customer-service/use/admin-km-agent-review?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-integrate-knowledge-into-portals">Integrate knowledge into portals</h4>
+<h4 id="previous-integrate-knowledge-into-portals">Integrate knowledge into portals</h4>
 
 :::note
-The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#upcoming-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure knowledge management in Dynamics 365 Customer Service and Contact Center" also covers this task. It is listed once, under [Configure knowledge sources for Copilot in Dynamics 365 Customer Service](#previous-configure-knowledge-sources-for-copilot-in-dynamics-365-customer-service) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
-<h2 id="upcoming-manage-analytics-for-the-dynamics-365-contact-center-10-15">Manage analytics for the Dynamics 365 Contact Center (10–15%)</h2>
+<h2 id="previous-manage-analytics-for-the-dynamics-365-contact-center-10-15">Manage analytics for the Dynamics 365 Contact Center (10–15%)</h2>
 
-<h3 id="upcoming-configure-the-dynamics-365-contact-center-supervisor-experience">Configure the Dynamics 365 Contact Center supervisor experience</h3>
+<h3 id="previous-configure-the-dynamics-365-contact-center-supervisor-experience">Configure the Dynamics 365 Contact Center supervisor experience</h3>
 
-<h4 id="upcoming-fundamentals-13">Fundamentals</h4>
+<h4 id="previous-fundamentals-12">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -3640,7 +3699,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Overview of real-time analytics for record routing" href="https://learn.microsoft.com/dynamics365/customer-service/use/rr-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of case analytics using the Shared Analytics Platform" href="https://learn.microsoft.com/dynamics365/customer-service/use/case-analytics-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Service Agent Templates Overview" href="https://learn.microsoft.com/dynamics365/guidance/agent-templates/service-agent-templates?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Personas and privileges in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/customer-service/implement/persona-privilege-mapping?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use Quality Assurance Agent" href="https://learn.microsoft.com/dynamics365/contact-center/administer/use-quality-assurance-agent?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Omnichannel for Customer Service dashboards" href="https://learn.microsoft.com/dynamics365/customer-service/use/omnichannel-analytics-insights?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -3649,10 +3707,10 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-supervisor-settings">Configure supervisor settings</h4>
+<h4 id="previous-configure-supervisor-settings">Configure supervisor settings</h4>
 
 :::note
-The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#upcoming-manage-conversations) in the skill group Configure channel features.
+The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#previous-manage-conversations) in the skill group Configure channel features.
 :::
 
 <Tabs>
@@ -3667,10 +3725,10 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-quality-evaluation-agent">Configure the Quality Evaluation agent</h4>
+<h4 id="previous-configure-the-quality-evaluation-agent">Configure the Quality Evaluation agent</h4>
 
 :::note
-The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#upcoming-manage-conversations) in the skill group Configure channel features.
+The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#previous-manage-conversations) in the skill group Configure channel features.
 :::
 
 <Tabs>
@@ -3687,24 +3745,10 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-quality-assurance-agent"><ins class="course-ins">Configure the Quality Assurance agent</ins> <span class="course-mark course-mark--added">New from December 18, 2026</span></h4>
+<h4 id="previous-configure-access-to-analytics-and-dashboards">Configure access to analytics and dashboards</h4>
 
 :::note
-The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#upcoming-manage-conversations) in the skill group Configure channel features.
-:::
-
-<Tabs>
-  <TabItem label="Documentation">
-    <CardGrid>
-      <LinkCard title="Use the Quality Assurance Agent dashboard in Dynamics 365 Contact Center" href="https://learn.microsoft.com/dynamics365/contact-center/use/quality-assurance-agent-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
-<h4 id="upcoming-configure-access-to-analytics-and-dashboards">Configure access to analytics and dashboards</h4>
-
-:::note
-The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#upcoming-manage-conversations) in the skill group Configure channel features.
+The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#previous-manage-conversations) in the skill group Configure channel features.
 :::
 
 <Tabs>
@@ -3733,10 +3777,10 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-perform-supervisor-actions-for-conversations">Perform supervisor actions for conversations</h4>
+<h4 id="previous-perform-supervisor-actions-for-conversations">Perform supervisor actions for conversations</h4>
 
 :::note
-The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#upcoming-manage-conversations) in the skill group Configure channel features.
+The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#previous-manage-conversations) in the skill group Configure channel features.
 :::
 
 <Tabs>
@@ -3750,10 +3794,10 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-the-supervisor-app">Configure the supervisor app</h4>
+<h4 id="previous-configure-the-supervisor-app">Configure the supervisor app</h4>
 
 :::note
-The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#upcoming-manage-conversations) in the skill group Configure channel features.
+The Microsoft Learn module "Manage contact center operations with supervisor tools in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Manage conversations](#previous-manage-conversations) in the skill group Configure channel features.
 :::
 
 <Tabs>
@@ -3761,16 +3805,16 @@ The Microsoft Learn module "Manage contact center operations with supervisor too
     <CardGrid>
       <LinkCard title="View Agent insights dashboard" href="https://learn.microsoft.com/dynamics365/contact-center/use/agent-insights?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Diagnose contact center health with the Application Insights dashboard" href="https://learn.microsoft.com/dynamics365/contact-center/use/diagnose-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use real-time assisted service in real-time streaming analytics (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-assisted-service?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Use real-time assisted service in real-time streaming analytics" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming-assisted-service?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Monitor and supervise autonomous agents" href="https://learn.microsoft.com/dynamics365/customer-service/use/supervise-ai-agents?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Access diagnostics for unified routing" href="https://learn.microsoft.com/dynamics365/customer-service/use/supervisor-access-diagnostics?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h3 id="upcoming-customize-analytics-and-reporting">Customize analytics and reporting</h3>
+<h3 id="previous-customize-analytics-and-reporting">Customize analytics and reporting</h3>
 
-<h4 id="upcoming-fundamentals-14">Fundamentals</h4>
+<h4 id="previous-fundamentals-13">Fundamentals</h4>
 
 The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
 
@@ -3779,16 +3823,16 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Overview of data model customization" href="https://learn.microsoft.com/dynamics365/customer-service/use/datamodel-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand the analytics data model" href="https://learn.microsoft.com/dynamics365/customer-service/use/overview-analytics-data-model?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Overview of real-time streaming analytics (preview)" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Overview of real-time streaming analytics" href="https://learn.microsoft.com/dynamics365/contact-center/use/realtime-streaming?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Overview of the real-time Omnichannel analytics dashboard" href="https://learn.microsoft.com/dynamics365/customer-service/use/intro-realtime-analytics-dashboard?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-customize-the-key-performance-indicators-kpis-in-the-analytics-reports-by-using-the-embedded-power-bi-editor">Customize the key performance indicators (KPIs) in the analytics reports by using the embedded Power BI editor</h4>
+<h4 id="previous-customize-the-key-performance-indicators-kpis-in-the-analytics-reports-by-using-the-embedded-power-bi-editor">Customize the key performance indicators (KPIs) in the analytics reports by using the embedded Power BI editor</h4>
 
 :::note
-The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#upcoming-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#previous-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
 <Tabs>
@@ -3799,31 +3843,31 @@ The Microsoft Learn module "Unlock insights with analytics and reporting in Dyna
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-embed-out-of-the-box-reports-in-the-copilot-service-workspace-app">Embed out-of-the-box reports in the Copilot Service workspace app</h4>
+<h4 id="previous-embed-out-of-the-box-reports-in-the-copilot-service-workspace-app">Embed out-of-the-box reports in the Copilot Service workspace app</h4>
 
 :::note
-The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#upcoming-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
+The Microsoft Learn module "Configure Dynamics 365 Contact Center core capabilities" also covers this task. It is listed once, under [Configure the Copilot Service workspace](#previous-configure-the-copilot-service-workspace) in the skill group Implement Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-customize-historical-and-real-time-analytics-reports-by-using-power-bi">Customize historical and real-time analytics reports by using Power BI</h4>
+<h4 id="previous-customize-historical-and-real-time-analytics-reports-by-using-power-bi">Customize historical and real-time analytics reports by using Power BI</h4>
 
 :::note
-The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#upcoming-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#previous-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-extend-historical-and-real-time-analytics-reports-by-using-power-bi-desktop">Extend historical and real-time analytics reports by using Power BI Desktop</h4>
+<h4 id="previous-extend-historical-and-real-time-analytics-reports-by-using-power-bi-desktop">Extend historical and real-time analytics reports by using Power BI Desktop</h4>
 
 :::note
-The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#upcoming-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#previous-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
-<h4 id="upcoming-configure-conversation-diagnostics-in-application-insights">Configure conversation diagnostics in Application Insights</h4>
+<h4 id="previous-configure-conversation-diagnostics-in-application-insights">Configure conversation diagnostics in Application Insights</h4>
 
 :::note
 These Microsoft Learn modules also cover this task. Each is listed once, under the task named:
 
-- "Unlock insights with analytics and reporting in Dynamics 365 Contact Center": under [Interpret the Copilot analytics report](#upcoming-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center
-- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#upcoming-manage-an-omnichannel-environment) in the skill group Administer Dynamics 365 Contact Center
+- "Unlock insights with analytics and reporting in Dynamics 365 Contact Center": under [Interpret the Copilot analytics report](#previous-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center
+- "Configure routing in Dynamics 365 Contact Center": under [Manage an omnichannel environment](#previous-manage-an-omnichannel-environment) in the skill group Deploy Dynamics 365 Contact Center
 :::
 
 <Tabs>
@@ -3835,10 +3879,10 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
   </TabItem>
 </Tabs>
 
-<h4 id="upcoming-configure-and-embed-telemetry-and-analytics-from-application-insights">Configure and embed telemetry and analytics from Application Insights</h4>
+<h4 id="previous-configure-and-embed-telemetry-and-analytics-from-application-insights">Configure and embed telemetry and analytics from Application Insights</h4>
 
 :::note
-The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#upcoming-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
+The Microsoft Learn module "Unlock insights with analytics and reporting in Dynamics 365 Contact Center" also covers this task. It is listed once, under [Interpret the Copilot analytics report](#previous-interpret-the-copilot-analytics-report) in the skill group Configure agent assist capabilities in Dynamics 365 Contact Center.
 :::
 
 

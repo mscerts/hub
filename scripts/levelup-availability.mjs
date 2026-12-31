@@ -14,7 +14,8 @@
 //
 // What counts as gone: HTTP 404 or 410, or HTTP 200 with the navigation (the "Login" entry) and no
 // course breadcrumb after it. A page without the navigation (a challenge page, another layout), a 403, a 429,
-// a 5xx, a timeout or a network error says nothing and changes nothing. A redesign that drops the
+// a 5xx, a timeout or a network error says nothing: such a link is added as one without a clear answer, and
+// the Link Checker asks a person to open it when that lasts ten days. A redesign that drops the
 // breadcrumb from every course page looks like a flood: more than MAX_GONE links, or (with at
 // least 20 asked) more than MAX_GONE_SHARE of them, and nothing is added.
 //
@@ -40,8 +41,9 @@ import {
 } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { decodeEntities } from "./lib/entities.mjs";
 import {
-  addDeadEntries,
+  addFailedEntries,
   collectSuccessfulLinks,
   envNumber,
   looksLikeAChange,
@@ -65,22 +67,14 @@ export function levelupCourse(url) {
   return match ? { id: match[1] } : null;
 }
 
-const ENTITIES = {
-  "&amp;": "&",
-  "&lt;": "<",
-  "&gt;": ">",
-  "&quot;": '"',
-  "&#39;": "'",
-  "&nbsp;": " ",
-};
-
 /** The text lines of an HTML page: no scripts or styles, one line per piece of text. */
 export function textLines(html) {
-  return String(html)
-    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<[^>]+>/g, "\n")
-    .replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, (entity) => ENTITIES[entity])
+  return decodeEntities(
+    String(html)
+      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, "")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<[^>]+>/g, "\n"),
+  )
     .split("\n")
     .map((line) => line.replace(/\s+/g, " ").trim())
     .filter(Boolean);
@@ -122,6 +116,14 @@ export function courseVerdict(status, html = "") {
 /** The text that becomes the reason of the dead link in the issue. */
 export function goneReason(why) {
   return `LevelUp: this course page no longer exists (${why})`;
+}
+
+/** The same for a page that gives no clear answer. */
+export function unansweredReason(status) {
+  if (status === null) return "LevelUp: no answer";
+  return status === 200
+    ? "LevelUp: a page of another layout"
+    : `LevelUp: HTTP ${status}`;
 }
 
 /** The LevelUp course links of a lychee report: Map of link -> { target, pages }. */
@@ -180,20 +182,33 @@ export async function checkCourses(links, options = {}) {
   return answers;
 }
 
-/** Add the course pages that are gone to the report as dead links. Returns { added, links }. */
-export function addGoneCourses(report, links, answers) {
+/**
+ * Add the course pages with one verdict to the report: "gone" as dead links, "unknown" as links without
+ * a clear answer. Returns { added, links }.
+ */
+export function addCourses(report, links, answers, verdict) {
   const items = [];
   for (const [url, { pages }] of links) {
     const answer = answers.get(url);
-    if (answer?.verdict === "gone")
-      items.push({ url, pages, code: 404, text: goneReason(answer.why) });
+    if (answer?.verdict !== verdict) continue;
+    items.push(
+      verdict === "gone"
+        ? { url, pages, code: 404, text: goneReason(answer.why) }
+        : {
+            url,
+            pages,
+            code: answer.status,
+            text: unansweredReason(answer.status),
+          },
+    );
   }
-  return addDeadEntries(report, items);
+  return addFailedEntries(report, items);
 }
 
 /**
  * Judge a whole report: fetch its LevelUp course pages and add the gone ones. Returns { asked, gone,
- * unknown, tooMany, added, links }; the report is only changed when nothing looks wrong.
+ * unknown, tooMany, silent, added, links }: `silent` counts the entries added for pages without a clear
+ * answer, `added` those for gone ones, of which none is added when too many look gone (`tooMany`).
  */
 export async function checkReport(report, options = {}) {
   const maxGone = options.maxGone ?? 10;
@@ -205,6 +220,7 @@ export async function checkReport(report, options = {}) {
       gone: 0,
       unknown: 0,
       tooMany: false,
+      silent: 0,
       added: 0,
       links: [],
     };
@@ -216,14 +232,16 @@ export async function checkReport(report, options = {}) {
     { asked: all.length, gone },
     { maxGone, maxGoneShare },
   );
-  if (tooMany)
-    return { asked: all.length, gone, unknown, tooMany, added: 0, links: [] };
+  const silent = addCourses(report, links, answers, "unknown").added;
   return {
     asked: all.length,
     gone,
     unknown,
     tooMany,
-    ...addGoneCourses(report, links, answers),
+    silent,
+    ...(tooMany
+      ? { added: 0, links: [] }
+      : addCourses(report, links, answers, "gone")),
   };
 }
 
@@ -287,7 +305,7 @@ export async function main(e = process.env) {
     console.warn(
       `::warning::${result.gone} of ${result.asked} LevelUp course pages look gone at once: not trusted, nothing added.`,
     );
-  if (result.added > 0 && e.DRY_RUN !== "1")
+  if (result.added + result.silent > 0 && e.DRY_RUN !== "1")
     writeFileSync(file, JSON.stringify(report));
   return 0;
 }

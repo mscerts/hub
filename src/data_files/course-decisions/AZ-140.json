@@ -50,7 +50,8 @@
       "relation": "same-workflow",
       "reason": "accepted by the maintainer",
       "by": "maintainer",
-      "at": "2026-11-05"
+      "at": "2026-11-05",
+      "pinned": true
     },
     {
       "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/@foundations",
@@ -127,6 +128,239 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/configure-licensing-for-session-hosts-including-user-eligibi",
+      "target": "/azure/virtual-desktop/apply-windows-license",
+      "decision": "accept",
+      "class": "core",
+      "reason": "If you deploy Windows Server as session hosts in Azure Virtual Desktop, a Remote Desktop Services license server must be accessible from those virtual machines.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Apply Windows license to session host virtual machines - Azure - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/configure-licensing-for-session-hosts-including-user-eligibi",
+      "target": "/azure/virtual-desktop/licensing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "An overview of licensing Azure Virtual Desktop for internal and external commercial purposes, including per-user access pricing.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Licensing Azure Virtual Desktop - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/configure-licensing-for-session-hosts-including-user-eligibi",
+      "target": "/windows-server/remote/remote-desktop-services/rds-client-access-license",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Each user and device that connects to a Remote Desktop Services session host or Azure Virtual Desktop session host running Windows Server needs a Remote Desktop Services (RDS) client access license (CAL).",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "License Remote Desktop Services with Client Access Licenses (CALs)"
+    },
+    {
+      "task": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/choose-a-deployment-method-for-the-client",
+      "target": "/windows-app/get-started-connect-devices-desktops-apps",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can also download Windows App for Windows as a standalone installer outside of the Microsoft Store as a .msix file.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Connect to Windows devices and apps with Windows App - Windows App"
+    },
+    {
+      "task": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/configure-user-settings-through-microsoft-intune-policies-or",
+      "target": "/azure/virtual-desktop/administrative-template",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to add the administrative template (ADMX) for Azure Virtual Desktop to Group Policy to configure certain features.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Add the administrative template for Azure Virtual Desktop to Group Policy - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/configure-user-settings-through-microsoft-intune-policies-or",
+      "target": "/windows-app/configure-windows-app-settings-intune-gpo",
+      "decision": "accept",
+      "class": "core",
+      "reason": "An article describing how to configure Windows App settings using ADMX backed Intune or GPO policies",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure Windows App settings with Intune or Group Policy - Windows App"
+    },
+    {
+      "task": "plan-and-implement-user-environments-and-apps/plan-and-implement-user-experience-and-client-settings/assign-and-unassign-personal-desktops-to-users",
+      "target": "/azure/virtual-desktop/configure-host-pool-personal-desktop-assignment-type",
+      "decision": "accept",
+      "class": "core",
+      "reason": "How to configure the assignment type of a personal host pool, unassign or reassign desktops, assign multiple desktops to a user, or set a friendly name for a desktop in Azure Virtual Desktop.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure personal desktop assignment in Azure Virtual Desktop - Azure - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/@foundations",
+      "target": "/training/modules/azure-virtual-desktop-architecture",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains the architecture of Azure Virtual Desktop, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/@foundations",
+      "target": "/azure/virtual-desktop/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Virtual Desktop is, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure Virtual Desktop? - Azure - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/design-network-configuration-for-session-hosts-to-meet-requi",
+      "target": "/azure/virtual-desktop/network-connectivity",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about Azure Virtual Desktop network connectivity.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Understanding Azure Virtual Desktop network connectivity - Azure"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/design-network-configuration-for-session-hosts-to-meet-requi",
+      "target": "/azure/virtual-desktop/required-fqdn-endpoint",
+      "decision": "accept",
+      "class": "core",
+      "reason": "This article lists the required FQDNs and endpoints you need to allow for your session hosts and users.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Required FQDNs and endpoints for Azure Virtual Desktop - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/recommend-resource-groups-subscriptions-and-management-group",
+      "target": "/training/modules/design-azure-virtual-desktop-architecture",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Recommendation subscriptions and management groups for Azure Virtual Desktop.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-implement-and-manage-networking-for-azure-virtual-deskt/assess-network-capacity-and-speed-requirements-for-azure-vir",
+      "target": "/training/modules/design-azure-virtual-desktop-architecture",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/recommend-an-appropriate-licensing-model-for-azure-virtual-d",
+      "target": "/azure/virtual-desktop/licensing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "An overview of licensing Azure Virtual Desktop for internal and external commercial purposes, including per-user access pricing.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "title": "Licensing Azure Virtual Desktop - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/plan-a-host-pool-architecture",
+      "target": "/azure/virtual-desktop/configure-host-pool-load-balancing",
+      "decision": "accept",
+      "class": "core",
+      "reason": "How to configure the load balancing method for pooled host pools in Azure Virtual Desktop.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Configure host pool load balancing in Azure Virtual Desktop - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/plan-a-host-pool-architecture",
+      "target": "/azure/virtual-desktop/host-pool-management-approaches",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can choose one of two host pool management approaches, standard and using a session host configuration.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Host pool management approaches - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/plan-host-pools-and-session-hosts/plan-a-host-pool-architecture",
+      "target": "/azure/virtual-desktop/regional-host-pools",
+      "decision": "accept",
+      "class": "core",
+      "reason": "These are new host pools where the metadata is stored in a more resilient manner that reduces the impact of any future database or Azure region outages.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Regional Host Pools - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/create-host-pools-and-session-hosts-by-using-the-azure-porta",
+      "target": "/azure/virtual-desktop/add-session-hosts-host-pool",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to add session host virtual machines to a host pool in Azure Virtual Desktop.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Add session hosts to a host pool - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/create-host-pools-and-session-hosts-by-using-the-azure-porta",
+      "target": "/azure/virtual-desktop/deploy-azure-virtual-desktop",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to deploy Azure Virtual Desktop by creating a host pool, workspace, application group, and session hosts, and then assign users.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Deploy Azure Virtual Desktop - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-an-azure-virtual-desktop-infrastructure/implement-host-pools-and-session-hosts/create-host-pools-and-session-hosts-by-using-the-azure-porta",
+      "target": "/training/modules/create-configure-host-pools-session-hosts",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Create and configure host pools and session hosts for Azure Virtual Desktop",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-and-implement-identity-and-security/plan-and-implement-identity-integration/select-an-identity-scenario-for-azure-virtual-desktop-includ",
+      "target": "/azure/virtual-desktop/authentication",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Identities and authentication methods for Azure Virtual Desktop.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Azure Virtual Desktop identities and authentication - Azure - Azure Virtual Desktop"
+    },
+    {
+      "task": "plan-and-implement-identity-and-security/plan-and-implement-identity-integration/select-an-identity-scenario-for-azure-virtual-desktop-includ",
+      "target": "/training/modules/manage-access",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Selecting an identity strategy for Azure Virtual Desktop",
+      "by": "maintainer",
+      "at": "2026-12-30"
     }
   ],
   "excludedFamilies": []

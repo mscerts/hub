@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Scaffold the beta voucher page of a beta exam ("Beta voucher format" under
- * "Voucher Pages" in AGENTS.md): the page of the 80% discount that Microsoft
+ * Scaffold the beta voucher page of a beta exam ("Beta voucher format" in
+ * docs/pages/vouchers.md): the page of the 80% discount that Microsoft
  * announces on the Skills Hub blog.
  *
  * Usage:

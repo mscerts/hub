@@ -1,4 +1,5 @@
-// Official certification requirements, verified October 28, 2026.
+// Official certification requirements, verified December 25, 2026. An Expert certification whose exam has retired is left
+// out of the dropdown by itself (src/utils/related-certs.mjs), so its entry can be removed whenever it is convenient.
 // PL-400 is now AB-400, earning the same Power Platform Developer certification.
 export const certificationRequirements = [
   {
@@ -16,13 +17,6 @@ export const certificationRequirements = [
     kind: "certification",
   },
   {
-    expert: "MS-102",
-    prerequisites: ["MD-102", "MS-700", "SC-300", "SC-401"],
-    source:
-      "https://learn.microsoft.com/credentials/certifications/m365-administrator-expert/",
-    kind: "certification",
-  },
-  {
     expert: "AZ-400",
     prerequisites: ["AZ-104", "AZ-204"],
     source:
@@ -35,6 +29,13 @@ export const certificationRequirements = [
     source:
       "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356",
     kind: "exam",
+  },
+  {
+    expert: "AI-500",
+    prerequisites: ["AI-103"],
+    source:
+      "https://learn.microsoft.com/credentials/certifications/multi-agent-ai-solutions-expert/",
+    kind: "certification",
   },
   {
     expert: "AB-100",
@@ -59,7 +60,7 @@ export const certificationRequirements = [
   },
 ] as const;
 
-// These prerequisite certifications do not have study-material pages on the hub.
+// Where the card of a prerequisite leads while the hub has no page for its exam. All three have one today.
 export const externalPrerequisites: Record<
   string,
   { name: string; href: string }

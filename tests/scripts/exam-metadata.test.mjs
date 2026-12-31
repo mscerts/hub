@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { readExamName } from "../../src/utils/exam-name.mjs";
@@ -12,6 +12,7 @@ const areas = [
   "aibusiness",
   "github",
   "microsoft365",
+  "office",
   "dynamics",
   "power",
   "security",
@@ -38,16 +39,18 @@ test("exam names survive free-form descriptions in drift and retirement readers"
   );
 });
 
-test("published exam, lab and course metadata is distinct, concise and free of em dashes", () => {
+test("published exam, lab, course and study guide metadata is distinct, concise and free of em dashes", () => {
   const pages = [];
   for (const area of areas) {
     for (const filename of readdirSync(join(root, area))) {
-      if (!/^[A-Z]{2,3}-\d{3}\.mdx$/.test(filename)) continue;
+      if (!/^[A-Z]{2,3}-\d{3,4}\.mdx$/.test(filename)) continue;
       const source = readFileSync(join(root, area, filename), "utf8");
       assert.ok(readExamName(source), `${filename} needs examName`);
       pages.push({ source, path: `${area}/${filename}` });
     }
-    for (const filename of readdirSync(join(root, "labs", area))) {
+    // An area may have no lab pages at all (office: the MOS exams).
+    const labs = join(root, "labs", area);
+    for (const filename of existsSync(labs) ? readdirSync(labs) : []) {
       const source = readFileSync(join(root, "labs", area, filename), "utf8");
       assert.match(
         field(source, "title"),
@@ -56,11 +59,15 @@ test("published exam, lab and course metadata is distinct, concise and free of e
       pages.push({ source, path: `labs/${area}/${filename}` });
     }
   }
-  for (const filename of readdirSync(join(root, "courses"))) {
-    if (!filename.endsWith(".mdx")) continue;
-    const source = readFileSync(join(root, "courses", filename), "utf8");
-    if (!/^draft: true$/m.test(source))
-      pages.push({ source, path: `courses/${filename}` });
+  // The hub's own study guides exist only while an exam has nothing but a blueprint survey.
+  for (const folder of ["courses", "studyguides"]) {
+    const dir = join(root, folder);
+    for (const filename of existsSync(dir) ? readdirSync(dir) : []) {
+      if (!filename.endsWith(".mdx")) continue;
+      const source = readFileSync(join(dir, filename), "utf8");
+      if (!/^draft: true$/m.test(source))
+        pages.push({ source, path: `${folder}/${filename}` });
+    }
   }
   const titles = new Set();
   const descriptions = new Set();

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  MAX_PHRASES,
+  MAX_PHRASE_CHARS,
   MAX_WHY_CHARS,
   buildProposalBatches,
   buildResolver,
@@ -9,6 +11,7 @@ import {
   probeLiveMoves,
   proposalPrompt,
   resolveProposal,
+  searchPhrases,
   validateProposals,
 } from "../../scripts/lib/course-propose.mjs";
 import {
@@ -76,6 +79,22 @@ test("the prompt names the exam, the group and every task by its key, asks for n
   assert.match(prompt, /"batchId": "networking\/configure"/);
   // nothing the word search found is in it
   assert.doesNotMatch(prompt, /candidate|P1|P4|score|coverage/i);
+});
+
+test("the prompt asks for search phrases in the words of the documentation, and for GitHub Docs pages for a GitHub exam only", () => {
+  const promptOf = (code) =>
+    proposalPrompt(
+      buildProposalBatches({ tasks, exam: { code, name: "An exam" } })[0],
+    );
+  assert.match(promptOf("NET-100"), /For every task also give `searches`/);
+  assert.match(promptOf("NET-100"), /"searches": \[/);
+  assert.match(promptOf("NET-100"), /exams or pages of other sites\./);
+  assert.doesNotMatch(promptOf("NET-100"), /docs\.github\.com/);
+  assert.match(
+    promptOf("GH-200"),
+    /GitHub Docs articles.*docs\.github\.com\/en\//,
+  );
+  assert.match(promptOf("GH-200"), /exams or pages of any other site\./);
 });
 
 // ---------------------------------------------------------------------------
@@ -182,6 +201,34 @@ test("an answer that is not the batch's is sent back with the reason", () => {
       }),
     ).some((p) => /why is over 200 characters/.test(p)),
   );
+});
+
+test("search phrases are taken from every answer, and a phrase that is none is sent back", () => {
+  const withSearches = (searches) =>
+    validateProposals(
+      batch,
+      answer({ tasks: [{ task: T0, pages: [], searches }] }),
+    );
+  const ok = withSearches([" route table ", "next hop"]);
+  assert.deepEqual(ok.problems, []);
+  assert.deepEqual(ok.searches.get(T0), ["route table", "next hop"]);
+  assert.equal(validateProposals(batch, answer()).searches.size, 0);
+  assert.equal(withSearches([]).searches.size, 0);
+  const more = withSearches(["next hop", "peering"]);
+  assert.deepEqual(
+    searchPhrases([ok, more]),
+    new Map([[T0, ["route table", "next hop", "peering"]]]),
+  );
+  for (const [searches, message] of [
+    ["route table", /searches must be a list/],
+    [Array(MAX_PHRASES + 1).fill("x"), /more than \d+ searches/],
+    [["x".repeat(MAX_PHRASE_CHARS + 1)], /search 1: over \d+ characters/],
+    [["route table", 3], /search 2: must be text/],
+  ])
+    assert.ok(
+      withSearches(searches).problems.some((p) => message.test(p)),
+      String(message),
+    );
 });
 
 // ---------------------------------------------------------------------------
@@ -382,6 +429,59 @@ test("what does not exist, or is not allowed, is told apart", () => {
   assert.deepEqual([ghost.status, ghost.reason], ["dropped", "not-in-cache"]);
 });
 
+test("a page that the catalog has no text for is known once it was read on the site", () => {
+  const path = "/azure/live/no-text";
+  const asRead = (page) =>
+    resolveProposal(
+      { path, title: "" },
+      buildResolver(
+        poolsNoText,
+        [],
+        new Map(page === undefined ? [] : [[path, page]]),
+      ),
+    );
+  const unread = {
+    status: "unresolved",
+    reason: "no-catalog-text",
+    asked: path,
+  };
+  assert.deepEqual(asRead(undefined), unread);
+  assert.deepEqual(asRead(new Error("HTTP 429")), unread, "to be read later");
+  assert.equal(asRead(null).reason, "not-found", "there is no such page");
+  const page = { path, title: "Live page", description: "", markdown: "" };
+  const known = asRead(page);
+  assert.equal(known.status, "ok");
+  assert.equal(known.how, "read");
+  assert.equal(known.title, "Live page");
+  assert.equal(known.page, page);
+});
+
+test("a page of GitHub Docs counts for a GitHub exam only, at an address of its English edition", () => {
+  const path = "/en/actions/get-started/understand-github-actions";
+  const page = { path, title: "Understanding GitHub Actions - GitHub Docs" };
+  const github = buildResolver(pools, [], new Map([[path, page]]));
+  const lookUp = (address, options) =>
+    resolveProposal({ path: address, title: "" }, github, options);
+  const address = `https://docs.github.com${path}`;
+  assert.equal(lookUp(address).reason, "not-learn");
+  const found = lookUp(`${address}/`, { github: true });
+  assert.equal(found.kind, "github");
+  assert.equal(found.path, path);
+  assert.equal(found.how, "read");
+  assert.deepEqual(
+    lookUp("https://docs.github.com/en/actions/other", { github: true }),
+    {
+      status: "unresolved",
+      reason: "no-catalog-text",
+      asked: "/en/actions/other",
+    },
+  );
+  assert.equal(
+    lookUp("https://docs.github.com/de/actions/other", { github: true }).reason,
+    "not-a-page",
+  );
+});
+
 // ---------------------------------------------------------------------------
 // Merging into the candidates
 // ---------------------------------------------------------------------------
@@ -463,7 +563,12 @@ test("a proposed page the word search had is marked, a new one becomes a P5 cand
   assert.equal(report.ok, 6);
   assert.equal(report.alreadyCandidates, 3);
   assert.equal(report.added, 3);
-  assert.deepEqual(report.addedByKind, { module: 1, unit: 1, docs: 1 });
+  assert.deepEqual(report.addedByKind, {
+    module: 1,
+    unit: 1,
+    docs: 1,
+    github: 0,
+  });
   assert.equal(report.tasksWithNew, 1);
   assert.equal(report.tasksAnswered, 1);
   // the stats count the new source
@@ -532,6 +637,51 @@ test("pages that do not exist or are dropped are counted by reason and listed, n
   );
 });
 
+test("a page that was read on its site brings what it says about the task; one that was judged before is not offered again", () => {
+  const asked = "/en/enterprise-cloud@latest/admin/old";
+  const path = "/en/enterprise-cloud@latest/admin/users";
+  const read = new Map([
+    [
+      asked,
+      {
+        path,
+        title: "Inviting people - GitHub Docs",
+        description: "Invite members.",
+        markdown:
+          "# Inviting people\n\nYou can manage external users of an organization in its settings.\n",
+      },
+    ],
+  ]);
+  const { candidates } = candidatesFile();
+  const merge = (judged) =>
+    mergeProposals({
+      candidates: { ...candidates, code: "GH-100" },
+      answers: [
+        answerOf({
+          [T1]: [page(`https://docs.github.com${asked}`, "Shows it.")],
+        }),
+      ],
+      pools,
+      read,
+      judged,
+    });
+  const { report, candidates: out } = merge();
+  assert.equal(report.addedByKind.github, 1);
+  assert.equal(report.how.read, 1);
+  assert.equal(out.stats.bySource.P6, 1);
+  const added = out.tasks
+    .find((t) => t.key === T1)
+    .candidates.find((c) => c.source === "P6");
+  assert.deepEqual(added.target, { kind: "github", path });
+  assert.equal(added.title, "Inviting people - GitHub Docs");
+  assert.equal(added.proposal.asked, asked);
+  assert.ok(added.coverage > 0.9, "all words of the task are on the page");
+  assert.ok(added.excerpts.some((e) => /manage external users/.test(e.text)));
+  const again = merge(new Set([`${T1}|${path}`])).report;
+  assert.equal(again.added, 0);
+  assert.equal(again.alreadyJudged, 1);
+});
+
 test("a page found through a move or a title says so", () => {
   const withNew = {
     ...pools,
@@ -562,6 +712,7 @@ test("a page found through a move or a title says so", () => {
     live: 0,
     unit: 0,
     title: 1,
+    read: 0,
   });
   const p5 = out.tasks
     .find((t) => t.key === T1)

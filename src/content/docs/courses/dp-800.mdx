@@ -2,10 +2,10 @@
 title: DP-800 Study Guide Course
 description: "Follow a structured DP-800 course organized by study guide task, with Microsoft Learn training and documentation for Developing AI-Enabled Database Solutions."
 ---
-import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
+import { LinkCard, CardGrid, Dropdown, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-800 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-800?WT.mc_id=studentamb_165290) (March 12, 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-800 labs page](/certs/labs/azure/dp-800/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official DP-800 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-800?WT.mc_id=studentamb_165290) (January 14, 2027 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Most skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [DP-800 labs page](/certs/labs/azure/dp-800/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [DP-800 Study Materials](/certs/azure/dp-800/) page.
 :::
@@ -16,14 +16,14 @@ As a candidate for this Microsoft Certification, you should have subject matter 
 
 You should also have experience writing T-SQL code and developing databases in Microsoft SQL platforms. Plus, you need to be familiar with continuous integration and continuous deployment (CI/CD) practices in GitHub, AI-assisted development tools, and AI concepts, such as embeddings, vectors, and models.
 
-You work closely with application developers; database administrators (DBAs); architects; AI engineers; development, security, operations (DevSecOps) engineers; security and compliance administrators; and other stakeholders to deliver robust, high-performance database solutions that power modern applications and AI-driven experiences.
-
 ### Your responsibilities include
 
 - Designing and developing database solutions that include both structured and semi-structured data.
 - Integrating AI features into modern and highly scalable enterprise applications.
 - Securing, optimizing, and deploying database solutions.
 - Implementing AI capabilities in database solutions.
+
+You work closely with application developers; database administrators (DBAs); architects; AI engineers; development, security, operations (DevSecOps) engineers; security and compliance administrators; and other stakeholders to deliver robust, high-performance database solutions that power modern applications and AI-driven experiences.
 
 ## Design and develop database solutions (35–40%)
 
@@ -44,7 +44,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Design and implement tables, including data types, size, columns, indexes, and column store indexes
+#### Design and implement tables, including data types, size, columns, indexes, and columnstore indexes
 
 <Tabs>
   <TabItem label="Learning">
@@ -57,7 +57,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 #### Design and implement specialized tables, including in-memory, temporal, external, ledger, and graph
 
 :::note
-The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and column store indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-column-store-indexes).
+The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and columnstore indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-columnstore-indexes).
 :::
 
 #### Design and implement JSON columns and indexes
@@ -82,7 +82,7 @@ The Microsoft Learn module "Design and implement database objects with SQL" also
 #### Design and implement database constraints, including PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, and DEFAULT
 
 :::note
-The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and column store indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-column-store-indexes).
+The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and columnstore indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-columnstore-indexes).
 :::
 
 <Tabs>
@@ -97,7 +97,7 @@ The Microsoft Learn module "Design and implement database objects with SQL" also
 #### Design and implement SEQUENCES
 
 :::note
-The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and column store indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-column-store-indexes).
+The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and columnstore indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-columnstore-indexes).
 :::
 
 <Tabs>
@@ -118,7 +118,7 @@ The Microsoft Learn module "Design and implement database objects with SQL" also
 #### Design and implement partitioning for tables and indexes
 
 :::note
-The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and column store indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-column-store-indexes).
+The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and columnstore indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-columnstore-indexes).
 :::
 
 <Tabs>
@@ -223,30 +223,34 @@ The Microsoft Learn module "Implement programmability objects with SQL" also cov
       <LinkCard title="CREATE PROCEDURE (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-procedure-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Create a stored procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/create-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Parameters - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/parameters?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Stored procedures in the GraphQL API - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/graphql/stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Stored procedures in the REST API - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/rest/stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Altering Natively Compiled T-SQL Modules" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/altering-natively-compiled-t-sql-modules?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Memory-optimized table and a natively compiled stored procedure" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/creating-a-memory-optimized-table-and-a-natively-compiled-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Creating Natively Compiled Stored Procedures" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/creating-natively-compiled-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Native Compilation Advisor" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/native-compilation-advisor?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Native Compilation of Tables and Stored Procedures" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/native-compilation-of-tables-and-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Supported DDL for Natively Compiled T-SQL modules" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/supported-ddl-for-natively-compiled-t-sql-modules?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Features for natively compiled T-SQL modules" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/supported-features-for-natively-compiled-t-sql-modules?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Delete a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/delete-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Execute a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/execute-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Modify a stored procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/modify-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Return Data From a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/return-data-from-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Specify Parameters in a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/specify-parameters?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Stored Procedures (Database Engine) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/stored-procedures-database-engine?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_executesql (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-executesql-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_refreshsqlmodule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-refreshsqlmodule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Debug Stored Procedures" href="https://learn.microsoft.com/sql/ssdt/debugger/debug-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create SQL Server Unit Tests for Functions, Triggers, and Stored Procedures - SQL Server Data Tools (SSDT)" href="https://learn.microsoft.com/sql/ssdt/how-to-create-unit-tests-for-functions-triggers-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Debug Database Objects" href="https://learn.microsoft.com/sql/ssdt/how-to-debug-database-objects?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ADD SIGNATURE (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/add-signature-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP PROCEDURE (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-procedure-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SET NOCOUNT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/set-nocount-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (23)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Stored procedures in the GraphQL API - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/graphql/stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Stored procedures in the REST API - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/rest/stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Altering Natively Compiled T-SQL Modules" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/altering-natively-compiled-t-sql-modules?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Memory-optimized table and a natively compiled stored procedure" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/creating-a-memory-optimized-table-and-a-natively-compiled-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Creating Natively Compiled Stored Procedures" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/creating-natively-compiled-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Native Compilation Advisor" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/native-compilation-advisor?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Native Compilation of Tables and Stored Procedures" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/native-compilation-of-tables-and-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Supported DDL for Natively Compiled T-SQL modules" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/supported-ddl-for-natively-compiled-t-sql-modules?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Features for natively compiled T-SQL modules" href="https://learn.microsoft.com/sql/relational-databases/in-memory-oltp/supported-features-for-natively-compiled-t-sql-modules?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Delete a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/delete-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Execute a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/execute-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Modify a stored procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/modify-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Return Data From a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/return-data-from-a-stored-procedure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Specify Parameters in a Stored Procedure - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/specify-parameters?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Stored Procedures (Database Engine) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/stored-procedures/stored-procedures-database-engine?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_executesql (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-executesql-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_refreshsqlmodule (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-refreshsqlmodule-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Debug Stored Procedures" href="https://learn.microsoft.com/sql/ssdt/debugger/debug-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create SQL Server Unit Tests for Functions, Triggers, and Stored Procedures - SQL Server Data Tools (SSDT)" href="https://learn.microsoft.com/sql/ssdt/how-to-create-unit-tests-for-functions-triggers-stored-procedures?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Debug Database Objects" href="https://learn.microsoft.com/sql/ssdt/how-to-debug-database-objects?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ADD SIGNATURE (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/add-signature-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP PROCEDURE (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-procedure-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SET NOCOUNT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/set-nocount-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -267,36 +271,40 @@ The Microsoft Learn module "Implement programmability objects with SQL" also cov
       <LinkCard title="Implement DDL Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/implement-ddl-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Logon triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/logon-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Learn how to use the inserted and deleted tables with DML triggers to inspect changes." href="https://learn.microsoft.com/sql/relational-databases/triggers/use-the-inserted-and-deleted-tables?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.server_trigger_events (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-trigger-events-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.trigger_event_types (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-trigger-event-types-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.trigger_events (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-trigger-events-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.triggers (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-triggers-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.dm_exec_trigger_stats (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-exec-trigger-stats-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_helptext (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-helptext-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_helptrigger (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-helptrigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_recompile (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-recompile-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_settriggerorder (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-settriggerorder-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Capture Logon Trigger Event Data" href="https://learn.microsoft.com/sql/relational-databases/triggers/capture-logon-trigger-event-data?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Create Nested Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/create-nested-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DDL Event Groups" href="https://learn.microsoft.com/sql/relational-databases/triggers/ddl-event-groups?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DDL Events" href="https://learn.microsoft.com/sql/relational-databases/triggers/ddl-events?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Delete or Disable DML Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/delete-or-disable-dml-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get Information About DDL Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/get-information-about-ddl-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Get Information About DML Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/get-information-about-dml-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage trigger security" href="https://learn.microsoft.com/sql/relational-databases/triggers/manage-trigger-security?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Modify or Rename DML Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/modify-or-rename-dml-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Specify First and Last Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/specify-first-and-last-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use the EVENTDATA Function" href="https://learn.microsoft.com/sql/relational-databases/triggers/use-the-eventdata-function?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ERROR_PROCEDURE (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/error-procedure-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Trigger Functions (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/trigger-functions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="TRIGGER_NESTLEVEL (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/trigger-nestlevel-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="UPDATE() (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/update-trigger-functions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DISABLE TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/disable-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ENABLE TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/enable-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="EXECUTE AS Clause (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/execute-as-clause-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (29)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="sys.server_trigger_events (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-trigger-events-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.trigger_event_types (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-trigger-event-types-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.trigger_events (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-trigger-events-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.triggers (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-triggers-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.dm_exec_trigger_stats (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-exec-trigger-stats-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_helptext (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-helptext-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_helptrigger (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-helptrigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_recompile (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-recompile-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_settriggerorder (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-settriggerorder-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Capture Logon Trigger Event Data" href="https://learn.microsoft.com/sql/relational-databases/triggers/capture-logon-trigger-event-data?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Create Nested Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/create-nested-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DDL Event Groups" href="https://learn.microsoft.com/sql/relational-databases/triggers/ddl-event-groups?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DDL Events" href="https://learn.microsoft.com/sql/relational-databases/triggers/ddl-events?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Delete or Disable DML Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/delete-or-disable-dml-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get Information About DDL Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/get-information-about-ddl-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Get Information About DML Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/get-information-about-dml-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage trigger security" href="https://learn.microsoft.com/sql/relational-databases/triggers/manage-trigger-security?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Modify or Rename DML Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/modify-or-rename-dml-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Specify First and Last Triggers" href="https://learn.microsoft.com/sql/relational-databases/triggers/specify-first-and-last-triggers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use the EVENTDATA Function" href="https://learn.microsoft.com/sql/relational-databases/triggers/use-the-eventdata-function?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ERROR_PROCEDURE (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/error-procedure-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Trigger Functions (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/trigger-functions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="TRIGGER_NESTLEVEL (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/trigger-nestlevel-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="UPDATE() (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/functions/update-trigger-functions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DISABLE TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/disable-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ENABLE TRIGGER (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/enable-trigger-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="EXECUTE AS Clause (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/execute-as-clause-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -377,6 +385,11 @@ The Microsoft Learn module "Write advanced T-SQL code" also covers this task. It
       <LinkCard title="Write Subqueries in T-SQL" href="https://learn.microsoft.com/training/modules/write-subqueries?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Subqueries (SQL Server) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/performance/subqueries?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
 </Tabs>
 
 #### Implement error handling
@@ -425,7 +438,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
 </Tabs>
 
-#### Enable GitHub Copilot and Microsoft Copilot in Fabric
+#### Enable GitHub Copilot and Copilot in Fabric
 
 <Tabs>
   <TabItem label="Learning">
@@ -435,6 +448,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   </TabItem>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Install GitHub Copilot - GitHub Copilot in SQL Server Management Studio" href="https://learn.microsoft.com/ssms/github-copilot/installation-state?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Enable and configure Copilot in Microsoft Fabric - Microsoft Fabric" href="https://learn.microsoft.com/fabric/fundamentals/copilot-enable-fabric?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Microsoft Copilot in the SQL Database Workload Overview" href="https://learn.microsoft.com/fabric/database/sql/copilot-sql-database?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -488,7 +503,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Microsoft Entra authentication for SQL Server overview" href="https://learn.microsoft.com/sql/relational-databases/security/authentication-access/azure-ad-authentication-sql-server-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Ledger Overview" href="https://learn.microsoft.com/sql/relational-databases/security/ledger/ledger-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Security Overview - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/security-overview?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="What is Data API builder? - Azure Databases" href="https://learn.microsoft.com/azure/data-api-builder/overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -520,7 +534,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="Dynamic Data Masking - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/dynamic-data-masking-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Dynamic Data Masking - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/dynamic-data-masking-configure-portal?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Regex-based dynamic data masking (preview) - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/dynamic-data-masking-regex?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Regex-based dynamic data masking - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/dynamic-data-masking-regex?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Dynamic Data Masking" href="https://learn.microsoft.com/sql/relational-databases/security/dynamic-data-masking?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="sys.masked_columns (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-masked-columns-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -593,80 +607,84 @@ The Microsoft Learn module "Implement data security and compliance with SQL" als
       <LinkCard title="CREATE DATABASE AUDIT SPECIFICATION" href="https://learn.microsoft.com/sql/t-sql/statements/create-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="CREATE SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="CREATE SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Database audit log format - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/audit-log-format?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit to Storage Account Behind VNet and Firewall - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/audit-write-storage-account-behind-vnet-firewall?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use Auditing to Analyze Audit Logs and Reports - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-analyze-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auditing Best Practices for Production Environments - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage Auditing Using APIs - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-manage-using-api?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auditing Using Managed Identity - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auditing for Fabric SQL Database" href="https://learn.microsoft.com/fabric/database/sql/auditing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage SQL database auditing with the REST API" href="https://learn.microsoft.com/fabric/database/sql/auditing-manage-rest-api?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Add DB User Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-db-user-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Add Login to Server Role Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-login-to-server-role-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Add Member to DB Role Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-member-to-db-role-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Add Role Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-role-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Addlogin Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-addlogin-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit App Role Change Password Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-app-role-change-password-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Backup and Restore Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-backup-and-restore-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Broker Conversation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-broker-conversation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Broker Login Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-broker-login-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Change Audit Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-change-audit-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Change Database Owner Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-change-database-owner-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Mirroring Login Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-mirroring-login-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Object Access Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-access-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Object GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Object Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Object Take Ownership Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-take-ownership-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Operation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-operation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Principal Impersonation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-principal-impersonation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Principal Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-principal-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Database Scope GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-scope-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit DBCC Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-dbcc-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Fulltext Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-fulltext-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Login Change Password Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-change-password-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Login Change Property Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-change-property-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Login Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Login Failed event class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-failed-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Login GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Logout Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-logout-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Object Derived Permission Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-object-derived-permission-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Schema Object Access Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-access-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Schema Object GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Schema Object Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Schema Object Take Ownership Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-take-ownership-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Alter Trace Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-alter-trace-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Object GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-object-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Object Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-object-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Object Take Ownership Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-object-take-ownership-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Operation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-operation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Principal Impersonation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-principal-impersonation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Principal Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-principal-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Scope GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-scope-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Server Starts and Stops Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-starts-and-stops-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Audit Statement Permission Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-statement-permission-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server Audit Action Groups and Actions - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="SQL Server Audit Records - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-records?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="View a SQL Server Audit Log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/view-a-sql-server-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Write SQL Server Audit events to the Security log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/write-sql-server-audit-events-to-the-security-log?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.database_audit_specification_details (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-audit-specification-details-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.database_audit_specifications (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-audit-specifications-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.server_audit_specification_details (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-audit-specification-details-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.server_audit_specifications (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-audit-specifications-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.server_audits (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-audits-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.dm_audit_actions (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-audit-actions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.dm_audit_class_type_map (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-audit-class-type-map-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.dm_server_audit_status (Transact-SQL) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.fn_get_audit_file (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.fn_get_audit_file_v2 (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-v2-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sp_audit_write (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-audit-write-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DROP SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (73)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="SQL Database audit log format - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/audit-log-format?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit to Storage Account Behind VNet and Firewall - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/audit-write-storage-account-behind-vnet-firewall?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use Auditing to Analyze Audit Logs and Reports - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-analyze-audit-logs?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auditing Best Practices for Production Environments - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-best-practices?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage Auditing Using APIs - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-manage-using-api?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auditing Using Managed Identity - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/auditing-managed-identity?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auditing for Fabric SQL Database" href="https://learn.microsoft.com/fabric/database/sql/auditing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage SQL database auditing with the REST API" href="https://learn.microsoft.com/fabric/database/sql/auditing-manage-rest-api?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Add DB User Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-db-user-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Add Login to Server Role Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-login-to-server-role-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Add Member to DB Role Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-member-to-db-role-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Add Role Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-add-role-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Addlogin Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-addlogin-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit App Role Change Password Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-app-role-change-password-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Backup and Restore Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-backup-and-restore-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Broker Conversation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-broker-conversation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Broker Login Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-broker-login-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Change Audit Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-change-audit-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Change Database Owner Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-change-database-owner-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Mirroring Login Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-mirroring-login-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Object Access Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-access-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Object GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Object Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Object Take Ownership Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-object-take-ownership-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Operation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-operation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Principal Impersonation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-principal-impersonation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Principal Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-principal-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Database Scope GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-database-scope-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit DBCC Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-dbcc-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Fulltext Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-fulltext-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Login Change Password Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-change-password-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Login Change Property Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-change-property-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Login Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Login Failed event class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-failed-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Login GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-login-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Logout Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-logout-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Object Derived Permission Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-object-derived-permission-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Schema Object Access Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-access-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Schema Object GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Schema Object Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Schema Object Take Ownership Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-schema-object-take-ownership-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Alter Trace Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-alter-trace-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Object GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-object-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Object Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-object-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Object Take Ownership Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-object-take-ownership-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Operation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-operation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Principal Impersonation Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-principal-impersonation-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Principal Management Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-principal-management-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Scope GDR Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-scope-gdr-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Server Starts and Stops Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-server-starts-and-stops-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Audit Statement Permission Event Class" href="https://learn.microsoft.com/sql/relational-databases/event-classes/audit-statement-permission-event-class?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server Audit Action Groups and Actions - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="SQL Server Audit Records - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/sql-server-audit-records?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="View a SQL Server Audit Log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/view-a-sql-server-audit-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Write SQL Server Audit events to the Security log - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/security/auditing/write-sql-server-audit-events-to-the-security-log?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.database_audit_specification_details (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-audit-specification-details-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.database_audit_specifications (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-database-audit-specifications-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.server_audit_specification_details (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-audit-specification-details-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.server_audit_specifications (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-audit-specifications-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.server_audits (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-catalog-views/sys-server-audits-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.dm_audit_actions (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-audit-actions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.dm_audit_class_type_map (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-audit-class-type-map-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.dm_server_audit_status (Transact-SQL) - SQL Server" href="https://learn.microsoft.com/sql/relational-databases/system-dynamic-management-objects/sys-dm-server-audit-status-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.fn_get_audit_file (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.fn_get_audit_file_v2 (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/sys-fn-get-audit-file-v2-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sp_audit_write (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-audit-write-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP DATABASE AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-database-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP SERVER AUDIT SPECIFICATION (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-specification-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DROP SERVER AUDIT (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/drop-server-audit-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -864,6 +882,8 @@ The Microsoft Learn module "Implement CI/CD by using SQL database projects" also
 <Tabs>
   <TabItem label="Documentation">
     <CardGrid>
+      <LinkCard title="Link a variable group to secrets in Azure Key Vault - Azure Pipelines" href="https://learn.microsoft.com/azure/devops/pipelines/library/link-variable-groups-to-key-vaults?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Query and Use Azure Key Vault Secrets in Your Pipeline - Azure Pipelines" href="https://learn.microsoft.com/azure/devops/pipelines/release/key-vault-in-own-project?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Azure Key Vault Overview - Azure Key Vault" href="https://learn.microsoft.com/azure/key-vault/general/overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Secure your Azure Key Vault secrets" href="https://learn.microsoft.com/azure/key-vault/secrets/secure-secrets?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
@@ -915,6 +935,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
     <CardGrid>
       <LinkCard title="What Is Azure SQL? - Azure SQL" href="https://learn.microsoft.com/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="What is the Azure SQL Database service? - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/sql-database-paas-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="What is Data API builder? - Azure Databases" href="https://learn.microsoft.com/azure/data-api-builder/overview?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -931,27 +952,31 @@ The Microsoft Learn module "Integrate SQL solutions with Azure services" also co
       <LinkCard title="Configuration schema - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Initialize a config with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-init?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="DAB Init extension - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/vscode-extension/init?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure runtime and data source with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-configure?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Validate configuration with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-validate?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DAB Start extension - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/vscode-extension/start?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DAB Validate extension - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/vscode-extension/validate?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Data API builder CLI reference - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Add entities with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-add?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Start the runtime with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-start?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Update entities with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-update?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auto configuration in Data API builder - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/auto-config?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="DAB Add extension - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/vscode-extension/add?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Autoconfig command reference for DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-auto-config?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Auto-config-simulate command reference for DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-auto-config-simulate?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Install the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/install?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use @akv function in configuration - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/akv-function?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use @env function in configuration - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/env-function?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Use configuration file environments in Data API builder - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/environments?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configuration schema - Autoentities section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/autoentities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configuration schema - Data source section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/data-source?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configuration schema - Entities section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/entities?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configuration schema - Runtime section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/runtime?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (20)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Configure runtime and data source with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Validate configuration with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-validate?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DAB Start extension - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/vscode-extension/start?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DAB Validate extension - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/vscode-extension/validate?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Data API builder CLI reference - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Add entities with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-add?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Start the runtime with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-start?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Update entities with the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-update?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auto configuration in Data API builder - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/auto-config?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="DAB Add extension - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/vscode-extension/add?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Autoconfig command reference for DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-auto-config?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Auto-config-simulate command reference for DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/dab-auto-config-simulate?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Install the DAB CLI - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/command-line/install?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use @akv function in configuration - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/akv-function?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use @env function in configuration - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/env-function?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Use configuration file environments in Data API builder - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/concept/config/environments?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configuration schema - Autoentities section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/autoentities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configuration schema - Data source section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/data-source?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configuration schema - Entities section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/entities?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configuration schema - Runtime section - Data API builder" href="https://learn.microsoft.com/azure/data-api-builder/configuration/runtime?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
@@ -1003,6 +1028,13 @@ The Microsoft Learn module "Integrate SQL solutions with Azure services" also co
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Design a solution to log and monitor Azure resources" href="https://learn.microsoft.com/training/modules/design-solution-to-log-monitor-azure-resources?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Application Insights OpenTelemetry observability overview - Azure Monitor" href="https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Configure Streaming Export of Metrics and Resource Logs - Azure SQL Database & Azure SQL Managed Instance" href="https://learn.microsoft.com/azure/azure-sql/database/metrics-diagnostic-telemetry-logging-streaming-export-configure?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Monitor Azure SQL Database - Azure SQL Database" href="https://learn.microsoft.com/azure/azure-sql/database/monitoring-sql-database-azure-monitor?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -1065,7 +1097,7 @@ The Microsoft Learn module "Design and implement models and embeddings with SQL"
   </TabItem>
 </Tabs>
 
-#### Choose an embedding maintenance method, including table triggers, Change Tracking, Azure Functions with SQL trigger binding, Azure Logic Apps, CDC, CES, and Microsoft Foundry
+#### Choose an embedding maintenance method, including table triggers, Change Tracking, Azure Functions with SQL trigger binding, Azure Logic Apps, CDC, and Microsoft Foundry
 
 :::note
 The Microsoft Learn module "Implement programmability objects with SQL" also covers this task. It is listed once, under [Create views](#create-views) in the skill group Implement programmability objects.
@@ -1150,31 +1182,35 @@ The Microsoft Learn module "Design and implement intelligent search with SQL" al
       <LinkCard title="Query with Full-Text Search" href="https://learn.microsoft.com/sql/relational-databases/search/query-with-full-text-search?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Use the Full-Text Indexing Wizard" href="https://learn.microsoft.com/sql/relational-databases/search/use-the-full-text-indexing-wizard?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="CREATE FULLTEXT INDEX (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/create-fulltext-index-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Back up & Restore Full-Text Catalogs and Indexes" href="https://learn.microsoft.com/sql/relational-databases/search/back-up-and-restore-full-text-catalogs-and-indexes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Choose a Language When Creating a Full-Text Index" href="https://learn.microsoft.com/sql/relational-databases/search/choose-a-language-when-creating-a-full-text-index?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure and manage filters" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-filters-for-search?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure and Manage Stopwords and Stoplists for Full-Text Search" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-stopwords-and-stoplists-for-full-text-search?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure & Manage Thesaurus Files for Full-Text Search" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-thesaurus-files-for-full-text-search?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Configure and Manage Word Breakers and Stemmers" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-word-breakers-and-stemmers-for-search?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Improve the Performance of Full-Text Indexes" href="https://learn.microsoft.com/sql/relational-databases/search/improve-the-performance-of-full-text-indexes?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Improve the Performance of Full-Text Queries" href="https://learn.microsoft.com/sql/relational-databases/search/improve-the-performance-of-full-text-queries?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Manage & monitor Full-Text Search for a SQL Server instance" href="https://learn.microsoft.com/sql/relational-databases/search/manage-and-monitor-full-text-search-for-a-server-instance?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Troubleshoot Full-Text Indexing" href="https://learn.microsoft.com/sql/relational-databases/search/troubleshoot-full-text-indexing?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Customize Filters and Word Breakers" href="https://learn.microsoft.com/sql/relational-databases/search/view-or-change-registered-filters-and-word-breakers?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Full-Text Search and Semantic Search Functions (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/full-text-search-and-semantic-search-functions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Full-Text Search and Semantic Search Stored Procedures (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/full-text-search-and-semantic-search-stored-procedures-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_fulltext_catalog (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-fulltext-catalog-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_fulltext_column (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-fulltext-column-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="sys.sp_fulltext_table (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-fulltext-table-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="ALTER FULLTEXT INDEX (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-fulltext-index-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
+    <Dropdown title="More pages (17)" description="Related steps and deeper details. Read the pages above first." icon="ph:books">
+      <CardGrid>
+        <LinkCard title="Back up & Restore Full-Text Catalogs and Indexes" href="https://learn.microsoft.com/sql/relational-databases/search/back-up-and-restore-full-text-catalogs-and-indexes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Choose a Language When Creating a Full-Text Index" href="https://learn.microsoft.com/sql/relational-databases/search/choose-a-language-when-creating-a-full-text-index?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure and manage filters" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-filters-for-search?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure and Manage Stopwords and Stoplists for Full-Text Search" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-stopwords-and-stoplists-for-full-text-search?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure & Manage Thesaurus Files for Full-Text Search" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-thesaurus-files-for-full-text-search?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Configure and Manage Word Breakers and Stemmers" href="https://learn.microsoft.com/sql/relational-databases/search/configure-and-manage-word-breakers-and-stemmers-for-search?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Improve the Performance of Full-Text Indexes" href="https://learn.microsoft.com/sql/relational-databases/search/improve-the-performance-of-full-text-indexes?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Improve the Performance of Full-Text Queries" href="https://learn.microsoft.com/sql/relational-databases/search/improve-the-performance-of-full-text-queries?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Manage & monitor Full-Text Search for a SQL Server instance" href="https://learn.microsoft.com/sql/relational-databases/search/manage-and-monitor-full-text-search-for-a-server-instance?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Troubleshoot Full-Text Indexing" href="https://learn.microsoft.com/sql/relational-databases/search/troubleshoot-full-text-indexing?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Customize Filters and Word Breakers" href="https://learn.microsoft.com/sql/relational-databases/search/view-or-change-registered-filters-and-word-breakers?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Full-Text Search and Semantic Search Functions (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-functions/full-text-search-and-semantic-search-functions-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="Full-Text Search and Semantic Search Stored Procedures (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/full-text-search-and-semantic-search-stored-procedures-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_fulltext_catalog (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-fulltext-catalog-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_fulltext_column (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-fulltext-column-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="sys.sp_fulltext_table (Transact-SQL)" href="https://learn.microsoft.com/sql/relational-databases/system-stored-procedures/sp-fulltext-table-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+        <LinkCard title="ALTER FULLTEXT INDEX (Transact-SQL)" href="https://learn.microsoft.com/sql/t-sql/statements/alter-fulltext-index-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
+      </CardGrid>
+    </Dropdown>
   </TabItem>
 </Tabs>
 
 #### Design for vector data, including vector data type, vector indexes, and size
 
 :::note
-The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and column store indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-column-store-indexes) in the skill group Design and implement database objects.
+The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and columnstore indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-columnstore-indexes) in the skill group Design and implement database objects.
 :::
 
 #### Identify when to use vector-related types and functions for semantic searching, including VECTOR_NORMALIZE, VECTOR_DISTANCE, VECTORPROPERTY, and VECTOR_SEARCH
@@ -1183,7 +1219,7 @@ The Microsoft Learn module "Design and implement database objects with SQL" also
 The Microsoft Learn module "Design and implement intelligent search with SQL" also covers this task. It is listed once, under [Choose from full-text, semantic vector, and hybrid search](#choose-from-full-text-semantic-vector-and-hybrid-search).
 :::
 
-#### Choose between using ANN and ENN for vector search
+#### Choose between using ANN and KNN for vector search
 
 :::note
 The Microsoft Learn module "Design and implement intelligent search with SQL" also covers this task. It is listed once, under [Choose from full-text, semantic vector, and hybrid search](#choose-from-full-text-semantic-vector-and-hybrid-search).
@@ -1192,7 +1228,7 @@ The Microsoft Learn module "Design and implement intelligent search with SQL" al
 #### Evaluate vector index types and metrics
 
 :::note
-The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and column store indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-column-store-indexes) in the skill group Design and implement database objects.
+The Microsoft Learn module "Design and implement database objects with SQL" also covers this task. It is listed once, under [Design and implement tables, including data types, size, columns, indexes, and columnstore indexes](#design-and-implement-tables-including-data-types-size-columns-indexes-and-columnstore-indexes) in the skill group Design and implement database objects.
 :::
 
 <Tabs>
@@ -1216,7 +1252,6 @@ The Microsoft Learn module "Design and implement intelligent search with SQL" al
       <LinkCard title="Vector Search & Vector Index - SQL Server" href="https://learn.microsoft.com/sql/sql-server/ai/vectors?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="CREATE VECTOR INDEX (Transact-SQL) - SQL Server" href="https://learn.microsoft.com/sql/t-sql/statements/create-vector-index-transact-sql?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Vector Data Type - SQL Server" href="https://learn.microsoft.com/sql/t-sql/data-types/vector-data-type?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Vector & embeddings frequently asked questions (FAQ) - SQL Server" href="https://learn.microsoft.com/sql/sql-server/ai/vectors-frequently-asked-questions?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>

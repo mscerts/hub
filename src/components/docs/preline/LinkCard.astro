@@ -11,8 +11,8 @@ interface Props extends HTMLAttributes<"a"> {
   href: string;
   /** "review" marks a pick the course builder wants the maintainer to look at (orange); only generated review copies use it. */
   tone?: "review";
-  /** On a course page with two versions: "added" is a card only the upcoming course has, "removed" one only the course in force has. */
-  change?: "added" | "removed";
+  /** On a course page with two versions: "added" is a card only the other version lacks, "removed" one only the other version has, "moved" one that sits under another task in the other version. */
+  change?: "added" | "removed" | "moved" | "ending";
   /** The short text that says it ("New from November 30, 2026"); shown with `change`, as text so colour is never the only cue. */
   tag?: string;
 }
@@ -61,14 +61,18 @@ const cardIcon = isExternal
     "docs-link-card docs-card group not-prose hover:shadow-default flex items-center justify-between gap-3 sm:gap-4 rounded-xl border p-4 sm:p-5 text-inherit no-underline shadow-sm transition hover:-translate-y-0.5",
     tone === "review"
       ? "docs-link-card--review border-[#f97316] bg-[#fff7ed] dark:border-[#fb923c] dark:bg-[#431407]/60"
-      : "border-border bg-card hover:border-border-strong",
+      : "border-border bg-card hover:border-border-strong dark:border-[oklch(0.32_0.016_255)] dark:bg-[oklch(0.22_0.012_255)] dark:hover:border-[oklch(0.44_0.035_255)]",
     className,
   ]}
   {...attrs}
 >
   <span class="flex min-w-0 flex-1 items-start gap-2 sm:gap-3">
     <span
-      class="border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border"
+      class:list={[
+        "border-border bg-muted text-card-foreground grid size-9 shrink-0 place-items-center rounded-lg border",
+        tone !== "review" &&
+          "dark:border-[oklch(0.36_0.02_255)] dark:bg-[oklch(0.28_0.018_255)]",
+      ]}
       aria-hidden="true"
     >
       {favicon ? (
@@ -86,7 +90,7 @@ const cardIcon = isExternal
       )}
     </span>
     <span class="min-w-0">
-      <span class="text-card-foreground group-hover:text-primary block text-base leading-snug font-semibold transition-colors">
+      <span class="text-card-foreground group-hover:text-primary block text-base leading-snug font-semibold wrap-anywhere transition-colors">
         {title}
       </span>
       {change && tag && (
@@ -116,7 +120,10 @@ const cardIcon = isExternal
 </a>
 
 <style>
-  :global(:not(.grid)) > .docs-link-card + .docs-link-card {
+  /* a grid and a group of an exam page's resource list have a gap of their own */
+  :global(:not(.grid, [data-resource-group]))
+    > .docs-link-card
+    + .docs-link-card {
     margin-block-start: 1rem;
   }
 

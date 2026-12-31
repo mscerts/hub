@@ -170,7 +170,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-04",
-      "title": "Enable Workspace Monitoring (Preview) in Microsoft Fabric - Microsoft Fabric"
+      "title": "Using Pipelines Workspace Monitoring (Preview) in Microsoft Fabric - Microsoft Fabric"
     },
     {
       "task": "plan-implement-and-manage-a-solution-for-data-analytics/implement-and-manage-a-data-analytics-environment/configure-fabric-enabled-workspace-settings",
@@ -885,7 +885,200 @@
       "by": "maintainer",
       "at": "2026-11-17",
       "title": "Get started with Real-Time Intelligence in Microsoft Fabric"
+    },
+    {
+      "task": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/perform-impact-analysis-of-downstream-dependencies-from-lake",
+      "target": "/fabric/governance/impact-analysis",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to visualize and analyze the downstream impact of making changes to Fabric items.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Impact analysis"
+    },
+    {
+      "task": "maintain-a-data-analytics-solution/maintain-the-analytics-development-lifecycle/perform-impact-analysis-of-downstream-dependencies-from-lake",
+      "target": "/fabric/governance/lineage",
+      "decision": "accept",
+      "class": "core",
+      "reason": "To explore an item's downstream connections outside the workspace, open the item's impact analysis.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Lineage in Fabric"
+    },
+    {
+      "task": "prepare-data/transform-data/convert-column-data-types",
+      "target": "/power-query/data-types",
+      "decision": "accept",
+      "class": "core",
+      "reason": "A comprehensive article on the concepts of data types in Power Query, how to define data types for values and the importance of the data types.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data Types in Power Query - Power Query"
+    },
+    {
+      "task": "prepare-data/transform-data/convert-column-data-types",
+      "target": "/sql/t-sql/data-types/data-type-conversion-database-engine",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about SQL Server data type compatibility and implicit and explicit conversion.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Data Type Conversion (Database Engine) - SQL Server"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-relationships-such-as-bridge-tables-and-many-to-ma",
+      "target": "/power-bi/guidance/relationships-many-to-many",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Guidance for developing many-to-many model relationships.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Many-to-many relationship guidance - Power BI"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-relationships-such-as-bridge-tables-and-many-to-ma",
+      "target": "/power-bi/transform-model/desktop-many-to-many-relationships",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how to use relationships with a many-to-many cardinality to more easily create data models that contain two or more data sources in Power BI Desktop.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Many-to-many relationships in Power BI Desktop - Power BI"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/training/modules/fabric-prepare-semantic-layer",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Design a focused gold layer for AI consumption.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "prepare-data/get-data/@foundations",
+      "target": "/fabric/data-engineering/lakehouse-overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what a lakehouse is, one of the data stores that this group chooses from.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is a lakehouse?"
+    },
+    {
+      "task": "prepare-data/get-data/@foundations",
+      "target": "/fabric/real-time-intelligence/overview",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Real-Time Intelligence is, one of the ways to get data in this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What Is Real-Time Intelligence in Microsoft Fabric?"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/training/modules/design-dimensional-models-fabric",
+      "decision": "reject",
+      "reason": "It teaches fact and dimension tables of a lakehouse or warehouse, so it stands under that star schema skill.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about dimension tables in Microsoft Fabric Warehouse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Modeling Dimension Tables in Warehouse"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/fabric/data-warehouse/dimensional-modeling-fact-tables",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about fact tables in Microsoft Fabric Warehouse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Modeling Fact Tables in Warehouse"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/fabric/data-warehouse/dimensional-modeling-overview",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about dimensional modeling in Microsoft Fabric Data Warehouse.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Dimensional Modeling"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/training/modules/design-dimensional-models-fabric",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn dimensional schema types, fact and dimension table design, and slowly changing dimension patterns for analytics workloads in Microsoft Fabric.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/power-bi/guidance/star-schema",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Understand star schema design and its relevance to developing Power BI semantic models optimized for performance and usability.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Understand star schema and the importance for Power BI - Power BI"
+    },
+    {
+      "task": "implement-and-manage-semantic-models/design-and-build-semantic-models/implement-a-star-schema-for-a-semantic-model",
+      "target": "/training/modules/design-semantic-models-scale",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Design star schema relationships for clarity and performance in a semantic model.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "prepare-data/transform-data/implement-a-star-schema-for-a-lakehouse-or-warehouse",
+      "target": "/training/modules/design-semantic-models-scale",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "It teaches star schema design for the semantic model, not for the lakehouse or warehouse, but the model is built on those tables, so the engineer designs both sides of the same star schema.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/create-ontology-with-fabric-iq",
+      "reason": "The study guide has no skill on ontologies or Fabric IQ.",
+      "at": "2026-12-29"
+    },
+    {
+      "target": "/training/modules/understand-fabric-iq-fundamentals",
+      "reason": "The study guide has no skill on ontologies or Fabric IQ.",
+      "at": "2026-12-29"
+    }
+  ]
 }

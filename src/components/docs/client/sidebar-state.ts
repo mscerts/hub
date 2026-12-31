@@ -136,13 +136,17 @@ export default function initializeSidebarState() {
           path?: unknown;
         } | null;
         if (
+          !scroller.dataset.sidebarScrollRestored &&
           saved &&
           typeof saved.top === "number" &&
           Number.isFinite(saved.top)
         ) {
           scroller.scrollTop = Math.max(0, saved.top);
         }
-        if (!saved || saved.path !== location.pathname) {
+        if (
+          !scroller.dataset.sidebarScrollRestored &&
+          (!saved || saved.path !== location.pathname)
+        ) {
           const current = scroller.querySelector<HTMLElement>(
             '[data-docs-nav-item][aria-current="page"]',
           );
@@ -166,6 +170,6 @@ export default function initializeSidebarState() {
       window.addEventListener("pagehide", save);
       const onResize = () => requestAnimationFrame(restore);
       window.addEventListener("resize", onResize);
-      requestAnimationFrame(restore);
+      restore();
     });
 }

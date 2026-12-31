@@ -19,9 +19,11 @@ import {
   buildCheckFailedBody,
   buildCloseComment,
   buildDeadLinksBody,
+  buildRedirectSummary,
   buildSourceIndex,
   classifyStatus,
   collectDistLinks,
+  linkFilter,
   collectResults,
   emptyTracker,
   extractListedRedirects,
@@ -34,7 +36,7 @@ import {
   parseTracker,
   plain,
   readIgnorePatterns,
-  readIncludePatterns,
+  readPatternList,
   redirectRelation,
   reportableEntries,
   reportableRedirects,
@@ -46,6 +48,7 @@ import {
   untrustworthyReason,
   urlVariants,
 } from "../../scripts/link-failures.mjs";
+import { editPageUrl } from "../../src/utils/edit-page.mjs";
 
 const repoRoot = resolve(import.meta.dirname, "../..");
 const script = join(repoRoot, "scripts/link-failures.mjs");
@@ -664,7 +667,7 @@ test("a link is reported only when it failed on two consecutive days, once per d
   );
 });
 
-test("a confirmed link is frozen, so a link that stays dead causes no weekly change", () => {
+test("a confirmed link is frozen, so a link that stays dead causes no daily change", () => {
   const confirmed = advanceTracker(
     advanceTracker(emptyTracker(), results([DEAD, NOT_FOUND]), "2026-10-12"),
     results([DEAD, NOT_FOUND]),
@@ -987,7 +990,7 @@ test("the check-failed issue names the failing hosts and says which one to remov
   );
   assert.match(
     body,
-    /\n2\. If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: remove it from `include` in `lychee-external\.toml`\./,
+    /\n2\. If one host accounts for most of the failed answers and they are 403 or 429, that host blocks the runner: add it to `exclude` in `lychee-external\.toml`, with the reason\./,
   );
   assert.match(
     body,
@@ -1158,24 +1161,84 @@ test("a label that cannot be created is forgiven only when it exists; any other 
   assert.ok(!broken.calls.some((c) => c.command === "issue create"));
 });
 
-// --- the allowlist in lychee-external.toml ---------------------------------------------------
+// --- which links are checked: lychee-external.toml and .lycheeignore ---------------------------
 
-test("the real allowlist selects resource links and skips share buttons, Learn and the rest", () => {
-  const patterns = readIncludePatterns(realToml);
-  assert.ok(patterns.length >= 15, `${patterns.length} patterns`);
-  for (const p of patterns) new RegExp(p); // every pattern is valid for the JS engine too
+const realFilter = () =>
+  linkFilter({
+    include: readPatternList(realToml, "include"),
+    exclude: [
+      ...readPatternList(realToml, "exclude"),
+      ...readIgnorePatterns(
+        readFileSync(join(repoRoot, ".lycheeignore"), "utf8"),
+      ).patterns,
+    ],
+  });
+
+test("every link to another website is checked, except the few that the config leaves out", () => {
+  const checked = realFilter();
+  for (const url of [
+    // a website that no list names is checked from its first day on
+    "https://brand-new-trainer.example/courses/az-104",
+    "http://old-blog.example/post",
+    "https://www.gmetrix.com/courses/mo-210", // its name ends like a share button's
+    "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+    "https://docs.github.com/en/actions/concepts/runners/self-hosted-runners",
+    "https://support.microsoft.com/excel",
+    // GitHub: a repository, a file, a profile
+    "https://github.com/mscerts/hub",
+    "https://github.com/mscerts/hub/",
+    "https://github.com/teriaavibes",
+    "https://www.github.com/skills/secure-code-game?tab=readme-ov-file#readme",
+    "https://github.com/owner/repo#labs",
+    "https://github.com/owner/repo/blob/master/Instructions/Labs/LAB_01.md",
+    "https://github.com/owner/repo/tree/main/edit/notes",
+    "https://github.com/owner/repo/editor/guide",
+    "https://github.com/owner/repo/environments",
+    "https://github.com/owner/repo/releases/latest",
+    // the free trials open a sign-in page on purpose: only the redirect check skips them
+    "https://aka.ms/EntraSuiteTrial",
+    "https://go.microsoft.com/fwlink/?linkid=2260943",
+    "https://go.microsoft.com/fwlink/p/?linkid=2222651&clcid=0x409",
+  ])
+    assert.ok(checked(url), url);
+  for (const url of [
+    // checked by something else
+    "https://learn.microsoft.com/training/paths/az-104-manage-storage/",
+    "https://msfthub.com/certs/azure/az-104/",
+    "https://www.measureup.com/microsoft-sc-100.html#u44",
+    // the buttons of every page
+    "https://github.com/copilot/?prompt=Explain+AZ-104",
+    "https://chatgpt.com/?q=Explain+AZ-104",
+    "https://claude.ai/new?q=Explain+AZ-104",
+    "https://cursor.com/link/prompt?text=Explain+AZ-104",
+    "https://x.com/intent/tweet?url=https%3A%2F%2Fmsfthub.com%2F",
+    "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmsfthub.com%2F",
+    "https://bsky.app/intent/compose?text=AZ-104",
+    "https://wa.me/?text=AZ-104",
+    "https://www.linkedin.com/sharing/share-offsite/?url=x",
+    // "Edit this page" opens GitHub's sign-in whether the file exists or not
+    editPageUrl("src/content/docs/azure/AZ-104.mdx", repoRoot),
+    editPageUrl("src/content/docs/labs/github/gh-700.mdx", repoRoot),
+    // affiliate links
+    "https://trk.udemy.com/WO3vJG",
+    "https://amzn.to/3Z7RK4R",
+    "https://tatrck.com/h/0Hu30_OD0tBE",
+  ])
+    assert.ok(!checked(url), url);
   // the fixture site is not called dist/ (the repo's .gitignore would drop it); the pages are
   // named relative to it
   const site = join(fixtures, "built-site");
-  const links = collectDistLinks(site, patterns, site);
+  const links = collectDistLinks(site, checked, site);
   assert.deepEqual([...links.keys()].sort(), [
     "https://aka.ms/AI-3016onYouTube",
     "https://certiace.com/practice/AZ-104",
     "https://esi.microsoft.com/Search?q=AZ-204&avail=Available",
+    "https://github.com/",
     "https://github.com/Azure/AzureArchitectureExampleScenarios",
     "https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_01-Manage_Entra_ID_Identities.md",
     "https://github.com/mscerts/hub",
     "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/Instructions/Labs/LAB_01-Manage_Entra_ID_Identities.html",
+    "https://old-trainer.example.net/az-104",
     "https://www.pluralsight.com/paths/microsoft-azure-administrator-az-104",
     "https://www.youtube.com/watch?v=MCIon6epv74",
   ]);
@@ -1190,17 +1253,37 @@ test("the real allowlist selects resource links and skips share buttons, Learn a
   );
 });
 
+test("each line that leaves links out names one website: none of them catches another by accident", () => {
+  // an unanchored `x\.com` once left out gmetrix.com as well
+  const lines = [
+    ...readPatternList(realToml, "exclude"),
+    ...readFileSync(join(repoRoot, ".lycheeignore"), "utf8")
+      .split(/\r?\n/)
+      .filter((l) => l.trim() && !l.startsWith("#")),
+  ];
+  assert.ok(lines.length >= 15, `${lines.length} lines`);
+  for (const line of lines) {
+    if (/^(aka|go\\\.microsoft)\\?\./.test(line)) continue; // the three trial links
+    assert.match(line, /^\^https\?:\/\//, line);
+    assert.ok(
+      !new RegExp(line).test("https://brand-new-trainer.example/az-104"),
+      line,
+    );
+  }
+});
+
 test("lychee-external.toml keeps the settings the filter logic depends on", () => {
-  // includes win over excludes and a URL matching neither is checked once .lycheeignore adds
-  // an exclude, so the catch-all exclude and the scheme filter must stay
-  assert.match(realToml, /^exclude = \['\^https\?:\/\/'\]\r?$/m);
-  assert.match(realToml, /^scheme = \["https", "http"\]\r?$/m);
-  assert.doesNotMatch(
-    realToml,
-    /learn\\\.microsoft\\\.com/,
-    "Learn is covered by the Learn URL Check",
+  // an include wins over an exclude: a catch-all include would switch every exclusion off
+  assert.deepEqual(
+    readPatternList(realToml, "include").filter((p) =>
+      new RegExp(p).test("https://brand-new-trainer.example/az-104"),
+    ),
+    [],
   );
-  assert.doesNotMatch(realToml, /^\s*'.*(udemy|measureup|amzn)/m);
+  assert.match(realToml, /^scheme = \["https", "http"\]\r?$/m);
+  // the checker says who it is: azure.microsoft.com lets a visitor that only pretends to be
+  // Chrome wait until the timeout, and answers an honest one at once
+  assert.match(realToml, /^user_agent = "msfthub-link-check \(/m);
   assert.doesNotMatch(realToml, /^cache\s*=\s*true/m);
   assert.match(realToml, /^\[hosts\."github\.com"\]$/m);
   // lychee puts the redirect chains into its JSON report (`redirect_map`) only when it runs
@@ -1247,11 +1330,12 @@ test("lychee-external.toml allows a silent link one timeout and no retry, so eve
   assert.equal(stepLimit, 25);
   // A host whose links all stay silent takes ceil(links / lanes) x the cost of one link; the
   // hosts run side by side. The biggest hosts of the built site, counted with
-  // `node scripts/link-failures.mjs list` on 2026-10-14:
+  // `node scripts/link-failures.mjs list` on 2026-12-29:
   for (const [host, links, minutes] of [
-    ["microsoftlearning.github.io", 338, 21],
-    ["github.com", 111, 14],
-    ["www.youtube.com", 87, 11],
+    ["github.com", 163, 21],
+    ["microsoftlearning.github.io", 300, 19],
+    ["www.youtube.com", 149, 19],
+    ["docs.github.com", 178, 11],
   ]) {
     const worst = Math.ceil(links / (lanes[host] ?? lanes.default)) * perLink;
     assert.equal(Math.round(worst / 60), minutes, `${host}: ${worst} s`);
@@ -1262,7 +1346,16 @@ test("lychee-external.toml allows a silent link one timeout and no retry, so eve
   }
 });
 
-test("readIncludePatterns handles comments, quotes and brackets inside patterns", () => {
+test("lychee-external.toml asks GitHub for a page only every three seconds: at one a second it refused a quarter of them", () => {
+  const github = realToml.match(
+    /^\[hosts\."github\.com"\]\s*\n(?:[^[\n]*\n)*?request_interval = "(\d+)s"/m,
+  );
+  assert.equal(Number(github?.[1]), 3);
+  // 163 links at that pace take about 8 of the 25 minutes the step has
+  assert.ok((163 * Number(github[1])) / 60 < 12);
+});
+
+test("readPatternList handles comments, quotes and brackets inside patterns", () => {
   const toml = [
     'scheme = ["https"]',
     "include = [",
@@ -1272,12 +1365,30 @@ test("readIncludePatterns handles comments, quotes and brackets inside patterns"
     "]",
     "exclude = ['x']",
   ].join("\n");
-  assert.deepEqual(readIncludePatterns(toml), [
+  assert.deepEqual(readPatternList(toml, "include"), [
     "^https://a\\.example/[^/?#]+/",
     "^https://b\\.example/",
   ]);
-  assert.throws(() => readIncludePatterns("exclude = []"), /No `include/);
-  assert.throws(() => readIncludePatterns("include = [\n'a'"), /not closed/);
+  assert.deepEqual(readPatternList(toml, "exclude"), ["x"]);
+  assert.throws(
+    () => readPatternList("exclude = []", "include"),
+    /No `include/,
+  );
+  assert.throws(
+    () => readPatternList("include = [\n'a'", "include"),
+    /`include` array .* not closed/,
+  );
+});
+
+test("a link is left out when an exclusion matches it, unless it is included as well", () => {
+  const checked = linkFilter({
+    include: ["^https://short\\.example/trial"],
+    exclude: ["^https://short\\.example/", /^https:\/\/shop\.example\//],
+  });
+  assert.equal(checked("https://other.example/"), true);
+  assert.equal(checked("https://short.example/x"), false);
+  assert.equal(checked("https://short.example/trial"), true);
+  assert.equal(checked("https://shop.example/a"), false);
 });
 
 // --- the command, end to end with a fake gh ----------------------------------------------------
@@ -1302,7 +1413,7 @@ const fields = (arg("--json") ?? "").split(",").filter(Boolean);
 const pick = (issue) => Object.fromEntries(fields.map((f) => [f, issue[f]]));
 if (command === "issue list") {
   const label = arg("--label");
-  console.log(JSON.stringify(state.issues.filter((i) => i.state === "open" && i.labels.includes(label)).map(pick)));
+  console.log(JSON.stringify(state.issues.filter((i) => i.state === arg("--state") && i.labels.includes(label)).map(pick)));
 } else if (command === "issue view") {
   console.log(JSON.stringify(pick(find())));
 } else if (command === "label list") {
@@ -1319,6 +1430,8 @@ if (command === "issue list") {
   find().comments.push(stdin); save();
 } else if (command === "issue close") {
   const issue = find(); issue.state = "closed"; issue.comments.push(arg("--comment")); save();
+} else if (args[0] === "api") {
+  console.log(state.issues.find((i) => args[1].endsWith("/issues/" + i.number)).closedBy);
 }
 `;
 
@@ -1424,25 +1537,30 @@ function judge(world, { report: data, today, env = {}, raw } = {}) {
   };
 }
 
-test("the weekly lifecycle: baseline, confirmation, quiet weeks, change, fix", async () => {
+test("the daily lifecycle: baseline, confirmation, quiet days, change, fix", async () => {
   const world = await makeWorld();
   const dnsFail = fail(DEAD2, DNS, AZ104_PAGE);
   const w = (...failures) => ({ report: lycheeReport({ failures }) });
 
-  // week 1: a silent baseline; warnings are counted but not tracked
-  let r = judge(world, {
-    ...w(
-      fail(DEAD, NOT_FOUND),
-      dnsFail,
-      fail(VIDEO, UNAVAILABLE),
-      fail("https://p.example/", FORBIDDEN),
-    ),
-    today: "2026-10-12",
-  });
+  // week 1: a silent baseline; warnings are counted and only their first day is kept
+  const first = w(
+    fail(DEAD, NOT_FOUND),
+    dnsFail,
+    fail("https://p.example/", FORBIDDEN),
+    fail("https://q.example/", UNAVAILABLE),
+  );
+  let r = judge(world, { ...first, today: "2026-10-12" });
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(r.writes, []);
   assert.deepEqual(Object.keys(r.tracker.failing).sort(), [DEAD, DEAD2].sort());
   assert.equal(r.tracker.failing[DEAD].runs, 1);
+  assert.deepEqual(r.tracker.unanswered, {
+    "https://p.example/": { firstSeen: "2026-10-12", reason: "403 Forbidden" },
+    "https://q.example/": {
+      firstSeen: "2026-10-12",
+      reason: "503 Service Unavailable",
+    },
+  });
   assert.deepEqual(r.outputs, {
     tracker_updated: "true",
     reported_count: "0",
@@ -1451,10 +1569,7 @@ test("the weekly lifecycle: baseline, confirmation, quiet weeks, change, fix", a
   });
 
   // the same day again: nothing new, nothing written
-  r = judge(world, {
-    ...w(fail(DEAD, NOT_FOUND), dnsFail),
-    today: "2026-10-12",
-  });
+  r = judge(world, { ...first, today: "2026-10-12" });
   assert.equal(r.outputs.tracker_updated, "false");
   assert.deepEqual(r.writes, []);
 
@@ -1486,15 +1601,18 @@ test("the weekly lifecycle: baseline, confirmation, quiet weeks, change, fix", a
   assert.equal(r.outputs.tracker_updated, "true");
   assert.match(readText(world.report), /404 Not Found/);
 
-  // weeks 3: still dead -> no new issue, no comment, no tracker change (no churn commit)
-  r = judge(world, { ...w(fail(DEAD, NOT_FOUND)), today: "2026-10-26" });
+  // week 3: still dead -> no new issue, no comment, no tracker change (no churn commit)
+  r = judge(world, {
+    ...w(fail(DEAD, NOT_FOUND), fail(VIDEO, UNAVAILABLE)),
+    today: "2026-10-26",
+  });
   assert.deepEqual(r.writes, []);
   assert.equal(r.outputs.tracker_updated, "false");
   assert.equal(r.issues.length, 1);
-  // the listings never ask for texts; the one open issue's text is read once, by its number
+  // the listings (one per kind of issue) never ask for texts; the one open issue's text is read once, by its number
   assert.deepEqual(
     r.calls.map((c) => c.command),
-    ["issue list", "issue view", "issue list"],
+    ["issue list", "issue view", "issue list", "issue list"],
   );
   for (const call of r.calls.filter((c) => c.command === "issue list")) {
     assert.equal(call.args.at(-1), "number,title");
@@ -1557,6 +1675,62 @@ test("an inconclusive week in between does not break the streak", async () => {
   const confirmed = run(NOT_FOUND, "2026-10-26");
   assert.equal(confirmed.tracker.failing[DEAD].runs, 2);
   assert.equal(confirmed.issues.length, 1);
+});
+
+test("a link without a clear answer for ten days is to be opened by hand; whoever closes that issue has done so", async () => {
+  const world = await makeWorld();
+  const SILENT = "https://github.com/old/video-list";
+  await writeFile(
+    join(world.hub, "src/content/docs/security/SILENT.mdx"),
+    `<LinkCard href="${SILENT}" />\n\n[again](${SILENT})\n`,
+  );
+  const on = (today, ...failures) =>
+    judge(world, { report: lycheeReport({ failures }), today });
+  const silent = [fail(SILENT, FORBIDDEN), fail(DEAD, FORBIDDEN)];
+
+  // DEAD is a confirmed dead link before its website starts to refuse the check
+  on("2026-10-10", fail(DEAD, NOT_FOUND));
+  on("2026-10-11", fail(DEAD, NOT_FOUND));
+  const start = on("2026-10-12", ...silent);
+  assert.deepEqual(start.tracker.unanswered, {
+    [SILENT]: { firstSeen: "2026-10-12", reason: "403 Forbidden" },
+  });
+  const ninth = on("2026-10-20", ...silent);
+  assert.equal(ninth.issues.length, 1, "only the dead link so far");
+  assert.equal(ninth.outputs.tracker_updated, "false", "no commit in between");
+
+  const tenth = on("2026-10-21", ...silent);
+  assert.equal(tenth.status, 0, tenth.stderr);
+  const [dead, issue] = tenth.issues;
+  assert.equal(issue.title, "Link Checker: links to open by hand");
+  assert.deepEqual(issue.labels, ["broken-link"]);
+  assert.ok(
+    issue.body.includes(
+      `| <${SILENT}> | 403 Forbidden | 2026-10-12 | \`src/content/docs/security/SILENT.mdx\` |`,
+    ),
+    "the file once, without a line number",
+  );
+  assert.ok(!issue.body.includes(DEAD), "it stands in the other issue");
+  assert.ok(dead.body.includes(DEAD));
+  assert.match(tenth.stdout, /open by hand": 1 on its list now/);
+  assert.equal(tenth.outputs.reported_count, "1");
+  assert.deepEqual(on("2026-10-22", ...silent).writes, []);
+
+  const state = readJson(world.ghState);
+  Object.assign(state.issues[1], {
+    state: "closed",
+    closedAt: "2026-10-22T17:00:00Z",
+    closedBy: "User",
+  });
+  writeFileSync(world.ghState, JSON.stringify(state));
+  const noted = on("2026-10-23", ...silent);
+  assert.deepEqual(noted.writes, []);
+  assert.equal(noted.tracker.unanswered[SILENT].opened, "2026-10-22");
+  assert.equal(noted.outputs.tracker_updated, "true");
+  const later = on("2027-04-19", ...silent);
+  assert.deepEqual(later.writes, []);
+  assert.equal(later.outputs.tracker_updated, "false");
+  assert.equal(on("2027-04-20", ...silent).issues.length, 3, "180 days later");
 });
 
 test("the captured answers give the same tracker and the same issue text however lychee lists them: a repeated run edits nothing", async () => {
@@ -1649,6 +1823,36 @@ test("a dead link on five pages is described in site order whatever order lychee
   }
 });
 
+test("an issue that a person closed stays closed for a week while its links are the same, and a new dead link opens one at once", async () => {
+  const world = await makeWorld();
+  const on = (today, ...urls) =>
+    judge(world, {
+      report: lycheeReport({ failures: urls.map((u) => fail(u, NOT_FOUND)) }),
+      today,
+    });
+  const closeByHand = (day) => {
+    const state = readJson(world.ghState);
+    Object.assign(state.issues.at(-1), {
+      state: "closed",
+      closedAt: `${day}T09:00:00Z`,
+      closedBy: "User",
+    });
+    writeFileSync(world.ghState, JSON.stringify(state));
+  };
+  on("2026-10-12", DEAD);
+  assert.equal(on("2026-10-13", DEAD).issues.length, 1);
+  closeByHand("2026-10-14");
+  for (const day of ["2026-10-15", "2026-10-20"]) {
+    const quiet = on(day, DEAD);
+    assert.deepEqual(quiet.writes, [], day);
+    assert.match(quiet.stdout, /left closed for now \(#1\)/, day);
+  }
+  assert.equal(on("2026-10-21", DEAD).issues.length, 2);
+  closeByHand("2026-10-21");
+  assert.equal(on("2026-10-22", DEAD, DEAD2).issues.length, 2);
+  assert.equal(on("2026-10-23", DEAD, DEAD2).issues.length, 3);
+});
+
 test("an open issue with a huge text is not listed: its text is read by its number and the run still edits it", async () => {
   const world = await makeWorld();
   const data = { report: lycheeReport({ failures: [fail(DEAD, NOT_FOUND)] }) };
@@ -1676,7 +1880,14 @@ test("an open issue with a huge text is not listed: its text is read by its numb
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(
     r.calls.map((c) => c.command),
-    ["issue list", "issue view", "issue edit", "issue comment", "issue list"],
+    [
+      "issue list",
+      "issue view",
+      "issue edit",
+      "issue comment",
+      "issue list",
+      "issue list",
+    ],
   );
   assert.equal(r.calls[0].args.at(-1), "number,title");
   assert.match(r.issues[0].body, /AzureArchitectureExampleScenarios/);
@@ -2016,7 +2227,7 @@ test("a failed run names the failing hosts in the issue, the error file and the 
   );
   assert.match(
     r.issues[0].body,
-    /remove it from `include` in `lychee-external\.toml`/,
+    /add it to `exclude` in `lychee-external\.toml`/,
   );
   // the most-failing host comes first
   assert.ok(
@@ -2092,6 +2303,23 @@ function redirectReport(chains, { failures = [], redirects } = {}) {
     detailed_stats: true,
   };
 }
+
+/**
+ * A blog post that Microsoft took back and published again under another number: the old address
+ * answers with two temporary hops that end on the sign-in form (seen in the run of 2026-12-25; the
+ * keys of the request are shortened).
+ */
+const UNPUBLISHED =
+  "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-github-certified-agentic-ai-business-professional/4564532?WT.mc_id=studentamb_165290";
+const SIGN_IN_FORM =
+  "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=09213cdc&nonce=1a2b&state=c3d4";
+const SIGN_IN_HOPS = [
+  [
+    302,
+    "https://techcommunity.microsoft.com/t5/s/gxcuf89792/auth/oidcss/sso_login_redirect/provider/default?referer=https%3A%2F%2Ftechcommunity.microsoft.com%2Fblog%2Fskills-hub-blog",
+  ],
+  [302, SIGN_IN_FORM],
+];
 
 /** The links of the capture that are not demoted: a short link, http to https, a trailing slash. */
 const HARMLESS = [
@@ -2308,7 +2536,110 @@ test("a link is demoted only when its answer lands on a proper parent of its own
     redirectRelation("https://aka.ms/BingHome", "https://www.bing.com/"),
     "other-site",
   );
+  // Microsoft's sign-in form, from whatever site; a link to the form itself is nothing special,
+  // and another host that only sounds like it is another site
+  for (const [from, to] of [
+    [link, "https://login.live.com/oauth20_authorize.srf?client_id=x"],
+    [UNPUBLISHED, SIGN_IN_FORM],
+    ["https://aka.ms/EntraSuiteTrial", SIGN_IN_FORM],
+  ])
+    assert.equal(redirectRelation(from, to), "sign-in", from);
+  assert.equal(
+    redirectRelation("https://login.live.com/x", SIGN_IN_FORM),
+    "other-site",
+  );
+  assert.equal(
+    redirectRelation(link, "https://login.microsoftonline.com.example/x"),
+    "other-site",
+  );
   assert.equal(redirectRelation(link, "ftp://www.microsoft.com/"), "unknown");
+});
+
+test("a link that ends on Microsoft's sign-in page is flagged although every hop is a 302, and keeps no part of the request", () => {
+  const site = "https://www.microsoft.com";
+  const analysis = analyse(
+    redirectReport([
+      chain(UNPUBLISHED, SIGN_IN_HOPS),
+      chain(`${site}/a/b`, [[302, `${site}/a`]]),
+      chain(`${site}/a/c`, [[301, `${site}/x`]]),
+    ]),
+  );
+  assert.deepEqual(
+    analysis.candidates.map(({ url, final, codes, relation, permanent }) => ({
+      url,
+      final,
+      codes,
+      relation,
+      permanent,
+    })),
+    [
+      {
+        url: UNPUBLISHED,
+        // no nonce, no state: they change with every request and are nobody's business
+        final: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        codes: [302, 302],
+        relation: "sign-in",
+        permanent: true,
+      },
+      {
+        url: `${site}/a/b`,
+        final: `${site}/a`,
+        codes: [302],
+        relation: "redirect-hub",
+        permanent: false,
+      },
+    ],
+  );
+  assert.equal(analysis.permanent, 1);
+  assert.equal(analysis.otherSite, 0);
+  assert.equal(analysis.moved.length, 1);
+  assert.deepEqual(analysis.hosts, [
+    { host: "techcommunity.microsoft.com", count: 1 },
+  ]);
+  // the counts of the job summary tell the three kinds apart
+  const summary = buildRedirectSummary({
+    redirects: { status: "ok", reason: null, analysis, maxFindings: 25 },
+    tracker: {},
+    confirmed: new Set(),
+  }).join("\n");
+  assert.match(
+    summary,
+    /3 links answered through a redirect: 0 only changed the form [^\n]*, 0 lead to another site \(not judged\), 1 to another page of the same site, 1 to a parent page of their own site, 1 to a sign-in page\.\n/,
+  );
+  assert.match(
+    summary,
+    /\*\*Probably gone: a permanent redirect to a parent page, or a redirect to a sign-in page \(1\)\*\*\n\n- first sighting: `https:\/\/techcommunity[^`]*4564532[^`]*` -> `https:\/\/login\.microsoftonline\.com\/common\/oauth2\/v2\.0\/authorize` \(302 -> 302\)/,
+  );
+  assert.doesNotMatch(summary, /nonce|state=/);
+});
+
+test("the links that are meant to open a sign-in page are in .lycheeignore", () => {
+  const { patterns } = readIgnorePatterns(
+    readFileSync(join(repoRoot, ".lycheeignore"), "utf8"),
+  );
+  // the free trials of the lab setup page: found there, so that a trial that leaves the page or
+  // gets another address is noticed here
+  const page = readFileSync(
+    join(repoRoot, "src/content/docs/prepare/labs.mdx"),
+    "utf8",
+  );
+  const trials = [
+    ...page.matchAll(/https:\/\/(?:aka\.ms|go\.microsoft\.com)\/[^\s"')]+/g),
+  ].map(([url]) => url);
+  const skipped = trials.filter((url) => patterns.some((p) => p.test(url)));
+  assert.equal(skipped.length, 3, trials.join("\n"));
+  const analysis = analyse(
+    redirectReport([
+      ...skipped.map((url) => chain(url, SIGN_IN_HOPS)),
+      chain(UNPUBLISHED, SIGN_IN_HOPS),
+    ]),
+    { ignore: patterns },
+  );
+  assert.equal(analysis.ignored, 3);
+  assert.deepEqual(
+    analysis.candidates.map((c) => c.url),
+    [UNPUBLISHED],
+  );
 });
 
 test("a dead aka.ms alias redirecting to Bing with ref=aka is flagged even on a 302 hop", () => {
@@ -2327,6 +2658,14 @@ test("a dead aka.ms alias redirecting to Bing with ref=aka is flagged even on a 
   assert.equal(analysis.candidates.length, 1);
   assert.equal(analysis.candidates[0].url, deadAlias);
   assert.equal(analysis.candidates[0].permanent, true);
+  assert.match(
+    buildRedirectSummary({
+      redirects: { status: "ok", reason: null, analysis, maxFindings: 25 },
+      tracker: {},
+      confirmed: new Set(),
+    }).join("\n"),
+    /0 to a parent page of their own site, 1 to Bing \(an `aka\.ms` short link that is gone\)\./,
+  );
 });
 
 test("only a permanent hop (301, 308) makes a redirect to a parent page a finding; temporary ones are warnings", () => {
@@ -2560,6 +2899,27 @@ test("the tracker file keeps its old shape until a link redirects to a parent pa
   );
 });
 
+test("the links without a clear answer are kept in the tracker file, and only while there are any", () => {
+  const read = (unanswered) =>
+    parseTracker(JSON.stringify({ failing: {}, unanswered }));
+  const waiting = { firstSeen: "2026-10-12", reason: "403 Forbidden" };
+  const opened = { ...waiting, opened: "2026-10-22" };
+  const tracker = read({ [DEAD2]: opened, [DEAD]: waiting });
+  assert.deepEqual(tracker.unanswered, { [DEAD2]: opened, [DEAD]: waiting });
+  const text = serializeTracker(tracker);
+  assert.deepEqual(Object.keys(JSON.parse(text).unanswered), [DEAD, DEAD2]);
+  assert.equal(serializeTracker(parseTracker(text)), text);
+  assert.deepEqual(read({}), { failing: {} });
+  for (const bad of [
+    { reason: "403" },
+    { ...waiting, firstSeen: "yesterday" },
+    { ...waiting, opened: "last week" },
+    "text",
+  ])
+    assert.throws(() => read({ [DEAD]: bad }), /malformed/);
+  assert.throws(() => read([]), /"unanswered"/);
+});
+
 test("a link that redirects to a parent page follows the streak rules of a dead link: two runs, once a day, then frozen", () => {
   const A = "https://www.microsoft.com/events/category/a";
   const candidate = (over = {}) => ({
@@ -2602,7 +2962,7 @@ test("a link that redirects to a parent page follows the streak rules of a dead 
     reportableRedirects({ failing: {}, redirects: second }).map((e) => e.url),
     [A],
   );
-  // then it is frozen, whatever it lands on now: no weekly commit for a persistent demotion
+  // then it is frozen, whatever it lands on now: no extra commit for a persistent demotion
   const third = advance(
     second,
     seen(candidate({ final: "https://www.microsoft.com/", pages: ["/z/"] })),
@@ -2699,7 +3059,7 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
   });
   assert.match(
     only,
-    /\n### Links that now redirect to a parent page \(the page is probably gone\)\n/,
+    /\n### Links that now redirect to a parent page or a sign-in page \(the page is probably gone\)\n/,
   );
   assert.match(
     only,
@@ -2717,7 +3077,11 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
     only,
     /Links that fail only once[^\n]* Redirects that only change the form of the address[^\n]* are not listed either\. The job summary of each run shows them\./,
   );
-  assert.match(only, /open it\. If the page is gone, remove the card/);
+  assert.match(
+    only,
+    /open it in a private window\. If the page is gone, remove the card/,
+  );
+  assert.match(only, /look for its headline on the same blog/);
   assert.match(only, /never guess an address/);
   assert.match(only, /add its URL to `\.lycheeignore`/);
   assert.match(only, /\n2\. Run `pnpm build`\./);
@@ -2735,7 +3099,10 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
       both.indexOf("### Links that now redirect"),
   );
   assert.match(both, /two runs in a row/);
-  assert.match(both, /\n3\. For a link that redirects to a parent page/);
+  assert.match(
+    both,
+    /\n3\. For a link that redirects to a parent page or a sign-in page/,
+  );
   assert.match(both, /\n4\. Run `pnpm build`\./);
   assert.deepEqual(extractListedUrls(both), [DEAD, DEAD2]);
   assert.deepEqual(extractListedRedirects(both), [VTD]);
@@ -2745,7 +3112,7 @@ test("the issue gets a second, lower-urgency table for the links that redirect t
     locations,
     pages: new Map(),
   });
-  assert.doesNotMatch(dead, /parent page|link-failures-redirects/);
+  assert.doesNotMatch(dead, /parent page|sign-in page|link-failures-redirects/);
   assert.deepEqual(extractListedRedirects(dead), []);
   assert.deepEqual(extractListedRedirects("a body without a marker"), []);
   assert.deepEqual(
@@ -2820,11 +3187,11 @@ test("the change comment names what was added or fixed in either table, and the 
   );
   assert.match(
     comment,
-    /Newly redirecting to a parent page \(1\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`/,
+    /Newly redirecting to a parent page or a sign-in page \(1\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`/,
   );
   assert.match(
     comment,
-    /No longer redirecting to a parent page, or gone \(1\):\n- `[^`]*scenario=mvtd/,
+    /No longer redirecting to such a page, or gone \(1\):\n- `[^`]*scenario=mvtd/,
   );
   assert.doesNotMatch(
     buildChangeComment({ added: [DEAD], removed: [], today: "2026-10-19" }),
@@ -2835,7 +3202,7 @@ test("the change comment names what was added or fixed in either table, and the 
     runUrl: "https://example.invalid/run/1",
   });
   assert.match(closing, /nothing left to fix/);
-  assert.match(closing, /none redirects to a parent page/);
+  assert.match(closing, /none redirects to a parent page or a sign-in page/);
 });
 
 // --- the redirect check, end to end ----------------------------------------------------------------
@@ -2929,7 +3296,7 @@ test("the captured redirects: unreported on the first run, reported on the secon
   assert.equal(r.outputs.tracker_updated, "true");
   assert.match(
     issue.body,
-    /### Links that now redirect to a parent page \(the page is probably gone\)/,
+    /### Links that now redirect to a parent page or a sign-in page \(the page is probably gone\)/,
   );
   assert.ok(
     issue.body.includes(
@@ -2958,7 +3325,7 @@ test("the captured redirects: unreported on the first run, reported on the secon
   }
   assert.deepEqual(
     r.calls.map((c) => c.command),
-    ["issue list", "issue view", "issue list"],
+    ["issue list", "issue view", "issue list", "issue list"],
   );
 
   // the programme page is back (or the card is gone): the issue closes and the tracker forgets
@@ -3070,7 +3437,7 @@ test("one issue holds both tables: created when either has a link, a comment per
   assert.doesNotMatch(r.issues[0].body, /\| Link \| Problem \|/);
   assert.match(
     r.issues[0].body,
-    /^The weekly external link check of the built site found no dead link\./,
+    /^The daily external link check of the built site found no dead link\./,
   );
   const comment = r.issues[0].comments.at(-1);
   assert.match(
@@ -3095,7 +3462,7 @@ test("one issue holds both tables: created when either has a link, a comment per
   const added = r.issues[0].comments.at(-1);
   assert.match(
     added,
-    /Newly redirecting to a parent page \(1\):\n- `[^`]*scenario=mvtd[^`]*`\n/,
+    /Newly redirecting to a parent page or a sign-in page \(1\):\n- `[^`]*scenario=mvtd[^`]*`\n/,
   );
   assert.doesNotMatch(added, /Newly confirmed dead|Fixed or gone/);
 
@@ -3118,7 +3485,7 @@ test("one issue holds both tables: created when either has a link, a comment per
   );
   assert.match(
     both,
-    /No longer redirecting to a parent page, or gone \(2\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`\n- `[^`]*scenario=mvtd/,
+    /No longer redirecting to such a page, or gone \(2\):\n- `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days`\n- `[^`]*scenario=mvtd/,
   );
 
   // week 8: everything is fixed: now it closes
@@ -3212,7 +3579,7 @@ test("more than MAX_REDIRECT_FINDINGS demotions in one run are a change of the s
   assert.equal(existsSync(world.error), false, "not a failed check");
   assert.match(
     r.stdout,
-    /::warning title=External link check::26 links now redirect permanently to a parent page of their own site, more than the limit of 25 \(MAX_REDIRECT_FINDINGS\): none was reported/,
+    /::warning title=External link check::26 links now redirect permanently to a parent page of their own site or to a sign-in page, more than the limit of 25 \(MAX_REDIRECT_FINDINGS\): none was reported/,
   );
   assert.match(
     r.stdout,
@@ -3323,7 +3690,7 @@ test("a link added to .lycheeignore leaves the redirect check and its list; a li
   );
 });
 
-test("the job summary has a Redirects section: how many links redirect, the moved ones (first 20), the candidates and the temporary ones", async () => {
+test("the job summary has a Redirects section: how many links redirect, every moved one, the candidates and the temporary ones", async () => {
   const world = await redirectWorld();
   const name = (i) => String(i).padStart(2, "0");
   const moved = Array.from({ length: 25 }, (_, i) =>
@@ -3348,21 +3715,43 @@ test("the job summary has a Redirects section: how many links redirect, the move
   );
   assert.match(
     section,
-    /\*\*Probably gone: a permanent redirect to a parent page \(1\)\*\*\n\n- first sighting: `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days` -> `https:\/\/www\.microsoft\.com\/en-us\/events` \(301\)/,
+    /\*\*Probably gone: a permanent redirect to a parent page, or a redirect to a sign-in page \(1\)\*\*\n\n- first sighting: `https:\/\/www\.microsoft\.com\/events\/category\/microsoft-virtual-training-days` -> `https:\/\/www\.microsoft\.com\/en-us\/events` \(301\)/,
   );
   assert.match(section, /Only temporary redirects to a parent page \(1\)/);
   assert.match(
     section,
-    /\*\*Moved to another page of the same site \(25\): not reported, first 20\*\*/,
+    /\*\*Moved to another page of the same site \(25\): not reported\*\*/,
   );
   const listed = section
     .split("\n")
     .filter((line) => line.startsWith("- `https://learn-ish.example/a/b/"));
-  assert.equal(listed.length, 20);
-  assert.ok(listed[0].includes("/p00`") && listed[19].includes("/p19`"));
+  assert.equal(listed.length, 25);
+  assert.ok(listed[0].includes("/p00`") && listed[24].includes("/p24`"));
+  assert.doesNotMatch(section, /^- and \d+ more$/m);
   assert.deepEqual(r.tracker.redirects && Object.keys(r.tracker.redirects), [
     VTD,
   ]);
+});
+
+test("a flood of moved links is cut, with their number, so the job summary keeps below GitHub's size limit", () => {
+  const long = "x".repeat(400);
+  const analysis = analyse(
+    redirectReport(
+      Array.from({ length: 230 }, (_, i) =>
+        chain(`https://learn-ish.example/a/${1000 + i}/${long}`, [
+          [301, `https://learn-ish.example/b/${1000 + i}/${long}`],
+        ]),
+      ),
+    ),
+  );
+  const text = buildRedirectSummary({
+    redirects: { status: "ok", reason: null, analysis, maxFindings: 25 },
+    tracker: {},
+    confirmed: new Set(),
+  }).join("\n");
+  assert.equal(text.match(/^- `https:/gm).length, 200);
+  assert.match(text, /\n- and 30 more$/);
+  assert.ok(text.length < 200_000, `${text.length} characters`);
 });
 
 test("REDIRECT_CHECK and MAX_REDIRECT_FINDINGS are read from the environment", () => {
@@ -3455,8 +3844,8 @@ test("the lychee-free check runs the whole pipeline against a local server, week
   const server = await startServer();
   try {
     const world = await makeWorld({ withBuiltSite: false });
-    // a built site that links the local server: 20 good links, 4 problem links, one link the
-    // allowlist must not touch, and a link to a source line
+    // a built site that links the local server: 20 good links, 4 problem links, one link that the
+    // config leaves out, and a link to a source line
     const ok = Array.from(
       { length: 20 },
       (_, i) => `<a href="${server.origin}/allowed/ok-${i}?a=1&amp;b=2">ok</a>`,
@@ -3469,12 +3858,16 @@ test("the lychee-free check runs the whole pipeline against a local server, week
       `<a href="${server.origin}/allowed/flaky">flaky</a>`,
       `<a href="${server.origin}/allowed/slow">slow</a>`,
       `<a href="${server.origin}/allowed/moved">moved</a>`,
-      `<a href="${server.origin}/private/never-requested">not allowlisted</a>`,
+      `<a href="${server.origin}/private/never-requested">left out</a>`,
       '<a href="/certs/local/">internal</a>',
       "</body></html>",
     ].join("\n");
     await mkdir(join(world.hub, "dist/certs/local"), { recursive: true });
     await writeFile(join(world.hub, "dist/certs/local/index.html"), html);
+    await writeFile(
+      join(world.hub, "lychee-external.toml"),
+      `include = []\nexclude = ['/private/']\n`,
+    );
     await mkdir(join(world.hub, "src/content/docs"), { recursive: true });
     await writeFile(
       join(world.hub, "src/content/docs/local.mdx"),
@@ -3483,9 +3876,6 @@ test("the lychee-free check runs the whole pipeline against a local server, week
     const env = {
       REPO_ROOT: world.hub,
       LYCHEE_JSON: world.lychee,
-      INCLUDE_PATTERNS: JSON.stringify([
-        `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
-      ]),
       FETCH_DELAY_MS: "0",
       CHECK_TIMEOUT_MS: "400",
       CHECK_RETRIES: "1",
@@ -3495,7 +3885,7 @@ test("the lychee-free check runs the whole pipeline against a local server, week
     // list: nothing is requested
     const listed = await runAsync(["list"], env);
     assert.equal(listed.status, 0, listed.stderr);
-    assert.match(listed.stdout, /25 links on 1 host selected/);
+    assert.match(listed.stdout, /25 links on 1 host to check:/);
     assert.deepEqual(server.hits, []);
 
     const check = async () => {
@@ -3532,7 +3922,7 @@ test("the lychee-free check runs the whole pipeline against a local server, week
     assert.equal(stats.timeout_map[page][0].status.text, "Timeout");
     assert.ok(
       !server.hits.some((h) => h.startsWith("/private")),
-      "only allowlisted links are requested",
+      "a link that the config leaves out is not requested",
     );
     assert.ok(
       server.hits.includes("/allowed/ok-moved"),
@@ -3543,7 +3933,7 @@ test("the lychee-free check runs the whole pipeline against a local server, week
       "entities in the HTML are decoded",
     );
 
-    // week 1: baseline; week 2: the 404 is confirmed, the 429/503/timeout never are
+    // week 1: baseline; week 2: the 404 is confirmed, the 429/503/timeout are not dead links
     let r = await week("2026-10-12");
     assert.equal(r.status, 0, r.stderr);
     assert.deepEqual(r.writes, []);
@@ -3563,12 +3953,21 @@ test("the lychee-free check runs the whole pipeline against a local server, week
     assert.match(r.issues[0].body, /`\/certs\/local\/`/);
     assert.doesNotMatch(r.issues[0].body, /limited|flaky|slow/);
 
-    // the page is fixed: the issue closes and the tracker is empty
+    // the page is fixed: the issue closes and no dead link is left; the three that never gave a
+    // clear answer are to be opened by hand by now
     server.state.goneStatus = 200;
     r = await week("2026-10-26");
     assert.equal(r.status, 0, r.stderr);
     assert.equal(r.issues[0].state, "closed");
-    assert.deepEqual(r.tracker, { failing: {} });
+    assert.deepEqual(r.tracker.failing, {});
+    const silent = ["flaky", "limited", "slow"];
+    assert.deepEqual(
+      Object.keys(r.tracker.unanswered),
+      silent.map((name) => `${server.origin}/allowed/${name}`),
+    );
+    assert.equal(r.issues[1].title, "Link Checker: links to open by hand");
+    for (const name of silent)
+      assert.ok(r.issues[1].body.includes(`${server.origin}/allowed/${name}`));
   } finally {
     await server.close();
   }
@@ -3614,13 +4013,14 @@ test("the lychee-free check writes the redirect chains in lychee's shape, so a l
       join(world.hub, "src/content/docs/local.mdx"),
       `# Local\n\n<LinkCard href="${to("/allowed/section/retired")}" />\n`,
     );
+    await writeFile(
+      join(world.hub, "lychee-external.toml"),
+      `include = []\nexclude = ['/private/']\n`,
+    );
     const summaryFile = join(dirname(world.lychee), "summary.md");
     const env = {
       REPO_ROOT: world.hub,
       LYCHEE_JSON: world.lychee,
-      INCLUDE_PATTERNS: JSON.stringify([
-        `^${server.origin.replace(/[.]/g, "\\.")}/allowed/`,
-      ]),
       FETCH_DELAY_MS: "0",
       CHECK_TIMEOUT_MS: "2000",
       CHECK_RETRIES: "1",
@@ -3739,7 +4139,7 @@ const at = (needle) => {
 };
 
 test("the workflow keeps the internal PR gate and adds a visible, ordered external job", () => {
-  // triggers: the pull request paths (what the links of the site come from), weekly schedule,
+  // triggers: the pull request paths (what the links of the site come from), daily schedule,
   // manual run with a dry run switch
   assert.match(
     workflow,
@@ -3751,7 +4151,7 @@ test("the workflow keeps the internal PR gate and adds a visible, ordered extern
       .matchAll(/- "(.*)"/g),
   ].map((m) => m[1]);
   // sidebar, data and component changes are links of the built site too: they were only
-  // checked on Monday
+  // checked daily
   for (const path of [
     "src/content/**",
     ".github/workflows/link-checker.yml",
@@ -3764,7 +4164,7 @@ test("the workflow keeps the internal PR gate and adds a visible, ordered extern
   ]) {
     assert.ok(prPaths.includes(path), `a pull request path: ${path}`);
   }
-  assert.match(workflow, /- cron: "30 10 \* \* 1"/);
+  assert.match(workflow, /- cron: "30 10 \* \* \*"/);
   assert.match(workflow, /workflow_dispatch:\s+inputs:\s+dry_run:/);
   // the internal check still fails the job, on every event, and is not masked
   assert.doesNotMatch(workflow, /continue-on-error/);
@@ -3793,6 +4193,11 @@ test("the workflow keeps the internal PR gate and adds a visible, ordered extern
   assert.match(external, /format: json/);
   assert.match(external, /fail: false/);
   assert.match(external, /output: lychee\/external\.json/);
+  // lychee is downloaded on every run: it does not get the token of this job, which may push
+  assert.match(
+    external.slice(external.indexOf("- name: Check external links"), judge),
+    /with:\n\s+token: ""\n/,
+  );
   assert.match(
     external,
     /LYCHEE_EXIT_CODE: \$\{\{ steps\.lychee\.outputs\.exit_code \}\}/,
@@ -3847,14 +4252,14 @@ test("the external job, which builds the site with write permission, keeps no cr
   );
 });
 
-test("the schedule is weekly and no other workflow that pushes to main starts in the same minute", () => {
+test("the schedule is daily and no other workflow that pushes to main starts in the same minute", () => {
   const cron = (source) =>
     [...source.matchAll(/^\s*- cron: "(\d+) (\d+) (\S+) (\S+) (\S+)"/gm)].map(
       (match) => match.slice(1, 6),
     );
   const [mine, ...extra] = cron(workflow);
   assert.equal(extra.length, 0, "one schedule");
-  assert.deepEqual(mine.slice(2), ["*", "*", "1"], "once a week, on Monday");
+  assert.deepEqual(mine.slice(2), ["*", "*", "*"], "every day");
   assert.match(workflow, /git push/, "this workflow pushes the tracker");
 
   // Two workflows starting together can reject each other's push. Every pusher retries it on

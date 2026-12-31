@@ -4,6 +4,7 @@ import { examStatuses, visibleExamStatuses } from "./exam-status.mjs";
 import { docsPath } from "@utils/docs";
 import {
   isUpcomingVoucher,
+  isVoucherListed,
   readVoucherStarts,
 } from "@utils/voucher-upcoming.mjs";
 
@@ -16,6 +17,7 @@ type DocsSidebarIcon =
   | "simple-icons:github"
   | "microsoft-copilot"
   | "simple-icons:microsoftoffice"
+  | "simple-icons:microsoftword"
   | "microsoft-defender"
   | "simple-icons:powerbi"
   | "simple-icons:dynamics365";
@@ -39,6 +41,7 @@ const areaPrefixOrder: Record<string, string[]> = {
   github: ["GH"],
   aibusiness: ["AB"],
   microsoft365: ["MD", "MS"],
+  office: ["MO"],
   security: ["SC"],
   power: ["PL"],
   dynamics: ["MB"],
@@ -64,7 +67,8 @@ function buildExamItems(area: keyof typeof examStatuses): DocsSidebarItem[] {
     .filter((entry) => entry.toLowerCase().endsWith(".mdx"))
     .filter((entry) => isDev || !isDraftMdx(path.join(docsDir, entry)))
     .map((entry) => entry.replace(/\.mdx$/i, "").toUpperCase())
-    .filter((code) => /^[A-Z]{2,3}-\d{3}$/.test(code))
+    // Four digits: a potential exam carries the code of Microsoft's survey (DP-1000).
+    .filter((code) => /^[A-Z]{2,3}-\d{3,4}$/.test(code))
     .sort((left, right) => {
       const leftRank = prefixOrder.indexOf(left.split("-")[0]);
       const rightRank = prefixOrder.indexOf(right.split("-")[0]);
@@ -97,6 +101,10 @@ const guideItems: DocsSidebarItem[] = [
     href: docsPath("guide/certificationdashboard"),
   },
   { label: "Exam Experience", href: docsPath("guide/takingtheexams") },
+  {
+    label: "When Something Goes Wrong",
+    href: docsPath("guide/examproblems"),
+  },
   {
     label: "Opportunities for Students",
     href: docsPath("guide/studentopportunities"),
@@ -135,24 +143,25 @@ function voucherBadge(
 
 const voucherItems: DocsSidebarItem[] = [
   {
-    label: "Data Days",
-    href: docsPath("vouchers/datadays"),
-    badge: voucherBadge("datadays", { text: "*100%", variant: "tip" }),
+    label: "Partner Certification Week",
+    href: docsPath("vouchers/partnerweek"),
+    badge: voucherBadge("partnerweek", { text: "*100%", variant: "tip" }),
   },
+  // Data Days comes in rounds. Between two of them its page is paused (no
+  // voucherCategory, scripts/pause-data-days.mjs) and leaves the sidebar by itself.
+  ...(isVoucherListed("datadays")
+    ? [
+        {
+          label: "Data Days",
+          href: docsPath("vouchers/datadays"),
+          badge: voucherBadge("datadays", { text: "*100%", variant: "tip" }),
+        } satisfies DocsSidebarItem,
+      ]
+    : []),
   {
     label: "Partner LevelUp",
     href: docsPath("vouchers/levelup"),
     badge: { text: "2x *100%", variant: "tip" },
-  },
-  {
-    label: "Partner Certification Week",
-    href: docsPath("vouchers/partnerweek"),
-    badge: { text: "*100%", variant: "tip" },
-  },
-  {
-    label: "South Africa AI Skills",
-    href: docsPath("vouchers/southafricaaiskills"),
-    badge: { text: "*100%", variant: "tip" },
   },
   {
     label: "Organizational Skilling (ESI)",
@@ -178,6 +187,11 @@ const voucherItems: DocsSidebarItem[] = [
     label: "Student Discount",
     href: docsPath("vouchers/studentdiscount"),
     badge: { text: "30%/*45%", variant: "note" },
+  },
+  {
+    label: "Teachers and Trainers",
+    href: docsPath("vouchers/educators"),
+    badge: { text: "*100%", variant: "note" },
   },
   {
     label: "Replay/Retake Vouchers",
@@ -235,6 +249,13 @@ export const docsSidebar: DocsSidebarItem[] = [
         icon: "simple-icons:microsoftoffice",
         badge: { text: "MS MD", variant: "note" },
         children: buildExamItems("microsoft365"),
+        collapsed: true,
+      },
+      {
+        label: "Microsoft Office Specialist",
+        icon: "simple-icons:microsoftword",
+        badge: { text: "MO", variant: "note" },
+        children: buildExamItems("office"),
         collapsed: true,
       },
       {

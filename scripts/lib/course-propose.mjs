@@ -3,19 +3,25 @@
  * student of an exam should read for each task of the study guide; a script checks that every named page exists
  * (following Learn's moves, and looking a page up by its title when the address is wrong) and adds the ones that
  * exist to the shortlist of the candidate generator as a fifth source, P5. A word search can only find a page that
- * shares words with the task in its title, description and address; a model knows pages that do not. Pure: no I/O,
- * no network, no AI. The command line is scripts/course-propose.mjs.
+ * shares words with the task in its title, description and address; a model knows pages that do not. The model also
+ * gives search phrases with the names the documentation uses, for the live search (course-search.mjs). Pure: no AI and
+ * no I/O except probeLiveMoves, which asks Learn about an address (its `fetchImpl` is injected). The command line is
+ * scripts/course-propose.mjs.
  *
  * What a proposal proves is that the page exists, nothing more: the judge decides whether it belongs,
  * exactly as for a page the word search found.
  */
 
 import { hardFilter, docFamily } from "./course-candidates.mjs";
-import { queryTerms } from "./course-lexical.mjs";
+import { OTHER_SITES } from "./course-format.mjs";
+import { queryTerms, termCoverage } from "./course-lexical.mjs";
 import { learnPath } from "./course-scope.mjs";
+import { pageExcerpts } from "./course-search.mjs";
 
 export const PROPOSE_SCHEMA_VERSION = 1;
 export const MAX_WHY_CHARS = 200;
+export const MAX_PHRASES = 6;
+export const MAX_PHRASE_CHARS = 120;
 const MAX_REDIRECT_HOPS = 5;
 
 const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
@@ -75,7 +81,8 @@ const answerShape = (batchId) => `{
       "task": "<task key>",
       "pages": [
         { "path": "/power-bi/fundamentals/power-bi-overview", "title": "What is Power BI?", "why": "at most 15 words: what the page gives for this task" }
-      ]
+      ],
+      "searches": ["Power BI performance analyzer", "DirectQuery model optimization"]
     }
   ]
 }`;
@@ -87,6 +94,8 @@ export function proposalPrompt(batch) {
   const prefixHint = batch.docPrefixes?.length
     ? `\n- **Current documentation path roots used by this exam's products:** ${batch.docPrefixes.map((p) => `\`${p}/\``).join(", ")} (use these real folder roots when proposing articles in those product areas).`
     : "";
+  // GitHub documents its products itself, so its exams are not covered by Microsoft Learn alone
+  const github = OTHER_SITES.github.allows(batch.exam);
   return `# Which Microsoft Learn pages teach these tasks?
 
 You are helping to build a study course for the Microsoft exam **${batch.exam.code}${batch.exam.name ? `: ${batch.exam.name}` : ""}**. The official study guide lists the tasks below for the skill group **${batch.group.title}** (domain: ${batch.group.domain}). For each task, name the pages on Microsoft Learn (learn.microsoft.com) that a person preparing for the exam should read or work through to learn it.
@@ -98,8 +107,16 @@ ${taskLines}
 ## What to name
 
 - **Documentation articles** (how-to, concept, tutorial, quickstart, reference where it teaches) at their address after the host, for example \`/power-bi/fundamentals/power-bi-overview\`.${prefixHint}
-- **Training modules** at \`/training/modules/<module-name>\`.
-- Nothing else: no learning paths, courses, videos, exams or pages of other sites.
+- **Training modules** at \`/training/modules/<module-name>\`.${
+    github
+      ? "\n- **GitHub Docs articles** at their full address, for example \\`https://docs.github.com/en/get-started/using-git/about-git\\`: GitHub documents its products there, so most tasks need them."
+      : ""
+  }
+- Nothing else: no learning paths, courses, videos, exams or pages of ${github ? "any other site" : "other sites"}.
+
+## What to search for
+
+For every task also give \`searches\`: two to four short phrases that the documentation's own search will be asked. Write **the names of the product and of the feature as the documentation uses them**, not the wording of the task: for a Power BI task worded "Recommend a solution for reports that are slow" that is "Power BI performance analyzer" and "DirectQuery model optimization". They matter most for a task that names no product, because nothing else can find its pages.
 
 ## Rules
 
@@ -108,7 +125,7 @@ ${taskLines}
 3. Prefer the page that teaches or shows how to do the task over a landing page, and include a service overview when it is the right introduction to the task.
 4. **Write the address exactly as you remember it.** If you are not sure of it, still give your best guess and the exact title of the page: a script looks the page up (it follows Learn's moves and falls back to the title) and drops what does not exist, so a wrong guess costs nothing and a missing page is lost.
 5. \`why\` is at most 15 words and says what the page gives for the task.
-6. Answer for **every task** above, using its key. A task you cannot name a page for gets an empty list.
+6. Answer for **every task** above, using its key. A task you cannot name a page for gets an empty list of pages, and always its search phrases.
 
 ## Answer
 
@@ -126,15 +143,17 @@ ${answerShape(batch.batchId)}
 const isText = (v) => typeof v === "string" && v.trim() !== "";
 
 /**
- * Validates a proposals file against its batch. Returns { problems: [text], tasks: Map(taskKey -> [page]) }.
+ * Validates a proposals file against its batch. Returns
+ * { problems: [text], tasks: Map(taskKey -> [page]), searches: Map(taskKey -> [phrase]) }.
  * A page is { path, title, why }; a task the file leaves out has no entry (it is not an error: the model may
- * know nothing for it).
+ * know nothing for it), and neither has a task without search phrases.
  */
 export function validateProposals(batch, file) {
   const problems = [];
   const tasks = new Map();
+  const searches = new Map();
   if (!file || typeof file !== "object") {
-    return { problems: ["the answer is not a JSON object"], tasks };
+    return { problems: ["the answer is not a JSON object"], tasks, searches };
   }
   if (file.kind !== "proposals") problems.push('kind must be "proposals"');
   if (file.schemaVersion !== PROPOSE_SCHEMA_VERSION)
@@ -143,7 +162,7 @@ export function validateProposals(batch, file) {
     problems.push(`batchId must be "${batch.batchId}", not "${file.batchId}"`);
   if (!Array.isArray(file.tasks)) {
     problems.push("tasks must be a list");
-    return { problems, tasks };
+    return { problems, tasks, searches };
   }
   const known = new Set(batch.tasks.map((t) => t.key));
   for (const entry of file.tasks) {
@@ -188,8 +207,35 @@ export function validateProposals(batch, file) {
       });
     });
     tasks.set(key, pages);
+    if (entry.searches !== undefined) {
+      const phrases = Array.isArray(entry.searches) ? entry.searches : [];
+      if (!Array.isArray(entry.searches))
+        problems.push(`task "${key}": searches must be a list`);
+      else if (phrases.length > MAX_PHRASES)
+        problems.push(`task "${key}": more than ${MAX_PHRASES} searches`);
+      const good = [];
+      phrases.forEach((phrase, i) => {
+        if (!isText(phrase))
+          problems.push(`task "${key}", search ${i + 1}: must be text`);
+        else if (phrase.length > MAX_PHRASE_CHARS)
+          problems.push(
+            `task "${key}", search ${i + 1}: over ${MAX_PHRASE_CHARS} characters`,
+          );
+        else good.push(phrase.trim());
+      });
+      if (good.length > 0) searches.set(key, good);
+    }
   }
-  return { problems, tasks };
+  return { problems, tasks, searches };
+}
+
+/** The search phrases of several validated answers: Map(task key -> [phrase]). */
+export function searchPhrases(answers) {
+  const all = new Map();
+  for (const answer of answers)
+    for (const [key, phrases] of answer.searches ?? [])
+      all.set(key, [...new Set([...(all.get(key) ?? []), ...phrases])]);
+  return all;
 }
 
 // ---------------------------------------------------------------------------
@@ -210,9 +256,10 @@ const withoutProduct = (title) =>
 
 /**
  * What the lookups need, built once from the pools and docs-redirects.json: the moves of documentation pages and a
- * title index of the documentation catalog.
+ * title index of the documentation catalog. `read` is a Map (address as asked -> page | null | Error) of the pages that
+ * were read on the site itself because the catalog has no text for them (readPages of course-page.mjs).
  */
-export function buildResolver(pools, redirects = []) {
+export function buildResolver(pools, redirects = [], read = new Map()) {
   const moves = new Map();
   const liveFrom = new Set(); // moves that a live request found (probeLiveMoves), not the catalogs
   for (const r of redirects ?? []) {
@@ -280,6 +327,7 @@ export function buildResolver(pools, redirects = []) {
     moduleTitles,
     familyDocs,
     coreWords,
+    read,
   };
 }
 
@@ -343,12 +391,15 @@ function closest(paths, asked) {
 
 /**
  * Looks one proposed page up. `page` is { path, title }. Returns
- *   { status: "ok", path, kind, title, how, asked }       how: "path" | "moved" | "live" | "unit" | "title"
+ *   { status: "ok", path, kind, title, how, asked }       how: "path" | "moved" | "live" | "unit" | "title" | "read"
  *   { status: "dropped", path, kind, reason, asked }       it exists but a hard filter drops it (retired, ...)
  *   { status: "unresolved", reason, asked }                it is not a page of the catalogs
- * `asked` is the address as the model wrote it (canonical form), "" when only a title was given.
+ * `asked` is the address as the model wrote it (canonical form), "" when only a title was given. A page that has no
+ * text in the catalog is `unresolved` with the reason "no-catalog-text" and `asked` the address to read, until it was
+ * read (`resolver.read`); then it is found with how "read" and the `page` itself. `github` says whether the course may
+ * list pages of GitHub Docs.
  */
-export function resolveProposal(page, resolver) {
+export function resolveProposal(page, resolver, { github = false } = {}) {
   const {
     pools,
     moves,
@@ -357,7 +408,29 @@ export function resolveProposal(page, resolver) {
     moduleTitles,
     familyDocs,
     coreWords,
+    read,
   } = resolver;
+  let asked = "";
+  const found = (path, kind, how, title) => {
+    const reason =
+      kind === "docs"
+        ? hardFilter({ kind: "docs", path, title }, pools)
+        : pools.removed.has(path)
+          ? "removed"
+          : hardFilter({ kind, path, title }, pools);
+    return reason
+      ? { status: "dropped", path, kind, reason, asked }
+      : { status: "ok", path, kind, title, how, asked };
+  };
+  // A page the catalog has no text for: known once it was read on the site.
+  const withoutText = (path, kind) => {
+    const page = read.get(path);
+    if (page === null)
+      return { status: "unresolved", reason: "not-found", asked: path };
+    if (!page || page instanceof Error)
+      return { status: "unresolved", reason: "no-catalog-text", asked: path };
+    return { ...found(page.path, kind, "read", page.title), page };
+  };
   // Where a page that moved lives now: the first address along its moves that is a page of the catalogs.
   const follow = (start) => {
     let path = start;
@@ -390,7 +463,6 @@ export function resolveProposal(page, resolver) {
     }
     return null;
   };
-  let asked = "";
   if (page.path) {
     let url;
     try {
@@ -402,22 +474,16 @@ export function resolveProposal(page, resolver) {
         asked: page.path,
       };
     }
+    if (github && url.hostname === "docs.github.com") {
+      asked = url.pathname.replace(/\/+$/, "").toLowerCase();
+      return asked.startsWith("/en/") && OTHER_SITES.github.path.test(asked)
+        ? withoutText(asked, "github")
+        : { status: "unresolved", reason: "not-a-page", asked: page.path };
+    }
     if (url.hostname !== "learn.microsoft.com")
       return { status: "unresolved", reason: "not-learn", asked: page.path };
     asked = learnPath(url.href) ?? "";
   }
-  const found = (path, kind, how, title) => {
-    const reason =
-      kind === "docs"
-        ? hardFilter({ kind: "docs", path, title }, pools)
-        : pools.removed.has(path)
-          ? "removed"
-          : hardFilter({ kind, path, title }, pools);
-    return reason
-      ? { status: "dropped", path, kind, reason, asked }
-      : { status: "ok", path, kind, title, how, asked };
-  };
-
   if (asked) {
     const parts = asked.split("/").filter(Boolean);
     // training modules and units
@@ -461,8 +527,12 @@ export function resolveProposal(page, resolver) {
         return found(movedTo.path, movedTo.kind, movedTo.how, movedTo.title);
       if (live(asked))
         return found(asked, "docs", "path", pools.docMeta.get(asked).title);
-      if (pools.docPaths?.has(asked) && !pools.docMeta.has(asked))
-        return { status: "unresolved", reason: "no-catalog-text", asked };
+      // its address after Learn's moves, when the catalog lists that one without a text
+      let now = asked;
+      for (let hop = 0; hop < MAX_REDIRECT_HOPS && moves.has(now); hop++)
+        now = learnPath(moves.get(now)) ?? now;
+      if (pools.docPaths?.has(now) && !pools.docMeta.has(now))
+        return withoutText(now, "docs");
     }
   }
 
@@ -583,17 +653,22 @@ const round2 = (n) => Math.round(n * 100) / 100;
  *   { candidates, report }
  * `candidates` is a copy of the file in which every proposed page that exists is a candidate: one the generator
  * already had is marked `alsoProposed: true` (the word search and a model agree), a new one is added with source
- * "P5", the order of the tasks' lists being the generator's with the P5 candidates last. `report` counts what
- * happened to every proposal. With `onlyNew` the candidates are the new P5 ones only (to judge just them).
+ * "P5" (a page of GitHub Docs with "P6"), the order of the tasks' lists being the generator's with the new candidates
+ * last. A page that was read on the site (`read`, see buildResolver) carries what it says as `excerpts`, which is
+ * what a judge may quote. `report` counts what happened to every proposal. With `onlyNew` the candidates are the new
+ * ones only (to judge just them). `judged` holds the "<task>|<path>" pairs a judge has decided: not offered again.
  */
 export function mergeProposals({
   candidates,
   answers,
   pools,
   redirects = [],
+  read = new Map(),
+  judged = new Set(),
   onlyNew = false,
 }) {
-  const resolver = buildResolver(pools, redirects);
+  const resolver = buildResolver(pools, redirects, read);
+  const github = OTHER_SITES.github.allows({ code: candidates.code });
   const proposedByTask = new Map();
   for (const answer of answers)
     for (const [key, pages] of answer.tasks) {
@@ -605,15 +680,16 @@ export function mergeProposals({
     tasksAnswered: proposedByTask.size,
     proposed: 0,
     ok: 0,
-    how: { path: 0, moved: 0, live: 0, unit: 0, title: 0 },
+    how: { path: 0, moved: 0, live: 0, unit: 0, title: 0, read: 0 },
     alreadyCandidates: 0,
+    alreadyJudged: 0,
     added: 0,
     duplicates: 0,
     dropped: {},
     unresolved: {},
     unresolvedPages: [],
     droppedPages: [],
-    addedByKind: { module: 0, unit: 0, docs: 0 },
+    addedByKind: { module: 0, unit: 0, docs: 0, github: 0 },
     tasksWithNew: 0,
   };
   const tasks = candidates.tasks.map((task) => {
@@ -630,7 +706,7 @@ export function mergeProposals({
     const seen = new Set();
     for (const page of proposals) {
       report.proposed++;
-      const r = resolveProposal(page, resolver);
+      const r = resolveProposal(page, resolver, { github });
       if (r.status === "unresolved") {
         report.unresolved[r.reason] = (report.unresolved[r.reason] ?? 0) + 1;
         report.unresolvedPages.push({
@@ -657,6 +733,10 @@ export function mergeProposals({
         continue;
       }
       seen.add(r.path);
+      if (judged.has(`${task.key}|${r.path}`)) {
+        report.alreadyJudged++;
+        continue;
+      }
       const known = byPath.get(r.path);
       // a proposed module is already there when one of its units is a candidate
       const unitOfIt =
@@ -667,15 +747,28 @@ export function mergeProposals({
             )
           : null;
       if (known || unitOfIt) {
-        (known ?? unitOfIt).alsoProposed = true;
+        const same = known ?? unitOfIt;
+        // one that an earlier merge added is there because it was proposed
+        if (!same.proposal) same.alsoProposed = true;
         report.alreadyCandidates++;
         continue;
       }
-      const hint = coverageOf(pools, r.kind, r.path, task);
+      const excerpts = r.page ? pageExcerpts(r.page, task.text) : [];
+      const hint = r.page
+        ? {
+            score: 0,
+            coverage: termCoverage(
+              task.text,
+              [r.title, ...excerpts.map((e) => e.text)].join(". "),
+              { emptyIs: 0 },
+            ),
+            matched: [],
+          }
+        : coverageOf(pools, r.kind, r.path, task);
       added.push({
         target: { kind: r.kind, path: r.path },
         title: r.title,
-        source: "P5",
+        source: r.kind === "github" ? "P6" : "P5",
         rank: added.length + 1,
         score: round2(hint.score),
         coverage: round2(hint.coverage),
@@ -684,6 +777,7 @@ export function mergeProposals({
           ? { unitSig: pools.modules.get(r.path).unitSig }
           : {}),
         ...(r.kind === "docs" ? { family: docFamily(r.path) } : {}),
+        ...(excerpts.length > 0 ? { excerpts } : {}),
         proposal: {
           ...(page.why ? { why: page.why } : {}),
           ...(r.asked && r.asked !== r.path ? { asked: r.asked } : {}),
@@ -697,7 +791,7 @@ export function mergeProposals({
     return { ...task, candidates: onlyNew ? added : [...existing, ...added] };
   });
   const total = tasks.reduce((n, t) => n + t.candidates.length, 0);
-  const bySource = { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0 };
+  const bySource = { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0, P6: 0 };
   for (const t of tasks)
     for (const c of t.candidates)
       bySource[c.source] = (bySource[c.source] ?? 0) + 1;

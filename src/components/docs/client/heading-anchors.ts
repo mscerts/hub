@@ -1,3 +1,8 @@
+// A small button after each heading that copies the link to its section. The heading itself stays plain text.
+const ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07.07l1.42-1.42a5 5 0 0 0-7.07-7.07L10.6 6.4"/><path d="M14 11a5 5 0 0 0-7.07-.07l-1.42 1.42a5 5 0 1 0 7.07 7.07l.82-.82"/></svg>';
+const NOTE_SHOWN_MS = 2000;
+
 let liveRegion: HTMLElement | null = null;
 
 function announce(message: string) {
@@ -22,44 +27,53 @@ function announce(message: string) {
   liveRegion.textContent = message;
 }
 
-function applyHeadingAnchors() {
+async function copyLink(button: HTMLButtonElement, id: string) {
+  const url = new URL(`#${encodeURIComponent(id)}`, location.href).href;
+  let note = "Link copied";
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    // the browser gives no access to the clipboard
+    history.replaceState(null, "", url);
+    note = "The address bar has the link";
+  }
+  announce(note);
+  button.dataset.note = note;
+  setTimeout(() => {
+    delete button.dataset.note;
+  }, NOTE_SHOWN_MS);
+}
+
+export function headingAnchors(): void {
   document
     .querySelectorAll<HTMLElement>(".docs-content :is(h2, h3, h4)[id]")
     .forEach((heading) => {
       if (heading.hasAttribute("data-heading-anchor-ready")) return;
       heading.setAttribute("data-heading-anchor-ready", "true");
 
-      const link = document.createElement("a");
-      link.href = `#${heading.id}`;
-      link.className = "heading-anchor";
-      const title = heading.textContent?.trim() ?? "section";
-      link.setAttribute("aria-label", `Copy link to ${title}`);
+      // the old wording of a task is a line of its own below the heading's text (CourseVersions.astro)
+      const was = heading.querySelector(":scope > .course-was");
+      if (was) was.id = `heading-was:${heading.id}`;
+      const text = document.createElement("span");
+      text.id = `heading-text:${heading.id}`;
+      text.append(...[...heading.childNodes].filter((node) => node !== was));
+      // the name of the heading is its text, without the name of the button in it
+      heading.setAttribute(
+        "aria-labelledby",
+        was ? `${text.id} ${was.id}` : text.id,
+      );
 
-      const label = document.createElement("span");
-      label.className = "heading-anchor-label";
-      while (heading.firstChild) label.appendChild(heading.firstChild);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "heading-anchor";
+      button.title = "Copy link";
+      button.setAttribute(
+        "aria-label",
+        `Copy link to ${text.textContent?.trim() ?? "this section"}`,
+      );
+      button.innerHTML = ICON;
+      button.addEventListener("click", () => void copyLink(button, heading.id));
 
-      const icon = document.createElement("span");
-      icon.className = "heading-anchor-icon";
-      icon.setAttribute("aria-hidden", "true");
-      icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07.07l1.42-1.42a5 5 0 0 0-7.07-7.07L10.6 6.4"/><path d="M14 11a5 5 0 0 0-7.07-.07l-1.42 1.42a5 5 0 1 0 7.07 7.07l.82-.82"/></svg>';
-
-      link.append(label, icon);
-      heading.appendChild(link);
-
-      link.addEventListener("click", () => {
-        const url = new URL(
-          link.getAttribute("href") ?? `#${heading.id}`,
-          location.href,
-        ).href;
-        navigator.clipboard?.writeText(url).then(
-          () => announce("Link copied to clipboard"),
-          () => {},
-        );
-      });
+      heading.prepend(text, button);
     });
-}
-
-export function headingAnchors(): void {
-  applyHeadingAnchors();
 }

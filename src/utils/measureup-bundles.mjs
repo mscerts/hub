@@ -9,7 +9,7 @@ import path from "node:path";
 
 /** The seven areas of the exam pages (`scripts/lib/areas.mjs`), the only pages that carry a MeasureUp card. */
 const AREAS =
-  "(?:aibusiness|azure|dynamics|github|microsoft365|power|security)";
+  "(?:aibusiness|azure|dynamics|github|microsoft365|office|power|security)";
 
 /**
  * @typedef {{ id: string, name: string, url: string, examCodes: string[] }} Bundle
@@ -150,7 +150,11 @@ export function readProducts(root = process.cwd()) {
 // AZ-104: ..."). MeasureUp also lists some products in Japanese under the same exam code; the English one wins.
 // Certkits are not here: they sit in the Paid tab of the page, which is written by hand.
 const CARD_PRODUCTS = [
-  { type: "assessment", title: "MeasureUp Assessment", name: /^Assessment\s+/i },
+  {
+    type: "assessment",
+    title: "MeasureUp Assessment",
+    name: /^Assessment\s+/i,
+  },
   {
     type: "practice-test",
     title: "MeasureUp Practice Test",

@@ -31,7 +31,6 @@ import {
   createEventIssue,
   daysBetween,
   dayBefore,
-  decodeEntities,
   diffRows,
   diffRowsIgnoringStatus,
   emptySchedule,
@@ -316,11 +315,6 @@ test("html text: tags go, entities decode, invisible characters and wraps disapp
     htmlToText("&lt;script&gt;x&lt;/script&gt;"),
     "<script>x</script>",
   );
-  assert.equal(
-    decodeEntities("&#x41;&#66;&bogus;&constructor;"),
-    "AB&bogus;&constructor;",
-  );
-  assert.equal(decodeEntities("&#0;&#1114112;"), "");
 });
 
 test("extractMain returns the article only, without comments and scripts", () => {
@@ -2938,7 +2932,7 @@ test("the notification tells the maintainer to switch the badge to RETIRED and k
 
 const quietCfg = loadConfig({ CREATE_ISSUES: "1", TODAY: "2026-10-14" });
 
-function stubGh({ open = [], fail = {} } = {}) {
+function stubGh({ open = [], fail = {}, updatedAt = "" } = {}) {
   const calls = [];
   const gh = (args, input) => {
     calls.push({ args, input });
@@ -2947,6 +2941,7 @@ function stubGh({ open = [], fail = {} } = {}) {
     if (command === "issue list") return JSON.stringify(open);
     if (command === "issue create")
       return "https://github.com/mscerts/hub/issues/77\n";
+    if (command === "issue view") return JSON.stringify({ updatedAt });
     return "";
   };
   gh.calls = calls;
@@ -3199,7 +3194,7 @@ test("the stable issues: findings, unreadable pages, failed check", () => {
     "commented",
   );
   assert.match(
-    again.calls[1].input,
+    again.calls.at(-1).input,
     /Still unreadable on 2026-10-14: exams \(could not be fetched \(HTTP 503\)\)/,
   );
   const healed = stubGh({ open: [{ number: 5, title: PAGES_ISSUE_TITLE }] });
@@ -3224,9 +3219,21 @@ test("the stable issues: findings, unreadable pages, failed check", () => {
   const f2 = stubGh({ open: [{ number: 7, title: FAILED_ISSUE_TITLE }] });
   assert.equal(syncFailureIssue(quietCfg, f2, "again").action, "commented");
   assert.match(
-    f2.calls[1].input,
+    f2.calls.at(-1).input,
     /^The Retiring Exam Monitor failed again on 2026-10-14:/,
   );
+
+  // the check runs every few hours: one comment a day is enough
+  const talkedAbout = (title) =>
+    stubGh({ open: [{ number: 5, title }], updatedAt: "2026-10-14T02:12:00Z" });
+  for (const [title, sync] of [
+    [PAGES_ISSUE_TITLE, (gh) => syncPagesIssue(quietCfg, gh, { failing })],
+    [FAILED_ISSUE_TITLE, (gh) => syncFailureIssue(quietCfg, gh, "again")],
+  ]) {
+    const gh = talkedAbout(title);
+    assert.equal(sync(gh).action, "quiet", title);
+    assert.ok(!gh.commands().includes("issue comment"), title);
+  }
   const f3 = stubGh({ open: [{ number: 7, title: FAILED_ISSUE_TITLE }] });
   assert.equal(syncFailureIssue(quietCfg, f3, null).action, "closed");
 });
@@ -3334,6 +3341,7 @@ if (process.env.FAKE_GH_FAIL && process.env.FAKE_GH_FAIL.split(",").includes(com
 const stateFile = process.env.FAKE_GH_STATE;
 const state = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, "utf8")) : { next: 1, issues: [], labels: [] };
 const save = () => writeFileSync(stateFile, JSON.stringify(state));
+const updatedAt = process.env.TODAY + "T12:00:00Z";
 const find = () => state.issues.find((i) => i.number === Number(args[2]));
 if (command === "issue list") {
   const label = arg("--label");
@@ -3341,11 +3349,13 @@ if (command === "issue list") {
 } else if (command === "label create") {
   state.labels.push(args[2]); save();
 } else if (command === "issue create") {
-  const issue = { number: state.next++, title: arg("--title"), labels: [arg("--label")], body: stdin, state: "open", comments: [] };
+  const issue = { number: state.next++, title: arg("--title"), labels: [arg("--label")], body: stdin, state: "open", comments: [], updatedAt };
   state.issues.push(issue); save();
   console.log("https://github.com/mscerts/hub/issues/" + issue.number);
+} else if (command === "issue view") {
+  console.log(JSON.stringify({ updatedAt: find().updatedAt }));
 } else if (command === "issue comment") {
-  find().comments.push(stdin); save();
+  find().comments.push(stdin); find().updatedAt = updatedAt; save();
 } else if (command === "issue close") {
   const issue = find(); issue.state = "closed"; issue.comments.push(arg("--comment")); save();
 }
@@ -4537,6 +4547,10 @@ test("end to end: a corrupt tracker is ONE failure issue, a comment per failed d
     assert.equal(gh.issues()[0].comments.length, 1);
     assert.match(gh.issues()[0].comments[0], /failed again on 2026-10-15/);
 
+    const sameDay = await runScript(repo, learn, "2026-10-15", gh.env);
+    assert.equal(sameDay.code, 1);
+    assert.equal(gh.issues()[0].comments.length, 1, "one comment a day");
+
     // repaired by hand
     await repo.setSchedule(scheduleContent(emptySchedule()));
     const healthy = await runScript(repo, learn, "2026-10-16", gh.env);
@@ -4626,8 +4640,9 @@ function stepsOf(source) {
     }));
 }
 
-test("the workflow is daily, reaches Learn, is never cancelled half way and has a distinct start minute", () => {
-  assert.match(workflow, /^ {4}- cron: "0 5 \* \* \*"/m);
+test("the workflow runs every four hours, reaches Learn and is never cancelled half way", () => {
+  // workflows.test.mjs keeps every other workflow that pushes off this minute.
+  assert.match(workflow, /^ {4}- cron: "12 \*\/4 \* \* \*"/m);
   assert.match(
     workflow,
     /^concurrency:\n {2}group: retiring-exam-monitor\n {2}cancel-in-progress: false$/m,
@@ -4638,26 +4653,6 @@ test("the workflow is daily, reaches Learn, is never cancelled half way and has 
     /permissions:\n {6}contents: write\n {6}issues: write/,
   );
   assert.match(workflow, /timeout-minutes: 10/);
-
-  const cron = (source) =>
-    [...source.matchAll(/^\s*- cron: "(\d+) (\d+) (\S+) (\S+) (\S+)"/gm)].map(
-      (m) => m.slice(1, 6),
-    );
-  const mine = cron(workflow);
-  assert.equal(mine.length, 1);
-  for (const name of readdirSync(workflowDir)) {
-    if (name === "retiring-exam-monitor.yml" || !name.endsWith(".yml"))
-      continue;
-    const other = readFileSync(join(workflowDir, name), "utf8");
-    if (!/git push/.test(other)) continue;
-    for (const schedule of cron(other)) {
-      assert.notDeepEqual(
-        schedule.slice(0, 2),
-        mine[0].slice(0, 2),
-        `${name} starts at the same time`,
-      );
-    }
-  }
 });
 
 test("the workflow order: check (issues inside), then the commit with its retry loop, no per-run issue steps", () => {

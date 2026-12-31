@@ -109,6 +109,9 @@ function memoryGh(seed = []) {
   const gh = (args, input) => {
     const command = args.slice(0, 2).join(" ");
     calls.push(command);
+    if (args[0] === "api")
+      return issues.find((i) => args[1].endsWith(`/issues/${i.number}`))
+        .closedBy;
     if (command === "issue list")
       return JSON.stringify(
         issues
@@ -117,7 +120,7 @@ function memoryGh(seed = []) {
               issue.state === flag(args, "--state") &&
               issue.labels.includes(flag(args, "--label")),
           )
-          .map(({ number, title }) => ({ number, title })),
+          .map(({ number, title, closedAt }) => ({ number, title, closedAt })),
       );
     const find = () => issues.find((issue) => issue.number === Number(args[2]));
     if (command === "issue view") return JSON.stringify({ body: find().body });
@@ -151,6 +154,7 @@ function sync(gh, course, hist, now = NOW, today = TODAY, next = null) {
     gh,
     result,
     report: result.plan ? buildReport({ result, course, runUrl: RUN }) : null,
+    today,
   });
   return {
     result,
@@ -235,6 +239,41 @@ test("a version dated ahead with other tasks is an upcoming change: what is meas
   );
 });
 
+test("a version that only changes the end of a long task is a change, and the issue says which wording", () => {
+  // a task key holds the first 60 characters of a task: both wordings have the same key
+  const long =
+    "Configure email notifications for every workspace of the solution, including incidents and";
+  const withTask = (asOf, task) =>
+    guide({ asOf, domains: domains((d) => d[0].groups[0].tasks.push(task)) });
+  const before = withTask("2026-06-01", `${long} threat analytics`);
+  const after = withTask("2027-01-15", `${long} threat intelligence`);
+  const course = courseOf(before);
+  const hist = history(
+    version(before, "2026-06-01", "2026-06-02"),
+    version(after, "2027-01-15", "2026-11-10"),
+  );
+  const result = checkCourse({ course, history: hist, now: NOW });
+  assert.equal(result.status, "upcoming");
+  assert.equal(result.followsMeasured, true);
+  assert.equal(result.staying, 12);
+  assert.match(describe(result), /: 0 new, 0 gone, 1 reworded, 0 moved;/);
+  assert.match(
+    buildReport({ result, course }),
+    /threat analytics" is now ".* threat intelligence"/,
+  );
+  // the upcoming course has the new wording: nothing is left to do before the day
+  const { next } = buildNext({
+    course,
+    guide: parseGuide(after),
+    version: { n: 2, ...hist.versions[1] },
+    today: TODAY,
+  });
+  assert.equal(
+    checkCourse({ course, history: hist, now: NOW, next }).status,
+    "next-ready",
+  );
+});
+
 test("once the day has come the same change is in effect, and a course that was updated early is current", () => {
   const hist = history(
     version(V1, "2026-06-01", "2026-06-02"),
@@ -260,14 +299,47 @@ test("once the day has come the same change is in effect, and a course that was 
   assert.equal(onTime.ahead, undefined);
 });
 
+test("a guide that names only the month: ahead until the 1st, and the words name no day", () => {
+  const hist = history(
+    version(
+      guide({ asOf: "2026-07", domains: domains() }),
+      "2026-07",
+      "2026-10-15",
+    ),
+    version(v2("2027-03"), "2027-03", "2026-12-20"),
+  );
+  const course = courseOf(V1, "July 2026");
+  const ahead = checkCourse({
+    course,
+    history: hist,
+    now: new Date("2027-02-28T23:00:00Z"),
+  });
+  assert.equal(ahead.status, "upcoming");
+  assert.deepEqual(ahead.effective, { day: "2027-03", basis: "stated" });
+  assert.match(describe(ahead), /^DP-700: the skills change in March 2027: /);
+  assert.match(
+    whenSentence(ahead),
+    /measured from \*\*March 2027\*\*\. They are not in effect yet: until then the exam measures/,
+  );
+  const inForce = checkCourse({
+    course,
+    history: hist,
+    now: new Date("2027-03-01T00:00:00Z"),
+  });
+  assert.equal(inForce.status, "changed");
+  assert.match(whenSentence(inForce), /in effect since March 2027\*\*/);
+});
+
 test("an undated version, or one dated before the version it replaced, took effect when the hub first saw it", () => {
+  // both look like a mistake on Microsoft's page at first (the next test), so on the first day they count
+  const now = new Date("2027-01-02T12:00:00Z");
   const undated = checkCourse({
     course: courseOf(V1),
     history: history(
       version(V1, "2026-06-01", "2026-06-02"),
       version(v2(null), null, "2026-11-03"),
     ),
-    now: NOW,
+    now,
   });
   assert.equal(undated.status, "changed");
   assert.deepEqual(undated.effective, { day: "2026-11-03", basis: "seen" });
@@ -281,9 +353,101 @@ test("an undated version, or one dated before the version it replaced, took effe
       version(V1, "2026-06-01", "2026-06-02"),
       version(v2("2026-03-11"), "2026-03-11", "2026-11-03"),
     ),
-    now: NOW,
+    now,
   });
+  assert.equal(earlier.status, "changed");
   assert.deepEqual(earlier.effective, { day: "2026-11-03", basis: "seen" });
+  // a guide that never had a date is no step back: its new version counts at once
+  assert.equal(
+    checkCourse({
+      course: courseOf(V1),
+      history: history(
+        version(guide({ asOf: null, domains: domains() }), null, "2026-06-02"),
+        version(v2(null), null, "2026-11-03"),
+      ),
+      now: NOW,
+    }).status,
+    "changed",
+  );
+});
+
+test("an older guide on Microsoft's page: the course is asked to follow it only when it is still there after 60 days", () => {
+  const course = courseOf(V1);
+  const back = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2026-03-11"), "2026-03-11", "2026-11-03"),
+  );
+  const on = (day, hist = back, next = null) =>
+    checkCourse({
+      course,
+      history: hist,
+      now: new Date(`${day}T12:00:00Z`),
+      next,
+    });
+  const waiting = on("2026-11-15");
+  assert.equal(waiting.status, "waiting");
+  assert.equal(waiting.until, "2027-01-02");
+  assert.equal(needsIssue(waiting), false);
+  assert.equal(
+    describe(waiting),
+    "DP-700: Microsoft's page went back to an older version on November 3, 2026, most likely by mistake: the course stays as it is, and it is compared with that version from January 2, 2027",
+  );
+  assert.equal(on("2027-01-01").status, "waiting");
+  assert.equal(on("2027-01-02").status, "changed");
+  // the newer guide is back: nothing had changed
+  const again = history(
+    ...back.versions,
+    version(V1, "2026-06-01", "2026-12-09"),
+  );
+  assert.equal(on("2026-12-09", again).status, "current");
+  // a course that has the older guide's tasks waits as well: its open issue is not closed on a mistake
+  assert.equal(
+    checkCourse({
+      course: courseOf(v2("2026-03-11")),
+      history: back,
+      now: NOW,
+    }).status,
+    "waiting",
+  );
+  // so is a version that continues the newer one: the course is compared with that, and follows what is measured
+  const plusOne = guide({
+    asOf: "2027-01-15",
+    domains: domains((d) => {
+      d[0].groups[0].tasks.push("Configure a data agent");
+    }),
+  });
+  const ahead = on(
+    "2026-12-09",
+    history(...back.versions, version(plusOne, "2027-01-15", "2026-12-09")),
+  );
+  assert.equal(ahead.status, "upcoming");
+  assert.equal(ahead.followsMeasured, true);
+  assert.equal(ahead.plan.added.length, 1);
+
+  // an announced change stands while the page shows the older guide, and so does its prepared course
+  const announced = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2027-01-15"), "2027-01-15", "2026-11-10"),
+    version(
+      guide({
+        asOf: "2026-03-11",
+        domains: domains((d) => {
+          d[0].groups[0].tasks[0] = "Set up a workspace for lakehouses";
+        }),
+      }),
+      "2026-03-11",
+      "2026-12-01",
+    ),
+  );
+  assert.equal(on("2026-12-05", announced).status, "upcoming");
+  assert.equal(
+    on("2026-12-05", announced, completed(upcomingCourse())).status,
+    "next-ready",
+  );
+  assert.equal(
+    on("2027-01-15", announced, completed(upcomingCourse())).status,
+    "promote",
+  );
 });
 
 test("without a recorded history the guide the tracker stores is what is measured; with nothing readable the course is unknown", () => {
@@ -454,6 +618,31 @@ test("one issue per exam: created once, silent while nothing changes, rewritten 
   assert.equal(fifth.outcome.action, "none");
 });
 
+test("an issue that a person closed stays closed for a week while it would say the same, and the day of the change opens one at once", () => {
+  const { gh, issues } = memoryGh();
+  const hist = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2027-01-15"), "2027-01-15", "2026-11-10"),
+  );
+  const on = (day) =>
+    sync(gh, courseOf(V1), hist, new Date(`${day}T12:00:00Z`), day).outcome
+      .action;
+  const closeByHand = (day) =>
+    Object.assign(issues.at(-1), {
+      state: "closed",
+      closedAt: `${day}T09:00:00Z`,
+      closedBy: "User",
+    });
+  on("2027-01-04");
+  closeByHand("2027-01-05");
+  assert.equal(on("2027-01-11"), "left closed for now");
+  assert.equal(on("2027-01-12"), "created");
+  closeByHand("2027-01-14");
+  assert.equal(on("2027-01-14"), "left closed for now");
+  assert.equal(on("2027-01-15"), "created", "now the change is in effect");
+  assert.equal(issues.length, 3);
+});
+
 test("a part of the course that was updated rewrites the issue with what is left", () => {
   const { gh, issues } = memoryGh();
   const hist = history(
@@ -511,6 +700,16 @@ const behindEntry = (code) => ({
   ),
 });
 
+/** A course of the newer guide, and Microsoft's page that has shown an older one for a day. */
+const stepBackEntry = (code) => ({
+  code,
+  course: courseOf(V1),
+  hist: history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2026-03-11"), "2026-03-11", "2026-11-14"),
+  ),
+});
+
 test("without CREATE_ISSUES the run only prints: the report, and the text each issue would have", () => {
   const env = world("dry", [
     behindEntry("DP-700"),
@@ -539,6 +738,32 @@ test("without CREATE_ISSUES the run only prints: the report, and the text each i
   const output = readFileSync(env.GITHUB_OUTPUT, "utf8");
   assert.match(output, /check_failed=false/);
   assert.match(output, /changed=1/);
+});
+
+test("a course that follows a blueprint survey is left out: its exam has no study guide to compare it with", () => {
+  const survey = {
+    source: "https://techcommunity.microsoft.com/x",
+    posted: "x",
+  };
+  const env = world("survey", [
+    behindEntry("DP-700"),
+    {
+      code: "DP-9999",
+      course: { ...courseOf(V1), inputs: { guideHash: "h", survey } },
+    },
+    // four digits alone are no reason to skip a course: without a survey it is checked like any other
+    { code: "DP-8888", course: courseOf(V1) },
+  ]);
+  const { rows, problems } = readCourses({
+    coursesDir: env.COURSES_DIR,
+    historyDir: env.HISTORY_DIR,
+    examsFile: env.LEARN_EXAMS_FILE,
+  });
+  assert.deepEqual(problems, []);
+  assert.deepEqual(
+    rows.map((row) => row.course.code),
+    ["DP-700", "DP-8888"],
+  );
 });
 
 test("a course file or a history that cannot be read stops the run before any issue is touched", () => {
@@ -631,6 +856,25 @@ test("the script run for real: an issue per changed course, nothing on the next 
   assert.equal(state().issues.length, 2);
   assert.equal(state().issues[0].comments.length, 0);
   assert.doesNotMatch(second.stdout, /Issue "/);
+});
+
+test("while an older guide is on Microsoft's page no issue is opened, and an open one is left alone", () => {
+  const env = {
+    ...world("waiting", [behindEntry("DP-700")]),
+    FAKE_GH_STATE: join(tempDir, "waiting-state.json"),
+  };
+  const state = () => JSON.parse(readFileSync(env.FAKE_GH_STATE, "utf8"));
+  assert.equal(runScript(env).status, 0);
+  const [opened] = state().issues;
+  const entry = behindEntry("DP-700");
+  const older = version(V1, "2026-03-11", "2026-11-14");
+  entry.hist.versions.push({ n: 3, ...older });
+  const quiet = world("waiting-later", [entry, stepBackEntry("DP-600")]);
+  const later = runScript({ ...env, ...quiet });
+  assert.equal(later.status, 0, later.stderr);
+  assert.match(later.stdout, /- DP-600: Microsoft's page went back to an/);
+  assert.doesNotMatch(later.stdout, /Issue "/);
+  assert.deepEqual(state().issues, [opened]);
 });
 
 test("more new issues in one run than are believed stop the run and create nothing, unless forced", () => {
@@ -868,6 +1112,153 @@ test("an upcoming course that is out of date: the issue says what the guide has 
   );
   assert.match(report, /\*\*In the guide, not in the upcoming course\*\*/);
   assert.match(report, /build DP-700 --write --force/);
+});
+
+test("Microsoft moves the day of a change: the upcoming course must follow, or its page switches on the old day", () => {
+  const course = courseOf(V1);
+  const ready = completed(upcomingCourse());
+  const moved = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2027-01-15"), "2027-01-15", "2026-11-10"),
+    version(v2("2027-02-15"), "2027-02-15", "2026-11-14"),
+  );
+  const { gh, issues } = memoryGh();
+  const { result, outcome } = sync(gh, course, moved, NOW, TODAY, ready);
+  assert.equal(result.status, "upcoming");
+  assert.equal(result.next.state, "moved");
+  assert.equal(outcome.action, "created");
+  const text = issues[0].body;
+  assert.match(
+    text,
+    /The new skills are measured from \*\*February 15, 2027\*\*/,
+  );
+  assert.match(
+    text,
+    /it was made for version 2 of the guide, which was to count from January 15, 2027\. Microsoft moved the day/,
+  );
+  assert.match(text, /1\. `node scripts\/course-next\.mjs follow DP-700`/);
+  assert.match(text, /the page then switches on February 15, 2027/);
+  assert.doesNotMatch(text, /course-next\.mjs build/);
+
+  // on the old day the course in force is still right, and the issue still asks for the same
+  const oldDay = new Date("2027-01-20T12:00:00Z");
+  const between = checkCourse({
+    course,
+    history: moved,
+    now: oldDay,
+    next: ready,
+  });
+  assert.equal(between.status, "upcoming");
+  assert.equal(between.followsMeasured, true);
+
+  // pointed at the newest version it is ready, and the issue closes
+  const pointed = structuredClone(ready);
+  pointed.inputs.guideVersion = {
+    n: 3,
+    asOf: "2027-02-15",
+    firstSeen: "2026-11-14",
+  };
+  const after = sync(gh, course, moved, NOW, TODAY, pointed);
+  assert.equal(after.result.status, "next-ready");
+  assert.equal(after.outcome.action, "closed");
+
+  // nobody followed and the new day came: the take-over starts with that step
+  const late = checkCourse({
+    course,
+    history: moved,
+    now: new Date("2027-02-16T12:00:00Z"),
+    next: ready,
+  });
+  assert.equal(late.status, "promote");
+  assert.match(
+    buildReport({ result: late, course }),
+    /1\. `node scripts\/course-next\.mjs follow DP-700`.*\n2\. .*course-promote\.mjs DP-700/,
+  );
+});
+
+test("Microsoft takes a change back: the upcoming course that is left over gets an issue until the file is gone", () => {
+  const course = courseOf(V1);
+  const ready = completed(upcomingCourse());
+  const { gh, issues } = memoryGh();
+  // the issue of the announced change is open when Microsoft takes it back
+  assert.equal(sync(gh, course, futureHistory()).outcome.action, "created");
+  const back = history(
+    version(V1, "2026-06-01", "2026-06-02"),
+    version(v2("2027-01-15"), "2027-01-15", "2026-11-10"),
+    version(V1, "2026-06-01", "2026-11-14"),
+  );
+  const { result, outcome } = sync(gh, course, back, NOW, TODAY, ready);
+  assert.equal(result.status, "leftover");
+  assert.equal(result.next.why, "replaced");
+  assert.equal(outcome.action, "updated");
+  assert.match(
+    issues[0].comments.at(-1),
+    /The course in force has the skills of the newest version, so the upcoming course is left over\./,
+  );
+  assert.match(
+    describe(result),
+    /^DP-700: the upcoming course is left over; upcoming course: leftover$/,
+  );
+  const text = issues[0].body;
+  assert.match(
+    text,
+    /made for version 2 of the guide, dated \*\*January 15, 2027\*\*\. Microsoft replaced that version before its day came, so it never counted\./,
+  );
+  assert.match(text, /Delete `src\/data_files\/courses\/DP-700\.next\.json`/);
+  assert.match(text, /course-file\.mjs render DP-700/);
+  assert.equal(fingerprintIn(text), fingerprintOf(result));
+  assert.equal(
+    sync(gh, course, back, NOW, TODAY, ready).outcome.action,
+    "keep",
+  );
+  // the file is deleted: the course has the tasks of what is measured, the issue closes
+  const after = sync(gh, course, back);
+  assert.equal(after.result.status, "current");
+  assert.equal(after.outcome.action, "closed");
+});
+
+test("an upcoming course is also left over when the old skills come back after its day, or stay in a version announced later", () => {
+  const course = courseOf(V1);
+  const ready = completed(upcomingCourse());
+  const why = (hist, now = NOW) => {
+    const result = checkCourse({ course, history: hist, now, next: ready });
+    return [result.status, result.next?.why];
+  };
+  const first = version(V1, "2026-06-01", "2026-06-02");
+  const second = version(v2("2027-01-15"), "2027-01-15", "2026-11-10");
+  // the new skills counted for ten days, then the page went back, and it is no mistake: it stayed that way
+  const back = history(first, second, version(V1, "2026-06-01", "2027-01-25"));
+  assert.deepEqual(why(back, new Date("2027-01-26T12:00:00Z")), [
+    "waiting",
+    undefined,
+  ]);
+  assert.deepEqual(why(back, new Date("2027-03-26T12:00:00Z")), [
+    "leftover",
+    "superseded",
+  ]);
+  // replaced by an announced version that keeps the tasks of the course in force
+  assert.deepEqual(
+    why(history(first, second, version(V1, "2027-02-01", "2026-11-14"))),
+    ["leftover", "replaced"],
+  );
+  // the course in force was brought up to date by hand
+  const done = checkCourse({
+    course: ready,
+    history: history(first, second),
+    now: new Date("2027-01-16T12:00:00Z"),
+    next: ready,
+  });
+  assert.equal(done.status, "leftover");
+  assert.equal(done.next.why, "done");
+  assert.match(
+    buildReport({ result: done, course: ready }),
+    /The course in force already has the tasks of that version\./,
+  );
+  // an announced version that cannot be read may be what the upcoming course is for: nothing is said
+  assert.deepEqual(
+    why(history(first, second, version(["no guide"], "2027-02-01", TODAY))),
+    ["current", undefined],
+  );
 });
 
 test("the upcoming course is read beside the course, and one that cannot be read stops the run like the others", () => {

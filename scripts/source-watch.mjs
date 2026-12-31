@@ -59,11 +59,13 @@
  *    opening an issue). The sources not yet requested keep their record and count
  *    as a failed read for the day, so a slowness that lasts raises the same
  *    running attention issue.
- *  - Failsafe: more than MAX_CHANGED (8) sources whose text changed in one run is
- *    probably a template change on the site, not that many edits. Nothing is
- *    recorded for them, the running attention issue says so with the counts (no
- *    per-source diffs), and the same hold repeats until the new text is accepted
- *    with FORCE_BASELINE=1 (workflow input force_baseline) or the parser is fixed.
+ *  - Failsafe: more than MAX_CHANGED (8) sources of ONE website whose text changed
+ *    in one run is probably a template change of that site, not that many edits.
+ *    Nothing is recorded for them, the running attention issue says so with the
+ *    counts (no per-source diffs), and the same hold repeats until the new text is
+ *    accepted with FORCE_BASELINE=1 (workflow input force_baseline) or the parser
+ *    is fixed. Every website is counted for itself: a change on another one is
+ *    reported as usual, during a hold and in the run that accepts the held pages.
  *  - A watched URL that no hub page cites any more is reported in the same
  *    attention issue (a voucher page was deleted: drop the entry).
  *  - The state is only rewritten when something in it changed (a page changed or
@@ -92,9 +94,9 @@
  *                       source is requested
  *   MIN_CONTENT_LINES   5     fewer text lines is "not an article"
  *   MAX_LINES           800    more text lines is "not tracked precisely" (size cap)
- *   MAX_CHANGED         8      more changed sources in one run is held back
+ *   MAX_CHANGED         8      more changed sources of one website in one run are held back
  *   FAILURE_RUNS        3      consecutive failing runs that raise the issue
- *   FORCE_BASELINE      1 accepts every changed source silently (no issue)
+ *   FORCE_BASELINE      1 accepts the sources a hold keeps back silently (no issue)
  *   SITEMAP_HINT        1      0 = do not read the Learn sitemap
  *   SITEMAP_INDEX_URL   https://learn.microsoft.com/_sitemaps/sitemapindex.xml
  *   LEARN_HOSTS         learn.microsoft.com   (the Learn hosts: the article of a page there is its
@@ -121,7 +123,9 @@ import {
   warnLoud as warn,
   writeOutput,
 } from "./lib/actions.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
 import { makeGh } from "./lib/gh.mjs";
+import { dueAgain } from "./lib/list-issue.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -226,68 +230,11 @@ function sleep(ms) {
  */
 const warnLoud = (message) => warn(message, { title: "Source Watch" });
 
-// The text helpers below (entities, htmlToLines, the line diff and its
-// rendering) are kept in step with
-// scripts/partner-designations-check.mjs on purpose by copying and NOT
-// importing: a tweak of one monitor's normalization must never look like a
+// The text helpers below (htmlToLines, the line diff and its rendering) are kept
+// in step with scripts/partner-designations-check.mjs on purpose by copying and
+// NOT importing: a tweak of one monitor's normalization must never look like a
 // change of the pages in the other, and each tracker versions its own format.
-const ENTITIES = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: " ",
-  ndash: "–",
-  mdash: "—",
-  lsquo: "‘",
-  rsquo: "’",
-  ldquo: "“",
-  rdquo: "”",
-  hellip: "…",
-  bull: "•",
-  middot: "·",
-  copy: "©",
-  reg: "®",
-  trade: "™",
-  times: "×",
-  laquo: "«",
-  raquo: "»",
-  // Invisible or space-like characters, written as code points on purpose (they
-  // cannot be told apart in a source file). htmlToLines drops or collapses them.
-  shy: String.fromCharCode(0xad),
-  zwnj: String.fromCharCode(0x200c),
-  zwj: String.fromCharCode(0x200d),
-  ensp: String.fromCharCode(0x2002),
-  emsp: String.fromCharCode(0x2003),
-  thinsp: String.fromCharCode(0x2009),
-  hairsp: String.fromCharCode(0x200a),
-  lrm: String.fromCharCode(0x200e),
-  rlm: String.fromCharCode(0x200f),
-};
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
-}
-
-/** One pass, so "&amp;lt;" becomes "&lt;" and never "<". */
-export function decodeEntities(str) {
-  return String(str).replace(
-    /&(?:#(\d+)|#x([0-9a-f]+)|([a-z][a-z0-9]*));/gi,
-    (whole, dec, hex, name) => {
-      if (dec !== undefined) return safeCodePoint(Number(dec));
-      if (hex !== undefined) return safeCodePoint(parseInt(hex, 16));
-      // hasOwn: "&constructor;" must stay text, not become Object's constructor.
-      const key = name.toLowerCase();
-      return Object.hasOwn(ENTITIES, key) ? ENTITIES[key] : whole;
-    },
-  );
-}
-
+// Only the decoding of character references is shared (scripts/lib/entities.mjs).
 const collapse = (text) =>
   String(text ?? "")
     .replace(/\s+/g, " ")
@@ -905,6 +852,7 @@ export function normalizeWatchList(parsed) {
       url: entry.url,
       kind: entry.kind,
       label: collapse(entry.label),
+      ...(entry.policyReview === true && { policyReview: true }),
       root: entry.root ?? "main",
       skipSections: skipSections.map(collapse),
       note: typeof entry.note === "string" ? collapse(entry.note) : "",
@@ -1294,6 +1242,9 @@ export function compareValidators(before, after) {
 
 const stripFragment = (url) => String(url ?? "").replace(/#.*$/, "");
 
+/** The website a source is on, for counting changed pages: its host name. */
+const siteOf = (source) => new URL(source.url).hostname.toLowerCase();
+
 const clipReason = (reason) => clip(collapse(reason), 200);
 
 /**
@@ -1457,15 +1408,26 @@ export function applyResults(
     return record;
   });
 
-  // Failsafe: too many changed texts in one run is the site changing shape.
+  // Failsafe: too many changed texts of one website in one run is that site
+  // changing shape. Each website is counted for itself, so that one of them
+  // never holds back, or lets the run accept unseen, a change of another one.
   let nextRecords = records;
-  if (force && result.changed.length > 0) {
-    result.accepted = result.changed;
-    result.changed = [];
-  } else if (result.changed.length > maxChanged) {
-    const heldUrls = new Set(result.changed.map((entry) => entry.source.url));
-    result.held = result.changed;
-    result.changed = [];
+  const changesPerSite = new Map();
+  for (const { source } of result.changed) {
+    changesPerSite.set(
+      siteOf(source),
+      (changesPerSite.get(siteOf(source)) ?? 0) + 1,
+    );
+  }
+  const overLimit = ({ source }) =>
+    changesPerSite.get(siteOf(source)) > maxChanged;
+  const many = result.changed.filter(overLimit);
+  result.changed = result.changed.filter((entry) => !overLimit(entry));
+  if (force) {
+    result.accepted = many;
+  } else if (many.length > 0) {
+    const heldUrls = new Set(many.map((entry) => entry.source.url));
+    result.held = many;
     nextRecords = records.map((record) =>
       heldUrls.has(record.url)
         ? (previousByUrl.get(record.url) ?? record)
@@ -1884,7 +1846,7 @@ const STEPS =
   "Copy numbers, dates, names and conditions only after checking them on the source; do not invent any, and never copy an exam question or dump.\n" +
   "3. A change that does not touch anything the hub says (wording, layout, a rotated date, an event page that moved on to the next week) needs no edit.\n" +
   `4. If the source moved (a "redirects to" note), update the links in the hub pages and the \`url\` of the entry in \`${WATCH_FILE_DISPLAY}\`; if a PDF now lives at a new address, the entry keeps working through its alias.\n` +
-  '5. If an offer or event page is over, follow "Ended offers" under "Voucher Pages" in `AGENTS.md` and remove the entry from the watch list.\n' +
+  '5. If an offer or event page is over, follow "Ended offers" in `docs/pages/vouchers.md` and remove the entry from the watch list.\n' +
   "6. Nothing needs to be dismissed: the new text is already recorded in the tracker, and a source that changes again produces a new issue.\n\n" +
   'See the "Source Watch" runbook (`docs/monitors/source-watch.md`) for the full process.';
 
@@ -2042,10 +2004,12 @@ export function buildReport(changed, ctx) {
 /**
  * What needs a human decision about the watch list itself, from this run:
  *  - failing: sources that failed `failureRuns` runs in a row;
- *  - held: sources whose text changed in a run with too many changes;
+ *  - held: sources of a website on which too many texts changed in one run;
  *  - uncited: sources no hub page cites any more (and `alsoFeeds` paths that
  *    do not exist).
- * Returns { active, signature, failing, held, uncited, missing }.
+ * Returns { active, signature, failing, held, heldSites, uncited, missing };
+ * heldSites counts the pages of each website that has held ones:
+ * [{ site, changed, total }], where total is every watched page of it.
  */
 export function attentionState({
   records,
@@ -2067,12 +2031,14 @@ export function attentionState({
       reason: record.lastFailure ?? "",
     }));
   const uncited = watch.filter(
-    (source) => (citations.get(source.url) ?? []).length === 0,
+    (source) =>
+      !source.policyReview && (citations.get(source.url) ?? []).length === 0,
   );
   const heldList = held.map((entry) => ({
     source: entry.source,
     summary: changeSummary(entry),
   }));
+  const heldSites = heldPerSite(held, watch);
   const signature = sha256(
     JSON.stringify({
       failing: failing.map((f) => [f.source.url, f.since]).sort(),
@@ -2090,9 +2056,19 @@ export function attentionState({
     signature,
     failing,
     held: heldList,
+    heldSites,
     uncited,
     missing,
   };
+}
+
+/** How many of the watched pages of each website are held back. */
+function heldPerSite(held, watch) {
+  return [...new Set(held.map(({ source }) => siteOf(source)))].map((site) => ({
+    site,
+    changed: held.filter(({ source }) => siteOf(source) === site).length,
+    total: watch.filter((source) => siteOf(source) === site).length,
+  }));
 }
 
 export function buildAttentionReport(state, ctx) {
@@ -2124,15 +2100,20 @@ export function buildAttentionReport(state, ctx) {
         `| [${cell(source.label)}](${markdownUrl(source.url)}) | ${summary} |`,
     );
     parts.push(
-      `### Many sources changed at once (held back)\n\n` +
-        `${state.held.length} of ${ctx.total} watched sources changed text in one run, more than the limit of ${ctx.maxChanged}. ` +
+      `### Many pages of one website changed at once (held back)\n\n` +
+        state.heldSites
+          .map(
+            ({ site, changed, total }) =>
+              `On \`${site}\`, ${changed} of ${total} watched pages changed text in one run, more than the limit of ${ctx.maxChanged} for one website. `,
+          )
+          .join("") +
         "That is probably a change of the site's template or of this monitor's parser, not that many real edits, so nothing was recorded for them and no diffs are shown. " +
-        "The hold repeats every day until it is resolved.\n\n" +
+        "The hold repeats every day until it is resolved; changes on other websites are reported as usual.\n\n" +
         "| Source | Changed lines |\n|--------|---------------|\n" +
         rows.join("\n") +
         "\n\n" +
         "**What to do:** open two or three of them. If the page text really changed, accept it: run the workflow manually with `force_baseline` ticked " +
-        "(or `FORCE_BASELINE=1 node scripts/source-watch.mjs` locally and commit the tracker) and read what changed with `git log -p` on the tracker afterwards; to see the diffs first run `MAX_CHANGED=1000 DRY_RUN=1 TRACKER_FILE=<copy of the tracker> REPORT_FILE=<report file> node scripts/source-watch.mjs` and read the report file. " +
+        "(or `FORCE_BASELINE=1 node scripts/source-watch.mjs` locally and commit the tracker) and read what changed with `git log -p` on the tracker afterwards. Only the pages above are accepted without a report. To see the diffs first run `MAX_CHANGED=1000 DRY_RUN=1 TRACKER_FILE=<copy of the tracker> REPORT_FILE=<report file> node scripts/source-watch.mjs` and read the report file. " +
         "If only the markup changed, fix `parseHtmlSource` in `scripts/source-watch.mjs` and bump `LINES_FORMAT`, which re-baselines silently.",
     );
   }
@@ -2238,12 +2219,18 @@ const ghOf = (cfg) => makeGh({ ghCliScript: cfg.ghCliScript });
 /**
  * The running attention issue: a changed list -> create or comment, an empty
  * list after a reported one -> close. The same list as the last report does
- * nothing (no gh call at all).
+ * nothing while its issue is open, and for a week after a person closed it.
  */
 export function syncAttentionIssue(cfg, gh, state, report, previous) {
   const none = { action: "none", number: null, closed: [], error: null };
   if (state.active) {
-    if (previous && previous.signature === state.signature) return none;
+    const same = previous?.signature === state.signature;
+    const about = {
+      title: ATTENTION_ISSUE_TITLE,
+      label: ATTENTION_ISSUE_LABEL,
+      today: cfg.today,
+    };
+    if (same && !(issuesEnabled(cfg) && dueAgain(gh, about))) return none;
     return syncIssue({
       gh,
       enabled: issuesEnabled(cfg),
@@ -2501,11 +2488,21 @@ export async function main(cfg) {
   }
   if (result.held.length > 0) {
     warnLoud(
-      `${result.held.length} of ${watch.length} sources changed at once (limit ${cfg.maxChanged}): probably a template change; nothing was recorded for them. See the "${ATTENTION_ISSUE_TITLE}" issue.`,
+      `more than ${cfg.maxChanged} pages of one website changed at once (${heldPerSite(
+        result.held,
+        watch,
+      )
+        .map(({ site, changed, total }) => `${site}: ${changed} of ${total}`)
+        .join(
+          ", ",
+        )}): probably a template change; nothing was recorded for them. See the "${ATTENTION_ISSUE_TITLE}" issue.`,
     );
   }
   for (const source of watch) {
-    if ((citations.get(source.url) ?? []).length === 0) {
+    if (
+      !source.policyReview &&
+      (citations.get(source.url) ?? []).length === 0
+    ) {
       warnLoud(
         `no hub page cites "${source.label}" (${source.url}) any more; remove it from the watch list.`,
       );
@@ -2531,7 +2528,6 @@ export async function main(cfg) {
     citations,
     failureRuns: cfg.failureRuns,
     maxChanged: cfg.maxChanged,
-    total: watch.length,
     runUrl: cfg.runUrl,
   });
   let attentionResult;
@@ -2586,7 +2582,7 @@ export async function main(cfg) {
         ? "A source that failed or is not an article keeps its previous record and is never reported as a change: check it by hand."
         : "",
       result.held.length > 0
-        ? `${result.held.length} changed sources were held back (more than ${cfg.maxChanged} at once).`
+        ? `${result.held.length} changed sources were held back (more than ${cfg.maxChanged} of one website at once).`
         : "",
     ]
       .filter(Boolean)

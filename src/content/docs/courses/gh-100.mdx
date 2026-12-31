@@ -5,7 +5,7 @@ description: "Follow a structured GH-100 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official GH-100 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-100?WT.mc_id=studentamb_165290) (July 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [GH-100 labs page](/certs/labs/github/gh-100/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official GH-100 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-100?WT.mc_id=studentamb_165290) (July 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Some skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [GH-100 labs page](/certs/labs/github/gh-100/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [GH-100 Study Materials](/certs/github/gh-100/) page.
 :::
@@ -25,6 +25,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
+      <LinkCard title="Introduction to GitHub" href="https://learn.microsoft.com/training/modules/introduction-to-github?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to GitHub's products" href="https://learn.microsoft.com/training/modules/github-introduction-products?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -79,18 +80,6 @@ The Microsoft Learn module "Authenticate and authorize user identities on GitHub
 
 ### Manage access and permissions
 
-#### Fundamentals
-
-The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
-
-<Tabs>
-  <TabItem label="Learning">
-    <CardGrid>
-      <LinkCard title="Introduction to GitHub" href="https://learn.microsoft.com/training/modules/introduction-to-github?WT.mc_id=studentamb_165290" target="_blank"/>
-    </CardGrid>
-  </TabItem>
-</Tabs>
-
 #### Configure organization and repository roles
 
 :::note
@@ -139,7 +128,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Explore release strategy recommendations" href="https://learn.microsoft.com/training/modules/explore-release-strategy-recommendations?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to GitHub Actions" href="https://learn.microsoft.com/training/modules/introduction-to-github-actions?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="GitHub Enterprise Server fundamentals for developers" href="https://learn.microsoft.com/training/modules/github-enterprise-server-developer-fundamentals?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to DevOps" href="https://learn.microsoft.com/training/modules/introduction-to-devops?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Git" href="https://learn.microsoft.com/training/modules/intro-to-git?WT.mc_id=studentamb_165290" target="_blank"/>
@@ -167,9 +155,15 @@ The Microsoft Learn module "GitHub administration for enterprise support and ado
 
 #### Define standards for workflows, branching, reviews, and releases
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Managing and standardizing pull requests - GitHub Docs" href="https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests" target="_blank"/>
+      <LinkCard title="Pull request reviews - GitHub Docs" href="https://docs.github.com/en/pull-requests/reference/pull-request-reviews" target="_blank"/>
+      <LinkCard title="About releases - GitHub Docs" href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Manage deployment and licensing
 
@@ -191,15 +185,25 @@ The Microsoft Learn module "GitHub administration for enterprise support and ado
 
 #### Explain licensing and billing models
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Billing for GitHub Enterprise - GitHub Docs" href="https://docs.github.com/en/billing/concepts/enterprise-billing/billing-for-enterprises" target="_blank"/>
+      <LinkCard title="How GitHub billing works - GitHub Docs" href="https://docs.github.com/en/billing/get-started/how-billing-works" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Monitor license usage and consumption
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Viewing your usage of metered products and licenses - GitHub Docs" href="https://docs.github.com/en/billing/how-tos/products/view-productlicense-use" target="_blank"/>
+      <LinkCard title="License reports reference - GitHub Docs" href="https://docs.github.com/en/billing/reference/license-reports" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## Implement secure software development and compliance (25–30%)
 
@@ -293,17 +297,28 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 
 #### Define and implement a security response plan
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Preparing for a security incident - GitHub Docs" href="https://docs.github.com/en/code-security/tutorials/secure-your-organization/prepare-for-a-security-incident" target="_blank"/>
+      <LinkCard title="Responding to a security incident - GitHub Docs" href="https://docs.github.com/en/code-security/tutorials/secure-your-organization/respond-to-a-security-incident" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Manage API access and integrations
 
 #### Configure personal access tokens
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Managing your personal access tokens - GitHub Docs" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank"/>
+      <LinkCard title="Enforcing policies for personal access tokens in your enterprise - GitHub Docs" href="https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-personal-access-tokens-in-your-enterprise" target="_blank"/>
+      <LinkCard title="Setting a personal access token policy for your organization - GitHub Docs" href="https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Understand rate limits for PATs and GitHub Apps
 
@@ -332,9 +347,15 @@ No Learn module or documentation page covers this task yet.
 
 #### Approve or deny app usage based on policy
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="About OAuth app access restrictions - GitHub Docs" href="https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions" target="_blank"/>
+      <LinkCard title="Approving OAuth apps for your organization - GitHub Docs" href="https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization" target="_blank"/>
+      <LinkCard title="Limiting OAuth app and GitHub App access requests and installations - GitHub Docs" href="https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## Manage GitHub Actions (20–25%)
 
@@ -348,6 +369,7 @@ The concepts behind the tasks of this skill group. Work through them first: the 
   <TabItem label="Learning">
     <CardGrid>
       <LinkCard title="Automate development tasks by using GitHub Actions" href="https://learn.microsoft.com/training/modules/github-actions-automate-tasks?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to GitHub Actions" href="https://learn.microsoft.com/training/modules/introduction-to-github-actions?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -402,15 +424,25 @@ These Microsoft Learn modules also cover this task. Each is listed once, under t
 
 #### Apply IP allow lists and configure networking (including Azure private networking)
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Restricting network traffic to your enterprise with an IP allow list - GitHub Docs" href="https://docs.github.com/en/enterprise-cloud@latest/admin/configuring-settings/hardening-security-for-your-enterprise/restricting-network-traffic-to-your-enterprise-with-an-ip-allow-list" target="_blank"/>
+      <LinkCard title="About Azure private networking for GitHub-hosted runners in your organization - GitHub Docs" href="https://docs.github.com/en/organizations/managing-organization-settings/about-azure-private-networking-for-github-hosted-runners-in-your-organization" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Monitor and troubleshoot runner performance
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Viewing GitHub Actions metrics - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/administer/view-metrics" target="_blank"/>
+      <LinkCard title="Monitoring and troubleshooting self-hosted runners - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Manage encrypted secrets
 
@@ -436,9 +468,13 @@ The Microsoft Learn module "Manage GitHub Actions in the enterprise" also covers
 
 #### Integrate third-party vaults
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configuring OpenID Connect in HashiCorp Vault - GitHub Docs" href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-hashicorp-vault" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## Monitor and optimize GitHub usage (10–15%)
 
@@ -446,9 +482,14 @@ No Learn module or documentation page covers this task yet.
 
 #### Analyze audit logs and API usage
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Reviewing the audit log for your organization - GitHub Docs" href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization" target="_blank"/>
+      <LinkCard title="REST API endpoints for API Insights - GitHub Docs" href="https://docs.github.com/en/rest/orgs/api-insights" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Distinguish admin responsibilities vs. GitHub Support and generate diagnostics
 
@@ -466,12 +507,21 @@ The Microsoft Learn module "GitHub administration for enterprise support and ado
 
 #### Interpret usage reports for metered products
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Billing reports reference - GitHub Docs" href="https://docs.github.com/en/billing/reference/billing-reports" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Recommend strategies for license and resource optimization
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Budgets and alerts - GitHub Docs" href="https://docs.github.com/en/billing/concepts/budgets-and-alerts" target="_blank"/>
+      <LinkCard title="Cost centers - GitHub Docs" href="https://docs.github.com/en/billing/concepts/cost-centers" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>

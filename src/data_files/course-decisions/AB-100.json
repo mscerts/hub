@@ -160,17 +160,6 @@
     },
     {
       "task": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
-      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05",
-      "title": "Security FAQs about AI agents"
-    },
-    {
-      "task": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
       "target": "/dynamics365/release-plan/2024wave2/service/dynamics365-customer-service/enable-agent-authentication-plugins",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
@@ -470,7 +459,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-deploy",
+      "target": "/microsoft-agent-365/admin/agent-registry-overview",
       "decision": "reject",
       "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
       "by": "maintainer",
@@ -501,7 +490,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-05",
-      "title": "Copilot Studio agent inventory"
+      "title": "Microsoft Copilot Studio Agent inventory schema - Microsoft Copilot Studio"
     },
     {
       "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
@@ -512,7 +501,7 @@
       "reason": "accepted by the maintainer",
       "by": "maintainer",
       "at": "2026-11-05",
-      "title": "Use Microsoft Entra agent identities"
+      "title": "Manage Entra Agent IDs - Microsoft Copilot Studio"
     },
     {
       "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-and-agent-flows-with-copilot-studio",
@@ -1379,7 +1368,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
-      "target": "/microsoft-365/copilot/extensibility/adaptive-card-edits",
+      "target": "/plugins/adaptive-card-edits",
       "decision": "reject",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "by": "maintainer",
@@ -1387,7 +1376,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
-      "target": "/microsoft-365/copilot/extensibility/rai-validation",
+      "target": "/plugins/responsible-ai-validation",
       "decision": "reject",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "by": "maintainer",
@@ -1599,7 +1588,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agent-extensibility-in-copilot-studio",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-deploy",
+      "target": "/microsoft-agent-365/admin/agent-registry-overview",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -1912,6 +1901,14 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "target": "/copilot/managed-runtime/admin/apps",
+      "decision": "reject",
+      "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page. Learn moved the page here on 2026-12-11.",
+      "by": "maintainer",
+      "at": "2026-12-16"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
       "target": "/microsoft-365/admin/manage/apps/security-compliance",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
@@ -1928,18 +1925,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-essentials-overview",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "operate",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05",
-      "title": "Agent Management Essentials for Microsoft 365"
-    },
-    {
-      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/agent-essentials/agent-lifecycle/agent-deploy",
+      "target": "/microsoft-agent-365/admin/agent-registry-overview",
       "decision": "reject",
       "reason": "Dropped on review: marked again after an earlier drop; not a teaching step for this task.",
       "by": "maintainer",
@@ -1947,7 +1933,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/agent-essentials/m365-agents-checklist",
+      "target": "/microsoft-agent-365/admin/manage-copilot-agents-integrated-apps",
       "decision": "reject",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "by": "maintainer",
@@ -2387,7 +2373,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/adaptive-card-dialog-box",
+      "target": "/plugins/adaptive-card-dialog-box",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2395,7 +2381,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-ai-learning-advisor",
+      "target": "/plugins/agent-template-ai-learning-advisor",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2403,7 +2389,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-career-coach",
+      "target": "/plugins/agent-template-career-coach",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2411,7 +2397,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-corporate-communications",
+      "target": "/plugins/agent-template-corporate-communications",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2419,7 +2405,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-customer-insight",
+      "target": "/plugins/agent-template-customer-insight",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2427,7 +2413,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-executive-briefing",
+      "target": "/plugins/agent-template-executive-brief",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2435,7 +2421,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-idea-coach",
+      "target": "/plugins/agent-template-idea-coach",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2443,7 +2429,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-interview-questions",
+      "target": "/plugins/agent-template-interview-questions",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2451,7 +2437,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-learning-coach",
+      "target": "/plugins/agent-template-learning-coach",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2459,7 +2445,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-meeting-coach",
+      "target": "/plugins/agent-template-meeting-coach",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2467,7 +2453,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-my-company-policy",
+      "target": "/plugins/agent-template-my-company-policy",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2475,7 +2461,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-personal-news-digest",
+      "target": "/plugins/agent-template-personal-news-digest",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2483,7 +2469,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-plan-my-day",
+      "target": "/plugins/agent-template-plan-my-day",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2491,7 +2477,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-project-delta-digest",
+      "target": "/plugins/agent-template-project-delta-digest",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2499,7 +2485,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-prompt-coach",
+      "target": "/plugins/agent-template-prompt-coach",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2507,7 +2493,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-quiz-tutor",
+      "target": "/plugins/agent-template-quiz-tutor",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2515,7 +2501,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-rfp-assistant",
+      "target": "/plugins/agent-template-request-for-proposal-assistant",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2523,7 +2509,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-scrum-assistant",
+      "target": "/plugins/agent-template-scrum-assistant",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2531,7 +2517,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-sme-finder",
+      "target": "/plugins/agent-template-expert-finder",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2539,7 +2525,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-status-update-agent",
+      "target": "/plugins/agent-template-status-update-agent",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2547,7 +2533,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-text-translator",
+      "target": "/plugins/agent-template-text-translator",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2555,7 +2541,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/agent-template-writing-coach",
+      "target": "/plugins/agent-template-writing-coach",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2563,7 +2549,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/build-your-first-connector",
+      "target": "/plugins/build-your-first-connector",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2579,7 +2565,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/declarative-agent-capabilities-ids",
+      "target": "/plugins/declarative-agent-capabilities-ids",
       "decision": "reject",
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "by": "maintainer",
@@ -2598,7 +2584,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/evaluations-cli-custom-evaluators",
+      "target": "/plugins/evaluations-cli-custom-evaluators",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2606,7 +2592,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/evaluations-cli-evaluators",
+      "target": "/plugins/evaluations-cli-evaluators",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2614,7 +2600,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/evaluations-cli-reference",
+      "target": "/plugins/evaluations-cli-reference",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2622,7 +2608,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/evaluations-cli-troubleshooting",
+      "target": "/plugins/evaluations-cli-troubleshooting",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2630,18 +2616,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/faq",
-      "decision": "accept",
-      "class": "supporting",
-      "relation": "same-workflow",
-      "reason": "accepted by the maintainer",
-      "by": "maintainer",
-      "at": "2026-11-05",
-      "title": "Microsoft 365 Copilot Extensibility FAQ"
-    },
-    {
-      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/insights-agent-troubleshooting",
+      "target": "/plugins/insights-agent-troubleshooting",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2649,7 +2624,7 @@
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
-      "target": "/microsoft-365/copilot/extensibility/plugin-debug-local",
+      "target": "/plugins/plugin-debug-local",
       "decision": "reject",
       "reason": "Dropped on review: single-product template, operate-side, neighbouring-step or niche page.",
       "by": "maintainer",
@@ -2812,6 +2787,14 @@
       "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task.",
       "by": "maintainer",
       "at": "2026-11-05"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "target": "/microsoft-365/data-residency/m365-dr-service-copilot",
+      "decision": "reject",
+      "reason": "Neighbouring task, other product, generic or group-own page; not a teaching step for this task. Learn moved the page here on 2026-12-21.",
+      "by": "maintainer",
+      "at": "2026-12-22"
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -3438,7 +3421,7 @@
     },
     {
       "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-to-build-custom-agents-or-extend-microsoft-36",
-      "target": "/microsoft-365/copilot/extensibility/overview-copilot-connector",
+      "target": "/plugins/overview-copilot-connector",
       "decision": "accept",
       "class": "supporting",
       "relation": "same-workflow",
@@ -3541,7 +3524,7 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Agent Store in Microsoft 365 Copilot"
+      "title": "Understand Agents in Microsoft Copilot"
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -3637,7 +3620,7 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Microsoft Copilot data protection architecture"
+      "title": "Data protection and auditing for Microsoft Copilot"
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -3661,7 +3644,7 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Data, Privacy, and Security for Microsoft 365 Copilot"
+      "title": "Data, Privacy, and Security for Microsoft Copilot"
     },
     {
       "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
@@ -3732,7 +3715,172 @@
       "by": "maintainer",
       "at": "2026-11-14",
       "pinned": true,
-      "title": "Agent installation in Microsoft 365 Copilot"
+      "title": "Agent installation in Microsoft Copilot"
+    },
+    {
+      "task": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/@foundations",
+      "target": "/azure/architecture/guide/responsible-innovation",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains responsible engineering of AI workloads, the principles behind the security, governance and compliance skills of this group.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Responsible Engineering Overview - Azure Architecture Center"
+    },
+    {
+      "task": "deploy-ai-powered-business-solutions/design-responsible-ai-security-governance-risk-management-an/design-security-for-agents",
+      "target": "/dynamics365/contact-center/administer/ai-agents-security-faqs",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "target": "/dynamics365/contact-center/implement/faq-rai-ai-agents",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-agents-for-integration-with-dynamics-365-contact-cent",
+      "target": "/dynamics365/contact-center/implement/natural-language-ai-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "target": "/microsoft-365/copilot/extensibility/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",
+      "target": "/microsoft-365/copilot/extensibility/faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-365-copilot",
+      "target": "/plugins/transparency-faq-declarative-agent",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-extensibility-of-ai-solutions/design-agents-in-microsoft-copilot",
+      "target": "/plugins/transparency-faq-declarative-agent",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai",
+      "target": "/training/modules/analyze-requirements-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Organize business solution data for AI readiness and scalable consumption.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/assess-the-use-of-agents-in-task-automation-data-analytics-a",
+      "target": "/training/modules/analyze-requirements-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-custom-ai-models-should-be-created",
+      "target": "/ai-builder/model-types",
+      "decision": "accept",
+      "class": "core",
+      "reason": "In general, use custom AI Builder models for applications where you're working with data that's unique to your business.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "AI models and business scenarios - AI Builder"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-custom-ai-models-should-be-created",
+      "target": "/training/modules/design-overall-ai-strategy-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Determine when custom AI models should be created",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/implement-the-ai-adoption-process-from-the-cloud-adoption-fr",
+      "target": "/training/modules/design-overall-ai-strategy-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Shown here; the page also covers another task of the course.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/design-ai-solutions-that-use-multiple-dynamics-365-apps",
+      "target": "/training/modules/design-overall-ai-strategy-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Design AI solutions using multiple Dynamics 365 apps",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "design-ai-powered-business-solutions/design-ai-and-agents-for-business-solutions/design-prompt-and-response-agents",
+      "target": "/training/modules/design-ai-agents-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Implement prompt-driven conversational agents with adaptive responses.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/analyze-requirements-for-ai-powered-business-solutions/organize-business-solution-data-to-be-available-for-other-ai",
+      "target": "/training/modules/design-ai-agents-business-solutions",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Designing data processing workflows for grounded AI is the step that follows organizing data for AI systems.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
+    },
+    {
+      "task": "deploy-ai-powered-business-solutions/manage-the-testing-of-ai-powered-business-solutions/validate-effective-copilot-prompt-best-practices",
+      "target": "/training/modules/manage-testing-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Validate effective Copilot prompt best practices",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "plan-ai-powered-business-solutions/design-overall-ai-strategy-for-business-solutions/determine-when-custom-ai-models-should-be-created",
+      "target": "/training/modules/manage-testing-ai-powered-business-solutions",
+      "decision": "accept",
+      "class": "supporting",
+      "relation": "same-workflow",
+      "reason": "Creating validation criteria for custom AI models is the neighbouring testing step after a custom model is created.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true
     }
   ],
   "excludedFamilies": []

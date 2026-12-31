@@ -701,7 +701,7 @@ const readWorkflow = (name) =>
     "\n",
   );
 
-/** The steps of the first job with the comments removed: { name, condition, text }. */
+/** The steps of all jobs with the comments removed: { name, condition, text }. */
 function stepsOf(source) {
   const text = source
     .split("\n")
@@ -729,12 +729,21 @@ const WORKFLOWS = [
           "failure() && steps.check.outputs.extraction_failed == 'true'",
         clearWhen: "steps.check.outputs.extraction_failed == 'false'",
         errorFile: "/tmp/new-exam-error.md",
+        repeat: "--repeat-hours 24",
       },
       {
         title: "New Exam Monitor: study guide check stopped",
         raiseWhen: "steps.check.outputs.guide_check_failed == 'true'",
         clearWhen: "steps.check.outputs.guide_check_failed == 'false'",
         errorFile: "/tmp/new-exam-error.md",
+        repeat: "--repeat-hours 24",
+      },
+      {
+        title: "New Exam Monitor: study guides not read",
+        raiseWhen: "steps.check.outputs.guides_unread == 'true'",
+        clearWhen: "steps.check.outputs.guides_unread == 'false'",
+        errorFile: "/tmp/new-exam-unread.md",
+        repeat: "--repeat-hours 168",
       },
     ],
   },
@@ -750,6 +759,29 @@ const WORKFLOWS = [
         errorFile: "/tmp/skills-hub-error.md",
         repeat: "--repeat-hours 24",
       },
+      {
+        title: "Skills Hub Watch: Discussions board check failed",
+        raiseWhen:
+          "${{ !cancelled() && steps.check.outputs.extraction_failed == 'true' }}",
+        clearWhen:
+          "steps.check.outputs.extraction_failed == 'false' && steps.check.outputs.feed_read == 'true'",
+        errorFile: "/tmp/skills-hub-surveys-error.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
+    file: "channel-watch.yml",
+    issues: [
+      {
+        title: "YouTube Channel Watch Failed",
+        raiseWhen:
+          "${{ !cancelled() && steps.check.outputs.extraction_failed == 'true' }}",
+        clearWhen:
+          "steps.check.outputs.extraction_failed == 'false' && steps.check.outputs.feed_read == 'true'",
+        errorFile: "/tmp/channel-watch-error.md",
+        repeat: "--repeat-hours 24",
+      },
     ],
   },
   {
@@ -761,6 +793,7 @@ const WORKFLOWS = [
           "failure() && steps.check.outputs.extraction_failed == 'true'",
         clearWhen: "steps.check.outputs.extraction_failed == 'false'",
         errorFile: "/tmp/learn-content-watch-error.md",
+        repeat: "--repeat-hours 24",
       },
     ],
   },
@@ -773,6 +806,39 @@ const WORKFLOWS = [
         clearWhen: "steps.check.outputs.check_failed == 'false'",
         errorFile: "/tmp/course-guide-watch-error.md",
         repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
+    file: "course-ended-pages.yml",
+    issues: [
+      {
+        title: "Course Ended Pages Failed",
+        raiseWhen: "failure() && steps.check.outputs.check_failed == 'true'",
+        clearWhen: "steps.check.outputs.check_failed == 'false'",
+        errorFile: "/tmp/course-ended-pages-error.md",
+      },
+    ],
+  },
+  {
+    file: "passed-dates.yml",
+    issues: [
+      {
+        title: "Passed Dates Failed",
+        raiseWhen: "failure() && steps.check.outputs.check_failed == 'true'",
+        clearWhen: "steps.check.outputs.check_failed == 'false'",
+        errorFile: "/tmp/passed-dates-error.md",
+      },
+    ],
+  },
+  {
+    file: "schedule-watch.yml",
+    issues: [
+      {
+        title: "Schedule Watch Failed",
+        raiseWhen: "failure() && steps.check.outputs.check_failed == 'true'",
+        clearWhen: "steps.check.outputs.check_failed == 'false'",
+        errorFile: "/tmp/schedule-watch-error.md",
       },
     ],
   },
@@ -832,6 +898,92 @@ const WORKFLOWS = [
         raiseWhen: "failure() && steps.check.outputs.has_issues == 'true'",
         clearWhen: "steps.check.outputs.has_issues == 'false'",
         errorFile: "/tmp/sitemap-report.md",
+      },
+    ],
+  },
+  {
+    file: "archive-retired-exams.yml",
+    issues: [
+      {
+        title: "Archive retired exams: the archive failed",
+        raiseWhen: "failure()",
+        clearWhen: "success()",
+        errorFile: "/tmp/archive-retired-exams-error.md",
+      },
+    ],
+  },
+  {
+    file: "applied-skills-monitor.yml",
+    issues: [
+      {
+        title: "Applied Skills Monitor Failed",
+        raiseWhen:
+          "failure() && steps.sync.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.sync.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/applied-skills-error.md",
+      },
+    ],
+  },
+  {
+    file: "partner-designations-monitor.yml",
+    issues: [
+      {
+        title: "Partner Designations Monitor Failed",
+        raiseWhen:
+          "failure() && steps.check.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.check.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/partner-designations-error.md",
+      },
+    ],
+  },
+  {
+    file: "learn-url-check.yml",
+    issues: [
+      {
+        title: "Learn URL Check Failed",
+        raiseWhen:
+          "failure() && (needs.check.outputs.check_failed == 'true' || steps.publish.outputs.check_failed == 'true') && !inputs.dry_run",
+        clearWhen:
+          "needs.check.outputs.check_failed == 'false' && steps.publish.outputs.check_failed == 'false' && !inputs.dry_run",
+        errorFile: "/tmp/learn-url-check-error.md",
+      },
+    ],
+  },
+  {
+    file: "beta-exam-monitor.yml",
+    issues: [
+      {
+        title: "Beta Exam Monitor Failed",
+        raiseWhen:
+          "failure() && steps.check.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.check.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/beta-exam-error.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
+    file: "voucher-challenge-monitor.yml",
+    issues: [
+      {
+        title: "Voucher Challenge Monitor Failed",
+        raiseWhen:
+          "failure() && steps.sync.outputs.extraction_failed == 'true'",
+        clearWhen: "steps.sync.outputs.extraction_failed == 'false'",
+        errorFile: "/tmp/voucher-challenge-error.md",
+        repeat: "--repeat-hours 24",
+      },
+    ],
+  },
+  {
+    file: "data-days-watch.yml",
+    issues: [
+      {
+        title: "Data Days Watch Failed",
+        raiseWhen: "failure()",
+        clearWhen: "success()",
+        errorFile: "/tmp/data-days-failure.md",
+        repeat: "--repeat-hours 24",
       },
     ],
   },

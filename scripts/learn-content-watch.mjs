@@ -7,12 +7,12 @@
  * Usage:
  *   node scripts/learn-content-watch.mjs
  *
- * Two independent detectors share one tracker
+ * Four independent detectors share one tracker
  * (src/data_files/learn-content-watch.json) and one issue per run:
  *
  * (A) Practice assessments. A hub exam page earns a "Microsoft Learn Practice
  *     Assessment" card once Microsoft publishes the free assessment (usually
- *     within about 8 weeks after general availability). The assessment id in
+ *     60 to 90 days after general availability). The assessment id in
  *     the URL cannot be guessed, so the Learn page of every exam whose hub page
  *     LACKS that card (same title rule as scripts/audit-missing-resources.mjs,
  *     computed live, never hard-coded) is read every run. The page is the
@@ -49,13 +49,32 @@
  *       2. the learning path / module list of a tracked course changed (added
  *          and removed uids, titles resolved through the catalog uid query,
  *          and whether the hub page already links an added path);
- *       3. a tracked course disappeared from a healthy catalog on two UTC days
- *          in a row (a single odd response never counts).
+ *       3. a tracked course is no longer in the catalog and its own page is gone
+ *          (scripts/lib/page-gone.mjs); while the page still answers, or
+ *          cannot be read, nothing is reported.
  *       4. the announced availability date of a future-dated course ("This
  *          course will be available on 10/30/2026" in the catalog summary)
  *          moved or was withdrawn; the exam page states that date in its card
  *          description, and the alert says whether the page states the old one.
  *     A bare last_modified move or a renamed course is never an alert.
+ *
+ * (C) Microsoft's list of the practice assessments (one request, LIST_PATH in
+ *     scripts/lib/practice-list.mjs). (A) stops watching an exam once its page
+ *     has the card, so the address of every card is compared with the list by
+ *     exam code. Alerts: an address the list has and the page lacks (at once),
+ *     and an address the page has and the list lacks (when it is still so on a
+ *     later day; a card titled "... (Legacy)" is left alone). Each is reported
+ *     once. All of them are one table, which never counts towards MAX_CHANGES:
+ *     Microsoft may give every assessment a new address at once.
+ *
+ * (D) Microsoft's short link of each practice assessment (aka.ms/AB100-PA). It
+ *     is asked for every exam page (the redirect is read, not followed), after a
+ *     name that cannot exist. For an exam without a card the address it opens
+ *     counts like a link on the Learn page (A), unless another exam uses it
+ *     too. For an exam with a card that the list does not name, it is reported
+ *     once when no card has that address. Where the list names the exam, the
+ *     list counts. An address a short link confirms is no longer "not on the
+ *     list" in (C).
  *
  * Rules applied every run:
  *   - First run (no tracker): a silent baseline, EXCEPT that actionable state
@@ -87,16 +106,25 @@
  *     availableOn?, removedAt?, unlinkedReported? }], practiceAssessments:
  *     [{ code, state,
  *     detail?, kind?, assessmentId?, url?, candidateUrl?, routeLive, pageUrl,
- *     firstSeen, lastChanged, lastChecked, failedSince?, failureReported? }] }
+ *     firstSeen, lastChanged, lastChecked, failedSince?, failureReported? }],
+ *     practiceList?: { findings: [{ code, missing: [address], extra:
+ *     [address], since, reported? }], failedSince?, failureReported? },
+ *     practiceShortLinks?: { findings: [{ code, address, since }],
+ *     failedSince?, failureReported? } }
  *   Only exams whose hub page lacks the practice card are in
  *   practiceAssessments (the record is dropped once the card exists).
  *   failedSince / failureReported exist only while the exam's Learn page cannot
- *   be read (see FAILURE_DAYS); a successful read removes them.
+ *   be read (see FAILURE_DAYS); a successful read removes them. practiceList
+ *   exists only while a card differs from the list or the list cannot be read,
+ *   practiceShortLinks only while a page lacks the address that a short link
+ *   opens or the short links cannot be read. shortLink: true marks a practice
+ *   assessment whose address came from the short link.
  *
  * Env overrides (defaults shown):
  *   LEARN_BASE_URL       https://learn.microsoft.com
  *   ASN_BASE_URL         https://aiskillsnavigator.microsoft.com (where a
  *                        link found on a Learn page to that host is requested)
+ *   AKAMS_ORIGIN         https://aka.ms
  *   TRACKER_FILE        src/data_files/learn-content-watch.json
  *   DOCS_DIR             src/content/docs
  *   REPORT_FILE          <tmpdir>/learn-content-watch-report.md
@@ -105,6 +133,8 @@
  *   GITHUB_STEP_SUMMARY  unset (when set, a baseline, a forced baseline and any
  *                        warning-worthy condition are appended to it)
  *   MIN_COURSES          100
+ *   MIN_LISTED           30   (exams Microsoft's list of the practice
+ *                        assessments must name to be believed)
  *   MAX_CHANGES          15
  *   TITLE_BATCH          20   (uids per catalog title lookup)
  *   FAILURE_DAYS         5    (days in a row an exam's Learn page may stay
@@ -137,9 +167,22 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { appendStepSummary, warnLoud, writeOutput } from "./lib/actions.mjs";
 import { EXAM_AREAS } from "./lib/areas.mjs";
+import { decodeEntities } from "./lib/entities.mjs";
+import { pageState } from "./lib/page-gone.mjs";
+import {
+  asnAddress,
+  daysBetween,
+  evaluatePracticeList,
+  evaluateShortLinks,
+  LIST_PATH,
+  parsePracticeList,
+  readShortLink,
+  shortLink,
+  shortLinkName,
+} from "./lib/practice-list.mjs";
 import { retryDelayMs } from "./lib/retry.mjs";
 
-export { retryDelayMs };
+export { asnAddress, retryDelayMs };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -168,6 +211,8 @@ const ASN_HOST = "aiskillsnavigator.microsoft.com";
 // An exam code that cannot exist: the practice route must answer 404 for it,
 // otherwise the route no longer tells a real exam from a missing one.
 const CONTROL_EXAM_CODE = "zz-000";
+// So many short links in a row without a usable answer end their reading.
+const MAX_UNREAD_IN_A_ROW = 3;
 const COURSE_NUMBER_RE = /^([A-Z]{2,3}-\d{3})T\d{2}(?:-[A-Z])?$/;
 const SAFE_COURSE_NUMBER_RE = /^[A-Z0-9._-]{1,40}$/;
 // A course slug ends up in a link: plain lower-case characters only.
@@ -206,6 +251,7 @@ export function loadConfig(env = process.env) {
   return {
     baseUrl: (env.LEARN_BASE_URL || PUBLIC_BASE).replace(/\/+$/, ""),
     asnBaseUrl: (env.ASN_BASE_URL || `https://${ASN_HOST}`).replace(/\/+$/, ""),
+    akamsOrigin: (env.AKAMS_ORIGIN || "https://aka.ms").replace(/\/+$/, ""),
     trackerFile: resolveFromRoot(
       env.TRACKER_FILE ?? "src/data_files/learn-content-watch.json",
     ),
@@ -216,6 +262,7 @@ export function loadConfig(env = process.env) {
     githubOutput: env.GITHUB_OUTPUT ?? join(tmpdir(), "github-output"),
     stepSummary: env.GITHUB_STEP_SUMMARY || "",
     minCourses: num("MIN_COURSES", 100),
+    minListed: num("MIN_LISTED", 30),
     maxChanges: num("MAX_CHANGES", 15),
     titleBatch: Math.max(1, num("TITLE_BATCH", 20)),
     failureDays: Math.max(1, num("FAILURE_DAYS", 5)),
@@ -241,30 +288,6 @@ function collapse(text) {
   return String(text ?? "")
     .replace(/\s+/g, " ")
     .trim();
-}
-
-export function decodeEntities(str) {
-  return str
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#(\d+);/g, (_, code) => safeCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
-      safeCodePoint(parseInt(code, 16)),
-    )
-    .replace(/&amp;/g, "&");
-}
-
-function safeCodePoint(code) {
-  try {
-    return String.fromCodePoint(code);
-  } catch {
-    return "";
-  }
 }
 
 export function stripTags(html) {
@@ -326,9 +349,15 @@ export function makeDeadline(ms, now = Date.now) {
  * GET with retries for rate limits, server errors and network errors. A
  * successful answer carries the final URL (after redirects). Any other status
  * is returned as { ok: false, status } so the caller can tell a definite 404
- * from a transient failure.
+ * from a transient failure. With `redirect: "manual"` a redirect is not
+ * followed but returned, with its `location`.
  */
-async function fetchText(cfg, url, deadline = null) {
+async function fetchText(
+  cfg,
+  url,
+  deadline = null,
+  { redirect = "follow" } = {},
+) {
   let status;
   let error;
 
@@ -347,7 +376,7 @@ async function fetchText(cfg, url, deadline = null) {
           "User-Agent": USER_AGENT,
           Accept: "text/html,application/json;q=0.9,*/*;q=0.8",
         },
-        redirect: "follow",
+        redirect,
         signal: AbortSignal.timeout(
           deadline
             ? Math.max(1, Math.min(cfg.timeoutMs, deadline.remaining()))
@@ -362,6 +391,11 @@ async function fetchText(cfg, url, deadline = null) {
       lastRequestEnd = Date.now();
       status = response.status;
       error = undefined;
+      const location = response.headers.get("location");
+      if (redirect === "manual" && location) {
+        await response.body?.cancel();
+        return { ok: false, status, location };
+      }
       retryAfter = response.headers.get("retry-after");
       // A missing page is an answer (the practice route probe expects it).
       if (status !== 404 && status !== 410) {
@@ -414,20 +448,6 @@ export function parseLinkCards(text) {
   return cards;
 }
 
-/**
- * An AI Skills Navigator address without query, fragment or trailing slash, or
- * null for any other link. Two links to the same credential compare equal.
- */
-export function asnAddress(href) {
-  try {
-    const url = new URL(href);
-    if (url.protocol !== "https:" || url.hostname !== ASN_HOST) return null;
-    return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
-  } catch {
-    return null;
-  }
-}
-
 function slugsAfter(text, segment) {
   const slugs = new Set();
   const re = new RegExp(`/training/${segment}/([A-Za-z0-9._-]+)`, "g");
@@ -471,16 +491,17 @@ export function parseHubPage(raw, code, area) {
     : false;
   const text = stripComments(normalized);
   const cards = parseLinkCards(text);
-  const titles = cards.map((card) => card.title);
+  // Same title rule as scripts/audit-missing-resources.mjs.
+  const practiceCards = cards.filter((card) =>
+    card.title.startsWith(PRACTICE_CARD_PREFIX),
+  );
   return {
     code,
     area,
     path: `src/content/docs/${area}/${code}.mdx`,
     draft,
-    // Same title rule as scripts/audit-missing-resources.mjs.
-    hasPracticeCard: titles.some((title) =>
-      title.startsWith(PRACTICE_CARD_PREFIX),
-    ),
+    practiceCards,
+    hasPracticeCard: practiceCards.length > 0,
     // "PL-200: Microsoft Learn Practice Assessment": a predecessor's card used
     // as a stand-in until the exam has its own.
     standIns: cards
@@ -781,7 +802,9 @@ async function resolveTitles(cfg, uids, deadline) {
  * course).
  * Pure: `titles` is a Map uid -> { title, url, slug } of resolved lookups, and
  * `needTitles` is the set of uids that still have no title (the caller fetches
- * them and calls again).
+ * them and calls again). In the same way `coursePages` is a Map course number ->
+ * what the page of a course says that the catalog does not list (pageState),
+ * and `needPages` are the records whose page has to be asked.
  */
 export function evaluateCourses({
   previous,
@@ -789,6 +812,7 @@ export function evaluateCourses({
   hub,
   today,
   titles = new Map(),
+  coursePages = new Map(),
 }) {
   const prevByKey = new Map(previous.map((r) => [`${r.code}|${r.number}`, r]));
   const prevUidOwners = new Map(); // uid -> Set(course numbers) before this run
@@ -807,6 +831,7 @@ export function evaluateCourses({
   const removed = [];
   const warnings = [];
   const needTitles = new Set();
+  const needPages = [];
   const seen = new Set();
 
   for (const [code, courses] of courseMap) {
@@ -955,23 +980,23 @@ export function evaluateCourses({
       records.push(prev); // already reported
       continue;
     }
-    const record = { ...prev };
-    if (!prev.missingSince) {
-      record.missingSince = today;
-      warnings.push(
-        `${prev.number} is not in the catalog today; it is reported if it is still missing on a later day.`,
-      );
-    } else if (prev.missingSince < today) {
+    const record = { ...prev, missingSince: prev.missingSince ?? today };
+    const page = coursePages.get(prev.number);
+    if (!page) needPages.push(prev);
+    else if (page === "gone") {
       removed.push({
         code: prev.code,
         number: prev.number,
         slug: courseSlug(prev),
         title: prev.title,
-        missingSince: prev.missingSince,
       });
       delete record.missingSince;
       record.removedAt = today;
       record.lastChanged = today;
+    } else {
+      warnings.push(
+        `${prev.number} is not in the catalog (since ${record.missingSince}), but its page ${page === "there" ? "still answers" : "could not be read"}, so it is not reported.`,
+      );
     }
     records.push(record);
   }
@@ -986,6 +1011,7 @@ export function evaluateCourses({
     availability,
     removed,
     needTitles,
+    needPages,
     warnings,
   };
 }
@@ -1092,7 +1118,7 @@ export function practiceSignals(html) {
       html.slice(Math.max(0, match.index - 600), match.index + 600),
     );
     if (/practice assessment/i.test(around)) {
-      external.push({ url: `${url.origin}${url.pathname}` });
+      external.push({ url: asnAddress(href) });
     }
   }
   return { ids, external };
@@ -1213,6 +1239,12 @@ async function checkResolves(cfg, url, deadline) {
   }
   if (response.status === 404 || response.status === 410) return "missing";
   return "unverified";
+}
+
+/** What the page of a course says that the catalog does not list any more (pageState). */
+async function askCoursePage(cfg, record, deadline) {
+  const address = `${cfg.baseUrl}/en-us/training/courses/${courseSlug(record)}`;
+  return pageState(await fetchText(cfg, address, deadline), address);
 }
 
 /** The request address of a public Learn path on the configured base. */
@@ -1403,6 +1435,141 @@ export function demoteSharedAsnLinks(entries, hubPages) {
 }
 
 /**
+ * Where Microsoft's short links for the practice assessments lead:
+ * { links: Map code -> address, unread: Set of the codes without a usable
+ * answer }, or { links: null, reason } when nothing can be concluded: the name
+ * of an exam that cannot exist has to be unknown, and a few answers in a row
+ * that prove nothing end the reading.
+ */
+async function readShortLinks(cfg, codes, deadline) {
+  const ask = async (code) => {
+    const url = `${cfg.akamsOrigin}/${shortLinkName(code)}`;
+    const response = await fetchText(cfg, url, deadline, {
+      redirect: "manual",
+    });
+    return response.deadline
+      ? { unread: "run deadline reached" }
+      : readShortLink(response.status, response.location);
+  };
+  const control = await ask(CONTROL_EXAM_CODE.toUpperCase());
+  if (!control.none) {
+    return {
+      links: null,
+      reason:
+        control.unread ??
+        "the short link of an exam that does not exist opens a page too",
+    };
+  }
+  const links = new Map();
+  const unread = new Set();
+  let inARow = 0;
+  for (const code of codes) {
+    const answer = await ask(code);
+    if (answer.unread) {
+      unread.add(code);
+      if (++inARow === MAX_UNREAD_IN_A_ROW)
+        return { links: null, reason: answer.unread };
+      continue;
+    }
+    inARow = 0;
+    if (answer.address) links.set(code, answer.address);
+    if (answer.other)
+      console.log(`${shortLink(code)} opens something else: ${answer.other}`);
+  }
+  return { links, unread };
+}
+
+/**
+ * The short link's address for an exam whose own Learn page gives none: the
+ * observation becomes "link", as if the Learn page had it. Pure.
+ *   entries   [{ code, observation }]
+ *   links     Map code -> address, or null when the short links were not read
+ *   unread    Set of the codes whose short link gave no usable answer
+ *   records   Map code -> previous record: an address that came from a short
+ *             link stays while the link cannot be read
+ *   hubPages  every parsed hub page: a credential that another exam uses is
+ *             not this exam's (see demoteSharedAsnLinks)
+ * Returns { entries, shared: [{ code, address, sharedWith }] }.
+ */
+export function addShortLinks(
+  entries,
+  { links, unread = new Set(), records = new Map(), hubPages },
+) {
+  const pages = [...hubPages];
+  const shared = [];
+  const next = entries.map((entry) => {
+    const { code, observation } = entry;
+    if (observation.state === "link") return entry;
+    const record = records.get(code);
+    const kept =
+      record?.state === "link" &&
+      record.shortLink &&
+      (!links || unread.has(code));
+    const address = kept ? record.url : links?.get(code);
+    if (!address) return entry;
+    const credential = asnAddress(address);
+    const sharedWith = [
+      ...new Set([
+        ...pages
+          .filter((page) => page.asnUrls?.includes(credential))
+          .map((page) => page.code),
+        ...[...(links ?? [])]
+          .filter(([, other]) => other === address)
+          .map(([other]) => other),
+      ]),
+    ]
+      .filter((other) => other !== code)
+      .sort();
+    if (sharedWith.length > 0) {
+      shared.push({ code, address, sharedWith });
+      return entry;
+    }
+    return {
+      code,
+      observation: {
+        state: "link",
+        kind: credential ? "asn" : "learn",
+        assessmentId:
+          new URL(address).searchParams.get("assessmentId") ?? undefined,
+        url: address,
+        spaHost: Boolean(credential),
+        shortLink: true,
+        routeLive: observation.routeLive ?? null,
+        pageUrl: observation.pageUrl ?? record?.pageUrl ?? "",
+      },
+    };
+  });
+  return { entries: next, shared };
+}
+
+/**
+ * Microsoft's list of the practice assessments: { listed: Map code -> [address] },
+ * or { listed: null, reason } when it could not be read or names too few exams.
+ */
+async function readPracticeList(cfg, deadline) {
+  const response = await fetchText(
+    cfg,
+    `${cfg.baseUrl}/en-us${LIST_PATH}`,
+    deadline,
+  );
+  if (!response.ok) {
+    return {
+      listed: null,
+      reason: response.deadline
+        ? "run deadline reached"
+        : `status ${response.status ?? "network error"}`,
+    };
+  }
+  const listed = parsePracticeList(response.text);
+  return listed.size < cfg.minListed
+    ? {
+        listed: null,
+        reason: `it names ${listed.size} exams, fewer than MIN_LISTED (${cfg.minListed})`,
+      }
+    : { listed };
+}
+
+/**
  * One exam's practice record and alert from the previous record and a fresh
  * observation. Pure.
  */
@@ -1488,6 +1655,7 @@ export function evaluatePractice({
   if (obs.kind) record.kind = obs.kind;
   if (obs.assessmentId) record.assessmentId = obs.assessmentId;
   if (obs.state === "link") record.url = obs.url;
+  if (obs.shortLink) record.shortLink = true;
   if (obs.candidateUrl) record.candidateUrl = obs.candidateUrl;
 
   const sameState =
@@ -1507,13 +1675,17 @@ export function evaluatePractice({
       kind = "available";
     } else if (!sameState) {
       reasons.push(
-        "the practice assessment address on the Learn page changed since the last run",
+        obs.shortLink
+          ? "the practice assessment address that Microsoft's short link opens changed since the last run"
+          : "the practice assessment address on the Learn page changed since the last run",
       );
     }
   } else {
     if (previous?.state === "link") {
       reasons.push(
-        "the Learn page used to offer a practice assessment and no longer does",
+        previous.shortLink
+          ? "Microsoft's short link used to open a practice assessment and no longer does"
+          : "the Learn page used to offer a practice assessment and no longer does",
       );
     } else if (previous?.state === "unavailable" && obs.state === "unknown") {
       reasons.push(
@@ -1551,6 +1723,7 @@ export function evaluatePractice({
       assessmentId: obs.assessmentId,
       extraIds: obs.extraIds ?? [],
       spaHost: Boolean(obs.spaHost),
+      shortLink: Boolean(obs.shortLink),
       pageUrl: obs.pageUrl,
     };
   } else if (reasons.length > 0) {
@@ -1567,11 +1740,6 @@ export function evaluatePractice({
     };
   }
   return { record, alert };
-}
-
-function daysBetween(from, to) {
-  const ms = Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`);
-  return Number.isFinite(ms) ? Math.floor(ms / 86400000) : 0;
 }
 
 const DETAIL_TEXT = {
@@ -1605,8 +1773,7 @@ function emptyTracker() {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-// The dates a record stores. They are compared as text ("missingSince < today",
-// "two days in a row"), so a hand-edited value that is not YYYY-MM-DD would
+// The dates a record stores. They are compared as text and shown to people, so a hand-edited value that is not YYYY-MM-DD would
 // break those comparisons without a sound: it is a corrupt tracker.
 const COURSE_DATES = [
   "firstSeen",
@@ -1624,6 +1791,8 @@ const PRACTICE_DATES = [
   "failedSince",
   "failureReported",
 ];
+const LIST_DATES = ["failedSince", "failureReported"];
+const LIST_FINDING_DATES = ["since", "reported"];
 
 export function normalizeTracker(parsed) {
   const fail = (what) => {
@@ -1686,6 +1855,34 @@ export function normalizeTracker(parsed) {
       checkDate(record[field], field, `practice assessment ${record.code}: `);
     }
     out.practiceAssessments.push({ routeLive: null, ...record });
+  }
+  const strings = (value) =>
+    Array.isArray(value) && value.every((v) => typeof v === "string");
+  for (const [key, name, holds] of [
+    [
+      "practiceList",
+      "practice list",
+      (f) => strings(f.missing) && strings(f.extra),
+    ],
+    ["practiceShortLinks", "short link", (f) => typeof f.address === "string"],
+  ]) {
+    const part = parsed[key];
+    if (part === undefined) continue;
+    if (
+      !Array.isArray(part?.findings) ||
+      !part.findings.every(
+        (f) =>
+          typeof f?.code === "string" &&
+          typeof f.since === "string" &&
+          holds(f),
+      )
+    )
+      fail(`\`${key}\` is malformed`);
+    for (const field of LIST_DATES) checkDate(part[field], field, `${name}: `);
+    for (const finding of part.findings)
+      for (const field of LIST_FINDING_DATES)
+        checkDate(finding[field], field, `${name} ${finding.code}: `);
+    out[key] = part;
   }
   return out;
 }
@@ -1764,6 +1961,22 @@ export function buildIssueTitle(alerts) {
       "practice assessment changed",
       alerts.practice.filter((a) => a.kind === "changed").map((a) => a.code),
     ],
+    [
+      "practice assessment differs from Microsoft's list",
+      (alerts.practiceList ?? []).map((a) => a.code),
+    ],
+    [
+      "Microsoft's list of practice assessments",
+      alerts.listUnreadable ? ["not readable"] : [],
+    ],
+    [
+      "short link opens another practice assessment",
+      (alerts.shortLinks ?? []).map((a) => a.code),
+    ],
+    [
+      "Microsoft's short links for practice assessments",
+      alerts.shortLinksUnreadable ? ["not readable"] : [],
+    ],
     ["course not linked", alerts.unlinked.map((a) => a.number)],
     ["course paths changed", alerts.pathChanges.map((a) => a.number)],
     [
@@ -1783,12 +1996,23 @@ export function buildIssueTitle(alerts) {
   return short.slice(0, limit);
 }
 
+const shortLinkOf = (code) =>
+  `[aka.ms/${shortLinkName(code)}](${markdownUrl(shortLink(code))})`;
+
+/** The practice assessment card for an address, ready to paste. */
+const practiceCard = (url) => [
+  "```mdx",
+  `<LinkCard title="${PRACTICE_CARD_PREFIX}${asnAddress(url) ? " (AI Skills Navigator)" : ""}" href="${fenceSafe(url)}" target="_blank" description="${PRACTICE_CARD_DESCRIPTION}"/>`,
+  "```",
+  "",
+];
+
 function practiceAvailableSection(items, hub) {
   if (items.length === 0) return [];
   const lines = [
     "## Practice assessment now available",
     "",
-    'The Learn page of each exam below offers a free practice assessment, and the hub exam page has no "Microsoft Learn Practice Assessment" card yet.',
+    'Microsoft offers a free practice assessment for each exam below, and the hub exam page has no "Microsoft Learn Practice Assessment" card yet.',
     "",
     "| Exam | Hub page | Learn page | How the link was found | Address check |",
     "| --- | --- | --- | --- | --- |",
@@ -1796,31 +2020,33 @@ function practiceAvailableSection(items, hub) {
   for (const item of items) {
     const page = hub.get(item.code);
     const check = item.spaHost
-      ? "AI Skills Navigator answers HTTP 200 to every address, so this only shows the host is up: open the link by hand (sign-in required)"
-      : "the practice page exists (HTTP 200, no redirect to another page); Learn answers 200 for any assessment id on an existing page, so the id comes from the Learn page: open the link once before adding it";
-    const found = item.spaHost
-      ? "callout on the Learn page"
-      : `assessment id ${codeSpan(item.assessmentId)}`;
+      ? `AI Skills Navigator answers HTTP 200 to every address, so this only shows the host is up: open the link by hand (sign-in required)${item.shortLink ? " and add the card only when it shows the assessment, because a short link can open a page without one" : ""}`
+      : item.shortLink
+        ? "not requested: open the link once before adding it"
+        : "the practice page exists (HTTP 200, no redirect to another page); Learn answers 200 for any assessment id on an existing page, so the id comes from the Learn page: open the link once before adding it";
+    const found = item.shortLink
+      ? `Microsoft's short link ${shortLinkOf(item.code)}; the Learn page gives no address`
+      : item.spaHost
+        ? "callout on the Learn page"
+        : `assessment id ${codeSpan(item.assessmentId)}`;
     const extra =
       item.extraIds.length > 0
         ? ` (the page also names ${item.extraIds.map(codeSpan).join(", ")}: check which one belongs to this exam)`
         : "";
+    const learnPage = item.pageUrl
+      ? `[Learn page](${markdownUrl(item.pageUrl + TRACKING)})`
+      : "-";
     lines.push(
-      `| ${item.code} | ${codeSpan(page?.path ?? "")} | [Learn page](${markdownUrl(item.pageUrl + TRACKING)}) | ${found}${extra} | ${check} |`,
+      `| ${item.code} | ${codeSpan(page?.path ?? "")} | ${learnPage} | ${found}${extra} | ${check} |`,
     );
   }
   lines.push("");
   for (const item of items) {
     const page = hub.get(item.code);
-    const title = item.spaHost
-      ? `${PRACTICE_CARD_PREFIX} (AI Skills Navigator)`
-      : PRACTICE_CARD_PREFIX;
-    lines.push(`**${item.code}**: add this card to the Tests tab.`, "");
     lines.push(
-      "```mdx",
-      `<LinkCard title="${title}" href="${fenceSafe(item.url)}" target="_blank" description="${PRACTICE_CARD_DESCRIPTION}"/>`,
-      "```",
+      `**${item.code}**: add this card to the Tests tab.`,
       "",
+      ...practiceCard(item.url),
     );
     if (page?.standIns.length > 0) {
       lines.push(
@@ -1853,6 +2079,89 @@ function practiceChangedSection(items) {
   }
   lines.push("");
   return lines;
+}
+
+const listLink = `[Microsoft's list](${PUBLIC_BASE}${LIST_PATH}${TRACKING})`;
+// So many cards to paste; the addresses of the other exams are in the table.
+const MAX_LIST_CARDS = 12;
+
+function practiceListSection(items, hub) {
+  if (items.length === 0) return [];
+  const addresses = (list) =>
+    list.length > 0 ? list.map(codeSpan).join("<br>") : "-";
+  const lines = [
+    "## Practice assessment cards that differ from Microsoft's list",
+    "",
+    `${listLink} says which address belongs to which exam. Our cards and the list were compared by the credential (AI Skills Navigator) or the assessment id (Learn).`,
+    "",
+    "| Exam | Hub page | On the list, not on our page | On our page, not on the list |",
+    "| --- | --- | --- | --- |",
+    ...items.map(
+      (item) =>
+        `| ${item.code} | ${codeSpan(hub.get(item.code)?.path ?? "")} | ${addresses(item.missing)} | ${addresses(item.extra)} |`,
+    ),
+    "",
+  ];
+  const cards = items
+    .flatMap((item) => item.missing.map((url) => ({ code: item.code, url })))
+    .slice(0, MAX_LIST_CARDS);
+  for (const { code, url } of cards) {
+    lines.push(
+      `**${code}**: the card for the Tests tab.`,
+      "",
+      ...practiceCard(url),
+    );
+  }
+  return lines;
+}
+
+function shortLinkSection(items, hub) {
+  if (items.length === 0) return [];
+  return [
+    "## Practice assessments that Microsoft's short links open and our pages do not",
+    "",
+    "Microsoft has a short link for the practice assessment of an exam. For each exam below it opens an address that no card of the exam page has.",
+    "",
+    "| Exam | Hub page | Short link | Address it opens |",
+    "| --- | --- | --- | --- |",
+    ...items.map(({ code, address, alsoOn }) => {
+      const also =
+        alsoOn.length > 0
+          ? ` (our card of ${alsoOn.join(", ")} has the same address: one of the two is wrong)`
+          : "";
+      return `| ${code} | ${codeSpan(hub.get(code)?.path ?? "")} | ${shortLinkOf(code)} | ${codeSpan(address)}${also} |`;
+    }),
+    "",
+    ...items
+      .slice(0, MAX_LIST_CARDS)
+      .flatMap(({ code, address }) => [
+        `**${code}**: the card for the Tests tab.`,
+        "",
+        ...practiceCard(address),
+      ]),
+  ];
+}
+
+function shortLinksUnreadableSection(unreadable) {
+  if (!unreadable) return [];
+  const { days, reason } = unreadable;
+  return [
+    "## Microsoft's short links for practice assessments cannot be read",
+    "",
+    `They could not be read for ${days} day${days === 1 ? "" : "s"} in a row (${safeText(reason)}), so a practice assessment with a new address may go unnoticed. Try one, for example ${shortLinkOf("AZ-104")}: when Microsoft has changed their form, \`scripts/lib/practice-list.mjs\` needs the new one.`,
+    "",
+  ];
+}
+
+function listUnreadableSection(unreadable) {
+  if (!unreadable) return [];
+  const { days, reason } = unreadable;
+  return [
+    "## Microsoft's list of practice assessments cannot be read",
+    "",
+    `${listLink} could not be read for ${days} day${days === 1 ? "" : "s"} in a row (${safeText(reason)}), so the addresses of our practice assessment cards are not being checked. Open the page: when it moved or looks different, \`scripts/lib/practice-list.mjs\` needs the new address or form.`,
+    "",
+  ];
 }
 
 function unlinkedSection(items) {
@@ -1966,15 +2275,15 @@ function removedSection(items) {
   const lines = [
     "## Courses removed from the Learn catalog",
     "",
-    "The course below was missing from the catalog on two consecutive days. Open the course page: the exam may have a new course number, or the course was retired.",
+    "Learn no longer lists the course below, and its address answers 404 or leads to another page. The exam may have a new course number, or the course was retired.",
     "",
-    "| Exam | Course | Title | Missing since |",
-    "| --- | --- | --- | --- |",
+    "| Exam | Course | Title |",
+    "| --- | --- | --- |",
   ];
   for (const item of items) {
     const url = courseUrl(item);
     lines.push(
-      `| ${item.code} | [${item.number}](${markdownUrl(url)}) | ${safeText(item.title)} | ${item.missingSince} |`,
+      `| ${item.code} | [${item.number}](${markdownUrl(url)}) | ${safeText(item.title)} |`,
     );
   }
   lines.push("");
@@ -1991,6 +2300,16 @@ function whatToDo(alerts) {
   if (alerts.practice.some((a) => a.kind === "available")) {
     steps.push(
       'Add the practice assessment card to the Tests tab of the exam page (Exam Page Anatomy, URL Formats); the AI Skills Navigator variant keeps its "(AI Skills Navigator)" title suffix.',
+    );
+  }
+  if ((alerts.practiceList ?? []).length > 0) {
+    steps.push(
+      'For a card that differs from Microsoft\'s list, open the list. An address it has and our page lacks gets its own card in the Tests tab. The older Learn version stays below it as "Microsoft Learn Practice Assessment (Legacy)" while it still opens. An address the list does not have for the exam was replaced or withdrawn: replace the card, mark it as legacy, or remove it.',
+    );
+  }
+  if ((alerts.shortLinks ?? []).length > 0) {
+    steps.push(
+      'For a short link, open it signed in to AI Skills Navigator. When it shows the practice assessment of that exam, add its card as the first of the Tests tab, and rename the older Learn version below it to "Microsoft Learn Practice Assessment (Legacy)". When it shows anything else, or no assessment, leave the page as it is: the short link is reported again only when it opens another address.',
     );
   }
   if (alerts.unlinked.length > 0) {
@@ -2043,6 +2362,10 @@ export function buildReport({ alerts, hub, today, baseline }) {
       ...practiceChangedSection(
         alerts.practice.filter((a) => a.kind === "changed"),
       ),
+      ...practiceListSection(alerts.practiceList ?? [], hub),
+      ...listUnreadableSection(alerts.listUnreadable),
+      ...shortLinkSection(alerts.shortLinks ?? [], hub),
+      ...shortLinksUnreadableSection(alerts.shortLinksUnreadable),
       ...unlinkedSection(alerts.unlinked),
       ...pathChangesSection(alerts.pathChanges, limits),
       ...availabilitySection(alerts.availability ?? []),
@@ -2123,11 +2446,19 @@ export async function main(cfg) {
   };
   let courseResult = evaluateCourses(input);
   let titles = new Map();
-  if (courseResult.needTitles.size > 0) {
-    console.log(`Resolving ${courseResult.needTitles.size} path titles...`);
-    titles = await resolveTitles(cfg, courseResult.needTitles, deadline);
-    courseResult = evaluateCourses({ ...input, titles });
+  const { needTitles, needPages } = courseResult;
+  if (needTitles.size > 0) {
+    console.log(`Resolving ${needTitles.size} path titles...`);
+    titles = await resolveTitles(cfg, needTitles, deadline);
   }
+  const coursePages = new Map();
+  for (const record of needPages) {
+    const state = await askCoursePage(cfg, record, deadline);
+    console.log(`${record.number} is not in the catalog, its page: ${state}.`);
+    coursePages.set(record.number, state);
+  }
+  if (needTitles.size > 0 || needPages.length > 0)
+    courseResult = evaluateCourses({ ...input, titles, coursePages });
   for (const warning of courseResult.warnings) {
     warnLoud(warning, { title: ANNOTATION_TITLE });
   }
@@ -2163,14 +2494,35 @@ export async function main(cfg) {
     }
     observed.push({ code: page.code, observation });
   }
-  // An AI Skills Navigator address that other exams use too is not suggested.
-  const shared = demoteSharedAsnLinks(observed, hub.values());
-  for (const item of shared.demoted) {
-    const message = `${item.code}: the AI Skills Navigator address on its Learn page (${item.address}) is also used for ${item.sharedWith.join(", ")}, so it is not suggested as this exam's practice assessment.`;
-    console.log(message);
+  const read = await readPracticeList(cfg, deadline);
+  const short = await readShortLinks(cfg, [...hub.keys()], deadline);
+  if (short.links) {
+    console.log(
+      `Microsoft's short links: ${short.links.size} of ${hub.size} exams have one for a practice assessment${short.unread.size > 0 ? `, ${short.unread.size} could not be read` : ""}.`,
+    );
+  } else {
+    const message = `Microsoft's short links for practice assessments were not compared (${short.reason}).`;
+    warnLoud(message, { title: ANNOTATION_TITLE });
     summaryLines.push(`- ${message}`);
   }
-  for (const { code, observation } of shared.entries) {
+  // An AI Skills Navigator address that other exams use too is not suggested.
+  const own = demoteSharedAsnLinks(observed, hub.values());
+  const completed = addShortLinks(own.entries, {
+    ...short,
+    records: prevPractice,
+    hubPages: hub.values(),
+  });
+  for (const [items, where] of [
+    [own.demoted, "on its Learn page"],
+    [completed.shared, "that Microsoft's short link opens"],
+  ]) {
+    for (const item of items) {
+      const message = `${item.code}: the AI Skills Navigator address ${where} (${item.address}) is also used for ${item.sharedWith.join(", ")}, so it is not suggested as this exam's practice assessment.`;
+      console.log(message);
+      summaryLines.push(`- ${message}`);
+    }
+  }
+  for (const { code, observation } of completed.entries) {
     const previousRecord = prevPractice.get(code);
     const result = evaluatePractice({
       code,
@@ -2193,9 +2545,51 @@ export async function main(cfg) {
     `Practice assessment states: ${counts.link} link, ${counts.unavailable} unavailable, ${counts.unknown} unknown.`,
   );
 
+  // --- (C) Microsoft's list of the practice assessments ---------------------
+  const list = evaluatePracticeList({
+    previous: previous.practiceList,
+    ...read,
+    pages: [...hub.values()],
+    known: new Map(
+      practiceRecords.filter((r) => r.url).map((r) => [r.code, r.url]),
+    ),
+    short: short.links ?? new Map(),
+    unread: short.links ? short.unread : new Set(hub.keys()),
+    today: cfg.today,
+    failureDays: cfg.failureDays,
+  });
+  if (read.listed) {
+    console.log(
+      `Microsoft's list of practice assessments: ${read.listed.size} exams; ${list.state?.findings.length ?? 0} exam pages differ from it.`,
+    );
+  } else {
+    const message = `Microsoft's list of practice assessments was not compared (${read.reason}).`;
+    warnLoud(message, { title: ANNOTATION_TITLE });
+    summaryLines.push(`- ${message}`);
+  }
+
+  // --- (D) Microsoft's short links, for the exams that have a card ----------
+  const shortLinks = evaluateShortLinks({
+    previous: previous.practiceShortLinks,
+    ...short,
+    pages: [...hub.values()].filter((page) => page.hasPracticeCard),
+    listed: read.listed,
+    today: cfg.today,
+    failureDays: cfg.failureDays,
+  });
+  if (shortLinks.elsewhere.length > 0) {
+    console.log(
+      `Microsoft's list names another practice assessment than the short link: ${shortLinks.elsewhere.join(", ")}. The list counts.`,
+    );
+  }
+
   // --- combine -------------------------------------------------------------
   const alerts = {
     practice: practiceAlerts,
+    practiceList: list.alerts,
+    listUnreadable: list.unreadable,
+    shortLinks: shortLinks.alerts,
+    shortLinksUnreadable: shortLinks.unreadable,
     unlinked: courseResult.unlinked,
     pathChanges: courseResult.pathChanges,
     availability: courseResult.availability,
@@ -2223,6 +2617,8 @@ export async function main(cfg) {
       byCodePoint(a.code, b.code),
     ),
   };
+  if (list.state) next.practiceList = list.state;
+  if (shortLinks.state) next.practiceShortLinks = shortLinks.state;
   const changed = stableContent(next) !== stableContent(previous);
   if (changed) {
     writeFileSync(cfg.trackerFile, trackerContent(next));
@@ -2231,8 +2627,16 @@ export async function main(cfg) {
     console.log("Nothing changed in the tracker.");
   }
 
+  // The list and the short links are one table each, however many cards differ:
+  // they are no part of the limit above, so new addresses everywhere cannot
+  // stop the watch.
+  const listed =
+    alerts.practiceList.length +
+    (alerts.listUnreadable ? 1 : 0) +
+    alerts.shortLinks.length +
+    (alerts.shortLinksUnreadable ? 1 : 0);
   const silent = cfg.forceBaseline;
-  const reportable = silent ? 0 : total;
+  const reportable = silent ? 0 : total + listed;
   let issueTitle = "";
   if (reportable > 0) {
     issueTitle = buildIssueTitle(alerts);
@@ -2241,11 +2645,15 @@ export async function main(cfg) {
       buildReport({ alerts, hub, today: cfg.today, baseline }),
     );
     console.log(`Report written: ${cfg.reportFile} (${reportable} items).`);
-  } else if (silent && total > 0) {
+  } else if (silent && total + listed > 0) {
     summaryLines.push(
-      `- FORCE_BASELINE recorded ${total} item(s) silently: ${alerts.practice
+      `- FORCE_BASELINE recorded ${total + listed} item(s) silently: ${alerts.practice
         .map((a) => `${a.code} (practice)`)
         .concat(
+          alerts.practiceList.map((a) => `${a.code} (practice list)`),
+          alerts.listUnreadable ? ["the practice list (not readable)"] : [],
+          alerts.shortLinks.map((a) => `${a.code} (short link)`),
+          alerts.shortLinksUnreadable ? ["the short links (not readable)"] : [],
           alerts.unlinked.map((a) => `${a.number} (unlinked)`),
           alerts.pathChanges.map((a) => `${a.number} (paths)`),
           alerts.availability.map((a) => `${a.number} (availability date)`),
@@ -2270,7 +2678,7 @@ export async function main(cfg) {
     changes_found: reportable > 0,
     baseline_updated: changed,
     extraction_failed: false,
-    practice_alerts: alerts.practice.length,
+    practice_alerts: alerts.practice.length + listed,
     course_alerts:
       alerts.unlinked.length +
       alerts.pathChanges.length +

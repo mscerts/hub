@@ -303,7 +303,168 @@
       "by": "maintainer",
       "at": "2026-11-15",
       "pinned": true
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/catalogs",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains catalogs, which this group creates and organizes.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are catalogs in Azure Databricks? - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/volumes",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains volumes, which this group creates and organizes.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are Unity Catalog volumes? - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/data-governance/unity-catalog",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Unity Catalog is, in which this group creates objects.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Unity Catalog? - Azure Databricks"
+    },
+    {
+      "task": "deploy-and-maintain-data-pipelines-and-workloads/design-and-implement-data-pipelines/@foundations",
+      "target": "/azure/databricks/ldp/concepts/pipeline-mode",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains triggered and continuous pipelines, between which this group decides.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "Triggered vs. continuous pipeline mode - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/select-and-configure-compute-in-a-workspace/@foundations",
+      "target": "/azure/databricks/introduction",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Azure Databricks is, the product of the exam.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Azure Databricks? - Azure Databricks"
+    },
+    {
+      "task": "deploy-and-maintain-data-pipelines-and-workloads/design-and-implement-data-pipelines/@foundations",
+      "target": "/azure/databricks/ldp/concepts/pipelines",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what pipelines are, which this group designs.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are pipelines? - Azure Databricks"
+    },
+    {
+      "task": "prepare-and-process-data/design-and-implement-data-modeling-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/delta",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Delta Lake is, the format behind the tables that this group models.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What is Delta Lake in Azure Databricks? - Azure Databricks"
+    },
+    {
+      "task": "prepare-and-process-data/design-and-implement-data-modeling-in-unity-catalog/@foundations",
+      "target": "/azure/databricks/lakehouse/acid",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what the ACID guarantees of Delta tables mean, for the tables that this group models.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true,
+      "title": "What are ACID guarantees on Azure Databricks? - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/implement-data-definition-language-ddl-operations-on-managed",
+      "target": "/azure/databricks/data-governance/unity-catalog/managed-versus-external",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn about managed and external tables and volumes in Unity Catalog, including the key differences and when to use each.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Managed versus external assets in Unity Catalog - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/implement-data-definition-language-ddl-operations-on-managed",
+      "target": "/azure/databricks/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Change the schema, properties, or partitions of a table, or convert external and foreign tables to managed tables, with ALTER TABLE.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "ALTER TABLE - Azure Databricks - Databricks SQL"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/implement-data-definition-language-ddl-operations-on-managed",
+      "target": "/azure/databricks/tables/external",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You can create external tables using SQL commands or DataFrame write operations.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Work with external tables - Azure Databricks"
+    },
+    {
+      "task": "set-up-and-configure-an-azure-databricks-environment/create-and-organize-objects-in-unity-catalog/implement-data-definition-language-ddl-operations-on-managed",
+      "target": "/azure/databricks/tables/managed",
+      "decision": "accept",
+      "class": "core",
+      "reason": "You need certain privileges to create, update, delete, or query managed tables.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Unity Catalog managed tables for Delta Lake and Apache Iceberg - Azure Databricks"
+    },
+    {
+      "task": "prepare-and-process-data/cleanse-transform-and-load-data-into-unity-catalog/choose-appropriate-column-data-types",
+      "target": "/azure/databricks/sql/language-manual/sql-ref-datatype-rules",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The rules Azure Databricks uses to resolve conflicts among data types, including precedence and implicit casting, in Databricks SQL and Databricks Runtime.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "SQL data type rules - Azure Databricks - Databricks SQL"
+    },
+    {
+      "task": "prepare-and-process-data/cleanse-transform-and-load-data-into-unity-catalog/choose-appropriate-column-data-types",
+      "target": "/azure/databricks/sql/language-manual/sql-ref-datatypes",
+      "decision": "accept",
+      "class": "core",
+      "reason": "The SQL data types supported by Databricks SQL and Databricks Runtime, with their value ranges, literals, and usage.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Data types - Azure Databricks - Databricks SQL"
     }
   ],
-  "excludedFamilies": []
+  "excludedFamilies": [],
+  "leftOut": [
+    {
+      "target": "/training/modules/understand-azure-databricks-integrations",
+      "reason": "An overview of other Microsoft products that work with Azure Databricks: no skill of the study guide.",
+      "at": "2026-12-29"
+    }
+  ]
 }

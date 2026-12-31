@@ -12,21 +12,26 @@ It reads only the repository: the course files and `src/data_files/study-guide-h
 
 ## What counts as a change
 
-Only the **tasks** of the guide: a task that is new, gone, reworded, moved to another skill group or domain, or in another order. That is what makes a course wrong: a task without picks, or picks under a task the exam no longer has.
+Only the **tasks** of the guide: a task that is new, gone, reworded, moved to another skill group or domain, or in another order. That is what makes a course wrong: a task without picks, or picks under a task the exam no longer has. The words are compared, not only the task keys: a key holds the first 60 characters of a task, so a change at the end of a long task does not show in it (missed until 2026-12-22).
 
 A new "skills measured as of" date, new domain weights, a changed audience profile or a changed notice alone open nothing. The course's tasks are still the guide's; the weights and the date are refreshed by the next rebuild. (The 16 guides that changed between 2026-11-04 and 2026-11-14 were all of this kind: practice assessment notices and a product name note.)
 
 ## Which version a course is compared with
 
-A history file holds every version of a guide with the day it says its skills are measured from (`asOf`) and the day the hub first saw it (`firstSeen`). On the day of the run:
+A history file holds every version of a guide with the day it says its skills are measured from (`asOf`, a month for a guide that names no day: it counts from the 1st) and the day the hub first saw it (`firstSeen`). On the day of the run:
 
 | The history has | The course is compared with | Status |
 | --- | --- | --- |
 | a newest version dated **in the future** whose tasks differ from the course | that version | `upcoming`: the skills change on that day |
 | a newest version dated in the future whose tasks the course already has | that version | `current` (the report of the run notes that the course is ahead of what is measured today) |
 | no version dated in the future | the newest version | `changed` when its tasks differ, else `current` |
+| a version that Microsoft replaced before its day came | never that one: its skills did not count | as if it were not there |
+| a version that Microsoft's page showed by mistake ([study-guide-changes.md](../study-guide-changes.md#tabs)) | never that one | as if it were not there |
+| a newest version that is a step back to an older guide, first seen less than 60 days ago (`STEP_BACK_DAYS`) | nothing yet | `waiting`: the report of the run says so, no issue is opened, rewritten or closed. If the older guide is still there after 60 days, it is what the exam measures, and the course is compared with it |
 | no recorded version at all | the guide text the tracker stores (`learn-exams.json`) | `changed` or `current` |
 | nothing that parses as a guide | nothing | `unknown`: no issue is opened and none is closed |
+
+A course that follows a blueprint survey (`inputs.survey`, [courses.md](../courses.md#a-course-that-follows-a-blueprint-survey)) is left out: its exam is one Microsoft is only considering, so there is no study guide to compare it with. The [New Exam Monitor](new-exam-monitor.md) reports the exam when Learn lists it.
 
 The day a change counts from is the date the version states. For a version without a date, or dated before the version it replaced, it is the day the hub first saw it, and the issue says so (the same rule as the Study Guide Changes pages).
 
@@ -39,9 +44,11 @@ An exam may have an upcoming course beside its course in force: `src/data_files/
 | does not exist | the course carries forward to the upcoming version when the change is an update, `major` lists the reasons when it is a rewrite | update: `node scripts/course-next.mjs build <CODE>`, then the pipeline for the tasks to build and `merge`; rewrite: the whole pipeline, its result moved to `<CODE>.next.json` |
 | has the tasks of the version, with `pending` | `pending` | what is left: tasks to build, reworded tasks to confirm, groups without fundamentals |
 | has other tasks than the version | `stale` | what the guide has that the file lacks (and the other way round); `course-next.mjs build <CODE> --write --force` carries the course forward again |
+| has the tasks of the version, nothing pending, but was made for an earlier version with another day | `moved` | `node scripts/course-next.mjs follow <CODE>` and `render`: the page would switch on the old day |
+| is still there although the course in force has the tasks of the newest version | `leftover` (also the status) | delete the file and render the page: Microsoft took the change back, or went back to the old skills. Nothing is said while an announced version cannot be read |
 | has the tasks of the version, nothing pending | `ready` | nothing: the status is `next-ready` and an open issue **closes** with a comment that the upcoming course is complete (the page shows both versions until the day) |
 
-When the day has come and the course in force is behind, an upcoming course that is `ready` makes the status `promote`: the issue asks only for the upcoming course to take over the course file (it points at `node scripts/course-promote.mjs <CODE>`, [course-next.md](../course-next.md)). With an upcoming course that is not ready, `changed` is the same as without one, with a line that says so.
+When the day has come and the course in force is behind, an upcoming course that is `ready` (or `moved`, with that step first) makes the status `promote`: the issue asks only for the upcoming course to take over the course file (it points at `node scripts/course-promote.mjs <CODE>`, [course-next.md](../course-next.md)). With an upcoming course that is not ready, `changed` is the same as without one, with a line that says so.
 
 The state of the upcoming course is part of the issue's fingerprint, so the text is rewritten when it changes (the file was built, a task was merged, the guide changed again).
 
@@ -53,13 +60,13 @@ The text says:
 
 - when the new skills count: "measured from **January 15, 2027**. They are not in effect yet" for an upcoming change, "in effect since ..." otherwise;
 - which version the course was built for, with links to the course page and to the exam's Study Guide Changes page (the word-for-word comparison);
-- what changes for the course, task by task: new tasks (they need picks), tasks that are gone (with the number of picks that leave), tasks that look reworded (a removed and an added task that share most of their words, with the picks at stake: a person decides whether they carry over), tasks that moved (the picks carry over), changed weights, and how many tasks stay as they are;
+- what changes for the course, task by task: new tasks (they need picks), tasks that are gone (with the number of picks that leave), tasks that look reworded (a removed and an added task that share most of their words, or have the same key, with the picks at stake: a person decides whether they carry over), tasks that moved (the picks carry over), changed weights, and how many tasks stay as they are;
 - what to do (below).
 
 **Every run:**
 
 - The course has the tasks of the version to follow: an open issue is closed with a comment; no issue means nothing to do.
-- It does not, and no issue is open: the issue is created.
+- It does not, and no issue is open: the issue is created. One that you closed by hand and that would say the same comes back [after 7 days](README.md#shared-conventions).
 - It does not, and the issue is open and already says the same: nothing is written. A daily run is silent while nothing changes.
 - It does not, and what the issue has to say changed (the day came, so "upcoming" became "in effect"; Microsoft changed the guide again; a part of the course was updated): the text is **rewritten in place** and a short comment says that it was. The text carries a hidden fingerprint of what it says (`<!-- course-guide-watch:... -->`); a different fingerprint is what makes a run rewrite it. Keep that line when editing an issue by hand, or the next run rewrites the text.
 
@@ -97,7 +104,7 @@ Without `CREATE_ISSUES=1` nothing on GitHub is touched. After the workflow is on
 
 1. `node scripts/course-status.mjs <CODE>` prints the same plan with what Learn changed for the picks since the course was built.
 2. Run the chain of [course-playbook.md](../course-playbook.md) for the exam: candidates, judging, gates. The remembered decisions (`src/data_files/course-decisions/<CODE>.json`) apply themselves to every task whose key is unchanged, the hand-placed picks and pointer notes included ([course-gates.md](../course-gates.md), "Pages added by hand, and pages placed by hand").
-3. A decision is remembered per task key, and a reworded or moved task has a new key. For each task the issue lists as reworded or moved, copy the decisions that should carry over to the new key in the decisions file and leave out what no longer fits. Nothing does this by itself.
+3. A decision is remembered per task key, and a reworded or moved task has a new key (a long task whose end was reworded keeps it). For each task the issue lists as reworded or moved whose key changed, copy the decisions that should carry over to the new key in the decisions file and leave out what no longer fits. Nothing does this by itself.
 4. `node scripts/course-build.mjs <CODE>`, move the result to `src/data_files/courses/<CODE>.json`, then `node scripts/course-file.mjs validate <CODE> --live` and `render`. Merge it as soon as it is ready: the page is behind the exam.
 5. The issue closes itself at the first run after the course has the tasks of the newest version.
 

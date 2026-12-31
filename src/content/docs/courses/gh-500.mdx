@@ -5,7 +5,7 @@ description: "Follow a structured GH-500 course organized by study guide task, w
 import { LinkCard, CardGrid, Tabs, TabItem } from '@components/docs';
 
 :::note
-This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official GH-500 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-500?WT.mc_id=studentamb_165290) (July 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Each skill group opens with its fundamentals, the theory behind its tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [GH-500 labs page](/certs/labs/github/gh-500/), not here.
+This course is a collection of Microsoft Learn modules and documentation pages, arranged by the skills measured in the [official GH-500 study guide](https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-500?WT.mc_id=studentamb_165290) (July 2026 version). Each task of the guide links to the Microsoft Learn training and the documentation that cover it. Some skill groups open with their fundamentals, the theory behind the tasks, to read before the tasks. Exercises, guided projects, tutorials and quickstarts are on the [GH-500 labs page](/certs/labs/github/gh-500/), not here.
 
 The course follows the approach of [How to Prepare for Role-Based Exams](/certs/prepare/role-based/): the study guide is the source of truth for what the exam covers, so work through it task by task, with the training to learn a topic and the documentation for the details and for hands-on work. Videos, practice tests and the other resources for the exam are on the [GH-500 Study Materials](/certs/github/gh-500/) page.
 :::
@@ -25,8 +25,8 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 <Tabs>
   <TabItem label="Learning">
     <CardGrid>
-      <LinkCard title="Introduction to GitHub administration" href="https://learn.microsoft.com/training/modules/github-introduction-administration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to GitHub" href="https://learn.microsoft.com/training/modules/introduction-to-github?WT.mc_id=studentamb_165290" target="_blank"/>
+      <LinkCard title="Introduction to GitHub administration" href="https://learn.microsoft.com/training/modules/github-introduction-administration?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to Secure DevOps" href="https://learn.microsoft.com/training/modules/introduction-to-secure-devops?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
@@ -49,6 +49,13 @@ The concepts behind the tasks of this skill group. Work through them first: the 
 </Tabs>
 
 #### Contrast Code Security, Secret Protection, and Supply Chain Security
+
+:::note
+These GitHub pages also cover this task. Each is listed once, under the task named:
+
+- "GitHub security features - GitHub Docs": under [Describe GitHub Security suite structure and navigation](#describe-github-security-suite-structure-and-navigation)
+- "About GitHub Advanced Security - GitHub Docs": under [Differentiate security feature availability for public repositories vs. enterprise environments](#differentiate-security-feature-availability-for-public-repositories-vs-enterprise-environments)
+:::
 
 <Tabs>
   <TabItem label="Learning">
@@ -95,9 +102,14 @@ The Microsoft Learn module "Resolve GitHub Secret Scanning alerts using GitHub C
 
 #### Describe end-to-end secure SDLC using GitHub Security suites
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Securing your end-to-end supply chain - GitHub Docs" href="https://docs.github.com/en/code-security/tutorials/implement-supply-chain-best-practices/end-to-end-supply-chain-overview" target="_blank"/>
+      <LinkCard title="Best practices for securing code in your supply chain - GitHub Docs" href="https://docs.github.com/en/code-security/tutorials/implement-supply-chain-best-practices/securing-code" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Compare prevention-first approaches vs. gate-based security strategies
 
@@ -174,7 +186,6 @@ The concepts behind the tasks of this skill group. Work through them first: the 
       <LinkCard title="Explore package dependencies" href="https://learn.microsoft.com/training/modules/explore-package-dependencies?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Introduction to GitHub Packages" href="https://learn.microsoft.com/training/modules/introduction-github-packages?WT.mc_id=studentamb_165290" target="_blank"/>
       <LinkCard title="Understand package management" href="https://learn.microsoft.com/training/modules/understand-package-management?WT.mc_id=studentamb_165290" target="_blank"/>
-      <LinkCard title="Introduction to GitHub Actions" href="https://learn.microsoft.com/training/modules/introduction-to-github-actions?WT.mc_id=studentamb_165290" target="_blank"/>
     </CardGrid>
   </TabItem>
 </Tabs>
@@ -217,7 +228,7 @@ The Microsoft Learn module "Configure and use secret scanning in your GitHub rep
 #### Contrast Secret Protection behavior for public vs. private/enterprise repositories
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Secret scanning - GitHub Docs" also covers this task. It is listed once, under [Identify vulnerability and secret detection mechanisms](#identify-vulnerability-and-secret-detection-mechanisms) in the skill group Detect, manage, and respond to security alerts.
 :::
 
 ### Prevent secret exposure
@@ -242,9 +253,14 @@ The Microsoft Learn module "Resolve GitHub Secret Scanning alerts using GitHub C
 
 #### Describe the Secret Protection alert lifecycle (creation, status, dismissal)
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="About secret scanning alerts - GitHub Docs" href="https://docs.github.com/en/code-security/concepts/secret-security/about-alerts" target="_blank"/>
+      <LinkCard title="Resolving alerts from secret scanning - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/resolving-alerts" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Respond to secret alerts and apply appropriate remediation actions
 
@@ -255,7 +271,7 @@ The Microsoft Learn module "Configure and use secret scanning in your GitHub rep
 #### Explain implications and best practices for dismissing or ignoring alerts
 
 :::note
-No Learn module or documentation page covers this task yet.
+The GitHub page "Resolving alerts from secret scanning - GitHub Docs" also covers this task. It is listed once, under [Describe the Secret Protection alert lifecycle (creation, status, dismissal)](#describe-the-secret-protection-alert-lifecycle-creation-status-dismissal).
 :::
 
 ### Control access, policies, and customization
@@ -272,9 +288,14 @@ No Learn module or documentation page covers this task yet.
 
 #### Configure alert recipients and exclusions
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Monitoring alerts from secret scanning - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-secret-scanning-alerts/monitoring-alerts" target="_blank"/>
+      <LinkCard title="Excluding folders and files from secret scanning - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/secure-your-secrets/customize-leak-detection/exclude-folders-and-files" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Create and manage custom secret patterns
 
@@ -304,9 +325,14 @@ The Microsoft Learn module "Configure Dependabot security updates on your GitHub
 
 #### SBOM usage: export options, formats, and supply chain context
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Exporting a software bill of materials for your repository - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/export-dependencies-as-sbom" target="_blank"/>
+      <LinkCard title="REST API endpoints for software bill of materials (SBOM) - GitHub Docs" href="https://docs.github.com/en/rest/dependency-graph/sboms" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Detect, prioritize, and respond to supply chain alerts
 
@@ -344,9 +370,15 @@ The Microsoft Learn module "Security campaigns and prevention-first strategy" al
 
 #### Dependency Review (pre-merge checks, license and compliance validation, configuration)
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Dependency review - GitHub Docs" href="https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review" target="_blank"/>
+      <LinkCard title="About open source license compliance - GitHub Docs" href="https://docs.github.com/en/code-security/concepts/supply-chain-security/open-source-license-compliance" target="_blank"/>
+      <LinkCard title="Configuring the dependency review action - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Advanced dependency update rules (grouping, auto-dismiss, update strategies)
 
@@ -358,9 +390,14 @@ The Microsoft Learn module "Configure Dependabot security updates on your GitHub
 
 #### Permissions and role-based alert assignment
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Viewing and updating Dependabot alerts - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-dependabot-alerts/view-dependabot-alerts" target="_blank"/>
+      <LinkCard title="Managing security managers in your organization - GitHub Docs" href="https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Workflow management for dependency and supply chain security
 
@@ -419,6 +456,18 @@ The Microsoft Learn module "Configure code scanning on GitHub" also covers this 
 
 ### Set up and configure Code Security
 
+#### Fundamentals
+
+The concepts behind the tasks of this skill group. Work through them first: the tasks below assume you know them.
+
+<Tabs>
+  <TabItem label="Learning">
+    <CardGrid>
+      <LinkCard title="Introduction to GitHub Actions" href="https://learn.microsoft.com/training/modules/introduction-to-github-actions?WT.mc_id=studentamb_165290" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
+
 #### Enable code security using GitHub Actions or external CI systems
 
 :::note
@@ -453,9 +502,14 @@ The Microsoft Learn module "Configure code scanning on GitHub" also covers this 
 
 #### Review scan results, including dataflow analysis insights
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Code scanning alerts - GitHub Docs" href="https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning-alerts" target="_blank"/>
+      <LinkCard title="Assessing code scanning alerts for your repository - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/assess-alerts" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Alert lifecycles, autofix capabilities, and remediation workflows
 
@@ -477,15 +531,25 @@ The Microsoft Learn module "Security operations and remediation workflows with G
 
 #### Advanced configuration and customization
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configuring advanced setup for code scanning - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configuring-advanced-setup-for-code-scanning" target="_blank"/>
+      <LinkCard title="Workflow configuration options for code scanning - GitHub Docs" href="https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Troubleshooting scan failures and performance issues
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Code scanning analysis takes too long - GitHub Docs" href="https://docs.github.com/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/analysis-takes-too-long" target="_blank"/>
+      <LinkCard title="Logs are not detailed enough - GitHub Docs" href="https://docs.github.com/en/code-security/reference/code-scanning/troubleshoot-analysis-errors/logs-not-detailed-enough" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## Security operations: best practices, prioritization, and remediation (15–20%)
 
@@ -527,9 +591,14 @@ The Microsoft Learn module "Manage sensitive data and security policies within G
 
 #### Automated alert dismissal and documentation practices
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Enabling delegated alert dismissal for Dependabot - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-dependabot-alerts/enable-delegated-alert-dismissal" target="_blank"/>
+      <LinkCard title="Customizing auto-triage rules to prioritize Dependabot alerts - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/auto-triage-dependabot-alerts" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Customize and optimize security detection
 
@@ -545,9 +614,13 @@ No Learn module or documentation page covers this task yet.
 
 #### Tailoring security detection to organizational risk profiles
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Creating a custom security configuration - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/establish-complete-coverage/create-custom-configuration" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Collaborate across roles and enforce governance
 
@@ -577,9 +650,13 @@ The Microsoft Learn module "Manage sensitive data and security policies within G
 
 #### Early vulnerability prevention through push protection, dependency scanning, and pre-merge analysis
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Push protection - GitHub Docs" href="https://docs.github.com/en/code-security/concepts/secret-security/push-protection" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ## GitHub Security suites administration (10–15%)
 
@@ -601,9 +678,14 @@ The Microsoft Learn module "Manage sensitive data and security policies within G
 
 #### Understand feature availability and differences across GitHub Enterprise Cloud and GitHub Enterprise Server
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="About GitHub for enterprises - GitHub Docs" href="https://docs.github.com/en/enterprise-cloud@latest/admin/overview/about-github-for-enterprises" target="_blank"/>
+      <LinkCard title="GitHub's plans - GitHub Docs" href="https://docs.github.com/en/get-started/learning-about-github/githubs-plans" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Configure security features and defaults
 
@@ -629,9 +711,14 @@ The Microsoft Learn module "Manage sensitive data and security policies within G
 
 #### Configure enforcement boundaries, bypass permissions, and exceptions
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Enabling delegated bypass for push protection - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/secure-your-secrets/manage-bypass-requests/enable-delegated-bypass" target="_blank"/>
+      <LinkCard title="Security configuration enforcement - GitHub Docs" href="https://docs.github.com/en/code-security/reference/security-at-scale/configuration-enforcement" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 #### Define administrator, security manager, and developer roles
 
@@ -656,9 +743,13 @@ The Microsoft Learn module "Configure code scanning on GitHub" also covers this 
 
 #### Understand APIs and automation methods for large-scale security configuration and governance
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configurations - GitHub Docs" href="https://docs.github.com/en/rest/code-security/configurations" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>
 
 ### Manage CodeQL and security automation
 
@@ -670,6 +761,10 @@ The Microsoft Learn module "Configure code scanning on GitHub" also covers this 
 
 #### Understand available APIs and automation methods for large-scale security configuration and governance
 
-:::note
-No Learn module or documentation page covers this task yet.
-:::
+<Tabs>
+  <TabItem label="Documentation">
+    <CardGrid>
+      <LinkCard title="Configuring advanced setup for code scanning with CodeQL at scale - GitHub Docs" href="https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/configuring-advanced-setup-for-code-scanning-with-codeql-at-scale" target="_blank"/>
+    </CardGrid>
+  </TabItem>
+</Tabs>

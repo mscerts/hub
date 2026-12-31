@@ -1,8 +1,10 @@
 // Shared by the availability checks that run between lychee and `scripts/link-failures.mjs`
-// (`youtube-availability.mjs`, `levelup-availability.mjs`): read the links of lychee's report that
+// (`youtube-`, `levelup-` and `skills-navigator-availability.mjs`): read the links of lychee's report that
 // answered fine, and add the ones a platform-specific check found gone to the report as dead links.
 // The Link Checker then judges them like any other dead link: reported after two runs on different
-// days, in the same issue and tracker, with the file and line.
+// days, in the same issue and tracker, with the file and line. The links the check got no clear answer
+// for are added too, as answers that say nothing (a 403, no HTTP code at all): after ten days of that
+// the Link Checker asks a person to open them.
 
 /** Links with fewer than this many answers are not judged by their share of gone ones. */
 export const MIN_FOR_SHARE = 20;
@@ -35,11 +37,12 @@ export function collectSuccessfulLinks(report, describe) {
 }
 
 /**
- * Add dead links to the report's `error_map`, one entry per page that contains the link, and fix the
- * counters. `items` is [{ url, pages, code, text }]. Returns { added, links } (entries added, the
- * distinct links, sorted). The report is changed in place; nothing is added for an empty list.
+ * Add links to the report's `error_map`, one entry per page that contains the link, and fix the
+ * counters. `items` is [{ url, pages, code, text }]: code 404 for a dead link, for one without a clear
+ * answer the code that came (null for none). Returns { added, links } (entries added, the distinct
+ * links, sorted). The report is changed in place; nothing is added for an empty list.
  */
-export function addDeadEntries(report, items) {
+export function addFailedEntries(report, items) {
   const added = [];
   for (const { url, pages, code, text } of [...items].sort((a, b) =>
     a.url < b.url ? -1 : 1,

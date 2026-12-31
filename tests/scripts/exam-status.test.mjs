@@ -10,9 +10,11 @@ import {
   examStatusStyles,
   examStatuses,
   isExamStatusVisible,
+  isPotentialExam,
   recentExamStatuses,
   visibleExamStatuses,
 } from "../../src/data_files/exam-status.mjs";
+import { statusNote } from "../../src/utils/status-note.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const NEW = (since, extra = {}) => ({
@@ -21,6 +23,25 @@ const NEW = (since, extra = {}) => ({
   since,
   ...extra,
 });
+const BETA = { text: "BETA", variant: "tip" };
+const RETIRING = { text: "RETIRING", variant: "danger" };
+const RETIRED = { text: "RETIRED", variant: "note" };
+// A made-up list for the tests of the filters. The real one changes with every
+// exam, and the Archive Retired Exams workflow runs this file on the day an exam
+// gets its RETIRED badge: a real exam's status written into a test would stop it.
+const STATUSES = {
+  azure: {
+    "ZZ-100": NEW("2026-10-01"),
+    "ZZ-200": NEW("2026-09-30"),
+    "ZZ-300": RETIRING,
+    "ZZ-301": BETA,
+    "ZZ-800": RETIRED,
+    "ZZ-801": RETIRED,
+    "ZZ-1000": { text: "POTENTIAL", variant: "note", since: "2026-10-01" },
+  },
+  power: { "ZZ-900": RETIRED },
+  office: {},
+};
 
 test("a NEW badge is shown for 90 days: the since day is day 0, the 90th day hides it", () => {
   assert.equal(NEW_BADGE_DAYS, 90);
@@ -76,7 +97,14 @@ test("a since day one day ahead counts as today: a maintainer's calendar day can
 });
 
 test("every other status is always shown, and a bad today is an error, not 'never'", () => {
-  for (const text of ["BETA", "RETIRING", "RETIRED", "AT RISK", "UPCOMING"]) {
+  for (const text of [
+    "BETA",
+    "RETIRING",
+    "RETIRED",
+    "AT RISK",
+    "UPCOMING",
+    "POTENTIAL",
+  ]) {
     assert.equal(
       isExamStatusVisible({ text, variant: "tip" }, "2030-01-01"),
       true,
@@ -90,30 +118,35 @@ test("every other status is always shown, and a bad today is an error, not 'neve
 });
 
 test("visibleExamStatuses keeps the shape, drops expired NEW entries and the since field", () => {
-  const shown = visibleExamStatuses("2026-10-15");
-  assert.deepEqual(Object.keys(shown), Object.keys(examStatuses));
-  assert.deepEqual(shown.azure["AI-500"], { text: "NEW", variant: "success" });
+  const shown = visibleExamStatuses("2026-10-15", STATUSES);
+  assert.deepEqual(Object.keys(shown), ["azure", "power", "office"]);
+  assert.deepEqual(shown.azure["ZZ-100"], { text: "NEW", variant: "success" });
   assert.ok(
     !Object.values(shown).some((exams) =>
       Object.values(exams).some((status) => "since" in status),
     ),
     "since never reaches the badge",
   );
-  assert.deepEqual(shown.microsoft365["MS-102"], {
-    text: "RETIRING",
-    variant: "danger",
-  });
-  // three and a half months on, every seeded NEW is gone and the rest stays
-  const later = visibleExamStatuses("2027-02-01");
-  for (const [area, exams] of Object.entries(examStatuses)) {
-    for (const [code, status] of Object.entries(exams)) {
-      assert.equal(
-        code in later[area],
-        status.text !== "NEW",
-        `${code} on 2027-02-01`,
-      );
-    }
-  }
+  assert.deepEqual(shown.azure["ZZ-300"], RETIRING);
+  // later every NEW is gone and the rest stays
+  const later = visibleExamStatuses("2027-02-01", STATUSES);
+  assert.deepEqual(Object.keys(later.azure), [
+    "ZZ-300",
+    "ZZ-301",
+    "ZZ-800",
+    "ZZ-801",
+    "ZZ-1000",
+  ]);
+  assert.deepEqual(Object.keys(later.power), ["ZZ-900"]);
+  // the site calls it without a list: that is the data file
+  assert.deepEqual(
+    visibleExamStatuses("2026-10-15"),
+    visibleExamStatuses("2026-10-15", examStatuses),
+  );
+  assert.deepEqual(
+    Object.keys(visibleExamStatuses()),
+    Object.keys(examStatuses),
+  );
 });
 
 test("the NEW entries of the data file are valid: a real past since day, success variant, an existing exam page", () => {
@@ -142,11 +175,15 @@ test("the NEW entries of the data file are valid: a real past since day, success
     const page = join(root, "src", "content", "docs", area, `${code}.mdx`);
     assert.ok(existsSync(page), `${code}: ${page} does not exist`);
   }
-  // since belongs to NEW alone: another status that carries it is a copy-paste mistake
+  // since belongs to NEW and to POTENTIAL (checked in potential-exam.test.mjs): another
+  // status that carries it is a copy-paste mistake
   for (const [area, exams] of Object.entries(examStatuses)) {
     for (const [code, status] of Object.entries(exams)) {
-      if (status.text !== "NEW") {
-        assert.ok(!("since" in status), `${area}/${code}: only NEW has since`);
+      if (!["NEW", "POTENTIAL"].includes(status.text)) {
+        assert.ok(
+          !("since" in status),
+          `${area}/${code}: only NEW and POTENTIAL have since`,
+        );
       }
     }
   }
@@ -200,80 +237,84 @@ test("the Beta Exam Monitor's GA issue tells the maintainer to set NEW with a si
   assert.match(script, /hides by itself after 90 days/);
 });
 
-const RETIRED = { text: "RETIRED", variant: "note" };
-
 test("a RETIRED exam is listed on the landing page for 90 days after its retirement date, the date itself being day 0", () => {
   assert.equal(RETIRED_LISTED_DAYS, 90);
-  const dates = { "AZ-800": "2026-09-30", "AZ-801": "2026-09-30" };
+  const dates = { "ZZ-800": "2026-09-30", "ZZ-801": "2026-09-30" };
   const listed = (today) =>
-    Object.keys(recentExamStatuses(dates, today).azure).filter((code) =>
-      ["AZ-800", "AZ-801"].includes(code),
-    );
-  assert.deepEqual(listed("2026-10-15"), ["AZ-800", "AZ-801"]);
-  assert.deepEqual(listed("2026-12-28"), ["AZ-800", "AZ-801"], "day 89");
+    Object.entries(recentExamStatuses(dates, today, STATUSES).azure)
+      .filter(([, status]) => status.text === "RETIRED")
+      .map(([code]) => code);
+  assert.deepEqual(listed("2026-10-15"), ["ZZ-800", "ZZ-801"]);
+  assert.deepEqual(listed("2026-12-28"), ["ZZ-800", "ZZ-801"], "day 89");
   assert.deepEqual(listed("2026-12-29"), [], "day 90");
   assert.deepEqual(listed(new Date("2026-12-28T23:59:59Z")), [
-    "AZ-800",
-    "AZ-801",
+    "ZZ-800",
+    "ZZ-801",
   ]);
   assert.deepEqual(listed(new Date("2026-12-29T00:00:00Z")), []);
 });
 
 test("the landing list keeps every other status and drops a RETIRED exam without a real, reached retirement date", () => {
   const dates = {
-    "AZ-800": "2026-09-30",
-    // MS-102 is RETIRING, not RETIRED: it stays, whatever its date says
-    "MS-102": "2026-11-30",
+    "ZZ-800": "2026-09-30",
+    // ZZ-300 is RETIRING, not RETIRED: it stays, whatever its date says
+    "ZZ-300": "2027-02-01",
     // a date that is not a day never lists a RETIRED badge
-    "AZ-801": "2026-02-31",
+    "ZZ-801": "2026-02-31",
   };
-  const list = recentExamStatuses(dates, "2026-10-15");
-  assert.deepEqual(list.azure["AZ-800"], RETIRED);
-  assert.equal("AZ-801" in list.azure, false, "an invalid date");
-  assert.deepEqual(list.microsoft365["MS-102"], {
-    text: "RETIRING",
-    variant: "danger",
-  });
-  assert.deepEqual(list.azure["AI-500"], { text: "NEW", variant: "success" });
-  assert.deepEqual(list.azure["AZ-401"], { text: "BETA", variant: "tip" });
-  assert.deepEqual(Object.keys(list), Object.keys(examStatuses));
+  const recent = (retirementDates, today) =>
+    recentExamStatuses(retirementDates, today, STATUSES);
+  const list = recent(dates, "2026-10-15");
+  assert.deepEqual(list.azure["ZZ-800"], RETIRED);
+  assert.equal("ZZ-801" in list.azure, false, "an invalid date");
+  assert.deepEqual(list.azure["ZZ-300"], RETIRING);
+  assert.deepEqual(list.azure["ZZ-100"], { text: "NEW", variant: "success" });
+  assert.deepEqual(list.azure["ZZ-301"], BETA);
   // no tracker at all, or a RETIRED exam still ahead of its date
-  assert.equal("AZ-800" in recentExamStatuses({}, "2026-10-15").azure, false);
-  assert.equal("AZ-800" in recentExamStatuses(undefined).azure, false);
+  assert.equal("ZZ-800" in recent({}, "2026-10-15").azure, false);
+  assert.equal("ZZ-800" in recent(undefined).azure, false);
   assert.equal(
-    "AZ-800" in
-      recentExamStatuses({ "AZ-800": "2026-12-01" }, "2026-10-15").azure,
+    "ZZ-800" in recent({ "ZZ-800": "2026-12-01" }, "2026-10-15").azure,
     false,
   );
   // the sidebar keeps the badge: only the landing list expires
-  assert.deepEqual(visibleExamStatuses("2027-06-01").azure["AZ-800"], RETIRED);
-  assert.equal(
-    "AZ-800" in recentExamStatuses(dates, "2027-06-01").azure,
-    false,
+  assert.deepEqual(
+    visibleExamStatuses("2027-06-01", STATUSES).azure["ZZ-800"],
+    RETIRED,
   );
+  assert.equal("ZZ-800" in recent(dates, "2027-06-01").azure, false);
 });
 
 test("the landing list keeps the order of the data file: by area, then by exam, as written", () => {
-  const list = recentExamStatuses({ "AZ-800": "2026-09-30" }, "2026-10-15");
-  assert.deepEqual(Object.keys(list), Object.keys(examStatuses));
-  const shown = (area) => Object.keys(list[area]);
-  const written = (area) =>
-    Object.keys(examStatuses[area]).filter((code) => code in list[area]);
-  for (const area of Object.keys(examStatuses)) {
-    assert.deepEqual(shown(area), written(area), area);
-  }
+  const list = recentExamStatuses(
+    { "ZZ-800": "2026-09-30" },
+    "2026-10-15",
+    STATUSES,
+  );
   // nothing is capped or reordered: every exam that is not expired or an
   // unlisted RETIRED one is there
-  assert.deepEqual(shown("azure"), [
-    "AI-300",
-    "AI-500",
-    "AZ-400",
-    "AZ-401",
-    "AZ-800",
-    "AZ-802",
-    "DP-800",
+  assert.deepEqual(Object.keys(list), ["azure", "power", "office"]);
+  assert.deepEqual(Object.keys(list.azure), [
+    "ZZ-100",
+    "ZZ-200",
+    "ZZ-300",
+    "ZZ-301",
+    "ZZ-800",
+    "ZZ-1000",
   ]);
-  assert.deepEqual(shown("microsoft365"), ["MS-102"]);
+  // ZZ-900 is RETIRED and has no date in this tracker, so the landing list
+  // leaves it out
+  assert.deepEqual(list.power, {});
+  // the real list, whatever is in it today: same areas, same order, nothing added
+  const real = recentExamStatuses({});
+  assert.deepEqual(Object.keys(real), Object.keys(examStatuses));
+  for (const area of Object.keys(examStatuses)) {
+    assert.deepEqual(
+      Object.keys(real[area]),
+      Object.keys(examStatuses[area]).filter((code) => code in real[area]),
+      area,
+    );
+  }
 });
 
 test("every RETIRED badge of the data file has a tracker entry with a retirement date that has passed", () => {
@@ -318,6 +359,41 @@ test("every RETIRED badge of the data file has a tracker entry with a retirement
   );
   assert.match(landing, /from "@data\/retiring-exams\.json"/);
   assert.match(landing, /exam\.retirementDate/);
+});
+
+test("a potential exam is one that carries the POTENTIAL badge, and the landing page says that it is not confirmed", () => {
+  const potential = Object.values(examStatuses).flatMap((exams) =>
+    Object.keys(exams).filter((code) => exams[code].text === "POTENTIAL"),
+  );
+  for (const code of potential) assert.equal(isPotentialExam(code), true, code);
+  // another status, no status, no such exam
+  for (const code of ["AZ-401", "AZ-104", "XX-999", "", undefined]) {
+    assert.equal(isPotentialExam(code), false, String(code));
+  }
+  const landing = readFileSync(
+    join(root, "src/components/sections/landing/QuickLinksCenter.astro"),
+    "utf8",
+  );
+  // its line under the code (tests/scripts/status-note.test.mjs)
+  assert.match(landing, /note: statusNote\(status\.text, \{/);
+  assert.equal(statusNote("POTENTIAL").text, "Not confirmed by Microsoft");
+});
+
+test("the sidebar lists a page under a four-digit code, the code of a potential exam", () => {
+  const sidebar = readFileSync(
+    join(root, "src", "data_files", "docs-sidebar.ts"),
+    "utf8",
+  );
+  const pattern =
+    /\.filter\(\(code\) => \/(\^\[A-Z\]\S+)\/\.test\(code\)\)/.exec(
+      sidebar,
+    )?.[1];
+  assert.ok(pattern, "the code filter of buildExamItems was not found");
+  const listed = new RegExp(pattern);
+  for (const code of ["DP-1000", "AZ-104"]) assert.match(code, listed);
+  for (const code of ["AZ-10", "AZ-10400", "index"]) {
+    assert.doesNotMatch(code, listed);
+  }
 });
 
 test("every exam that carries a status has its page, so the landing list and sidebar never link a deleted exam", () => {

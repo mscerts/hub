@@ -2,10 +2,9 @@ name: Learn Course Tracker
 
 on:
   schedule:
-    # Wednesday 09:40 UTC, after Monday's learnsync runs (the learning paths and modules the placement reads) so
-    # that the data it reads is fresh. Every pusher starts at a different minute (a test keeps it that way); that
-    # is only a convenience as runs often start hours late. The push retry below is the protection.
-    - cron: "40 9 * * 3"
+    # Daily 09:40 UTC. Every pusher starts at a different minute (a test keeps it that way); that is only a
+    # convenience as runs often start hours late. The push retry below is the protection.
+    - cron: "40 9 * * *"
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -32,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false

@@ -369,3 +369,24 @@ test("input problems are exit code 2: usage, an unknown pilot exam, the guides o
     /Cannot load the inputs: the catalog API answered HTTP 503/,
   );
 });
+
+test("an exam that has only a blueprint survey is not in the plan", async () => {
+  const root = world();
+  const dir = join(root, "src", "data_files", "blueprint-surveys");
+  mkdirSync(dir);
+  writeFileSync(
+    join(dir, "DP-9999.json"),
+    JSON.stringify({
+      code: "DP-9999",
+      name: "An exam Microsoft is considering",
+      source: "https://techcommunity.microsoft.com/discussions/x/y/1",
+      posted: "2026-12-22",
+      lines: guide("GH-900").lines,
+    }),
+  );
+  const r = await run([], root);
+  assert.equal(r.code, 0, r.errors);
+  assert.match(r.text, /\nGH-900 /);
+  assert.doesNotMatch(r.text, /DP-9999/);
+  assert.match(r.text, /1 exams\./);
+});

@@ -1,0 +1,85 @@
+name: Course Ended Pages
+
+on:
+  schedule:
+    # Tuesday and Friday 10:40 UTC, the day after learnsync's runs, in a slot of its
+    # own among the workflows that push to main (tests/scripts/workflows.test.mjs).
+    - cron: "40 10 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the result, but touch no issue and no page"
+        type: boolean
+        default: false
+
+# A run waits for the one in progress instead of cancelling it.
+concurrency:
+  group: course-ended-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      ERROR_FILE: /tmp/course-ended-pages-error.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      # Compares the pages of every course with their titles on Learn (learnsync's
+      # catalogs) and keeps ONE issue with the pages that Microsoft marks as ended.
+      # New titles go into the course files and onto the course pages; when there are
+      # suspiciously many, nothing is written and a second issue asks a person to look.
+      - name: Look for ended pages and new titles on the courses
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CREATE_ISSUES: "1"
+          WRITE_TITLES: "1"
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node scripts/course-ended-pages.mjs
+
+      # A push made with the workflow's own token starts no CI, so the course tests
+      # run here, before the commit. They need no installed package.
+      - name: Test the courses with their new titles
+        if: steps.check.outputs.titles_updated == 'true'
+        run: node --test tests/scripts/course-*.test.mjs
+
+      - name: Commit the new titles
+        if: steps.check.outputs.titles_updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data_files/courses src/data_files/course-decisions src/content/docs/courses
+          git diff --cached --quiet && exit 0
+          git commit -m "Update course page titles"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      # ONE issue with a stable title for a check that stopped, closed by the next
+      # healthy run.
+      - name: Create issue if the check failed
+        if: failure() && steps.check.outputs.check_failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs raise --title "Course Ended Pages Failed" --label bug --file /tmp/course-ended-pages-error.md
+
+      - name: Close the failure issue once the check runs again
+        if: steps.check.outputs.check_failed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/failure-issue.mjs clear --title "Course Ended Pages Failed" --label bug --comment "The check for ended course pages ran normally again. Closing this issue."

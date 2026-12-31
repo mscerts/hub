@@ -2,10 +2,10 @@ name: Learn Content Watch
 
 on:
   schedule:
-    # Daily 09:20 UTC. No other workflow that pushes to main starts at the same
+    # Three times a day. No other workflow that pushes to main starts at the same
     # time (a test over all of them keeps it that way), and the push below is
     # retried on top of whatever landed meanwhile.
-    - cron: "20 9 * * *"
+    - cron: "47 1,9,17 * * *"
   workflow_dispatch:
     inputs:
       force_baseline:
@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
           package-manager-cache: false
@@ -54,7 +54,7 @@ jobs:
       - name: Create issue if new official content was found
         id: issue
         if: steps.check.outputs.changes_found == 'true'
-        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6
+        uses: peter-evans/create-issue-from-file@5e825b443e5030d175b69ded68a4ad8c08df6a8d # v6
         with:
           title: "${{ steps.check.outputs.issue_title }}"
           content-filepath: /tmp/learn-content-watch-report.md
@@ -76,14 +76,14 @@ jobs:
           done
           exit 1
 
-      # ONE issue with a stable title for a failing check: a comment for every
-      # further failed run, closed by the next healthy run.
+      # ONE issue with a stable title for a failing check: at most one comment a
+      # day, closed by the next healthy run.
       - name: Create issue if the check failed
         if: failure() && steps.check.outputs.extraction_failed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node scripts/failure-issue.mjs raise --title "Learn Content Watch Failed" --label bug --file /tmp/learn-content-watch-error.md
+          node scripts/failure-issue.mjs raise --title "Learn Content Watch Failed" --label bug --file /tmp/learn-content-watch-error.md --repeat-hours 24
 
       - name: Close the failure issue once the check runs again
         if: steps.check.outputs.extraction_failed == 'false'

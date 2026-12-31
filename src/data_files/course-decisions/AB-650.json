@@ -26,6 +26,131 @@
       "reason": "dropped on the review copy of the course page",
       "by": "maintainer",
       "at": "2026-11-18"
+    },
+    {
+      "task": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-copilot-user-experiences",
+      "target": "/copilot/implement/configure-copilot-admin-center",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn where to configure Microsoft Copilot settings for user access, data access, Copilot actions, and the Microsoft Copilot app experience.",
+      "by": "maintainer",
+      "at": "2026-12-25",
+      "pinned": true,
+      "title": "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
+    },
+    {
+      "task": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/@foundations",
+      "target": "/training/modules/introduction-to-entra-id-2026",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Introduces Microsoft Entra ID, in which this group manages identities.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/@foundations",
+      "target": "/training/modules/understand-azure-active-directory",
+      "decision": "accept",
+      "class": "foundation",
+      "reason": "Explains what Microsoft Entra ID is, in which this group manages identities.",
+      "by": "maintainer",
+      "at": "2026-12-29",
+      "pinned": true
+    },
+    {
+      "task": "configure-and-manage-microsoft-365-tenants-and-workloads/manage-microsoft-365-workloads/configure-sharepoint-and-onedrive-for-copilot-including-shar",
+      "target": "/sharepoint/restricted-sharepoint-search",
+      "decision": "reject",
+      "reason": "Microsoft is closing Restricted SharePoint Search: since July 31, 2026 nobody can switch it on. The course has the page on Restricted Content Discovery, which Microsoft recommends instead.",
+      "by": "maintainer",
+      "at": "2026-12-29"
+    },
+    {
+      "task": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/manage-microsoft-365-copilot-cowork",
+      "target": "/copilot/cowork/responsible-ai/cowork-responsible-ai-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "govern-and-secure-microsoft-365-tenants-and-workloads/implement-and-manage-authentication-and-access-in-microsoft/implement-and-manage-microsoft-entra-password-protection",
+      "target": "/entra/identity/authentication/howto-password-ban-bad-on-premises-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "govern-and-secure-microsoft-365-tenants-and-workloads/implement-and-manage-authentication-and-access-in-microsoft/configure-self-service-password-reset-sspr",
+      "target": "/entra/identity/authentication/passwords-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "govern-and-secure-microsoft-365-tenants-and-workloads/manage-identities-in-microsoft-entra/create-and-manage-administrative-units",
+      "target": "/entra/identity/role-based-access-control/admin-units-faq-troubleshoot",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "configure-and-manage-microsoft-365-tenants-and-workloads/manage-microsoft-365-workloads/create-and-manage-mailboxes-including-shared-mailboxes",
+      "target": "/microsoft-365/admin/manage/room-equipment-mailboxes-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
+      "target": "/microsoft-365/copilot/connectors/connector-agent-frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "manage-and-secure-ai-services-in-microsoft-365/enable-and-manage-microsoft-365-copilot/configure-copilot-connectors",
+      "target": "/microsoft-365/copilot/connectors/frequently-asked-questions",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "configure-and-manage-microsoft-365-tenants-and-workloads/configure-and-manage-a-microsoft-365-tenant/implement-and-manage-domains",
+      "target": "/microsoft-365/domains/domains-faq",
+      "decision": "reject",
+      "reason": "FAQ page: a course shows the pages that teach a skill, not a list of questions.",
+      "by": "maintainer",
+      "at": "2026-12-30"
+    },
+    {
+      "task": "manage-and-secure-ai-services-in-microsoft-365/secure-and-govern-agents-by-using-agent-365/evaluate-compliance-gaps-by-using-agent-365",
+      "target": "/microsoft-agent-365/guidance/purview-agent-365",
+      "decision": "accept",
+      "class": "core",
+      "reason": "Learn how Microsoft Purview keeps your organization's data secure and compliant as Agent 365 agents work in real time.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "How does Microsoft Purview support Agent 365?"
+    },
+    {
+      "task": "manage-and-secure-ai-services-in-microsoft-365/secure-and-govern-agents-by-using-agent-365/evaluate-compliance-gaps-by-using-agent-365",
+      "target": "/purview/ai-agent-365",
+      "decision": "accept",
+      "class": "core",
+      "reason": "When you create an agent instance for Agent 365, it's automatically enabled for audit, detection of sensitive data with data classification, and included with the Assessments for AI regulations from Compliance Manager.",
+      "by": "maintainer",
+      "at": "2026-12-30",
+      "pinned": true,
+      "title": "Use Microsoft Purview to manage data security & compliance for Microsoft Agent 365"
     }
   ],
   "excludedFamilies": []

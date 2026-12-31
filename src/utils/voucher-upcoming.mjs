@@ -14,6 +14,25 @@ export function isUpcomingVoucher(starts, now = new Date()) {
   return day.toISOString().slice(0, 10) > now.toISOString().slice(0, 10);
 }
 
+/**
+ * Whether src/content/docs/vouchers/<slug>.mdx has a `voucherCategory`, which is what puts a
+ * voucher page on the voucher index and the landing page. A recurring offer between two
+ * rounds (scripts/pause-data-days.mjs) loses it, and its sidebar entry follows. A page that
+ * cannot be read counts as listed, so a broken read never hides an offer.
+ */
+export function isVoucherListed(slug, root = process.cwd()) {
+  try {
+    const text = readFileSync(
+      path.resolve(root, "src", "content", "docs", "vouchers", `${slug}.mdx`),
+      "utf8",
+    );
+    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? "";
+    return /^voucherCategory:/m.test(frontmatter);
+  } catch {
+    return true;
+  }
+}
+
 /** The `voucherStarts` day of src/content/docs/vouchers/<slug>.mdx as written, else undefined. */
 export function readVoucherStarts(slug, root = process.cwd()) {
   try {
