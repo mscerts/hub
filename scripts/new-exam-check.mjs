@@ -240,7 +240,7 @@
  *
  * Tracker (src/data_files/learn-exams.json), sorted by code / slug:
  *   { lastSynced, certifications: [{ slug, title, beta, type?, level?,
- *     minutes?, products, exams, firstSeen, lastSeen }],
+ *     minutes?, roles?, products, exams, firstSeen, lastSeen }],
  *     exams: [{ code, name, beta, betaEvidence,
  *     certifications, products, url, announcements, firstSeen, lastSeen }],
  *     studyGuides: [{ code, name?, headingName?, lastmod, hash, updatedAt,
@@ -254,8 +254,9 @@
  *   listed keeps its old date. `name` is empty when Learn does not publish it
  *   on the certification page and no lookup supplied it; `type` ("role-based",
  *   "fundamentals", "specialty", "business", "mos"), `level` ("beginner",
- *   "intermediate", "advanced") and `minutes` (the exam time) are only there
- *   when Learn states them; `url` is empty until
+ *   "intermediate", "advanced"), `minutes` (the exam time) and `roles` (the
+ *   job roles, by their display names) are only there when Learn states them;
+ *   `url` is empty until
  *   an exam page is confirmed; `beta` is false while the status is unknown.
  *   Study guide records: `lastmod` is the sitemap date, `hash` the SHA-256 of
  *   the normalized text (the "Notices" boxes, "Updates to the exam" and "Skills
@@ -936,6 +937,21 @@ async function mapPool(
 // ---------------------------------------------------------------------------
 // Step 1: the credentials listing
 // ---------------------------------------------------------------------------
+/**
+ * The job roles a listing item is for, by their display names. The certification
+ * poster of the site reads them, not the monitor's alerts, so whatever is not a
+ * list of texts counts as missing (the tracker then keeps the roles it knows).
+ */
+export function certificationRoles(item) {
+  const texts = (list) =>
+    (Array.isArray(list) ? list : [])
+      .filter((value) => typeof value === "string")
+      .map(collapse)
+      .filter(Boolean);
+  const named = texts(item?.display_roles);
+  return sortedStrings(named.length ? named : texts(item?.roles));
+}
+
 export function parseListing(results) {
   const certifications = [];
   const examinations = [];
@@ -976,6 +992,7 @@ export function parseListing(results) {
         types,
         type: types.find((type) => type !== "certification") ?? "",
         level: item.levels?.length === 1 ? String(item.levels[0]) : "",
+        roles: certificationRoles(item),
         examCodes: sortedStrings(examCodes),
       });
     } else if (types.includes("examination")) {
@@ -1374,12 +1391,15 @@ function normalizeExam(exam, today) {
   };
 }
 
-/** The facts Learn states about a certification: `type`, `level` and `minutes`, each only when there is one. */
-function certificationFacts({ type, level, minutes }) {
+/** The facts Learn states about a certification: `type`, `level`, `minutes` and `roles`, each only when there is one. */
+function certificationFacts({ type, level, minutes, roles }) {
   return {
     ...(type && typeof type === "string" ? { type } : {}),
     ...(level && typeof level === "string" ? { level } : {}),
     ...(Number.isInteger(minutes) && minutes > 0 ? { minutes } : {}),
+    ...(Array.isArray(roles) && roles.length > 0
+      ? { roles: sortedStrings(roles) }
+      : {}),
   };
 }
 
@@ -1592,6 +1612,7 @@ export function buildScan({
       type: item.type || before?.type,
       level: item.level || before?.level,
       minutes: page ? page.minutes : before?.minutes,
+      roles: item.roles?.length ? item.roles : before?.roles,
       products: item.products,
       types: item.types,
       exams: codes,

@@ -10,6 +10,7 @@ import remarkHeadingLevels from "./src/utils/markdown/remark-heading-levels.mjs"
 import rehypeContentPictures from "./src/utils/markdown/rehype-content-pictures.mjs";
 import rehypeWrapTables from "./src/utils/markdown/rehype-wrap-tables.mjs";
 import deploymentRedirects from "./src/utils/deployment-redirects.mjs";
+import earlyScripts from "./src/utils/early-scripts.mjs";
 import { pageDates } from "./src/utils/sitemap-dates.mjs";
 
 const legacyDocsPrefixes = [
@@ -236,6 +237,7 @@ export default defineConfig({
     mdx(),
     astroIcon(),
     deploymentRedirects(),
+    earlyScripts(),
     sitemap({
       i18n: {
         defaultLocale: "en",

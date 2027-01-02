@@ -19,6 +19,7 @@ const tools: RegisteredTool[] = [
         properties: {
           query: { type: "string" },
           category: { type: "string", enum: ["azure", "security"] },
+          archived: { type: "boolean" },
         },
         required: ["query"],
       },
@@ -211,6 +212,10 @@ describe("MCP methods", () => {
       [{ name: "search", arguments: { query: 1 } }, -32602],
       [
         { name: "search", arguments: { query: "identity", category: "bad" } },
+        -32602,
+      ],
+      [
+        { name: "search", arguments: { query: "identity", archived: "true" } },
         -32602,
       ],
     ];

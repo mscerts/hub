@@ -1184,10 +1184,11 @@ test("the MCP server is deployed again when a file changes that its content is m
     const source = read(join(root, file));
     for (const [, path] of source.matchAll(/\bfrom\s+"(\.[^"]+)"/g))
       follow(relative(root, join(root, dirname(file), path)));
-    for (const [, name] of source.matchAll(
-      /(?:"data_files",\s*|\breadDataFile\()"([\w.-]+)"/g,
-    ))
-      files.add(`src/data_files/${name}`);
+    // the server takes its date format from this one, which only names its tracker in the messages of its checks
+    if (file === join("scripts", "lib", "beta-note.mjs")) return;
+    for (const [, name] of source.matchAll(/["/]([\w-]+\.json)"/g))
+      if (existsSync(join(root, "src", "data_files", name)))
+        files.add(`src/data_files/${name}`);
     for (const [, name] of source.matchAll(/\(REPO_ROOT, "([\w.-]+\.\w+)"\)/g))
       files.add(name);
   };
@@ -1197,6 +1198,7 @@ test("the MCP server is deployed again when a file changes that its content is m
   const made = [...files].map(posix);
   for (const name of [
     "astro.config.mjs",
+    "src/data_files/cert-relations.json",
     "src/data_files/learn-exams.json",
     "src/data_files/measureup-products.json",
     "src/data_files/related-certs.ts",

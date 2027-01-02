@@ -14,6 +14,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { statSync } from "node:fs";
 import { rm } from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 import {
@@ -127,6 +128,12 @@ function describeStep({ workflow, job, step }) {
 // The wait between the tries (5, 10 and 15 seconds on the runner) is cut to
 // nothing by a function that shadows `sleep`; the script itself is not touched.
 const SLEEPLESS = "sleep() { :; }\n";
+
+// The workflows have a scratch remote each, so they run side by side: one per core,
+// and at least 4 (GitHub's Linux runner has 4). Their scenarios run in order, on the
+// one remote. Most of the time is spent starting git and bash, which is slow on
+// Windows, so a fixed 4 left most of a bigger machine idle.
+const CONCURRENCY = Math.max(4, availableParallelism());
 
 const STRAY_TRACKED = "src/stray-tracked.json";
 const content = (path, revision) =>
@@ -323,7 +330,7 @@ test("a commit step is plain git and bash, so it can be run outside GitHub Actio
 
 describe(
   "the commit step of every workflow that pushes to main, run against a scratch remote",
-  { concurrency: 4 },
+  { concurrency: CONCURRENCY },
   () => {
     for (const entry of commitSteps) {
       test(
@@ -364,7 +371,7 @@ describe(
 
 describe(
   "the scenarios catch a commit step that is broken in the ways they exist for",
-  { concurrency: 4 },
+  { concurrency: CONCURRENCY },
   () => {
     const mutate = (script, from, to) => {
       assert.ok(script.includes(from), `the step has no "${from}" to break`);

@@ -9,7 +9,7 @@ Facts (Microsoft's "About beta Certification exams" page, `https://learn.microso
 
 - A beta exam goes live (leaves beta, becomes generally available) approximately 10-12 weeks after the beta period begins.
 - Beta scores are released about 10 days after the exam goes live. Depending on when in the beta process a candidate took the exam, waiting for a score can take up to 14 weeks, and the whole process can vary.
-- Candidates in China, India, Pakistan and Türkiye can't take beta exams, a beta exam can be taken only once, and the 25% voucher goes only to candidates who used the 80% code. The standard beta text names the four countries (`BETA_TIP` in `scripts/new-exam.mjs`; `tests/scripts/beta-pages.test.mjs` fails a BETA page that does not).
+- Candidates in China, India, Pakistan and Türkiye can't take beta exams, a beta exam can be taken only once, and the 25% voucher goes only to candidates who used the 80% code. The standard beta text names the four countries (`BETA_TIP` in `scripts/new-exam.mjs`; `tests/scripts/beta-pages.test.mjs` fails a BETA page that does not), and so does the roadmap's card of a beta exam (`BETA_EXAM_NOTE` in `src/utils/cert-roadmap.mjs`).
 
 What the `:::note` must contain:
 

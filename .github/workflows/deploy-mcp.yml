@@ -2,10 +2,12 @@ name: Deploy MCP Worker
 
 on:
   push:
+    # Everything the server's content is built from (tests/scripts/workflows.test.mjs checks the list).
     paths:
       - "mcp-worker/**"
       - "astro.config.mjs"
       - "src/content/**"
+      - "src/data_files/cert-*"
       - "src/data_files/courses/**"
       - "src/data_files/exam-status.mjs"
       - "src/data_files/learn-exams.json"

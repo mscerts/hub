@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url";
 import { betaResultsNote } from "../src/utils/beta-results.mjs";
 import { examFacts } from "../src/utils/exam-facts.mjs";
 import { readExamName } from "../src/utils/exam-name.mjs";
+import {
+  fromAddress,
+  indexModel,
+  toAddress,
+} from "../tools/mega-diagram/view.mjs";
 import { decodeEntities } from "./lib/entities.mjs";
 
 const EXAM_AREAS = [
@@ -153,8 +158,22 @@ function skippedLevel(html) {
 }
 
 /**
+ * What a link to a view of the mega diagram gets wrong, or null: its address (`#open=AZ-104`) names no element, so
+ * the diagram's own rules read it, with the data that is in the page.
+ */
+function wrongOnDiagram(page, fragment) {
+  const data = page.html.match(/const MODEL = (\{.*\});\r?\n/)?.[1];
+  if (!data) return "finds no data in the page";
+  page.index ??= indexModel(JSON.parse(data));
+  const { view, open, unknown } = fromAddress(page.index, fragment);
+  if (unknown.length) return `names ${unknown.join(", ")}`;
+  return toAddress(page.index, view, open) ? null : "changes nothing";
+}
+
+/**
  * Verify across a built `dist/` tree that:
- * 1. Every internal `#fragment` link resolves to an actual `id="..."` on the target HTML page.
+ * 1. Every internal `#fragment` link resolves to an actual `id="..."` on the target HTML page, or to a view of the
+ *    mega diagram.
  * 2. The element a page waits for (`rel="expect"`) comes before the start of its text.
  * 3. A page with a menu loads the script that opens it.
  * 4. Every copy of a picture that a page names was made.
@@ -224,7 +243,14 @@ export async function verifyBuiltHtmlAnchorsAndAssets(
         );
         continue;
       }
-      if (!target.ids.has(fragment)) {
+      if (target.ids.has(fragment)) continue;
+      if (targetRoute === "/certs/mega-diagram/") {
+        const wrong = wrongOnDiagram(target, rawFrag);
+        if (wrong)
+          errors.push(
+            `${route}: link "${rawHref}" to the mega diagram ${wrong}`,
+          );
+      } else {
         errors.push(
           `${route}: anchor link "${rawHref}" targets missing id="#${fragment}" on "${targetRoute}"`,
         );

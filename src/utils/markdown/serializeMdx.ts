@@ -21,6 +21,10 @@ import {
   examCodeOfEntryId,
   productsForExam,
 } from "../measureup-bundles.mjs";
+import { certPosterOverlay } from "../../data_files/cert-poster-overlay.mjs";
+import { posterOutline } from "../cert-poster.mjs";
+import { loadCertPoster } from "../cert-poster-data.mjs";
+import { describeExam, readRoadmap, roadmapOutline } from "../cert-roadmap.mjs";
 import { relatedCertifications } from "../related-certs.mjs";
 import remarkCallouts from "./remark-callouts.mjs";
 import { retirementNotice } from "../retirement-notice.mjs";
@@ -131,6 +135,30 @@ function cardNode(title: string, href?: string, description?: string): MdxNode {
   return { ...listNode([line]), cards: true };
 }
 
+/** A text in which what stands between backticks is code: the name of a tool gets no backslashes in it. */
+function textWithCode(text: string): MdxNode[] {
+  return text
+    .split("`")
+    .map((value, i) => (i % 2 ? { type: "inlineCode", value } : textNode(value)))
+    .filter(({ value }) => value);
+}
+
+/** A nested list of texts and links (roadmapOutline, posterOutline). */
+function outlineList(items: ReturnType<typeof roadmapOutline>): MdxNode {
+  return {
+    type: "list",
+    spread: false,
+    children: items.map(({ text, href, children }) => ({
+      type: "listItem",
+      spread: false,
+      children: [
+        href ? linkLine(text, href) : paragraphNode(...textWithCode(text)),
+        ...(children?.length ? [outlineList(children)] : []),
+      ],
+    })),
+  };
+}
+
 function childrenOf(node: MdxNode): MdxNode[] {
   return node.children ?? [];
 }
@@ -228,6 +256,10 @@ type SerializeOptions = {
   now?: Date;
   /** Put in front of the addresses on the site ("https://msfthub.com"), for a reader that is not on the site. */
   site?: string;
+  /** The folder of the repository, which the roadmap and the poster read their data from (default: the current one). */
+  root?: string;
+  /** What the roadmap says in place of what comes after each exam, for a copy that has to stay short. */
+  afterExam?: string;
 };
 
 /** An address as it is: remark writes "\&" in it, which Markdown reads as "&", but not whoever copies the address. */
@@ -495,6 +527,38 @@ export async function serializeMdx(
                   ]
                 : []),
               ...defaultSlot,
+            );
+            return index;
+          }
+
+          if (name === "CertRoadmap") {
+            // the decision tree is a page of links in the browser; the copy lists it as one nested list
+            const { root, now, afterExam } = options;
+            const roadmap = readRoadmap(root);
+            parent.children?.splice(
+              index,
+              1,
+              outlineList(
+                roadmapOutline(
+                  roadmap,
+                  (code: string) => describeExam(code, root, now),
+                  attributeValue(node, "start") ?? roadmap.start,
+                  root,
+                  afterExam,
+                ),
+              ),
+            );
+            return index;
+          }
+
+          if (name === "CertificationPoster") {
+            // the poster is drawn by the page; the copy lists its certifications as the page does on a phone
+            parent.children?.splice(
+              index,
+              1,
+              outlineList(
+                posterOutline(loadCertPoster(options.root), certPosterOverlay),
+              ),
             );
             return index;
           }

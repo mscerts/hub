@@ -98,6 +98,10 @@ test("every page is looked up in its own file, and a list of pages in none", () 
   assert.equal(sourceFile("/privacy/"), "src/pages/privacy.astro");
   assert.equal(sourceFile("/certs/labs/"), null);
   assert.equal(sourceFile("/certs/vouchers/"), null);
+  // What these show comes from the data files, so their own file says nothing about their last change.
+  assert.equal(sourceFile("/certs/guide/roadmap/"), null);
+  assert.equal(sourceFile("/certs/guide/certification-poster/"), null);
+  assert.equal(sourceFile("/certs/mega-diagram/"), null);
 });
 
 test("a page has the time of its last change, a merged one that of the merge", () => {
